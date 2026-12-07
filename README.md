@@ -1,22 +1,53 @@
 # nano-dora
 
-### A Deterministic, Code-Based Judgment Engine
+### MINIDORAの判断を、小さなCコアで示す
 
-nano-dora は、ソフトウェアから利用できる判断機能に対象を絞った、決定論的なコードベースの判断エンジンを実装するプロジェクトです。
+MINIDORAで既に実現しているJEV相当の判断機能を取り出し、依存の少ないC11コードとして動かすリポジトリです。GPQAで示された判断能力を、より小さく読みやすい実装で示すことを目指します。
 
-## 現在の状態
+## 実装状態
 
-このリポジトリは初期セットアップ段階です。判断エンジンの実装、公開 API、実行可能な機能はまだ含まれていません。README はプロジェクトの目的を示すもので、未実装の機能を提供済みとは表明しません。
+Cコアは、候補ごとの根拠得点と出典・証明情報を受け取り、次の判断を行います。
+
+- 同じ候補・出典に複数経路の根拠がある場合、direct > fact > document の順に優先
+- 同じ出典が複数候補を支える場合、候補間の差がない共通根拠を採用しない
+- 上位3件までの独立証拠に、Beta Python版のlow努力重み (1.0, 0.35, 0.15) を適用して集約
+- 証明がない候補、未解決の矛盾、僅差、根拠なしは SUSPEND
+- 証明があり、十分な差で一意に選べる場合だけ APPROVE
+- 優位差が max(0.12, 上位得点の2%) 以下なら SUSPEND
+- 対象は標準的な選択判断。例外意図のN-minus-one消去は未実装
+
+score は上流で作られた候補と根拠の一致得点です。確率ではありません。Cコアは判断を返すだけで、外部参照・資料検索・自然言語の意味コンパイル・記憶更新は行いません。C版でGPQAを再測定した結果も、現時点ではありません。
+
+## ビルドと実行
+
+C11コンパイラだけでビルドできます。
+
+~~~sh
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude \
+  src/nano_dora.c examples/basic.c -o nano-dora-demo
+./nano-dora-demo
+~~~
+
+テストを実行する場合:
+
+~~~sh
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude \
+  src/nano_dora.c tests/test_judge.c -o test-judge
+./test-judge
+~~~
+
+## API
+
+公開ヘッダーは [include/nano_dora.h](include/nano_dora.h) です。呼び出し側は、選択肢と、候補別に整理した根拠得点・出典・証明参照を渡します。結果は APPROVE と選択肢番号、または SUSPEND と理由コードです。
 
 ## ライセンス
 
 本リポジトリは成果物の種類ごとにライセンスを分けています。
 
-- ソースコード、ライブラリ、テスト、ツール、ビルド・パッケージ設定などのソフトウェア成果物: [Apache-2.0](LICENSE-APACHE-2.0)
-- 仕様、設計、技術文書、README などの文書成果物: [CC-BY-4.0](LICENSE-CC-BY-4.0)
+- Cコード、テスト、ビルド用ファイル: [Apache-2.0](LICENSE-APACHE-2.0)
+- README等の説明文書: [CC-BY-4.0](LICENSE-CC-BY-4.0)
 
-適用範囲は [LICENSE](LICENSE)、帰属表示は [NOTICE](NOTICE) を参照してください。第三者由来の成果物には、それぞれのライセンスと利用条件が適用されます。
+適用範囲は [LICENSE](LICENSE)、帰属表示は [NOTICE](NOTICE) を参照してください。
 
 ---
-
 [English](README.en.md)
