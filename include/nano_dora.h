@@ -49,7 +49,8 @@ typedef struct {
 } ND_Choice;
 
 /*
- * score is an upstream candidate/evidence match score, not a probability.
+ * score is a nonnegative evidence strength, not a probability.
+ * refutes_choice marks explicit counterevidence; false means support.
  * A record can summarize multiple proof facts from one source.
  */
 typedef struct {
@@ -60,6 +61,7 @@ typedef struct {
     size_t proof_count;
     ND_EvidenceKind kind;
     bool unresolved_contradiction;
+    bool refutes_choice;
 } ND_Evidence;
 
 typedef enum {

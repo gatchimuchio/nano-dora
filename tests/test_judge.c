@@ -65,6 +65,48 @@ static void test_equal_independent_support_is_ambiguous(void)
     assert(result.leading_index != NANO_DORA_NO_CHOICE);
 }
 
+static void test_explicit_refutation_breaks_equal_support(void)
+{
+    const ND_Evidence evidence[] = {
+        {0, "source-a", "proof-a", 3.0, 1, ND_EVIDENCE_FACT, false, false},
+        {1, "source-b", "proof-b", 3.0, 1, ND_EVIDENCE_FACT, false, false},
+        {1, "source-c", "proof-c", 3.0, 1, ND_EVIDENCE_FACT, false, true}
+    };
+    ND_Result result;
+
+    assert(nd_judge(choices, 3, evidence, 3, &result) == ND_STATUS_APPROVE);
+    assert(result.selected_index == 0);
+    assert(result.proof_count == 1);
+    assert(result.supporting_evidence_count == 1);
+    assert(result.supporting_evidence_indices[0] == 0);
+}
+
+static void test_refutation_without_support_does_not_select(void)
+{
+    const ND_Evidence evidence[] = {
+        {0, "source-a", "proof-a", 4.0, 1, ND_EVIDENCE_FACT, false, true}
+    };
+    ND_Result result;
+
+    assert(nd_judge(choices, 3, evidence, 1, &result) == ND_STATUS_SUSPEND);
+    assert(result.selected_index == NANO_DORA_NO_CHOICE);
+    assert(result.reason == ND_REASON_NO_DISCRIMINATING_EVIDENCE);
+}
+
+static void test_same_source_support_and_refutation_suspend(void)
+{
+    const ND_Evidence evidence[] = {
+        {0, "source-a", "proof-support", 4.0, 1, ND_EVIDENCE_FACT, false, false},
+        {0, "source-a", "proof-refutation", 0.5, 1, ND_EVIDENCE_FACT, false, true},
+        {1, "source-b", "proof-b", 2.0, 1, ND_EVIDENCE_FACT, false, false}
+    };
+    ND_Result result;
+
+    assert(nd_judge(choices, 3, evidence, 3, &result) == ND_STATUS_SUSPEND);
+    assert(result.leading_index == 0);
+    assert(result.reason == ND_REASON_UNRESOLVED_CONTRADICTION);
+}
+
 static void test_direct_evidence_precedes_document(void)
 {
     const ND_Evidence evidence[] = {
@@ -412,6 +454,9 @@ int main(void)
     test_no_evidence_suspends();
     test_common_source_does_not_choose();
     test_equal_independent_support_is_ambiguous();
+    test_explicit_refutation_breaks_equal_support();
+    test_refutation_without_support_does_not_select();
+    test_same_source_support_and_refutation_suspend();
     test_direct_evidence_precedes_document();
     test_proof_is_required();
     test_unresolved_contradiction_suspends();
@@ -428,6 +473,6 @@ int main(void)
     test_hds_direct_relation_requires_complete_diagnostics();
     test_hds_model_reference_matches_unique_positive_difference();
     test_hds_model_reference_suspends_on_tie_or_no_positive_difference();
-    puts("20 tests passed");
+    puts("23 tests passed");
     return 0;
 }

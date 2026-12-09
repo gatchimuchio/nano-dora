@@ -26,11 +26,13 @@ typedef struct {
     size_t evidence_index;
     size_t proof_count;
     const char *source_id;
-} Support;
+} RankedEvidence;
 
 typedef struct {
-    Support supports[NANO_DORA_MAX_SUPPORTING_EVIDENCE];
+    RankedEvidence supports[NANO_DORA_MAX_SUPPORTING_EVIDENCE];
     size_t support_count;
+    RankedEvidence refutations[NANO_DORA_MAX_SUPPORTING_EVIDENCE];
+    size_t refutation_count;
     double total_score;
     size_t proof_count;
 } CandidateScore;
@@ -99,7 +101,10 @@ static size_t source_index(
     return NANO_DORA_NO_CHOICE;
 }
 
-static bool support_precedes(const Support *left, const Support *right)
+static bool ranked_evidence_precedes(
+    const RankedEvidence *left,
+    const RankedEvidence *right
+)
 {
     if (left->score != right->score) {
         return left->score > right->score;
@@ -107,26 +112,30 @@ static bool support_precedes(const Support *left, const Support *right)
     return strcmp(left->source_id, right->source_id) < 0;
 }
 
-static void insert_support(CandidateScore *candidate, Support support)
+static void insert_ranked_evidence(
+    RankedEvidence *items,
+    size_t *item_count,
+    RankedEvidence evidence
+)
 {
     size_t position;
 
-    if (candidate->support_count < NANO_DORA_MAX_SUPPORTING_EVIDENCE) {
-        position = candidate->support_count;
-        ++candidate->support_count;
+    if (*item_count < NANO_DORA_MAX_SUPPORTING_EVIDENCE) {
+        position = *item_count;
+        ++*item_count;
     } else {
         position = NANO_DORA_MAX_SUPPORTING_EVIDENCE - 1;
-        if (!support_precedes(&support, &candidate->supports[position])) {
+        if (!ranked_evidence_precedes(&evidence, &items[position])) {
             return;
         }
     }
 
     while (position > 0 &&
-           support_precedes(&support, &candidate->supports[position - 1])) {
-        candidate->supports[position] = candidate->supports[position - 1];
+           ranked_evidence_precedes(&evidence, &items[position - 1])) {
+        items[position] = items[position - 1];
         --position;
     }
-    candidate->supports[position] = support;
+    items[position] = evidence;
 }
 
 static ND_Status finish(
@@ -652,15 +661,23 @@ ND_Status nd_judge(
         size_t current_source = source_index(sources, source_count, item->source_id);
         size_t cell_offset = item->choice_index * source_count + current_source;
         EvidenceCell *cell = &cells[cell_offset];
+        double signed_score = item->refutes_choice
+            ? -item->score
+            : item->score;
 
         if (item->score > 0.0 && item->unresolved_contradiction) {
+            candidate_conflicts[item->choice_index] = true;
+        }
+        if (cell->present &&
+            ((cell->score > 0.0 && signed_score < 0.0) ||
+             (cell->score < 0.0 && signed_score > 0.0))) {
             candidate_conflicts[item->choice_index] = true;
         }
 
         if (!cell->present ||
             evidence_precedes(item, &evidence[cell->evidence_index])) {
             cell->present = true;
-            cell->score = item->score;
+            cell->score = signed_score;
             cell->proof_count = item->proof_count;
             cell->evidence_index = i;
         }
@@ -683,7 +700,22 @@ ND_Status nd_judge(
             double adjusted;
             size_t other;
 
-            if (!cell->present || cell->score <= 0.0) {
+            if (!cell->present || cell->score == 0.0) {
+                continue;
+            }
+            if (cell->score < 0.0) {
+                if (cell->proof_count > 0) {
+                    insert_ranked_evidence(
+                        scores[i].refutations,
+                        &scores[i].refutation_count,
+                        (RankedEvidence){
+                            -cell->score,
+                            cell->evidence_index,
+                            cell->proof_count,
+                            sources[j]
+                        }
+                    );
+                }
                 continue;
             }
 
@@ -728,9 +760,10 @@ ND_Status nd_judge(
                 continue;
             }
 
-            insert_support(
-                &scores[i],
-                (Support){
+            insert_ranked_evidence(
+                scores[i].supports,
+                &scores[i].support_count,
+                (RankedEvidence){
                     adjusted,
                     cell->evidence_index,
                     cell->proof_count,
@@ -742,6 +775,8 @@ ND_Status nd_judge(
 
     for (i = 0; i < choice_count; ++i) {
         size_t support_index;
+        double support_score = 0.0;
+        double refutation_score = 0.0;
 
         if (scores[i].support_count > 0) {
             ++supported_count;
@@ -752,7 +787,7 @@ ND_Status nd_judge(
         for (support_index = 0;
              support_index < scores[i].support_count;
              ++support_index) {
-            scores[i].total_score +=
+            support_score +=
                 evidence_weights[support_index] *
                 scores[i].supports[support_index].score;
             if (SIZE_MAX - scores[i].proof_count <
@@ -763,6 +798,14 @@ ND_Status nd_judge(
             scores[i].proof_count +=
                 scores[i].supports[support_index].proof_count;
         }
+        for (support_index = 0;
+             support_index < scores[i].refutation_count;
+             ++support_index) {
+            refutation_score +=
+                evidence_weights[support_index] *
+                scores[i].refutations[support_index].score;
+        }
+        scores[i].total_score = support_score - refutation_score;
         if (!isfinite(scores[i].total_score)) {
             final_status = finish(result, ND_STATUS_ERROR, ND_REASON_OUT_OF_RANGE);
             goto cleanup;
@@ -808,6 +851,15 @@ ND_Status nd_judge(
     for (i = 0; i < scores[leading].support_count; ++i) {
         result->supporting_evidence_indices[i] =
             scores[leading].supports[i].evidence_index;
+    }
+
+    if (result->leading_score <= 0.0) {
+        final_status = finish(
+            result,
+            ND_STATUS_SUSPEND,
+            ND_REASON_NO_DISCRIMINATING_EVIDENCE
+        );
+        goto cleanup;
     }
 
     if (candidate_conflicts[leading]) {
