@@ -181,9 +181,372 @@ const char *nd_reason_name(ND_Reason reason)
         return "UNRESOLVED_CONTRADICTION";
     case ND_REASON_UNIQUE_SUPPORTED_CANDIDATE:
         return "UNIQUE_SUPPORTED_CANDIDATE";
+    case ND_REASON_NO_KNOWLEDGE_EVIDENCE:
+        return "NO_KNOWLEDGE_EVIDENCE";
+    case ND_REASON_EXCEPTION_NOT_RESOLVED:
+        return "EXCEPTION_NOT_RESOLVED";
+    case ND_REASON_DIRECT_RELATION_VERIFIED:
+        return "DIRECT_RELATION_VERIFIED";
+    case ND_REASON_EXCEPTION_ELIMINATION:
+        return "EXCEPTION_ELIMINATION";
+    case ND_REASON_UNIQUE_POSITIVE_REFERENCE_DIFFERENCE:
+        return "UNIQUE_POSITIVE_REFERENCE_DIFFERENCE";
+    case ND_REASON_NO_UNIQUE_POSITIVE_REFERENCE_DIFFERENCE:
+        return "NO_UNIQUE_POSITIVE_REFERENCE_DIFFERENCE";
+    case ND_REASON_NO_POSITIVE_REFERENCE_DIFFERENCE:
+        return "NO_POSITIVE_REFERENCE_DIFFERENCE";
     default:
         return "UNKNOWN_REASON";
     }
+}
+
+static bool hds_score_precedes(
+    const ND_Choice *choices,
+    const ND_HDSCandidate *candidates,
+    size_t left,
+    size_t right
+)
+{
+    if (candidates[left].score != candidates[right].score) {
+        return candidates[left].score > candidates[right].score;
+    }
+    if (candidates[left].confidence != candidates[right].confidence) {
+        return candidates[left].confidence > candidates[right].confidence;
+    }
+    return strcmp(choices[left].label, choices[right].label) < 0;
+}
+
+static bool hds_direct_score_precedes(
+    const ND_Choice *choices,
+    const ND_HDSCandidate *candidates,
+    size_t left,
+    size_t right
+)
+{
+    if (candidates[left].score != candidates[right].score) {
+        return candidates[left].score > candidates[right].score;
+    }
+    if (candidates[left].independent_source_count !=
+        candidates[right].independent_source_count) {
+        return candidates[left].independent_source_count >
+            candidates[right].independent_source_count;
+    }
+    return strcmp(choices[left].label, choices[right].label) < 0;
+}
+
+static void hds_result_initialize(ND_Result *result)
+{
+    memset(result, 0, sizeof(*result));
+    result->status = ND_STATUS_ERROR;
+    result->reason = ND_REASON_INVALID_INPUT;
+    result->selected_index = NANO_DORA_NO_CHOICE;
+    result->leading_index = NANO_DORA_NO_CHOICE;
+}
+
+static ND_Status hds_judge_model_reference(
+    const ND_HDSCandidate *candidates,
+    size_t choice_count,
+    ND_Result *result
+)
+{
+    size_t i;
+    size_t leading = NANO_DORA_NO_CHOICE;
+    size_t runner_up = NANO_DORA_NO_CHOICE;
+    size_t top_count = 0;
+
+    for (i = 0; i < choice_count; ++i) {
+        if (leading == NANO_DORA_NO_CHOICE ||
+            candidates[i].score > candidates[leading].score) {
+            runner_up = leading;
+            leading = i;
+            top_count = 1;
+        } else if (candidates[i].score == candidates[leading].score) {
+            ++top_count;
+            if (runner_up == NANO_DORA_NO_CHOICE ||
+                candidates[i].score > candidates[runner_up].score) {
+                runner_up = i;
+            }
+        } else if (runner_up == NANO_DORA_NO_CHOICE ||
+                   candidates[i].score > candidates[runner_up].score) {
+            runner_up = i;
+        }
+    }
+
+    if (leading == NANO_DORA_NO_CHOICE) {
+        return finish(
+            result,
+            ND_STATUS_SUSPEND,
+            ND_REASON_NO_POSITIVE_REFERENCE_DIFFERENCE
+        );
+    }
+
+    result->leading_index = leading;
+    result->leading_score = candidates[leading].score;
+    result->runner_up_score = runner_up == NANO_DORA_NO_CHOICE
+        ? 0.0
+        : candidates[runner_up].score;
+    result->margin = result->leading_score - result->runner_up_score;
+    result->proof_count = candidates[leading].proof_count;
+    result->independent_source_count = candidates[leading].independent_source_count;
+
+    if (result->leading_score <= 0.0) {
+        return finish(
+            result,
+            ND_STATUS_SUSPEND,
+            ND_REASON_NO_POSITIVE_REFERENCE_DIFFERENCE
+        );
+    }
+    if (top_count != 1) {
+        return finish(
+            result,
+            ND_STATUS_SUSPEND,
+            ND_REASON_NO_UNIQUE_POSITIVE_REFERENCE_DIFFERENCE
+        );
+    }
+
+    result->selected_index = leading;
+    result->supporting_evidence_count = 1;
+    result->supporting_evidence_indices[0] = leading;
+    return finish(
+        result,
+        ND_STATUS_APPROVE,
+        ND_REASON_UNIQUE_POSITIVE_REFERENCE_DIFFERENCE
+    );
+}
+
+static ND_Status hds_judge_direct_relation(
+    const ND_Choice *choices,
+    size_t choice_count,
+    const ND_HDSCandidate *candidates,
+    ND_Result *result
+)
+{
+    size_t i;
+    size_t leading = NANO_DORA_NO_CHOICE;
+    size_t runner_up = NANO_DORA_NO_CHOICE;
+
+    for (i = 0; i < choice_count; ++i) {
+        if (!candidates[i].direct_diagnostic_present) {
+            return finish(result, ND_STATUS_SUSPEND, ND_REASON_NO_EVIDENCE);
+        }
+        if (leading == NANO_DORA_NO_CHOICE ||
+            hds_direct_score_precedes(choices, candidates, i, leading)) {
+            runner_up = leading;
+            leading = i;
+        } else if (runner_up == NANO_DORA_NO_CHOICE ||
+                   hds_direct_score_precedes(choices, candidates, i, runner_up)) {
+            runner_up = i;
+        }
+    }
+
+    if (leading == NANO_DORA_NO_CHOICE) {
+        return finish(result, ND_STATUS_SUSPEND, ND_REASON_NO_EVIDENCE);
+    }
+
+    result->leading_index = leading;
+    result->leading_score = candidates[leading].score;
+    result->runner_up_score = runner_up == NANO_DORA_NO_CHOICE
+        ? 0.0
+        : candidates[runner_up].score;
+    result->margin = result->leading_score - result->runner_up_score;
+    result->proof_count = candidates[leading].proof_count;
+    result->independent_source_count = candidates[leading].independent_source_count;
+
+    if (candidates[leading].direct_hypothesis_source_count == 0 &&
+        candidates[leading].direct_assertion_source_count < 2) {
+        return finish(
+            result,
+            ND_STATUS_SUSPEND,
+            ND_REASON_NO_DISCRIMINATING_EVIDENCE
+        );
+    }
+    if (result->leading_score < 0.60) {
+        return finish(result, ND_STATUS_SUSPEND, ND_REASON_NO_EVIDENCE);
+    }
+    if (result->proof_count == 0) {
+        return finish(result, ND_STATUS_SUSPEND, ND_REASON_NO_PROOF);
+    }
+    if (result->margin < 0.15) {
+        return finish(result, ND_STATUS_SUSPEND, ND_REASON_AMBIGUOUS);
+    }
+    if (candidates[leading].unresolved_contradiction) {
+        return finish(
+            result,
+            ND_STATUS_SUSPEND,
+            ND_REASON_UNRESOLVED_CONTRADICTION
+        );
+    }
+
+    result->selected_index = leading;
+    result->supporting_evidence_count = 1;
+    result->supporting_evidence_indices[0] = leading;
+    return finish(result, ND_STATUS_APPROVE, ND_REASON_DIRECT_RELATION_VERIFIED);
+}
+
+ND_Status nd_judge_hds(
+    const ND_Choice *choices,
+    size_t choice_count,
+    const ND_HDSCandidate *candidates,
+    ND_HDSMode mode,
+    ND_Result *result
+)
+{
+    size_t i;
+    size_t leading = NANO_DORA_NO_CHOICE;
+    size_t runner_up = NANO_DORA_NO_CHOICE;
+    size_t supported_count = 0;
+    size_t unsupported = NANO_DORA_NO_CHOICE;
+    size_t total_proof_count = 0;
+
+    if (result == NULL) {
+        return ND_STATUS_ERROR;
+    }
+    hds_result_initialize(result);
+
+    if (choices == NULL || candidates == NULL || choice_count < 2 ||
+        (mode != ND_HDS_STANDARD && mode != ND_HDS_EXCEPTION &&
+         mode != ND_HDS_DIRECT_RELATION && mode != ND_HDS_MODEL_REFERENCE)) {
+        return invalid(result);
+    }
+
+    for (i = 0; i < choice_count; ++i) {
+        size_t j;
+
+        if (!nonempty(choices[i].label) || !nonempty(choices[i].text) ||
+            !isfinite(candidates[i].score) || candidates[i].score < 0.0 ||
+            !isfinite(candidates[i].confidence) ||
+            candidates[i].confidence < 0.0 || candidates[i].confidence > 1.0) {
+            return invalid(result);
+        }
+        for (j = 0; j < i; ++j) {
+            if (strcmp(choices[i].label, choices[j].label) == 0) {
+                return invalid(result);
+            }
+        }
+        if (candidates[i].direct_diagnostic_present &&
+            (candidates[i].direct_hypothesis_source_count >
+                 candidates[i].independent_source_count ||
+             candidates[i].direct_assertion_source_count !=
+                 candidates[i].independent_source_count -
+                     candidates[i].direct_hypothesis_source_count)) {
+            return invalid(result);
+        }
+    }
+
+    if (mode == ND_HDS_MODEL_REFERENCE) {
+        return hds_judge_model_reference(candidates, choice_count, result);
+    }
+
+    if (mode == ND_HDS_DIRECT_RELATION) {
+        ND_Result direct_result;
+        ND_Status direct_status;
+
+        hds_result_initialize(&direct_result);
+        direct_status = hds_judge_direct_relation(
+            choices, choice_count, candidates, &direct_result
+        );
+        *result = direct_result;
+        return direct_status;
+    }
+
+    if (mode == ND_HDS_EXCEPTION) {
+        for (i = 0; i < choice_count; ++i) {
+            const ND_HDSCandidate *candidate = &candidates[i];
+
+            if (candidate->present && candidate->score > 0.0 &&
+                candidate->independent_source_count > 0 &&
+                candidate->distinctive_source_count > 0 &&
+                candidate->proof_count > 0) {
+                if (SIZE_MAX - total_proof_count < candidate->proof_count) {
+                    return finish(result, ND_STATUS_ERROR, ND_REASON_OUT_OF_RANGE);
+                }
+                total_proof_count += candidate->proof_count;
+                ++supported_count;
+            } else {
+                unsupported = i;
+            }
+        }
+
+        if (supported_count != choice_count - 1 ||
+            unsupported == NANO_DORA_NO_CHOICE || total_proof_count == 0) {
+            return finish(
+                result,
+                ND_STATUS_SUSPEND,
+                ND_REASON_EXCEPTION_NOT_RESOLVED
+            );
+        }
+        result->leading_index = unsupported;
+        result->selected_index = unsupported;
+        result->proof_count = total_proof_count;
+        return finish(
+            result,
+            ND_STATUS_APPROVE,
+            ND_REASON_EXCEPTION_ELIMINATION
+        );
+    }
+
+    for (i = 0; i < choice_count; ++i) {
+        if (!candidates[i].present || candidates[i].score <= 0.0) {
+            continue;
+        }
+        ++supported_count;
+        if (leading == NANO_DORA_NO_CHOICE ||
+            hds_score_precedes(choices, candidates, i, leading)) {
+            runner_up = leading;
+            leading = i;
+        } else if (runner_up == NANO_DORA_NO_CHOICE ||
+                   hds_score_precedes(choices, candidates, i, runner_up)) {
+            runner_up = i;
+        }
+    }
+
+    if (leading == NANO_DORA_NO_CHOICE) {
+        return finish(
+            result,
+            ND_STATUS_SUSPEND,
+            ND_REASON_NO_KNOWLEDGE_EVIDENCE
+        );
+    }
+
+    result->leading_index = leading;
+    result->leading_score = candidates[leading].score;
+    result->runner_up_score = runner_up == NANO_DORA_NO_CHOICE
+        ? 0.0
+        : candidates[runner_up].score;
+    result->margin = result->leading_score - result->runner_up_score;
+    result->independent_source_count = candidates[leading].independent_source_count;
+    result->proof_count = candidates[leading].proof_count;
+
+    if (supported_count > 1) {
+        double required_margin = 0.12;
+        double relative_margin = result->leading_score * 0.02;
+
+        if (relative_margin > required_margin) {
+            required_margin = relative_margin;
+        }
+        if (result->margin <= required_margin) {
+            return finish(result, ND_STATUS_SUSPEND, ND_REASON_AMBIGUOUS);
+        }
+    }
+    if (candidates[leading].unresolved_contradiction) {
+        return finish(
+            result,
+            ND_STATUS_SUSPEND,
+            ND_REASON_UNRESOLVED_CONTRADICTION
+        );
+    }
+    if (result->proof_count == 0) {
+        return finish(result, ND_STATUS_SUSPEND, ND_REASON_NO_PROOF);
+    }
+
+    result->selected_index = leading;
+    result->supporting_evidence_count = 1;
+    result->supporting_evidence_indices[0] = leading;
+    return finish(
+        result,
+        ND_STATUS_APPROVE,
+        ND_REASON_UNIQUE_SUPPORTED_CANDIDATE
+    );
 }
 
 ND_Status nd_judge(

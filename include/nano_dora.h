@@ -27,7 +27,14 @@ typedef enum {
     ND_REASON_NO_DISCRIMINATING_EVIDENCE,
     ND_REASON_AMBIGUOUS,
     ND_REASON_UNRESOLVED_CONTRADICTION,
-    ND_REASON_UNIQUE_SUPPORTED_CANDIDATE
+    ND_REASON_UNIQUE_SUPPORTED_CANDIDATE,
+    ND_REASON_NO_KNOWLEDGE_EVIDENCE,
+    ND_REASON_EXCEPTION_NOT_RESOLVED,
+    ND_REASON_DIRECT_RELATION_VERIFIED,
+    ND_REASON_EXCEPTION_ELIMINATION,
+    ND_REASON_UNIQUE_POSITIVE_REFERENCE_DIFFERENCE,
+    ND_REASON_NO_UNIQUE_POSITIVE_REFERENCE_DIFFERENCE,
+    ND_REASON_NO_POSITIVE_REFERENCE_DIFFERENCE
 } ND_Reason;
 
 typedef enum {
@@ -55,6 +62,29 @@ typedef struct {
     bool unresolved_contradiction;
 } ND_Evidence;
 
+typedef enum {
+    ND_HDS_STANDARD = 0,
+    ND_HDS_EXCEPTION = 1,
+    ND_HDS_DIRECT_RELATION = 2,
+    ND_HDS_MODEL_REFERENCE = 3
+} ND_HDSMode;
+
+/* One upstream HDS diagnostic per choice. score already includes evidence
+ * reconciliation and relation-graph scoring; it is not a probability.
+ * Direct-relation source counts classify independently matched sources. */
+typedef struct {
+    double score;
+    double confidence;
+    size_t proof_count;
+    size_t independent_source_count;
+    size_t distinctive_source_count;
+    bool present;
+    bool unresolved_contradiction;
+    bool direct_diagnostic_present;
+    size_t direct_hypothesis_source_count;
+    size_t direct_assertion_source_count;
+} ND_HDSCandidate;
+
 typedef struct {
     ND_Status status;
     ND_Reason reason;
@@ -81,6 +111,15 @@ ND_Status nd_judge(
     size_t choice_count,
     const ND_Evidence *evidence,
     size_t evidence_count,
+    ND_Result *result
+);
+
+/* Apply MINIDORA HDS gates, including its unique-positive model-reference rule. */
+ND_Status nd_judge_hds(
+    const ND_Choice *choices,
+    size_t choice_count,
+    const ND_HDSCandidate *candidates,
+    ND_HDSMode mode,
     ND_Result *result
 );
 
