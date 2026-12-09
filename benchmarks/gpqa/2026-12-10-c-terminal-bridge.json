@@ -1,0 +1,56 @@
+{
+  "record_type": "measurement_attempt",
+  "status": "NOT_ACCEPTED",
+  "benchmark": "GPQA Diamond",
+  "run_started_at_utc": "2026-12-09T21:12:16.140Z",
+  "run_ended_at_utc": "2026-12-09T22:21:47.605Z",
+  "source_commit": "3b2a214013d42396f1b04135b2f0dee9d6a2bee7",
+  "comparison_population": {
+    "legacy_core_only_questions": 40,
+    "this_run_requested_questions": 198,
+    "comparable": false
+  },
+  "result": {
+    "completed": 189,
+    "correct": 38,
+    "correct_over_requested_percent": 19.19,
+    "answered": 147,
+    "correct_over_answered_percent": 25.85,
+    "suspended": 42,
+    "missing": 9,
+    "missing_question_indices_zero_based": [108, 115, 118, 119, 121, 141, 158, 172, 188],
+    "initial_inherited_correct": 35
+  },
+  "execution_scope": {
+    "standalone_c_core": false,
+    "c_role": "final unique-positive reference-difference selector only",
+    "python_minidora_core_used": true,
+    "python_components": [
+      "HDS-driven core",
+      "HDS existing-capability inheritance",
+      "HDS model projection",
+      "HDS selection-inheritance cycle",
+      "GPQA measurement manager"
+    ],
+    "optional_external_ability_modules": false,
+    "scientific_specialist_modules": false
+  },
+  "parity": {
+    "completed_items": 189,
+    "c_python_terminal_divergences": 0
+  },
+  "acceptance_reasons": [
+    "Only 189 of 198 requested questions completed; 9 were missing.",
+    "The Python MINIDORA core produced the question judgments; C replaced only the final selector.",
+    "The run used 198 questions, not the legacy 40-question comparison population."
+  ],
+  "local_raw_artifact": {
+    "path": "build/gpqa_core_c_reference_difference_full_20261210.json",
+    "sha256": "9cd11227c96a936346280e5c213878e8cfecf340bd064feec567648de686f332",
+    "committed": false
+  },
+  "runner_digests": {
+    "c_driver_sha256": "80e4be438e25303f303a7f91fd4c2d76abc2e842571ea673d8eeffa6b1b72574",
+    "combined_judgment_source_sha256": "b2c22f0e51a8057f5129569c2d8f8084ae924745268423f479771193e2c6d965"
+  }
+}
