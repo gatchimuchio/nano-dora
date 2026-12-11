@@ -1,0 +1,83 @@
+{
+  "record_type": "measurement",
+  "status": "COMPLETED",
+  "benchmark": "GPQA Diamond",
+  "completed_on_jst": "2026-12-12",
+  "dataset_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "result": {
+    "requested": 198,
+    "completed": 198,
+    "correct": 38,
+    "incorrect_answered": 126,
+    "suspended": 34,
+    "answered": 164,
+    "failures": 0,
+    "not_returned": 0,
+    "accuracy_percent_all": 19.19191919191919,
+    "accuracy_percent_answered": 23.170731707317074,
+    "rows_with_final_references": 198
+  },
+  "execution_scope": {
+    "engine": "nanoDora 0.1.0b1 adapter, benchmark-only LIVE input composition",
+    "frozen_core": "MINIDORA-BETA fe5822de63644bdaea9208a98046f71684dffae2",
+    "python": "3.12.16",
+    "os": "Linux",
+    "workers": 12,
+    "overall_wall_clock_limit": null,
+    "cross_question_memory": false,
+    "scientific_specialist_modules": false,
+    "external_ai": false,
+    "specialist_modules": false,
+    "standard_providers": [
+      "Europe PMC",
+      "Crossref",
+      "English Wikipedia"
+    ],
+    "gold_explanations_supplied": false,
+    "old_comparison_scope_difference": "outbound guard blocks transformed queries containing an entire original question; no per-case text exposed",
+    "implementation_language": "Python",
+    "c_terminal_used": false,
+    "choice_order": "Original MINIDORA GPQA loader convention: single Random(0).shuffle, correct option initially last",
+    "transport_counts": {
+      "original": 20,
+      "rate_limit_backoff": 178
+    },
+    "reference_transport_changed": "Remaining items use shared provider cooldown on HTTP 429, respecting Retry-After (120s if absent). Both phases use the same three providers and core."
+  },
+  "reference_diagnostics": {
+    "query_outcomes": {
+      "失敗": 940,
+      "縮退": 4709,
+      "取得": 105,
+      "空": 1
+    },
+    "provider_status": {
+      "EuropePMC:失敗": 1362,
+      "Crossref:失敗": 5198,
+      "Wikipedia:en:失敗": 4649,
+      "Wikipedia:en:空": 1016,
+      "EuropePMC:取得": 1537,
+      "Crossref:取得": 536,
+      "EuropePMC:空": 2856,
+      "Wikipedia:en:縮退": 17,
+      "Wikipedia:en:取得": 73,
+      "Crossref:空": 21
+    },
+    "full_question_queries_blocked": 381
+  },
+  "provenance": {
+    "source_digests": {
+      "run_live_finish.py": "25c61743696d9700d8eb2993d715f866f2533db9ddb8b9358a46102d32aa11b9",
+      "live_transport_backoff.py": "bc491e56f7e063306addca9e7c1121390c73f1297776508a29a20f421cefaca5",
+      "python/nanodora/__init__.py": "7619762b6ad9bf44c74a3e5508944392f0092729aaf7585184430dc59c599d13"
+    },
+    "full_bundle_sha256": "4819bb1d42aeca9a676bb93e24bf83a9dff2483a45823e0ff8d492b715fea40f",
+    "full_bundle_committed": false
+  },
+  "comparison_boundary": {
+    "previous_c_terminal_record": "2026-12-10-c-terminal-bridge.json",
+    "same_run": false,
+    "direct_performance_comparison": false,
+    "notes": "This is the completed Python E2E result with LIVE references. The C record is an independent, incomplete terminal bridge attempt. Transport was recovered during this run; elapsed time is not directly comparable to the older MINIDORA 90-minute measurement."
+  }
+}
