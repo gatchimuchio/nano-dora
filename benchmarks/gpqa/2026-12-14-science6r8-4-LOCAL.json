@@ -1,0 +1,39 @@
+{
+  "baseline_sha256": "190943f480fc9c8708fb8924c9b36b33d02b1345b3ff0ebff79f101a9c9bcb66",
+  "benchmark": "GPQA Diamond",
+  "dataset_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "frozen": {
+    "baseline_runner_source_sha256": "676c615cfbdbad9cc109c931420821774e5e471a2e3643fd802b8bf4a49f6bdb",
+    "trace_source_sha256": "ce9885af0be91c1f4e0fc79db800b2d5c261ef5a85984cecc524781dc0b700a4",
+    "transport_source_sha256": "bc491e56f7e063306addca9e7c1121390c73f1297776508a29a20f421cefaca5",
+    "upstream": "fe5822de63644bdaea9208a98046f71684dffae2",
+    "upstream_files_sha256": "a3f2a3bc8b97872c7bafcaeabb80b178a0f624a12934faf047b7375d9ac9be60"
+  },
+  "full_rerun": false,
+  "full_score": null,
+  "manifest_sha256": "87423db4ded827f75608dbe6726fa83c46ce47a24aae4041fa63ba18082fc8d0",
+  "measured_denominator": 4,
+  "results": {
+    "science-6r7": {
+      "adopted": 0,
+      "api_permutations": 0,
+      "correct": 0,
+      "incorrect_answered": 0,
+      "ledger_sha256": "a697fd47c113d43b3ab0f1976e6a45dc17577ca9009ade3cad4e11ddb1ebdcff",
+      "module_sha256": "7cb11f6e0cc055ce55f52cc537ce17662f5766eaaceb41d5c226fd9af675f03a",
+      "suspended": 4
+    },
+    "science-6r8": {
+      "adopted": 2,
+      "api_permutations": 48,
+      "correct": 2,
+      "incorrect_answered": 0,
+      "ledger_sha256": "9b121af4568a453d80469ac67b879917d4016c14b33f72b0c37fb921cf9b0a89",
+      "module_sha256": "b7ae2be100c69cae31f70fef3fbd443588b2fa585c80860b30a45cb0c8677ea5",
+      "suspended": 2
+    }
+  },
+  "scope": "R6 residual items only. Public API with scientific modules, no references. For each adoption all orders must commit the same text and normalized proof. Development items only. No estimate of full-set performance.",
+  "script_sha256": "8388df2b7a268dd69de71cbe11f619b51f2093827e0ee0daace54cd28188ba1b",
+  "state": "COMPLETED_TARGETED_LOCAL"
+}

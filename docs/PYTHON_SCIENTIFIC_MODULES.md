@@ -98,3 +98,28 @@ python score_science6r6_direct_live.py science6r6-direct-fresh-live/direct-verdi
 [追加規則の測定手順](../benchmarks/gpqa/python-live-modules/OBSERVATION_R7.md) · [計測結果](GPQA_SCIENCE6_NOTES.md)
 
 前節までの R6 専用コマンドは [R6 のコード](https://github.com/gatchimuchio/nano-dora/tree/205664621afffc8d598b851029d6f49227e76ff5) を使う。
+
+## science-6r8
+
+Python版 0.2.0b12 は、R7までの計算器が採用候補を出さなかった場合だけ次の規則を試す。凍結コア、既存の提案順、採否の再計算は従来どおり。
+
+- [理想化した三点の対称性](../python/nanodora/two_site_symmetry.py) は直線性と両端を交換できるかを区別する。匿名のラベルと個数から補う場合は、等価な二点を仮定し、形状が指定されていなければ非直線を仮定する。仮定と別の形状での帰結を根拠に記録する。[MIT の点群解説](https://web.mit.edu/5.03/www/readings/point_groups/point_groups.pdf)
+- [ゲノムと情報源](../python/nanodora/genome_evidence.py) は、遺伝物質そのものを問う場合と、由来を示す情報を問う場合を区別する。複数の候補が同じ条件を満たす場合は提案しない。[NHGRI の用語解説](https://www.genome.gov/genetics-glossary/Retrovirus) · [cDNA の定義](https://www.genome.gov/genetics-glossary/copy-DNA-cDNA)
+
+### 4問に限定した比較の再実行
+
+R6で18問を測定した元の非公開台帳、正規の `diamond.csv`、凍結コアを導入した Python 3.12 環境を使う。スクリプト群とCSVを同じ作業ディレクトリに置き、そこで実行する。`R7` と `R8` は各版の `nanodora` ディレクトリの親を指す。R7 は [9c0247a](https://github.com/gatchimuchio/nano-dora/tree/9c0247ac779a0d4ae885abc5b17cf1e0ffbe11f1) を使う。
+
+```bash
+export PYTHONHASHSEED=0
+LEDGER=/path/to/targeted-r6-fresh/terminal.private.json
+R7=/path/to/r7/python
+R8=/path/to/r8/python
+OUT=/path/to/new-local-run
+PYTHONPATH="$R8" python measure_residual_r8.py "$OUT" --prepare "$LEDGER"
+PYTHONPATH="$R7" python measure_residual_r8.py "$OUT" --run
+PYTHONPATH="$R8" python measure_residual_r8.py "$OUT" --run
+PYTHONPATH="$R8" python measure_residual_r8.py "$OUT" --score "$LEDGER" --report "$OUT/summary.json"
+```
+
+抽出時は公表済みのR6台帳ハッシュを検査し、対象の入力ハッシュだけを書き出す。各版の推論は別プロセスで行い、採点時に対象、コア、実装、選択肢の全順列の確認件数を再照合する。配布対象は集計のみ。別のLIVE取得で作った台帳には今回の4問との同一性の保証がない。

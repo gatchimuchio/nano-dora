@@ -8,6 +8,10 @@ The Python runtime is separate from the C11 port. It adds [optional scientific c
 
 ## GPQA Diamond results for Python
 
+The [R8 local comparison](benchmarks/gpqa/2026-12-14-science6r8-4-LOCAL.json) covers only the four questions missed in the R6 subset. With no external references, R7 suspended on all four. R8 **answered two correctly and suspended on two**. One match used an assumed geometry. The full R8 score remains unmeasured. [Assumptions and reproduction steps](docs/PYTHON_SCIENTIFIC_MODULES.md#science-6r8)
+
+### Previous runs with external references
+
 | Direct run | Core only | Modules enabled |
 | --- | ---: | ---: |
 | [science-6r4, full run](benchmarks/gpqa/2026-12-14-python-science6r4-ALL198-DIRECT-E2E.json) | 32/198 | 180/198 |
@@ -15,7 +19,7 @@ The Python runtime is separate from the C11 port. It adds [optional scientific c
 
 Each run retrieved fresh references and paired both decisions on the same input. R6 made three incorrect selections and suspended once. Its full-set score remains unmeasured. Development used the questions, options and correctness feedback. Several modules use conditional approximations. [Measurement notes](docs/GPQA_SCIENCE6_NOTES.md) · [Targeted rerun](benchmarks/gpqa/python-live-modules/TARGETED_R6.md)
 
-The [R7 observation check](benchmarks/gpqa/2026-12-14-science6r7-observation-DIRECT-E2E.json) covered one additional case outside those 18. The core scored 0/1 and the module-enabled run scored 1/1. The four unresolved items remain open.
+The [R7 observation check](benchmarks/gpqa/2026-12-14-science6r7-observation-DIRECT-E2E.json) covered one additional case outside those 18. The core scored 0/1 and the module-enabled run scored 1/1.
 
 ## Implementation status
 
