@@ -16,11 +16,11 @@ int main(void)
     };
     const ND_Evidence evidence[] = {
         {1, "reference:chemistry-1", "fact:acid-dissociation", 4.8, 1,
-         ND_EVIDENCE_FACT, false},
+         ND_EVIDENCE_FACT, false, false},
         {1, "reference:chemistry-2", "fact:strong-acid", 3.1, 1,
-         ND_EVIDENCE_DOCUMENT, false},
+         ND_EVIDENCE_DOCUMENT, false, false},
         {0, "reference:chemistry-3", "fact:salt", 0.35, 1,
-         ND_EVIDENCE_FACT, false}
+         ND_EVIDENCE_FACT, false, false}
     };
     ND_Result result;
     ND_Status status = nd_judge(

@@ -1,6 +1,8 @@
 # science-6r7 の観測と候補の確認
 
-[science-6r6](https://github.com/gatchimuchio/nano-dora/commit/205664621afffc8d598b851029d6f49227e76ff5) と R7 は、同じ凍結コアを使う。R7 の変更点は、最初に見えた標識の分布を、別の信号との重なりと区別する条件付きの候補判定である。標識が初めて見えたフレームに着目し、特定部位への局在が指定されていない可溶性標識を仮定する。発現開始時刻や別の信号の有無は未確定のまま残す。
+[English](OBSERVATION_R7.en.md) · [研究概要](../../../README.md) · [計測の読み方](../README.md)
+
+[science-6r6](https://github.com/gatchimuchio/nano-dora/commit/205664621afffc8d598b851029d6f49227e76ff5) と [R7](https://github.com/gatchimuchio/nano-dora/tree/9c0247ac779a0d4ae885abc5b17cf1e0ffbe11f1) は、同じ凍結コアを使う。R7 の変更点は、最初に見えた標識の分布を、別の信号との重なりと区別する条件付きの候補判定である。標識が初めて見えたフレームに着目し、特定部位への局在が指定されていない可溶性標識を仮定する。発現開始時刻や別の信号の有無は未確定のまま残す。
 
 ## 新たな判定対象だけの直結測定
 

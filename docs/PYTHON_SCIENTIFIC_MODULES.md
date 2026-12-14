@@ -1,14 +1,16 @@
 # Python版の科学計算モジュール
 
+[English](PYTHON_SCIENTIFIC_MODULES.en.md) · [研究概要](../README.md) · [計測の読み方と2問の扱い](../benchmarks/gpqa/README.md)
+
 凍結MINIDORA-BETAの選択判断コアは変更せず、科学計算を任意の作用として追加する。モジュールは候補と計算根拠を提出し、HDSコアが採否を確定する。モジュールが発火しない場合は、従来の判断経路を使う。C11の部分移植とは別系統。
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install .
-.\.venv\Scripts\python.exe -m nanodora --scientific-modules input.jsonl
+.\.venv\Scripts\python.exe -m nanodora --scientific-modules examples/ideal-gas.jsonl
 ```
 
-モジュール有効時は従来の状態・採用・残差とともに `科学計算根拠` を返す。科学計算が採用されなかった場合の値は `null`。各行は独立する。科学モジュールを指定しなければ、従来どおりの入力と出力を保つ。
+[同梱の理想気体の例](../examples/ideal-gas.jsonl)では、B（49.2 L）を採用する。モジュール有効時は従来の状態・採用・残差とともに `科学計算根拠` を返す。科学計算が採用されなかった場合の値は `null`。各行は独立する。科学モジュールを指定しなければ、従来どおりの入力と出力を保つ。
 
 ```jsonl
 {"問い":"An ideal gas has amount = 3 mol, temperature = 400 K and pressure = 2 atm. Calculate the volume.","候補":["54 L","49.2 L","48 mL","6 L"]}
@@ -24,11 +26,11 @@ py -3.12 -m venv .venv
 - 通常の選択判断と同じ残差保持の契約に合わせる。影響する座標が記録されていない `未解共参照` は、別途計算根拠が成立した場合に限り採用を妨げず、`未解のまま保持した入力残差` に残す。参照先が解決したことにはしない。他の残差や影響先のある共参照はこの扱いに含めない。
 - 実行時に外部AIは不要。一般実行では資料を入力として渡す。LIVEベンチでは、同じ問い・参照でモジュールなしとありを計測し、正解は判定を返した後で採点側だけが使う。
 
-テスト `python -m unittest discover -s tests`
+テストは仮想環境で `python -m unittest discover -s tests` を実行する。PowerShellでは `python` の代わりに `.\.venv\Scripts\python.exe` を使う。
 
 ## LIVEベンチの再現
 
-Linux上で [ベンチスクリプト](../benchmarks/gpqa/python-live-modules) 2本を作業用ディレクトリへコピーし、同じ場所に正規の `diamond.csv` を置く。データは同梱しない。上記のようにパッケージをインストールしたPython環境で `PYTHONHASHSEED=0 python -u run_modules_live.py` を実行する。ローカルに途中経過と最終の集計を出力する。外部参照の状態は実行時刻で変わるため、参照の可用性も確認する。
+LinuxとPython 3.12を使う。[ベンチスクリプト](../benchmarks/gpqa/python-live-modules)の `*.py` 一式を非公開の作業用ディレクトリへコピーし、同じ場所に正規の `diamond.csv` を置く。データは同梱しない。上記のようにパッケージをインストールしたPython環境で `PYTHONHASHSEED=0 python -u run_modules_live.py` を実行する。ローカルに途中経過と最終の集計を出力する。外部参照の状態は実行時刻で変わるため、参照の可用性も確認する。
 
 実行環境で中断が起きたら、同じ実装・データ・実行設定で `--resume-from <中断結果.json> --output <新しい結果.json>` を指定する。完了済みの問いは取り直さず、未完了分だけを処理する。公開用の集計は `audit_result.py <完了結果.json> <実行時のscientific.py>` で検算できる。
 
@@ -52,12 +54,16 @@ science-6r2では、同一コホートの参照を固定したまま追加モジ
 
 science-6r3では、既存の食用穀物変異の限定的な読取り、観測からの同位体・原子数の収支、条件を明示した教科書モデルを追加する。r2の差分に続く再計測は `score_science6r3_same_cohort.py` が元の全数計測からの来歴も監査する。既存の判定を上書きせず、同じコホートと凍結コアを使う。
 
-science-6r4の追加規則は通常の科学モジュール経路で動作する。明示された測定値からの計算と、観測不足時の条件付きの候補順位付けを根拠上で区別する。全数E2Eの集計では、今回新規に取得した外部参照と同じ入力から、コア単体とモジュールありを各問の同じ実行内で処理する。前の実行の途中結果や候補を引き継がない。
+## science-6r4
 
-全数直結E2Eは、正規 `diamond.csv` とスクリプトを同じ作業ディレクトリに置き、次の順で実行する。`<固定Pythonルート>` 直下には凍結した `nanodora` パッケージを置く。採点器に渡す台帳は非公開の作業入力とし、配布するのは集計のみ。
+[R4のソース](https://github.com/gatchimuchio/nano-dora/tree/b55d1e0bc825b233f8eabd1e289e7e038590192d)を専用の仮想環境にインストールして実行する。science-6r4の追加規則は通常の科学モジュール経路で動作する。明示された測定値からの計算と、観測不足時の条件付きの候補順位付けを根拠上で区別する。全数E2Eの集計では、今回新規に取得した外部参照と同じ入力から、コア単体とモジュールありを各問の同じ実行内で処理する。前の実行の途中結果や候補を引き継がない。
+
+全数直結E2Eは、正規 `diamond.csv` とスクリプトを同じ作業ディレクトリに置き、次の順で実行する。仮想環境を有効にし、使用する `nanodora` の親ディレクトリを取得する。採点器に渡す台帳は非公開の作業入力とし、配布するのは集計のみ。
 
 ```bash
-PYTHONPATH='<固定Pythonルート>' PYTHONHASHSEED=0 python -u run_science6r4_direct_live.py --run-root science6r4-direct-fresh-live --frozen-python-root '<固定Pythonルート>'
+export PYTHONHASHSEED=0
+export PYTHONPATH="$(python -c 'import nanodora, pathlib; print(pathlib.Path(nanodora.__file__).resolve().parent.parent)')"
+python -u run_science6r4_direct_live.py --run-root science6r4-direct-fresh-live --frozen-python-root "$PYTHONPATH"
 python score_science6r4_direct_live.py science6r4-direct-fresh-live/direct-verdict.private.json nanoDora-GPQA-science6r4-DIRECT-E2E.json
 ```
 
@@ -71,7 +77,9 @@ run_science5_delta.py は完了済み science-4 の198ペアを起点にする�
 
 ## science-6r6 の全数直結実行
 
-配布物は Python 版 0.2.0b10。science-6r5 に続けて、観測された免疫現象、定義の矛盾、単一形質の数値比較、物理量、点群、芳香環、転位と化学組成に関するモジュールを追加した。従来の提案がない場合だけ新しいモジュールを呼ぶ。選択肢の逆順で根拠を照合し、HDS が提案を再計算して採用する。変更しなかったコアの参照と判断は、モジュールなしでも別に記録する。
+公表した18問の計測を追試する場合は、[対象限定の手順](../benchmarks/gpqa/python-live-modules/TARGETED_R6.md)を使う。以下は別途198問を測定する手順。
+
+配布物は [R6](https://github.com/gatchimuchio/nano-dora/tree/205664621afffc8d598b851029d6f49227e76ff5) の Python 版 0.2.0b10。science-6r5 に続けて、観測された免疫現象、定義の矛盾、単一形質の数値比較、物理量、点群、芳香環、転位と化学組成に関するモジュールを追加した。従来の提案がない場合だけ新しいモジュールを呼ぶ。選択肢の逆順で根拠を照合し、HDS が提案を再計算して採用する。変更しなかったコアの参照と判断は、モジュールなしでも別に記録する。
 
 Linux 上で本リポジトリの Python パッケージとその依存をインストールし、正規の diamond.csv を実行スクリプトと同じディレクトリに置く。次のコマンドは作業ディレクトリを benchmarks/gpqa/python-live-modules にした状態で順番に実行する。
 
@@ -108,7 +116,7 @@ Python版 0.2.0b12 は、R7までの計算器が採用候補を出さなかっ�
 
 ### 4問に限定した比較の再実行
 
-R6で18問を測定した元の非公開台帳、正規の `diamond.csv`、凍結コアを導入した Python 3.12 環境を使う。スクリプト群とCSVを同じ作業ディレクトリに置き、そこで実行する。`R7` と `R8` は各版の `nanodora` ディレクトリの親を指す。R7 は [9c0247a](https://github.com/gatchimuchio/nano-dora/tree/9c0247ac779a0d4ae885abc5b17cf1e0ffbe11f1) を使う。
+R6で18問を測定した元の非公開台帳、正規の `diamond.csv`、凍結コアを導入した Python 3.12 環境を使う。スクリプト群とCSVを同じ作業ディレクトリに置き、そこで実行する。`R7` と `R8` は各版の `nanodora` ディレクトリの親を指す。R8 は [739bc50](https://github.com/gatchimuchio/nano-dora/tree/739bc505b03c86ec44085adb23c33e18a91b6612)、R7 は [9c0247a](https://github.com/gatchimuchio/nano-dora/tree/9c0247ac779a0d4ae885abc5b17cf1e0ffbe11f1) を使う。
 
 ```bash
 export PYTHONHASHSEED=0

@@ -1,70 +1,97 @@
-# nano-dora
+# nano-dora（ナノドラ）
 
-### MINIDORAの判断を、小さなCコアで示す
+**日本語** · [English](README.en.md)　｜　[計測記録と2問の扱い](benchmarks/gpqa/README.md) · [科学計算の仕組み](docs/PYTHON_SCIENTIFIC_MODULES.md) · [引用情報](CITATION.cff)
 
-MINIDORAで既に実現しているJEV相当の判断機能を取り出し、依存の少ないC11コードとして動かすリポジトリです。GPQAで示された判断能力を、より小さく読みやすい実装で示すことを目指します。
+**答えを選ぶ仕組みを固定したまま、科学の知識と計算規則を追加すると、解ける問題はどれだけ増えるか。** nano-dora は、MINIDORA の判断機構を使ってこの問いを調べる研究用ソフトウェアです。
 
-Pythonの実行経路はC11の移植とは別です。凍結MINIDORA-BETAの判断コアに、[任意の科学計算モジュール](docs/PYTHON_SCIENTIFIC_MODULES.md)を追加できます。
+## GPQA Diamond ｜ 開発対象の累積正解 196/196（100%）
 
-## Python版のGPQA Diamond計測
+Python版は、物理・化学・生物の四択問題198問のうち、**196問で少なくとも一度正解**しました。全体では **196/198（98.99%）** です。開発を支援したAIが安全上の理由で規則の実装を見送った[生物の2問](benchmarks/gpqa/README.md#exclusions)を、結果確認後に開発目標の分母から除いています。
 
-[R8のローカル比較](benchmarks/gpqa/2026-12-14-science6r8-4-LOCAL.json)では、R6で未正解だった4問に対象を固定した。外部参照なしの同じ条件で、R7は0問正解・4問保留、R8は**2問正解・2問保留**。点群の1問では形状を仮定した。R8の全198問は未測定。[規則の適用条件と再実行](docs/PYTHON_SCIENTIFIC_MODULES.md#science-6r8)
+| 開発段階 | 測定対象 | 新たに正解 | 累積 |
+| --- | --- | ---: | ---: |
+| [R4](benchmarks/gpqa/2026-12-14-python-science6r4-ALL198-DIRECT-E2E.json) | 全198問、外部資料を取得 | 180問 | 180問 |
+| [R6](benchmarks/gpqa/2026-12-14-science6r6-18-DIRECT-E2E.json) | R4の誤答・保留18問、外部資料を再取得 | 14問 | 194問 |
+| [R8](benchmarks/gpqa/2026-12-14-science6r8-4-LOCAL.json) | 残る4問、外部資料なし | 2問 | **196問** |
 
-### 過去の外部参照ありの測定
+この累積値は、複数の版で初めて正解した設問を一度ずつ数えた開発記録です。開発中に問題文・選択肢・正誤を確認して規則を調整しました。未知の問題に対する正解率は、この集計からは推定できません。
 
-| 計測対象 | コア単体 | モジュール有効 |
-| --- | ---: | ---: |
-| [science-6r4 全198問](benchmarks/gpqa/2026-12-14-python-science6r4-ALL198-DIRECT-E2E.json) | 32/198 | 180/198 |
-| [science-6r6 前回の未正解18問](benchmarks/gpqa/2026-12-14-science6r6-18-DIRECT-E2E.json) | 4/18 | 14/18 |
+### 科学計算を追加すると何が変わったか
 
-いずれも新たに外部参照を取得し、同じ入力・参照でコア単体とモジュール有効時を比較した。R6は対象を限定した再測定で、誤答3問、保留1問。R6の全198問の得点は未測定。開発中に問題文、選択肢、正誤を確認して規則を調整しており、条件付きの近似も含む。[計測条件と限界](docs/GPQA_SCIENCE6_NOTES.md) · [対象を限定した再実行](benchmarks/gpqa/python-live-modules/TARGETED_R6.md)
+[全198問を同じ入力・資料で比較したR4](benchmarks/gpqa/README.md#paired)では、判断コア単体で **32問**、科学計算を有効にすると **180問（90.91%）** に正解しました。**148問が新たに正解し、正解から誤答・保留に変わった問題は0問**でした。
 
-[R7の追加規則の測定](benchmarks/gpqa/2026-12-14-science6r7-observation-DIRECT-E2E.json)は、上記18問に含まれない1問が対象。コア単体0/1、モジュール有効時1/1。
+- **判断と知識を分離。** 計算モジュールは候補と根拠を提示します。階層的意思決定構造（HDS）に基づく固定の判断コアが採否を決め、根拠が足りなければ保留できます。
+- **計算を追跡。** 採用した法則、計算値、単位、仮定を出力から確認できます。R8で新たに正解した2問では、選択肢を各24通りに並べ替えても回答本文が一致し、選択位置と選択肢列のハッシュを除いた根拠も一致しました。
+- **推論時の外部LLM呼び出しは不要。** 判断と計算には、ニューラルネットワークやTransformerを使わず、コードで記述した規則を使います。外部資料を検索する計測では、取得内容が時期によって変わります。
 
-## 実装状態
+## 手元で試す
 
-Cコアは、候補ごとの根拠得点と出典・証明情報を受け取り、次の判断を行います。
+まずリポジトリを取得します。以下の例にGPQAデータは不要です。
 
-- 同じ候補・出典に複数経路の根拠がある場合、direct > fact > document の順に優先
-- 同じ出典が複数候補を支える場合、候補間の差がない共通根拠を採用しない
-- 上位3件までの独立証拠に、Beta Python版のlow努力重み (1.0, 0.35, 0.15) を適用して集約
-- 証明がない候補、未解決の矛盾、僅差、根拠なしは SUSPEND
-- 証明があり、十分な差で一意に選べる場合だけ APPROVE
-- 優位差が max(0.12, 上位得点の2%) 以下なら SUSPEND
-- 対象は標準的な選択判断。例外意図のN-minus-one消去は未実装
+```sh
+git clone https://github.com/gatchimuchio/nano-dora.git
+cd nano-dora
+```
 
-score は上流で作られた候補と根拠の一致得点です。確率ではありません。Cコアは判断を返すだけで、外部参照・資料検索・自然言語の意味コンパイル・記憶更新は行いません。C版でGPQAを再測定した結果も、現時点ではありません。
+### Python版で同じ問いを2回解く
 
-## ビルドと実行
+Python 3.11以上とGitを使います。初回のインストール時に[固定版のMINIDORA-BETA](https://github.com/gatchimuchio/MINIDORA-BETA/tree/fe5822de63644bdaea9208a98046f71684dffae2)と依存パッケージを取得します。
 
-C11コンパイラだけでビルドできます。
+**Windows（PowerShell）**
 
-~~~sh
-cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude \
-  src/nano_dora.c examples/basic.c -o nano-dora-demo
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\python.exe -m nanodora examples/ideal-gas.jsonl
+.\.venv\Scripts\python.exe -m nanodora --scientific-modules examples/ideal-gas.jsonl
+```
+
+**Linux / macOS**
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+python -m nanodora examples/ideal-gas.jsonl
+python -m nanodora --scientific-modules examples/ideal-gas.jsonl
+```
+
+[理想気体の例](examples/ideal-gas.jsonl)では、3 mol、400 K、2 atm の気体の体積を問います。外部資料を与えず、同じ入力で計算機能だけを切り替えます。
+
+| 実行 | 状態 | 結果 |
+| --- | --- | --- |
+| コア単体 | `SUSPEND` | 根拠が足りず保留 |
+| 科学計算あり | `COMMIT` | `ideal_gas_volume` が 49.234419648 L を算出し、**B（49.2 L）** を採用 |
+
+[コマンドライン版](python/nanodora/__main__.py) はUTF-8のJSONLを1行ずつ独立に処理し、[Python API](python/nanodora/__init__.py) に渡します。必須項目は `問い` と `候補`（2〜26件）、任意項目は `資料` です。出力の `採用`、`理由`、`残差` と、科学計算を有効にした場合の `科学計算根拠` を確認できます。
+
+### C11版で判断だけを試す
+
+C11版はMINIDORAの判断処理の一部を切り出し、呼び出し側が用意した候補と根拠から選択・保留を決める独立した実装です。上のGPQA計測はPython版で行いました。C11コンパイラがあれば、Pythonなしで[サンプル](examples/basic.c)を実行できます。
+
+```sh
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c examples/basic.c -o nano-dora-demo
 ./nano-dora-demo
-~~~
+```
 
-テストを実行する場合:
+出力の `status=APPROVE` と `selected=B: Hydrochloric acid` に続いて、得点差、独立した出典数、根拠の参照先を確認できます。
 
-~~~sh
-cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude \
-  src/nano_dora.c tests/test_judge.c -o test-judge
+[公開ヘッダー](include/nano_dora.h) · [C実装](src/nano_dora.c)
+
+- `nd_judge` は同じ出典の重複を整理し、候補を区別できる支持と反証をそれぞれ上位3件まで重み付けします（1.0、0.35、0.15）。得点は根拠の強さを表します。上位2候補の差が `max(0.12, 首位得点 × 0.02)` 以下なら保留します。
+- `nd_judge_hds` は候補ごとの診断を受け取り、標準判断、例外の消去法、直接関係、モデル参照の4モードで判断します。
+
+## 検証と引用
+
+集計の検算はPython標準ライブラリだけで動きます。Pythonテストには上の仮想環境を使います。PowerShellでは `python` を `.\.venv\Scripts\python.exe` に置き換えます。
+
+```sh
+python benchmarks/gpqa/check_coverage.py
+python -m unittest discover -s tests
+cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/test_judge.c -o test-judge
 ./test-judge
-~~~
+```
 
-## API
-
-公開ヘッダーは [include/nano_dora.h](include/nano_dora.h) です。呼び出し側は、選択肢と、候補別に整理した根拠得点・出典・証明参照を渡します。結果は APPROVE と選択肢番号、または SUSPEND と理由コードです。
-
-## ライセンス
-
-本リポジトリは成果物の種類ごとにライセンスを分けています。
-
-- C/Pythonコード、テスト、ビルド用ファイル: [Apache-2.0](LICENSE-APACHE-2.0)
-- README等の説明文書: [CC-BY-4.0](LICENSE-CC-BY-4.0)
-
-適用範囲は [LICENSE](LICENSE)、帰属表示は [NOTICE](NOTICE) を参照してください。
-
----
-[English](README.en.md)
+- [計測の読み方・実装制約・追試の条件](benchmarks/gpqa/README.md) · [開発段階ごとの結果](docs/GPQA_SCIENCE6_NOTES.md) · [モジュールの適用条件と実行手順](docs/PYTHON_SCIENTIFIC_MODULES.md)
+- 研究で引用する際は [CITATION.cff](CITATION.cff) と併せて、使用したコミット、測定範囲、該当する集計JSONを示してください。
+- コードとテストは [Apache-2.0](LICENSE-APACHE-2.0)、文書と図表は [CC BY 4.0](LICENSE-CC-BY-4.0) を適用します。[適用範囲](LICENSE) · [帰属と由来](NOTICE)

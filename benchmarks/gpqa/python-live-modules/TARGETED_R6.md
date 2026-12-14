@@ -1,12 +1,14 @@
 # science-6r6 の未正解分だけを再測定する
 
+[English](TARGETED_R6.en.md) · [研究概要](../../../README.md) · [計測の読み方](../README.md)
+
 前の全数実行で誤答または保留だった問いをすべて対象にする。前の全数実行は science-6r4 の直結版を使う。母集団を切り出す処理と実行後の採点処理を、推論とは別のプロセスに置いた。
 
 ## 使い方
 
-Linux と Python 3.12 を使う。正規の `diamond.csv` と、science-6r4 の直結実行で保存した非公開の台帳が必要。台帳がない場合は、本リポジトリの science-6r4 版で [直結実行](../../../docs/PYTHON_SCIENTIFIC_MODULES.md) を行って台帳を作る。外部参照が変化するため、新しい台帳で抽出する件数は今回の18件と異なる場合がある。
+Linux と Python 3.12 を使う。正規の `diamond.csv` と、science-6r4 の直結実行で保存した非公開の台帳が必要。台帳がない場合は、本リポジトリの science-6r4 版で [直結実行](../../../docs/PYTHON_SCIENTIFIC_MODULES.md#science-6r4) を行って台帳を作る。外部参照が変化するため、新しい台帳で抽出する件数は今回の18件と異なる場合がある。
 
-次に science-6r6 の 0.2.0b10 をインストールし、`benchmarks/gpqa/python-live-modules` に正規の CSV を置く。以下はそのディレクトリで実行する。作業用出力はリポジトリ外に置く。実行器は同じディレクトリの `science6r6-final-preflight-blind-seal.json` から `identity.source_sha256` だけを参照する。ここでは公開集計からその項目を取り出し、実行時のソースの照合に使う。事前照合の個票は不要。
+次に [science-6r6](https://github.com/gatchimuchio/nano-dora/tree/205664621afffc8d598b851029d6f49227e76ff5) の 0.2.0b10 をインストールし、`benchmarks/gpqa/python-live-modules` に正規の CSV を置く。以下はそのディレクトリで実行する。作業用出力はリポジトリ外に置く。実行器は同じディレクトリの `science6r6-final-preflight-blind-seal.json` から `identity.source_sha256` だけを参照する。ここでは公開集計からその項目を取り出し、実行時のソースの照合に使う。事前照合の個票は不要。
 
 ```bash
 export PYTHONHASHSEED=0

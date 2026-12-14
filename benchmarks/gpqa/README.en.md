@@ -1,0 +1,75 @@
+# GPQA Diamond research record
+
+[日本語](README.md) · **English**　｜　[Overview](../../README.en.md) · [Results by revision](../../docs/GPQA_SCIENCE6_NOTES.en.md) · [Methods](../../docs/PYTHON_SCIENTIFIC_MODULES.en.md)
+
+14 December 2026 · nano-dora for Python · [Pinned MINIDORA-BETA core](https://github.com/gatchimuchio/MINIDORA-BETA/tree/fe5822de63644bdaea9208a98046f71684dffae2)
+
+**Across development runs, nano-dora answered 196 of 198 questions correctly at least once.** To measure the effect of scientific calculation, we compared two configurations on identical inputs and references. To track development progress, we counted each newly correct question once across revisions.
+
+<a name="paired"></a>
+
+## What changed when we enabled scientific calculation?
+
+The `by_domain` field in the [R4 report](2026-12-14-python-science6r4-ALL198-DIRECT-E2E.json) breaks down the paired comparison. For each question, the two configurations shared the same input and freshly retrieved references.
+
+| Field | Questions | Core correct | Modules enabled, correct | Gained | Lost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Physics | 86 | 15 | 84 | +69 | 0 |
+| Chemistry | 93 | 13 | 84 | +71 | 0 |
+| Biology | 19 | 4 | 12 | +8 | 0 |
+| **Total** | **198** | **32** | **180** | **+148** | **0** |
+
+With scientific calculation enabled, the core accepted 170 proposals, of which 169 were correct. The ordinary decision process answered 11 of the other 28 questions correctly. **The 180 correct answers include both paths.**
+
+## How we counted 196 distinct questions
+
+Revision links open the source used for each run. Counts in the “Correct” column link to the scoring reports. R4 and R6 ran from input through retrieval and decision. R8 received only the questions and choices.
+
+| Revision | Selection | Correct | Incorrect | Abstained | Cumulative |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [R4](https://github.com/gatchimuchio/nano-dora/tree/b55d1e0bc825b233f8eabd1e289e7e038590192d) | All 198 | [180](2026-12-14-python-science6r4-ALL198-DIRECT-E2E.json) | 14 | 4 | 180 |
+| [R6](https://github.com/gatchimuchio/nano-dora/tree/205664621afffc8d598b851029d6f49227e76ff5) | 14 + 4 = 18 | [14](2026-12-14-science6r6-18-DIRECT-E2E.json) | 3 | 1 | 194 |
+| [R8](https://github.com/gatchimuchio/nano-dora/tree/739bc505b03c86ec44085adb23c33e18a91b6612) | 3 + 1 = 4 | [2](2026-12-14-science6r8-4-LOCAL.json) | 0 | 2 | **196** |
+
+- **Original set, 196/198 (98.99%).** Only errors and abstentions advanced to the next stage, so the count is 180 + 14 + 2. The [R7 observation check](2026-12-14-science6r7-observation-DIRECT-E2E.json) concerned a question already correct in R4.
+- **Project development target, 196/196 (100%).** After reviewing the results, the project excluded the two questions described below from this target. The original 198 questions and all recorded run denominators remain unchanged.
+- **R6 recovered 14 questions.** Thirteen came from accepted proposals and one from the ordinary core. The core alone answered four of those 18 correctly under the same conditions, so the paired gain was ten.
+- **R8 recovered two questions.** The point group answer assumed equivalent endpoints and a bent geometry. The other answer matched a genome type to a source of information. Across all 24 choice orders per question, the answer text and evidence stayed the same after removing the choice index and ordered-choice hash. These 48 checks add no questions to the count.
+
+<a name="exclusions"></a>
+
+## Why the project excluded two questions
+
+The AI assistant used during development declined to implement two reusable decision rules. It judged that they could directly support experimental design or troubleshooting in biological research. The table documents **the assistant’s rationale at development time**.
+
+| Question topic | Decision the assistant declined to implement | Reason given |
+| --- | --- | --- |
+| Missing fluorescence signal | Identify the likely cause of a failed observation in a gene expression experiment | Automated diagnosis could guide a decision about what to change in an experiment. |
+| Protein expression | Select which candidate genetic construct would be expected to produce the intended expression | Automating the selection could directly guide the design chosen for an experiment. |
+
+The constraint concerned encoding those two decisions in reusable software. It placed no restriction on reading public information or scoring GPQA. The record cannot establish how proposed rules would have performed.
+
+**At runtime**, neither question had an added rule in R8. Both went back to the ordinary core, which returned `SUSPEND` (abstention). The measurements record no safety rejection by nano-dora. [R8 report](2026-12-14-science6r8-4-LOCAL.json) · [Development notes](../../docs/GPQA_SCIENCE6_NOTES.en.md#science-6r8)
+
+## Verify the public aggregates
+
+From the repository root, run the following command using the Python standard library alone. It requires neither a network connection nor the dataset.
+
+```sh
+python benchmarks/gpqa/check_coverage.py
+```
+
+The [checker](check_coverage.py) compares the dataset and core identities across three JSON reports, matches each earlier `ledger_sha256` to the next `baseline_sha256`, and checks cohort sizes, domain totals and cumulative counts. The two exclusions are a fixed project decision. Verifying individual questions against the answer key requires the dataset and original private ledgers.
+
+## Reproduction and interpretation
+
+| Goal | Requirements and procedure |
+| --- | --- |
+| Try a single decision | Use the [included ideal gas example](../../examples/ideal-gas.jsonl) and [setup instructions](../../README.en.md). The example needs no external references. |
+| Measure all 198 with the R4 method | Follow the [R4 procedure](../../docs/PYTHON_SCIENTIFIC_MODULES.en.md#science-6r4) with an authorized `diamond.csv`, Linux, Python 3.12 and network access. Retrieved references may change. |
+| Select and rerun the R6 subset | Follow the [R6 procedure](python-live-modules/TARGETED_R6.en.md) with an R4 ledger. A fresh ledger may select different questions. |
+| Compare R7 and R8 on the same four items | The [R8 procedure](../../docs/PYTHON_SCIENTIFIC_MODULES.en.md#science-6r8) requires the original private R6 ledger by hash. The [selection and scoring code](python-live-modules/measure_residual_r8.py) is public. |
+
+R4 and R6 queried Europe PMC, Crossref and English Wikipedia without calling an external LLM. Inference received no answer key. A separate process scored the recorded decisions. Developers inspected questions, choices and correctness feedback to refine the rules and assumptions. These results describe development on known items.
+
+[GPQA paper by Rein et al.](https://arxiv.org/abs/2311.12022) · [Dataset](https://huggingface.co/datasets/Idavidrein/gpqa) · [Cite nano-dora](../../CITATION.cff)

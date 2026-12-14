@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite nano-dora with the commit and measurement report you used. 引用時は使用したコミットと計測記録を明記してください。"
+type: software
+title: "nano-dora"
+authors:
+  - name: "がっちむち♂"
+    website: "https://github.com/gatchimuchio"
+repository-code: "https://github.com/gatchimuchio/nano-dora"
+abstract: "Research software for studying how explicit scientific rules affect multiple-choice decisions with a fixed MINIDORA judgment core. Includes a separate C11 implementation of evidence-based selection and abstention."
+keywords:
+  - MINIDORA
+  - rule-based reasoning
+  - selective prediction
+  - GPQA Diamond
