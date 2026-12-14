@@ -21,8 +21,12 @@ The C judgment flow is a reduced implementation based on the evidence reconcilia
 - src/minidora/HDS探索方針.py
 - src/minidora/K3機能.py
 
-MINIDORA-BETA identifies software artifacts as Apache-2.0 in pyproject.toml. This repository does not include copied Python source. It restates a selected judgment flow in C with caller-prepared evidence inputs and a smaller runtime surface. The upstream repository and commit are cited for provenance and license context.
+MINIDORA-BETA identifies software artifacts as Apache-2.0 in pyproject.toml. The C11 port restates a selected judgment flow in C with caller-prepared evidence inputs and a smaller runtime surface. The upstream repository and commit are cited for provenance and license context.
 
 ## Third-party materials
 
-This implementation adds no third-party source code, datasets, models, or runtime dependencies. Future third-party materials must retain their own applicable notices, licenses, and terms.
+The C11 core has no external runtime dependencies. The optional Python package uses MINIDORA-BETA at commit fe5822de63644bdaea9208a98046f71684dffae2. No GPQA dataset is distributed with this repository.
+
+The scoped MINIDORA80 scientific modules in `python/nanodora/_legacy80/`
+derive from NOTNN-LLM-MINIDORA, Copyright 2026 がっちむち♂, Apache-2.0.
+Original commit and file identities are recorded in that package's PROVENANCE.md.

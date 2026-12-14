@@ -2,3 +2,23 @@
 /test-judge
 /build/
 /cmake-build-*/
+/.venv/
+/dist/
+/python/*.egg-info/
+__pycache__/
+/benchmarks/gpqa/python-live-modules/diamond.csv
+/benchmarks/gpqa/python-live-modules/live-transport-state/
+/benchmarks/gpqa/python-live-modules/nanodora_gpqa_module_live_ab.json
+/benchmarks/gpqa/python-live-modules/nanodora_gpqa_module_live_ab.tmp
+/benchmarks/gpqa/python-live-modules/nanodora_gpqa_module_live_ab_*.json
+/benchmarks/gpqa/python-live-modules/nanodora_gpqa_module_live_ab_*.tmp
+
+# Raw LIVE observations and terminal labels are local benchmark work data.
+/benchmarks/gpqa/python-live-modules/science6-fresh-live/
+/benchmarks/gpqa/python-live-modules/science6-verdict.private.json
+/benchmarks/gpqa/python-live-modules/science6r4-direct-fresh-live/
+/benchmarks/gpqa/python-live-modules/**/*.private.json
+/benchmarks/gpqa/python-live-modules/*-blind-seal.json
+/benchmarks/gpqa/python-live-modules/*-fresh/
+/benchmarks/gpqa/python-live-modules/*.json.gz
+/benchmarks/gpqa/python-live-modules/*.csv

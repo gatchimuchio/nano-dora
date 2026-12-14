@@ -1,0 +1,55 @@
+{
+  "benchmark": "GPQA Diamond",
+  "dataset_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "state": "COMPLETED",
+  "completed": 198,
+  "method": "198 paired LIVE observations. Changed decisions measured with fresh LIVE references; previously collected pairs reused only for unchanged decisions.",
+  "fresh_live_pairs": 32,
+  "reused_live_pairs": 166,
+  "off_correct": 42,
+  "correct": 110,
+  "accuracy_percent_all": 55.55555555555556,
+  "paired_gain": 68,
+  "paired_regression": 0,
+  "versus_previous": {
+    "previous_correct": 85,
+    "improved": 25,
+    "regressed": 0,
+    "net": 25
+  },
+  "failures": 0,
+  "module_fired": 85,
+  "module_fired_correct": 85,
+  "rows_with_final_references": 198,
+  "target_100_correct_reached": true,
+  "by_domain": {
+    "Physics": {
+      "total": 86,
+      "before": 57,
+      "after": 68,
+      "module_fired": 63,
+      "new_fires": 15,
+      "increase": 11
+    },
+    "Chemistry": {
+      "total": 93,
+      "before": 22,
+      "after": 36,
+      "module_fired": 22,
+      "new_fires": 17,
+      "increase": 14
+    },
+    "Biology": {
+      "total": 19,
+      "before": 6,
+      "after": 6,
+      "module_fired": 0,
+      "new_fires": 0,
+      "increase": 0
+    }
+  },
+  "development_evaluation_scope": "The GPQA question formats and unlabeled candidate forms were used to develop the modules. This is an in-benchmark engineering measurement, not unseen-set generalization. No training answers are provided to runtime.",
+  "test_cases_passed": 157,
+  "identity_version": "science-5",
+  "audit_report_sha256": "23e3894990330a18a4cafb0f3948e8faa2fa7ad258ed1caa9e89d0dc62fdb48f"
+}

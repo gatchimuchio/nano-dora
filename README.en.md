@@ -4,6 +4,8 @@
 
 This repository extracts a JEV-like judgment capability already demonstrated by MINIDORA and makes it runnable as a small, dependency-light C11 implementation. The goal is to show the judgment capability evidenced by GPQA in a smaller and easier-to-read implementation.
 
+The Python runtime is separate from the C11 port. It adds [optional scientific calculation](docs/PYTHON_SCIENTIFIC_MODULES.md) to the frozen MINIDORA-BETA judgment core.
+
 ## Implementation status
 
 The C core accepts candidate evidence scores with source and proof information, then:
@@ -44,7 +46,7 @@ The public header is [include/nano_dora.h](include/nano_dora.h). The caller pass
 
 This repository assigns licenses by artifact type.
 
-- C code, tests, and build-related files: [Apache-2.0](LICENSE-APACHE-2.0)
+- C and Python code, tests, and build-related files: [Apache-2.0](LICENSE-APACHE-2.0)
 - Explanatory documents such as this README: [CC-BY-4.0](LICENSE-CC-BY-4.0)
 
 See [LICENSE](LICENSE) for scope and [NOTICE](NOTICE) for attribution.

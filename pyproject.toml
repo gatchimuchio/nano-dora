@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nano-dora"
+version = "0.2.0b8"
+description = "Local structured judgments and optional scientific calculation for the frozen Python MINIDORA core"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE-APACHE-2.0"}
+dependencies = [
+    "minidora-notnn @ git+https://github.com/gatchimuchio/MINIDORA-BETA.git@fe5822de63644bdaea9208a98046f71684dffae2",
+]
+
+[project.scripts]
+nano-dora = "nanodora.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+packages = ["nanodora", "nanodora._legacy80"]
+
+[tool.setuptools.package-data]
+"nanodora._legacy80" = ["PROVENANCE.md"]

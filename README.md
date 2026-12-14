@@ -4,6 +4,8 @@
 
 MINIDORAで既に実現しているJEV相当の判断機能を取り出し、依存の少ないC11コードとして動かすリポジトリです。GPQAで示された判断能力を、より小さく読みやすい実装で示すことを目指します。
 
+Pythonの実行経路はC11の移植とは別です。凍結MINIDORA-BETAの判断コアに、[任意の科学計算モジュール](docs/PYTHON_SCIENTIFIC_MODULES.md)を追加できます。
+
 ## 実装状態
 
 Cコアは、候補ごとの根拠得点と出典・証明情報を受け取り、次の判断を行います。
@@ -44,7 +46,7 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude \
 
 本リポジトリは成果物の種類ごとにライセンスを分けています。
 
-- Cコード、テスト、ビルド用ファイル: [Apache-2.0](LICENSE-APACHE-2.0)
+- C/Pythonコード、テスト、ビルド用ファイル: [Apache-2.0](LICENSE-APACHE-2.0)
 - README等の説明文書: [CC-BY-4.0](LICENSE-CC-BY-4.0)
 
 適用範囲は [LICENSE](LICENSE)、帰属表示は [NOTICE](NOTICE) を参照してください。

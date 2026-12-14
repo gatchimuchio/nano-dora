@@ -1,0 +1,43 @@
+{
+  "benchmark": "GPQA Diamond",
+  "dataset_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "questions": 198,
+  "science_2_full_LIVE": {
+    "correct": 50,
+    "off_correct": 43,
+    "paired_gain": 7,
+    "paired_regression": 0,
+    "module_fired": 9,
+    "module_fired_correct": 9,
+    "rows_with_final_references": 198,
+    "accuracy_percent_all": 25.252525252525253,
+    "failures": 0
+  },
+  "science_3_incremental_LIVE": {
+    "correct": 66,
+    "off_correct": 45,
+    "paired_gain": 21,
+    "paired_regression": 0,
+    "module_fired": 27,
+    "module_fired_correct": 27,
+    "rows_with_final_references": 198,
+    "accuracy_percent_all": 33.333333333333336,
+    "failures": 0,
+    "fresh_live_pairs": 18,
+    "unchanged_live_pairs_reused": 180,
+    "module": {
+      "version": "science-3",
+      "source_sha256": {
+        "__init__.py": "3b76b53b761a63553f84d99f77de648efd18fdb05aeecbb79e55d7cf50a6d92a",
+        "__main__.py": "dd123267ab8a309f92c2d0b45e4d068a8def8844ff209f987cc1f6316e6ff964",
+        "born.py": "c64e8864aacf0ef4a62a20be403d179eff95789e62cfeccc8cf2bdcb319ccca0",
+        "rate_laws.py": "93f640c6a92919dbdf744529bce72a7457ebb9d5aa3dd572379a4b2508bebdbf",
+        "scientific.py": "6156fd6516f62895cf015dd064e6bb585f44cec90b78963ebddb50e541d7e0b3",
+        "symbolic_laws.py": "2001471ae951b4b6b04d2daaba846622eb029201bd6313652d0725a6f08728ed",
+        "typed_laws.py": "ba43d8826b366e4032614b2e9ce8cd77a5fe097682f33f1c3134c97a8bdb26ff"
+      }
+    }
+  },
+  "scope": "OFF/ON paired on identical input and live references within each run. Science-3 is incremental, not a fresh run of all 198. Data and per-item output are not included.",
+  "full_audit_report_sha256": "bb2c5b5dcff2e2c7f6bd928c0535445fa473b636fda2fe321f753c7c8249c233"
+}

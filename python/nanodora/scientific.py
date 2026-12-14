@@ -1,0 +1,464 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Optional scientific calculations. HDS, not the calculator, owns admission."""
+
+from dataclasses import asdict, dataclass
+from hashlib import sha256
+import json
+import math
+import re
+from string import ascii_uppercase
+from unicodedata import normalize
+
+from minidora import 科学専門能力_量子 as quantum, 科学専門能力_相対論 as relativity
+from minidora import 科学専門能力_確率統計 as statistics, 科学専門能力_天文 as astronomy
+from minidora import 科学専門能力_化学計算 as chemistry, 科学専門能力_場と形式 as fields
+from minidora import 科学専門能力_追加 as extra, 科学専門能力_構造 as structural
+from minidora.HDS実行主体 import HDS作用結果, HDS作用状態, HDS関数作用
+from minidora.HDS中間表現 import 値状態
+from minidora.HDS選択継承循環 import 入力残差影成果名, 回答成果名, 選択閉包状態
+from minidora.HDS駆動コア import HDS駆動コア
+from minidora.科学専門能力_共通 import 問合せ正規化, 候補支持成立
+from .born import find_born
+from .rate_laws import find_exponential
+from .symbolic_laws import find_symbolic_laws
+from .typed_laws import find_typed_laws
+from .legacy_contract import legacy_result
+from .advanced_organic6 import find_advanced_organic6
+from .algebra_laws import find_algebra_laws
+from .aromatic_constraints6 import find_aromatic_constraints6
+from .assay_readout6 import find_assay_readout6
+from .astronomical_inference import find_astronomical
+from .atom_balance_r3 import find_atom_balance_r3
+from .basicbio6 import find_basicbio6
+from .carbonyl_r2 import find_carbonyl_r2
+from .crop_readout_r3 import find_crop_readout_r3
+from .chemical_inference import find_chemical
+from .conceptual_inference import find_conceptual_inference
+from .dimensional_laws import find_dimensional_laws
+from .dynamics_inference import find_dynamics
+from .inheritance_laws import find_inheritance_laws
+from .inorgspec6 import find_inorgspec6
+from .isotope_readout_r3 import find_isotope_readout_r3
+from .mechanics6 import find_mechanics6
+from .molecular_observation_laws import find_molecular_observations
+from .organic_inference import find_organic_inference
+from .organic_laws import find_organic_laws
+from .organic_mechanisms6 import find_organic_mechanisms6
+from .organic_r2 import find_organic_r2
+from .organic_structure6 import find_organic_structure6
+from .orgchem6 import find_orgchem6
+from .physical_conventions_r4 import find_physical_conventions_r4
+from .physical_inference import find_physical_inference
+from .quantity_laws import find_quantity_laws
+from .quantum_inference import find_quantum
+from .quantumastro6 import _explicit_rotor_mode, find_quantumastro6
+from .residual_b_r3 import find_residual_b_r3
+from .ring_constraints import find_ring_constraints
+from .solution_laws import find_solution_laws
+from .spectral_inference import find_spectral
+from .stereochemical_inference import find_stereochemical
+from .structure_laws import find_structure_laws
+from .two_body6 import find_two_body6
+from .validation_conventions_r4 import find_validation_conventions_r4
+
+
+VERSION = "science-6r4"
+PROOF = "nanoDora:科学計算根拠"
+PROPOSED = "nanoDora:科学候補形成"
+_BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
+_DECIMAL = r"[+\-−]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+\-]?\d+)?"
+
+# Auditable allowlist instead of invoking the aggregate historical dispatcher.
+_LEGACY = (
+    quantum.solve_pauli_expectation, quantum.solve_pauli_hamiltonian,
+    quantum.solve_energy_time_resolution, quantum.solve_spin_x_generic,
+    quantum.solve_infinite_well_fermions_generic, quantum.solve_larmor_frequency,
+    quantum.solve_maximally_mixed_bloch, quantum.solve_angular_momentum_sum, quantum.solve_wavefunction_正規化_generic,
+    relativity.solve_pair_threshold, relativity.solve_two_body_decay,
+    relativity.solve_relativistic_total_energy, relativity.solve_velocity_energy,
+    relativity.solve_equal_annihilation, relativity.solve_proper_distance,
+    relativity.solve_width_decay, relativity.solve_decay_resolution_generic,
+    relativity.solve_relativistic_oscillator,
+    statistics.solve_decay_survival, statistics.solve_memoryless,
+    statistics.solve_boltzmann, statistics.solve_mean_free_path_added_scattering,
+    astronomy.solve_teq_period_ratio, astronomy.solve_parallax_distribution,
+    astronomy.solve_rv_teq_generic, astronomy.solve_rv_period,
+    astronomy.solve_black_hole, astronomy.solve_lyman, astronomy.solve_binary_mass,
+    astronomy.solve_transit_max, astronomy.solve_starspot, astronomy.solve_abundance_generic,
+    chemistry.solve_complex, chemistry.solve_weak_acid, chemistry.solve_phosphate,
+    chemistry.solve_neutralization, chemistry.solve_ksp,
+    fields.solve_gauss_radial, fields.solve_loop_count,
+    fields.solve_rhombohedral_metric, fields.solve_zeeman, fields.solve_synchro,
+    fields.solve_conductor_sphere_external_generic,
+    extra.solve_pauli_superposition_expectation, extra.solve_gamma_gamma_pair_threshold_latex,
+    extra.solve_edta_dissociation_typo_tolerant, extra.solve_decay_resolution_latex,
+    extra.solve_black_hole_entropy_from_angular_size, extra.solve_synchrocyclotron_braced_symbols,
+    extra.solve_pauli_hamiltonian_exact_eigenvalues, extra.solve_rhombohedral_111_spacing,
+    extra.solve_uncertainty_energy_relativistic, extra.solve_three_spin_partition,
+    extra.solve_conducting_sphere_external_field_latex, extra.solve_wavefunction_正規化_symbol,
+    structural.solve_exponential_decay_probability, structural.solve_dipole_operator_mass_dimension,
+    structural.solve_projective_measurement_3x3, structural.solve_blackbody_luminosity_with_radial_velocity,
+)
+
+
+@dataclass(frozen=True)
+class CalculationProof:
+    index: int
+    law: str
+    value: float | tuple[float, ...] | str
+    unit: str | None
+    question_sha256: str
+    candidates_sha256: str
+    value_kind: str = "numeric"
+    trace: tuple[str, ...] = ()
+    module_version: str = VERSION
+
+
+def _digest(value):
+    return sha256(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def _proof(question, choices, index, law, value, unit=None, kind="numeric", trace=()):
+    return CalculationProof(index, law, value, unit, _digest(question), _digest(choices), kind, trace)
+
+
+def _numeric(result):
+    if type(result) in (int, float) and math.isfinite(result):
+        return float(result)
+    if isinstance(result, (tuple, list)) and result and all(
+        type(v) in (float, int) and math.isfinite(v) for v in result
+    ):
+        return tuple(map(float, result))
+    return None
+
+
+def _strict_match(choices, value, units, tolerance):
+    hits = []
+    for index, text in enumerate(choices):
+        m = re.fullmatch(rf"\s*({_DECIMAL})\s*(.*?)\s*", normalize("NFKC", text), re.I)
+        if m is None or m[2].casefold() not in units:
+            continue
+        number = float(m[1].replace("−", "-")) * units[m[2].casefold()]
+        distance = abs(number - value)
+        if distance <= max(1e-12, tolerance * abs(value)):
+            hits.append((distance, index))
+    return hits[0][1] if len(hits) == 1 else None
+
+
+def _read_named(question, name, unit):
+    values = re.findall(rf"\b(?:{name})\b\s*(?:=|of|is|was|:)\s*({_DECIMAL})\s*(?:{unit})(?=\W|$)", question, re.I)
+    if len(values) != 1:
+        return None
+    value = float(values[0].replace("−", "-"))
+    return value if math.isfinite(value) else None
+
+
+def _explicit_target(question, target):
+    # The generic calculators only handle single-state, single-target requests.
+    # 'Change' following enthalpy or entropy names a quantity instead of a transition.
+    neutral = re.sub(r"\b(enthalpy|entropy) change\b", r"\1", question, flags=re.I)
+    if re.search(
+        r"\b(?:not|except|unless|without|excluding|ignore|ignored|spare|only|respectively|"
+        r"initially|finally|instead|revised|changes?|changed|before|after|previously)\b",
+        neutral, re.I,
+    ):
+        return False
+    requests = re.findall(r"\b(?:find|calculate|determine|what is)\s+([^.!?;]+)", question, re.I)
+    return len(requests) == 1 and re.fullmatch(rf"(?:the\s+)?(?:{target})\s*", requests[0], re.I) is not None
+
+
+def _thermal_free_energy(question):
+    if not _explicit_target(question, r"gibbs (?:free )?energy"):
+        return None
+    h = _read_named(question, r"enthalpy(?: change)?|delta h|ΔH", r"kJ\s*/\s*mol")
+    s = _read_named(question, r"entropy(?: change)?|delta s|ΔS", r"J\s*/\s*mol\s*/\s*K")
+    t = _read_named(question, r"temperature", r"K")
+    if h is None or s is None or t is None or not t > 0:
+        return None
+    return "gibbs_free_energy", h - t * s / 1000, "kJ/mol", {"kj/mol": 1., "j/mol": .001}
+
+
+def _ideal_gas_volume(question):
+    if not re.search(r"ideal gas", question, re.I) or not _explicit_target(question, "volume"):
+        return None
+    n = _read_named(question, r"amount|number of moles|n", r"mol")
+    t = _read_named(question, "temperature", r"K")
+    p = _read_named(question, "pressure", "atm")
+    if n is None or t is None or p is None or not min(n,t,p) > 0:
+        return None
+    return "ideal_gas_volume", n * .08205736608 * t / p, "L", {"l": 1., "ml": .001, "m3": 1000.}
+
+
+def _planck_wavelength(question):
+    if not re.search(r"photon", question, re.I) or not _explicit_target(question, r"(?:photon(?:'s)?\s+)?energy"):
+        return None
+    w = _read_named(question, r"wavelength", "nm")
+    if w is None or not w > 0:
+        return None
+    return "planck_photon_energy", 1239.8419843320026 / w, "eV", {"ev": 1., "kev": 1000., "j": 1/1.602176634e-19}
+
+
+def _series_resistance(question):
+    if not _explicit_target(question, r"(?:equivalent|total|effective)\s+resistance"):
+        return None
+    group = r"resistors?\s+(?:connected\s+)?in\s+(series|parallel)\s+(?:are|have resistances? of)\s+"
+    reading = rf"({_DECIMAL})\s*(kΩ|Ω|kiloohms?|ohms?)(?=\W|$)"
+    joined = rf"(?:{reading})(?:\s*(?:,\s*(?:and\s+)?|and\s+)(?:{reading}))+"
+    groups = tuple(re.finditer(rf"{group}({joined})(?=\s*\.(?!\d)|\s*;|\s*$)", question, re.I))
+    if len(groups) != 1:
+        return None
+    mode = groups[0][1].casefold()
+    readings = re.findall(reading, groups[0][2], re.I)
+    if len(readings) != len(re.findall(reading, question, re.I)):
+        return None
+    v = [float(n.replace("−", "-")) * (1000 if u.casefold().startswith("k") else 1) for n, u in readings]
+    if not all(math.isfinite(x) and x > 0 for x in v):
+        return None
+    equiv = sum(v) if mode == "series" else 1/sum(1/x for x in v)
+    return f"resistance_{mode}", equiv, "ohm", {"ω": 1., "ohm": 1., "ohms": 1., "kω": 1000.}
+
+
+_GENERAL = (_thermal_free_energy, _ideal_gas_volume, _planck_wavelength, _series_resistance)
+
+
+def verified_calculation(question, choices, *, _collect=False):
+    """Return a unique typed calculation or abstain. Never use gold or data IDs."""
+    normalized = 問合せ正規化(normalize("NFKC", question))
+    legacy_input = 問合せ正規化(question)
+    findings = []
+    for adapter in (find_born, find_exponential):
+        if (probability := adapter(legacy_input, choices)) is not None:
+            index, law, value, trace = probability
+            findings.append(_proof(question, choices, index, law, value, "probability", "probability", trace))
+    for adapter, kind in ((find_symbolic_laws, "symbolic"), (find_typed_laws, "relation")):
+        for index, law, value, trace in adapter(question, choices):
+            findings.append(_proof(question, choices, index, law, value, kind=kind, trace=trace))
+    for solve in _GENERAL:
+        try:
+            found = solve(normalized)
+            if found is None:
+                continue
+            law, value, unit, units = found
+            if math.isfinite(value) and (index := _strict_match(choices, value, units, .04)) is not None:
+                findings.append(_proof(question, choices, index, law, value, unit))
+        except (ValueError, TypeError, ArithmeticError, re.error):
+            continue
+    for solve in _LEGACY:
+        try:
+            result = solve(legacy_input, choices)
+            if result is None or (value := _numeric(result.value)) is None:
+                continue
+            hits = [i for i,c in enumerate(choices) if 候補支持成立(result, c)]
+            # Require sole absolute support and stable results on reversed inputs.
+            if hits != [result.index]:
+                continue
+            reverse = solve(legacy_input, tuple(reversed(choices)))
+            if reverse is None or reverse.index != len(choices)-1-result.index or _numeric(reverse.value) != value:
+                continue
+            findings.append(_proof(question, choices, result.index, result.解決器, value))
+        except (ValueError, TypeError, ArithmeticError, IndexError, AttributeError, re.error):
+            continue
+    if _collect:
+        return tuple(findings)
+    if not findings or len({p.index for p in findings}) != 1:
+        return None
+    return findings[0]
+
+
+def _additional_proof(kernel, question, choices):
+    proposals = []
+    readers = (
+        (lambda: find_quantity_laws(kernel, question, choices), "quantity-relation"),
+        (lambda: find_algebra_laws(question, choices), "algebra"),
+        (lambda: find_dimensional_laws(question, choices), "dimensional-proof"),
+        (lambda: find_inheritance_laws(question, choices), "textbook-inheritance"),
+        (lambda: find_molecular_observations(question, choices), "molecular-observation"),
+        (lambda: find_organic_laws(question, choices), "composition-balance"),
+        (lambda: find_solution_laws(question, choices), "solution-equilibrium"),
+        (lambda: find_structure_laws(question, choices), "electron-accounting"),
+    )
+    for evaluate, kind in readers:
+        try:
+            for row in evaluate():
+                if kind == "algebra":
+                    index, law, value, trace = row
+                    unit = None
+                else:
+                    index, law, value, unit, trace = row
+                if type(index) is not int or not 0 <= index < len(choices):
+                    continue
+                if isinstance(value, str):
+                    if not value.strip():
+                        continue
+                elif (value := _numeric(value)) is None:
+                    continue
+                proposals.append(_proof(question, choices, index, law, value, unit, kind, trace))
+        except (ArithmeticError, ValueError, TypeError, re.error):
+            continue
+    return proposals[0] if proposals and len({x.index for x in proposals}) == 1 else None
+
+
+_EXPANSION = (
+    (find_ring_constraints,"ring-constraints"),
+    (find_spectral,"spectral-evidence"),
+    (find_stereochemical,"stereochemical-graph"),
+    (find_organic_inference,"organic-conservation"),
+    (find_chemical,"mass-charge-balance"),
+    (find_quantum,"quantum-operator"),
+    (find_astronomical,"astronomical-inference"),
+    (find_dynamics,"field-and-frame"),
+    (find_physical_inference,"physical-constraints"),
+    (find_conceptual_inference,"scientific-concepts"),
+)
+
+_SUPPLEMENTAL = (
+    (find_basicbio6, "textbook-biology"),
+    (find_assay_readout6, "readout-and-representation"),
+    (find_inorgspec6, "spectroscopy-and-equilibrium"),
+    (find_orgchem6, "organic-graph-constraints"),
+    (find_organic_mechanisms6, "organic-mechanism-constraints"),
+    (find_organic_structure6, "organic-structure-constraints"),
+    (find_advanced_organic6, "advanced-organic-graph-constraints"),
+    (find_aromatic_constraints6, "aromatic-ring-constraints"),
+    (find_mechanics6, "mechanical-and-field-constraints"),
+    (find_quantumastro6, "quantum-and-astro-constraints"),
+    (find_two_body6, "two-body-kinematics"),
+)
+
+_FOLLOWUP = (
+    (find_carbonyl_r2, "carbonyl-connectivity-and-symmetry"),
+    (find_organic_r2, "mechanism-and-diene-constraints"),
+)
+
+_R3 = (
+    (find_atom_balance_r3, "measured-gas-atom-balance"),
+    (find_crop_readout_r3, "observed-cultivar-coding-interpretation"),
+    (find_isotope_readout_r3, "stable-isotope-accounting"),
+    (find_residual_b_r3, "qualified-textbook-organic-model"),
+)
+
+_R4 = (
+    (find_physical_conventions_r4, "conditional-physical-convention"),
+    (find_validation_conventions_r4, "conditional-validation-convention"),
+)
+
+
+def _expansion_proof(question,choices,*, readers=None, verify_order=False):
+    proposals=[]
+    for solve,kind in _EXPANSION if readers is None else readers:
+        try:
+            # Evaluate all proposals before accepting an index. Reordering changes only
+            # the position of a valid supplemental derivation, not its conclusion.
+            results = tuple(solve(question,choices))
+            reverse = tuple(solve(question,tuple(reversed(choices)))) if verify_order and results else ()
+            for index,law,value,unit,trace in results:
+                if type(index) is not int or not 0<=index<len(choices) or not law:
+                    continue
+                # An explicitly paired excitation must not be answered by
+                # the older isolated-rotation adapter.
+                if (solve is find_quantum and law.startswith("rotational_vibrational_photon")
+                        and _explicit_rotor_mode(question) == "rovibrational"):
+                    continue
+                if verify_order and (len(choices)-1-index,law,value,unit,trace) not in reverse:
+                    continue
+                if isinstance(value,str):
+                    if not value.strip():
+                        continue
+                elif (value:=_numeric(value)) is None:
+                    continue
+                proposals.append(_proof(question,choices,index,law,value,unit,kind,tuple(trace)))
+        except (ArithmeticError, ValueError, TypeError, IndexError, re.error):
+            continue
+    return proposals[0] if proposals and len({p.index for p in proposals})==1 else None
+
+
+class ScientificCore(HDS駆動コア):
+    """Add optional proposal and verification actions to the existing selection loop."""
+
+    def module_action(self, kernel, question, choices):
+        ir = kernel.意味IR
+        rows = sorted((x for x in ir.座標 if str(x.座標ID).startswith("選択肢:")), key=lambda x:x.座標ID)
+        if len(rows) != len(choices):
+            return None
+        if tuple(str(x.内容) for x in rows) != choices or any(x.値状態 in _BLOCKED for x in rows):
+            return None
+        # Match the canonical integration's formation/approval boundary.
+        # Supplemental laws never supplant a canonical module result.
+        if (previous := legacy_result(question, choices)) is not None:
+            index, law, value, kind, trace = previous
+            return _proof(question, choices, index, law, value, kind=kind, trace=trace)
+        if ir.手順 is None:
+            confirmed = verified_calculation(question, choices, _collect=True)
+            if confirmed:
+                return confirmed[0] if len({p.index for p in confirmed}) == 1 else None
+            older = _additional_proof(kernel, question, choices)
+            if older is not None:
+                return older
+        return (_expansion_proof(question, choices) or
+                _expansion_proof(question, choices, readers=_SUPPLEMENTAL, verify_order=True) or
+                _expansion_proof(question, choices, readers=_FOLLOWUP, verify_order=True) or
+                _expansion_proof(question, choices, readers=_R3, verify_order=True) or
+                _expansion_proof(question, choices, readers=_R4, verify_order=True))
+
+    def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):
+        choices = tuple(選択肢)
+        kernel = kwargs.get("カーネル正本")
+        if kernel is None:
+            kernel = self.HDSコンパイラ.問題コンパイル束(問合せ, choices)
+            kwargs["カーネル正本"] = kernel
+        # This closure belongs to one invocation and never mutates the frozen core.
+        proposal = self.module_action(kernel, 問合せ, choices)
+        if proposal is not None:
+            return self._execute_with_science(問合せ, choices, proposal, kwargs, _同入力基準)
+        if _同入力基準 is not None:
+            return _同入力基準
+        return super().選択実行(問合せ, choices, **kwargs)
+
+    def _execute_with_science(self, question, choices, proof, kwargs, baseline=None):
+        # Both the proof and the terminal choice belong to this sealed input.
+        # No independent adapter return or global runtime monkeypatch.
+        # Match the canonical selection path's residual shadow contract, with
+        # an extra restriction: a residual tied to a coordinate remains blocking.
+        # This step never asserts that a pronoun's antecedent has been recovered.
+        unresolved = frozenset(
+            f"HDS残差:{item.種別}:{item.理由}"
+            for item in kwargs["カーネル正本"].コア入力.残差
+            if item.種別 == "未解共参照" and not item.影響参照
+        )
+
+        def propose(_state):
+            return HDS作用結果(HDS作用状態.成立, 追加状態=frozenset({PROPOSED}),
+                              成果=((PROOF, asdict(proof)),),
+                              理由=(f"SCIENCE_LAW:{proof.law}",))
+
+        def verify(state):
+            value = state.成果辞書().get(PROOF)
+            if value != asdict(proof) or self.module_action(kwargs["カーネル正本"], question, choices) != proof:
+                return HDS作用結果(HDS作用状態.保留, 理由=("SCIENCE_PROOF_MISMATCH",))
+            shadow = frozenset(state.残差) & unresolved
+            return HDS作用結果(HDS作用状態.成立,
+                              追加状態=frozenset({選択閉包状態}),
+                              解消残差=shadow,
+                              成果=((回答成果名, ascii_uppercase[proof.index]),
+                                  (入力残差影成果名, tuple(sorted(shadow)))),
+                              理由=("SCIENCE_UNIQUE_PROOF_VERIFIED",))
+
+        # Supplied live references are retained for accounting; acceptance is by calculation proof.
+        from minidora.HDS選択継承循環 import 参照成果名
+        candidate = self.実行(
+            question, 目的=("選択問題を閉包する",), 要求状態=(選択閉包状態,),
+            カーネル正本=kwargs["カーネル正本"],
+            初期成果={参照成果名: tuple(kwargs.get("初期参照", ()))},
+            追加作用=(
+                HDS関数作用("nanoDora/science/propose", propose, 出力状態=(PROPOSED,),
+                          生成成果=(PROOF,), 根拠=(proof.law,)),
+                HDS関数作用("nanoDora/science/verify", verify, 入力状態=(PROPOSED,),
+                          出力状態=(選択閉包状態,), 読取成果=(PROOF,),
+                          解消対象=tuple(sorted(unresolved)), 生成成果=(回答成果名, 入力残差影成果名)),
+            ),
+        )
+        if candidate.終端.value == "COMMIT" and candidate.状態.成果辞書().get(回答成果名) is not None:
+            return candidate
+        if baseline is not None:
+            return baseline
+        return super().選択実行(question, choices, **kwargs)
