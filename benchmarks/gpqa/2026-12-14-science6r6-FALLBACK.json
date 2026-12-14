@@ -1,0 +1,22 @@
+{
+  "baseline_ledger_sha256": "190943f480fc9c8708fb8924c9b36b33d02b1345b3ff0ebff79f101a9c9bcb66",
+  "baseline_pending_reader_cases": {
+    "accepted": 0,
+    "blocked_or_unbound": 0,
+    "checked": 5,
+    "missing_references": 0,
+    "proposed": 0,
+    "without_proposal": 5
+  },
+  "dataset_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "other_cases_without_r6_reader": {
+    "accepted": 0,
+    "checked": 1,
+    "proposed": 0
+  },
+  "scope": "Ignores correctness and answer labels. Recomputes module_action and compares acceptance with synthetic references. Not an E2E score.",
+  "script_sha256": "360fbab8b2ab9205917133be7c4477225da22d02199ccf79aff1d9ff12f32de4",
+  "source_sha256": "ac32fe8a7bb94fe4cdf9a4ec44eef711eed9abec8370440ba19b5611b66ea2b1",
+  "state": "CANDIDATE_DIAGNOSTIC_ONLY",
+  "version": "science-6r6"
+}

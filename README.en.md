@@ -15,6 +15,8 @@ The Python runtime is separate from the C11 port. It adds [optional scientific c
 
 Each run retrieved fresh references and paired both decisions on the same input. R6 made three incorrect selections and suspended once. Its full-set score remains unmeasured. Development used the questions, options and correctness feedback. Several modules use conditional approximations. [Measurement notes](docs/GPQA_SCIENCE6_NOTES.md) · [Targeted rerun](benchmarks/gpqa/python-live-modules/TARGETED_R6.md)
 
+The [R7 observation check](benchmarks/gpqa/2026-12-14-science6r7-observation-DIRECT-E2E.json) covered one additional case outside those 18. The core scored 0/1 and the module-enabled run scored 1/1. The four unresolved items remain open.
+
 ## Implementation status
 
 The C core accepts candidate evidence scores with source and proof information, then:

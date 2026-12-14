@@ -1,0 +1,30 @@
+{
+  "core_correct": 0,
+  "ended": "2026-12-14T00:12:00.389602+00:00",
+  "full_score": null,
+  "identity": {
+    "dataset": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+    "frozen": {
+      "baseline_runner_source_sha256": "676c615cfbdbad9cc109c931420821774e5e471a2e3643fd802b8bf4a49f6bdb",
+      "trace_source_sha256": "ce9885af0be91c1f4e0fc79db800b2d5c261ef5a85984cecc524781dc0b700a4",
+      "transport_source_sha256": "bc491e56f7e063306addca9e7c1121390c73f1297776508a29a20f421cefaca5",
+      "upstream": "fe5822de63644bdaea9208a98046f71684dffae2",
+      "upstream_files_sha256": "a3f2a3bc8b97872c7bafcaeabb80b178a0f624a12934faf047b7375d9ac9be60"
+    },
+    "module_sha256": "7cb11f6e0cc055ce55f52cc537ce17662f5766eaaceb41d5c226fd9af675f03a",
+    "module_version": "science-6r7",
+    "script_sha256": "fb1a0868947e11e88a0760d95ecdbf3fe5c31bf971b508917a1b8dd6deb1e034"
+  },
+  "ledger_sha256": "6a145b75f42322ccdc1d193bb360e06973987baef91c383566a1fec414139dd9",
+  "measured": 1,
+  "module_enabled_correct": 1,
+  "permutations_checked": 24,
+  "reader_adopted": 1,
+  "run_id": "1e94e42912494880bff259e90a6461cc",
+  "scope": "All inputs with a proposal from the new conditional observation reader. New paired LIVE references. Development set only. Not the residual four or a full rerun.",
+  "started": "2026-12-14T00:08:51.603725+00:00",
+  "state": "COMPLETED_TARGETED_DIRECT_E2E",
+  "suspended": 0,
+  "wall_seconds": 188.812,
+  "with_references": 1
+}

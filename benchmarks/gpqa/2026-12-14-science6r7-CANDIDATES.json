@@ -1,0 +1,24 @@
+{
+  "changed": 1,
+  "checked": 198,
+  "dataset_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "full_e2e_score": null,
+  "new_adoptions": 1,
+  "previously_adopted_changed": 0,
+  "r6": {
+    "correct_proposals": 192,
+    "module_sha256": "ac32fe8a7bb94fe4cdf9a4ec44eef711eed9abec8370440ba19b5611b66ea2b1",
+    "proposed": 192
+  },
+  "r6_seal": "a2f49de6ae9804216666c9eb3701e70fa8b929fcc36419b0317f1271884ff0b1",
+  "r7": {
+    "correct_proposals": 193,
+    "module_sha256": "7cb11f6e0cc055ce55f52cc537ce17662f5766eaaceb41d5c226fd9af675f03a",
+    "proposed": 193
+  },
+  "r7_seal": "d1ae5cc42a8af4bc91c04c0fd28396cb0d4d7fb3749ac6eeb43409b599115258",
+  "scope": "Development checks with synthetic references. A non-proposal returns to the core. The number of matching proposals is not the score for a full live run.",
+  "script_sha256": "84728b673da54187398f208da1b244c55abec88499d0b4bd33ec4f3352b419a7",
+  "state": "CANDIDATE_COMPARISON_ONLY",
+  "unchanged": 197
+}

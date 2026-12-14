@@ -22,6 +22,7 @@ from .functional_classes_r6 import find_functional_classes_r6
 from .channel_observation_r6 import find_channel_observation_r6
 from .constraints_r6 import find_constraints_r6
 from .arene_r6 import find_arene_r6
+from .observation_scope import find_observation_scope
 from .observations_r6 import find_observations_r6
 from .orbits_r6 import find_orbits_r6
 from .org_readout_r6 import find_org_readout_r6
@@ -78,7 +79,7 @@ from .two_body6 import find_two_body6
 from .validation_conventions_r4 import find_validation_conventions_r4
 
 
-VERSION = "science-6r6"
+VERSION = "science-6r7"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -367,6 +368,8 @@ _R5 = (
 )
 
 
+_R7 = ((find_observation_scope, "conditional-visible-channel"),)
+
 _R6 = (
     (find_channel_observation_r6, "observed-channel-dependencies"),
     (find_functional_classes_r6, "functional-group-comparison"),
@@ -440,7 +443,8 @@ class ScientificCore(HDS駆動コア):
                 _expansion_proof(question, choices, readers=_R5_COLOR_CONTEXT, verify_order=True) or
                 _expansion_proof(question, choices, readers=_R4, verify_order=True) or
                 _expansion_proof(question, choices, readers=_R5, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R6, verify_order=True))
+                _expansion_proof(question, choices, readers=_R6, verify_order=True) or
+                _expansion_proof(question, choices, readers=_R7, verify_order=True))
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):
         choices = tuple(選択肢)

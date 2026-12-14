@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nano-dora"
-version = "0.2.0b10"
+version = "0.2.0b11"
 description = "Local structured judgments and optional scientific calculation for the frozen Python MINIDORA core"
 readme = "README.md"
 requires-python = ">=3.11"
