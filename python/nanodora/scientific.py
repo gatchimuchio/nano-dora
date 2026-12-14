@@ -26,13 +26,16 @@ from .legacy_contract import legacy_result
 from .advanced_organic6 import find_advanced_organic6
 from .algebra_laws import find_algebra_laws
 from .aromatic_constraints6 import find_aromatic_constraints6
+from .aryl_connectivity_r5 import find_aryl_connectivity_r5
 from .assay_readout6 import find_assay_readout6
 from .astronomical_inference import find_astronomical
 from .atom_balance_r3 import find_atom_balance_r3
 from .basicbio6 import find_basicbio6
+from .biology_fill_r5 import find_biology_fill_r5
 from .carbonyl_r2 import find_carbonyl_r2
 from .crop_readout_r3 import find_crop_readout_r3
 from .chemical_inference import find_chemical
+from .chemistry_fill_r5 import find_chemistry_fill_r5
 from .conceptual_inference import find_conceptual_inference
 from .dimensional_laws import find_dimensional_laws
 from .dynamics_inference import find_dynamics
@@ -49,6 +52,7 @@ from .organic_structure6 import find_organic_structure6
 from .orgchem6 import find_orgchem6
 from .physical_conventions_r4 import find_physical_conventions_r4
 from .physical_inference import find_physical_inference
+from .physics_fill_r5 import find_physics_fill_r5
 from .quantity_laws import find_quantity_laws
 from .quantum_inference import find_quantum
 from .quantumastro6 import _explicit_rotor_mode, find_quantumastro6
@@ -58,11 +62,12 @@ from .solution_laws import find_solution_laws
 from .spectral_inference import find_spectral
 from .stereochemical_inference import find_stereochemical
 from .structure_laws import find_structure_laws
+from .textile_color_r5 import find_textile_color_r5
 from .two_body6 import find_two_body6
 from .validation_conventions_r4 import find_validation_conventions_r4
 
 
-VERSION = "science-6r4"
+VERSION = "science-6r5"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -342,6 +347,14 @@ _R4 = (
     (find_validation_conventions_r4, "conditional-validation-convention"),
 )
 
+_R5_COLOR_CONTEXT = ((find_textile_color_r5, "conditional-textile-color-context"),)
+_R5 = (
+    (find_physics_fill_r5, "spin-and-observational-coverage"),
+    (find_chemistry_fill_r5, "spectral-connectivity-and-stereochemistry"),
+    (find_biology_fill_r5, "transcriptional-phenotype-coverage"),
+    (find_aryl_connectivity_r5, "conditional-aryl-product-connectivity"),
+)
+
 
 def _expansion_proof(question,choices,*, readers=None, verify_order=False):
     proposals=[]
@@ -398,7 +411,9 @@ class ScientificCore(HDS駆動コア):
                 _expansion_proof(question, choices, readers=_SUPPLEMENTAL, verify_order=True) or
                 _expansion_proof(question, choices, readers=_FOLLOWUP, verify_order=True) or
                 _expansion_proof(question, choices, readers=_R3, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R4, verify_order=True))
+                _expansion_proof(question, choices, readers=_R5_COLOR_CONTEXT, verify_order=True) or
+                _expansion_proof(question, choices, readers=_R4, verify_order=True) or
+                _expansion_proof(question, choices, readers=_R5, verify_order=True))
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):
         choices = tuple(選択肢)

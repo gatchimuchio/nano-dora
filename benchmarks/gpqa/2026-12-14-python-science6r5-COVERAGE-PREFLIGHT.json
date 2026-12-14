@@ -1,0 +1,110 @@
+{
+  "case_count": 198,
+  "changed_rule_outcomes": {
+    "carbonyl_ir_and_retained_ring_connectivity": {
+      "changed": 1,
+      "correct": 1
+    },
+    "conditional_biaryl_ring_position_tracking": {
+      "changed": 1,
+      "correct": 1
+    },
+    "dominant_negative_assembly_phenotype_model": {
+      "changed": 1,
+      "correct": 1
+    },
+    "ground_optical_lyalpha_redshift_limit": {
+      "changed": 1,
+      "correct": 1
+    },
+    "retained_stereocenter_lactone_cip_priority_switch": {
+      "changed": 1,
+      "correct": 1
+    },
+    "spin_half_total_square_but_not_perpendicular_component": {
+      "changed": 1,
+      "correct": 1
+    },
+    "textile_subtractive_color_conditional_opponent": {
+      "changed": 1,
+      "correct": 1
+    }
+  },
+  "dataset_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "identity": {
+    "source_sha256": {
+      "__init__.py": "3b76b53b761a63553f84d99f77de648efd18fdb05aeecbb79e55d7cf50a6d92a",
+      "__main__.py": "dd123267ab8a309f92c2d0b45e4d068a8def8844ff209f987cc1f6316e6ff964",
+      "_legacy80/__init__.py": "a2b79ff6162b9736d8379bda82a2fef12f0451f47a955c33915a6c58d8680faf",
+      "_legacy80/科学専門能力.py": "0343a3149e4edec2a96d9e46a3d4d2cdb37c1bd7a3d3d9fdbc5a5d1bc428e1b3",
+      "_legacy80/科学専門能力_共通.py": "d09a309cc8de56e275a309db184cf2494466d508136b7fc0e6e26b8ad5b18458",
+      "_legacy80/科学専門能力_化学計算.py": "bcaa778c32a516a53835d5551c68767f5299effc0a888bbd79f7c3b9c4ec5a7d",
+      "_legacy80/科学専門能力_場と形式.py": "a1d9cd95d8dc9362cde03caccc2b3517c4b26af8460ddead52adc2b4f68a4627",
+      "_legacy80/科学専門能力_天文.py": "1c8df1c23b0b471438eb6fe27510b83d3f8b764801e3bd308686757e91cebaf6",
+      "_legacy80/科学専門能力_構造.py": "cd07c196417ef9f515ff3ec9de64fbed6ba32303ff30974094ca68a3e28bf2c1",
+      "_legacy80/科学専門能力_相対論.py": "abf74e8981975d1233164009048b3a6e8ed89292ec3d8c815f36340e6b0b4eb2",
+      "_legacy80/科学専門能力_確率統計.py": "7b1cbc34fd4ac4945ec9197a05adce9f3f4ed161b7c8248016d541e93568dc0e",
+      "_legacy80/科学専門能力_行列.py": "3e471661927d9a2004dbc059de00d104928eb244cee8ba6e9813ec7312da1f2c",
+      "_legacy80/科学専門能力_追加.py": "822c45dab22a765c7dc399bdbe85e57117379a8ac1d3a8a25a1207190d2dcf51",
+      "_legacy80/科学専門能力_量子.py": "5f4b59b3f6812cfbaea56d82995d01f9b7a399c0aa7de4059490642cfb9cfda7",
+      "advanced_organic6.py": "050011cc1622610a28cf9badbc2a0e469f968b97fe26924939e811ac1d53a28b",
+      "algebra_laws.py": "9fddb3e53514de21e385bf88a8722c9190d3f42523ede7858d8836e256138f96",
+      "aromatic_constraints6.py": "76fd561135871a3fde3ea0253788782628393ed0289cec66cd0d10d8b34fbe39",
+      "aryl_connectivity_r5.py": "304f45a0b47314417fc238d08bb3225596813f4577bc92ba59efbe658107dc20",
+      "assay_readout6.py": "a2c4714cf32719b528cbb68cc846a6e64ea4254dbe1a1c65b103a41a641958b6",
+      "astronomical_inference.py": "6f00d77c57449aca0f7c44c92944878bcff1823d599399f26ecd67d6f0eaa4d7",
+      "atom_balance_r3.py": "7ce07e28140fda8c4aa2c36fc1603c06a5762fff52e2e4db5bb7adc1886f91b8",
+      "basicbio6.py": "4c51ba7c450c62954a14ba240f747b16d8b0a4bf90049dc8e98bac0fbb245c76",
+      "biology_fill_r5.py": "5e5d2c5a93bc888d4e76a78196d166cc9057916b666a0fa681cbb56d37d16d7c",
+      "born.py": "c64e8864aacf0ef4a62a20be403d179eff95789e62cfeccc8cf2bdcb319ccca0",
+      "carbonyl_r2.py": "e0337d1ddfc5d4fb93cb7138626b97dbac8ade2994174fa230d6431492997410",
+      "chemical_inference.py": "8b60f95e07e62b0d3e664d722151836a04c40ad94133c2afcc524dc5b15d455b",
+      "chemistry_fill_r5.py": "5a7264402406e0167945e875d9a3c050606a16f9c1a3e5fada2bb9b19384bb17",
+      "conceptual_inference.py": "afb9fb73b437f92068455654787488f4135c236ba090901a1bc8eea656054265",
+      "crop_readout_r3.py": "dbb95f5eb08433d5ebb2c401efdbb0f52c70ee75f60476d9a9e1fc2ab964c53f",
+      "dimensional_laws.py": "e0f50f03f49be53120db1d4745650f3b0e19c8c06ab36b92314d13b38075bf36",
+      "dynamics_inference.py": "a9308ef4949402a9f6c53917fca4f4dc579c6a0bf5f4eac04e4a72294b2222cb",
+      "inheritance_laws.py": "53859de489f097dc4346110322b40ab6e7b9338bcdc6c739f603cffceea97e3a",
+      "inorgspec6.py": "4bdae1c8fce3d9e001c5f99a8db4de5490dbc9d781e060dd554d646ec4eb09fb",
+      "isotope_readout_r3.py": "8641c8b5f4b69287e9929a261b50ffa9586ffeee55cc97fce1764c77c373a379",
+      "legacy_contract.py": "3a9a8eeb447e1e0812e815ae75100427888a678236297f3909de222b90848cb5",
+      "mechanics6.py": "c05a01d745407e4f2d76fdc789005cb0b08db39fc425fff95a1444ef3be3905e",
+      "molecular_graph.py": "7b9818b733687650804f1f5f959cbb717998f1e76a0544c89e8efd2f4ea7f50c",
+      "molecular_observation_laws.py": "a6dc4655185ded31e70afd1ea8bf65f5784a91034d344adb02e9831d800cb847",
+      "organic_inference.py": "ad3107bfcaf55c9e366a0f626355a4c297fdda8ec1dc060604b4e9f9338feb18",
+      "organic_laws.py": "92f61d73e197f1a3c0cec92bfa49210bf1c9a909c204eb90fcca78958b446efb",
+      "organic_mechanisms6.py": "fdc17aa64a00e0f01387110a7594d9d5349f34183f7ef5dc19521c60d3f9fc13",
+      "organic_r2.py": "095c477c669b8c9bbe189d781bd77cdc8822688adb7d9f59a247dc5d10e40a52",
+      "organic_structure6.py": "ab50db75e5f182de8872e4d3695d098695c22cf63421e1bd7625f3d826985e53",
+      "orgchem6.py": "843c1ac9f8a3ec9cb37a8aac8fb5c9ee0e2fbedb3137bf2b794d1dfbe5c83965",
+      "physical_conventions_r4.py": "4334c53e42a63c7d4c36df8902b81835cddada2c1c2b757099771328d49ecf55",
+      "physical_inference.py": "e91d27eedcd1e432dd9480affcaf7be75ab74628e420fec2d4465ea701269d4d",
+      "physics_fill_r5.py": "429d81aded19de431cd7cdf78ca92eb3989a73a53b19e16643af5f54301c29e6",
+      "quantity_laws.py": "8059c0056f97fdd1a51bfdbda1bfaff86ed0a15f69a2eb88d7f19d9d6f270227",
+      "quantum_inference.py": "2dee22ef9d91fda22c27944172dcb2c5b08a227cd4f6535011d0889295a8e5e4",
+      "quantumastro6.py": "a2b5dd36fae7399a81bbf807e4409e4c0841cb5c8024da544c703fd52de17de8",
+      "rate_laws.py": "93f640c6a92919dbdf744529bce72a7457ebb9d5aa3dd572379a4b2508bebdbf",
+      "residual_b_r3.py": "26223fe46e1d69685c172a38628534bae6e9a6d7a328d46fff2942ae3545daaa",
+      "ring_constraints.py": "25ab00d3b3128727f71ce8798b76180b9f83074cb306d07a281d04fae59da057",
+      "scientific.py": "deb1f2940b3cfe4cd96fb255f333a0a3f72a67d0c7f415d99aaa3949f31e14d7",
+      "solution_laws.py": "40f8f282ffc0e341b6f0380c030e2bc1af8b560ef8fe6228df4f7ec4a7a2a53a",
+      "spectral_inference.py": "21ca50ae8869d76bbec048c1fc9c9b669b54a5a9c2ec8d3732f9091d15aa76f5",
+      "stereochemical_inference.py": "43e1b00ba083f6b00e0085eec7e196cd3e7e9ca60a5f14a596206010a71bced6",
+      "structure_laws.py": "277841694ea6da75dcece151caae73da5a4d66b085f18f4081a5c89296d3c8d6",
+      "symbolic_laws.py": "2001471ae951b4b6b04d2daaba846622eb029201bd6313652d0725a6f08728ed",
+      "textile_color_r5.py": "fb70add290ee452e74ce606b0a5ac1cb8716d1532c0f237098ba8ffceae3cc78",
+      "two_body6.py": "b8cb566681c55d653f5fc0db07c562f43a74b967ae26742cfdd85956e78d6dca",
+      "typed_laws.py": "ba43d8826b366e4032614b2e9ce8cd77a5fe097682f33f1c3134c97a8bdb26ff",
+      "validation_conventions_r4.py": "f6d8221c5395081eeb1bec5db95b3b741aeb8b57912e9e2b46bb7400801ea999"
+    },
+    "version": "science-6r5"
+  },
+  "metric": "Checks new module terminals on synthetic references and compares changes to prior E2E decisions. Not a new LIVE run or full-score claim.",
+  "outcomes": {
+    "changed": 7,
+    "new_candidate_correct": 7,
+    "previous_error_now_correct_candidate": 7,
+    "unchanged": 191
+  },
+  "state": "PREFLIGHT_NOT_E2E"
+}
