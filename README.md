@@ -1,6 +1,9 @@
 # nano-dora（ナノドラ）
 
-**日本語** · [English](README.en.md)　｜　[Jevとの比較](#jev) · [実行例](#example) · [導入手順](#run) · [GPQAの記録と2問の扱い](benchmarks/gpqa/README.md) · [引用情報](CITATION.cff)
+[![Research checks](https://github.com/gatchimuchio/nano-dora/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gatchimuchio/nano-dora/actions/workflows/ci.yml)
+[![Research release 0.2.0b12](https://img.shields.io/badge/research-v0.2.0b12-21548B)](https://github.com/gatchimuchio/nano-dora/releases/tag/v0.2.0b12)
+
+**日本語** · [English](README.en.md)　｜　[条件を変えるデモ](#perturb) · [CPU実測](#performance) · [Jevとの比較](#jev) · [実行例](#example) · [導入手順](#run) · [GPQAの記録と2問の扱い](benchmarks/gpqa/README.md) · [引用情報](CITATION.cff)
 
 ## 「文章を書かないAI」は、どこで判断を止めるのか
 
@@ -10,11 +13,57 @@ nano-dora は、**候補を出すことと、その候補を採用すること�
 
 **[GPQA Diamondの研究成果](#gpqa)**　Python版の累積正解は[2問を除く](benchmarks/gpqa/README.md#exclusions)開発対象 **196/196（100%）**、元の全設問では **196/198（98.99%）**。全198問の同一条件比較では、科学計算を加えて **32問から180問** に増えました。
 
+<a name="perturb"></a>
+
+## 四択を固定して、条件を一つだけ変える
+
+[理想気体の5例](examples/ideal-gas-perturbations.jsonl)では、**A 46.9 L、B 49.2 L、C 54.2 L、D 51.7 L** の四択を全行で使います。基準は3 mol、400 K、2 atm。科学計算を有効にし、2行目以降は基準から一つの条件だけを変えました。
+
+| 基準からの変更 | `V = nRT / P` の計算値 | 判断 |
+| --- | ---: | --- |
+| 変更なし | 49.2344 L | `COMMIT` B · 49.2 L |
+| 圧力を 2.1 atm に上げる | 46.8899 L | `COMMIT` A · 46.9 L |
+| 物質量を 3.3 mol に増やす | 54.1579 L | `COMMIT` C · 54.2 L |
+| 温度を 420 K に上げる | 51.6961 L | `COMMIT` D · 51.7 L |
+| 圧力を記載しない | 算出不可 | `SUSPEND` · `HDS選択:観測不足` |
+
+[導入後](#run)、次の1行で5件の判断と根拠を表示できます。GPQAのデータは不要です。
+
+```sh
+python -m nanodora --scientific-modules examples/ideal-gas-perturbations.jsonl
+```
+
+[自動テスト](tests/test_public_demo.py)は各行の選択肢を **24通り** に並べ替えます。数値の揃った96通りでは、SI単位で別途求めた答えと採用本文が一致し、同じ問いの計算根拠も一致しました。候補位置と選択肢列のハッシュは並び順ごとに検証しています。圧力を省いた24通りはすべて保留でした。この試験で確かめるのは、同じ法則の範囲で条件と選択肢の順序を変えたときの挙動です。
+
+**自分で温度を決めて試す。** [入力を生成するデモ](examples/try_temperature.py)では、100〜999 K の整数を指定できます。例えば428〜431 Kでは同じ四択のまま、1 K上げるごとに答えが A → B → C → D と変わります。エンジンに渡すのは問いと四択だけです。実行後にSI単位で別途計算した値と照合します。
+
+```sh
+python examples/try_temperature.py 431
+```
+
 <a name="jev"></a>
 
 ## Jevとnano-doraの設計を比べる
 
 2026年9月15日、TypeSafe AIは[初のSystem One Model「Jev」](https://typesafe.ai/blog/introducing-system-one-models-and-jev)を発表しました。Jevもnano-doraも、呼び出し側がそのまま処理できる構造化された判断を返します。設計の違いは、**どの情報を返し、誰が採用を見送るか**に表れます。
+
+この図は、Jevで問い合わせを振り分ける例と、nano-doraで計算結果を検証する例を並べています。
+
+```mermaid
+flowchart TB
+  subgraph J["Jev と呼び出し側"]
+    A["Choice · 分類候補と確率"] --> G{"アプリが対象内と判定？"}
+    B["Noul · 対象内の確率"] --> G
+    G -->|はい| D["担当窓口へ"]
+    G -->|いいえ| E["総合窓口へ"]
+  end
+  subgraph N["nano-dora · Python"]
+    Q["問いと選択肢"] --> S["科学計算 · 候補と根拠"]
+    S --> H{"HDSコアが検証して採用？"}
+    H -->|はい| C["COMMIT · 回答と根拠"]
+    H -->|根拠不足| W["SUSPEND · 残差"]
+  end
+```
 
 | 比較項目 | [Jev 1.14](https://docs.typesafe.ai/models) | nano-dora |
 | --- | --- | --- |
@@ -94,7 +143,7 @@ for enabled, first in [(False, "54 L"), (True, "54 L"), (True, "49.23 L")]:
 
 Jevの `Choice` は[確率が最も高い候補](https://docs.typesafe.ai/primitives/choice)を返します。[TypeSafeによる反復測定](https://docs.typesafe.ai/cookbooks/consistency_choice_cookbook)では、同じ入力でも推定確率に変動がありました。採用の閾値付近では、その差が処理の分岐を変え得ます。
 
-nano-doraは与えられた根拠に決定論的な規則を適用します。再現性を確かめるため、入力を固定する試験と、候補の順序を変える試験を分けました。
+[GitHub Actions](https://github.com/gatchimuchio/nano-dora/actions/workflows/ci.yml) では、[同一入力の反復](tests/test_cli_repeatability.py)、[公開例の全順列](tests/test_public_demo.py)、PythonとC11のテスト、GPQAの公開集計の検算を実行します。GPQAの設問を使った順序試験は、下記のR8の計測記録で確認できます。
 
 - **同じ入力を反復。** Linux x86-64・Python 3.12.16・R8で、同梱の理想気体の例を科学計算なし・ありで各10回、毎回別プロセスで実行しました。各設定内で標準出力が10回ともバイト単位で一致しました。外部資料を検索する場合、再現には取得した資料の固定も必要です。
 - **選択肢の順序を変更。** [R8で新たに正解した2問](benchmarks/gpqa/2026-12-14-science6r8-4-LOCAL.json)は、4択を各24通りに並べ替えても回答本文と根拠が一致しました。[根拠の比較](benchmarks/gpqa/python-live-modules/measure_residual_r8.py)では、並べ替えで変わる候補位置と選択肢列のハッシュを除きました。
@@ -115,6 +164,25 @@ for flags in ([], ["--scientific-modules"]):
 ```
 
 </details>
+
+<a name="performance"></a>
+
+## CPUで1問を判断する時間とメモリ
+
+[理想気体の1問](examples/ideal-gas.jsonl)を、Intel Xeon Platinum 8573C、Linux x86-64、Python 3.12.16 で測定しました。GPUと外部検索は使っていません。
+
+| Python API | 判断 | 経過時間の中央値 | CPU時間の中央値 | ピークRSS |
+| --- | --- | ---: | ---: | ---: |
+| コア単体 | `SUSPEND` | 406.08 ms | 406.08 ms | 95.7 MiB |
+| 科学計算あり | `COMMIT` | 440.00 ms | 439.98 ms | 98.0 MiB |
+
+設定ごとに別プロセスで5回の予備実行後、同じ入力で31回ずつ計測しました。計時区間は解析済みの入力を渡してから `判断()` が戻るまでです。ピークRSSは、起動や読み込みを含むプロセス全体の常駐メモリの最大値です。GPQA全問の平均やJevの応答時間との比較には使えません。
+
+[計測スクリプト](benchmarks/local/ideal_gas.py) · [環境・全測定値（JSON）](benchmarks/local/2026-12-14-ideal-gas.json) · [導入後](#run)にLinuxで実行
+
+```sh
+python benchmarks/local/ideal_gas.py
+```
 
 <a name="gpqa"></a>
 
@@ -204,5 +272,5 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/tes
 ```
 
 - [計測の読み方・実装制約・追試の条件](benchmarks/gpqa/README.md) · [開発段階ごとの結果](docs/GPQA_SCIENCE6_NOTES.md) · [モジュールの適用条件と実行手順](docs/PYTHON_SCIENTIFIC_MODULES.md)
-- 研究で引用する際は [CITATION.cff](CITATION.cff) と併せて、使用したコミット、測定範囲、該当する集計JSONを示してください。
+- 研究で[公開版 v0.2.0b12](https://github.com/gatchimuchio/nano-dora/releases/tag/v0.2.0b12)を引用する際は [CITATION.cff](CITATION.cff) と併せて、使用したコミット、測定範囲、該当する集計JSONを示してください。
 - コードとテストは [Apache-2.0](LICENSE-APACHE-2.0)、文書と図表は [CC BY 4.0](LICENSE-CC-BY-4.0) を適用します。[適用範囲](LICENSE) · [帰属と由来](NOTICE)

@@ -27,6 +27,8 @@ jobs:
           python -m pip check
       - name: Check the public GPQA counts and hash links
         run: python benchmarks/gpqa/check_coverage.py
+      - name: Compare a generated question with its SI reference
+        run: python examples/try_temperature.py 431
       - name: Run unit tests, including the public examples and CLI repeats
         run: python -m unittest discover -s tests -v
 
@@ -44,3 +46,30 @@ jobs:
           ./test-judge
           cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c examples/basic.c -o nano-dora-demo
           ./nano-dora-demo
+
+  research-beta:
+    name: Publish verified v0.2.0b12
+    needs: [python, c11]
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'gatchimuchio/nano-dora' &&
+      github.ref == 'refs/heads/main' &&
+      github.event.before == '51f4d39ae1de833394c3935a8033c1e8cce8bb5b' &&
+      github.event.head_commit.message == 'Release nano-dora v0.2.0b12 with reproducible examples and CPU measurements'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Publish this research beta once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -Fx 'version: "0.2.0b12"' CITATION.cff
+          grep -Fx 'version = "0.2.0b12"' pyproject.toml
+          gh release create v0.2.0b12 --prerelease --target "$GITHUB_SHA" \
+            --title "nano-dora v0.2.0b12 · Reproducible decisions and abstention" \
+            --notes-file docs/releases/v0.2.0b12.md

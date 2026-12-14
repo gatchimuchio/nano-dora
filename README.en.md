@@ -1,6 +1,9 @@
 # nano-dora
 
-[日本語](README.md) · **English**　｜　[Jev comparison](#jev) · [Example](#example) · [Quick start](#run) · [GPQA results and exclusions](benchmarks/gpqa/README.en.md) · [Cite this work](CITATION.cff)
+[![Research checks](https://github.com/gatchimuchio/nano-dora/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gatchimuchio/nano-dora/actions/workflows/ci.yml)
+[![Research release 0.2.0b12](https://img.shields.io/badge/research-v0.2.0b12-21548B)](https://github.com/gatchimuchio/nano-dora/releases/tag/v0.2.0b12)
+
+[日本語](README.md) · **English**　｜　[Perturbation demo](#perturb) · [CPU measurements](#performance) · [Jev comparison](#jev) · [Example](#example) · [Quick start](#run) · [GPQA results and exclusions](benchmarks/gpqa/README.en.md) · [Cite this work](CITATION.cff)
 
 ## When should a decision engine abstain?
 
@@ -10,11 +13,57 @@ nano-dora is a research implementation that **separates proposing an answer from
 
 **[GPQA Diamond results](#gpqa)** · Across development runs, Python nano-dora answered **196/196 (100%)** of the questions in scope correctly at least once after [two exclusions](benchmarks/gpqa/README.en.md#exclusions), or **196/198 (98.99%)** of the original set. In a paired comparison on all 198 questions, enabling scientific calculation raised the correct count **from 32 to 180**.
 
+<a name="perturb"></a>
+
+## Keep the four choices fixed and change one condition
+
+All [five gas examples](examples/ideal-gas-perturbations.jsonl) offer **A 46.9 L, B 49.2 L, C 54.2 L and D 51.7 L**. The baseline is 3 mol at 400 K and 2 atm. Each variation changes one condition from that baseline, with the scientific modules enabled throughout.
+
+| Change from baseline | Volume from `V = nRT / P` | Decision |
+| --- | ---: | --- |
+| None | 49.2344 L | `COMMIT` B · 49.2 L |
+| Raise the pressure to 2.1 atm | 46.8899 L | `COMMIT` A · 46.9 L |
+| Increase the amount to 3.3 mol | 54.1579 L | `COMMIT` C · 54.2 L |
+| Raise the temperature to 420 K | 51.6961 L | `COMMIT` D · 51.7 L |
+| Omit the pressure | Underdetermined | `SUSPEND` · insufficient evidence |
+
+After [setup](#run), run all five examples and inspect the evidence with one command. No GPQA data is required.
+
+```sh
+python -m nanodora --scientific-modules examples/ideal-gas-perturbations.jsonl
+```
+
+The [test](tests/test_public_demo.py) tries **all 24 orderings** per row. In the 96 cases with complete inputs, the selected text matched an independent calculation in SI units. Evidence stayed consistent for each question after checking the index and ordered-choice hash separately for each permutation. All 24 cases without pressure led to abstention. This probes sensitivity to inputs and choice order within one physical law.
+
+**Pick your own temperature.** The [input generator](examples/try_temperature.py) accepts whole kelvins from 100 to 999. For example, at 428, 429, 430 and 431 K the same four options yield A, B, C and D respectively. The engine receives only the question and choices. The script checks the result against a separate calculation in SI units.
+
+```sh
+python examples/try_temperature.py 431
+```
+
 <a name="jev"></a>
 
 ## How Jev and nano-dora handle a choice
 
 On September 15, 2026, TypeSafe AI [introduced Jev, its first System One Model](https://typesafe.ai/blog/introducing-system-one-models-and-jev). Both systems return decisions that software can use directly without parsing generated prose. Two questions distinguish their designs. **What can the caller inspect, and who decides to withhold an answer?**
+
+The two examples trace a routing decision with Jev and a calculation with nano-dora.
+
+```mermaid
+flowchart TB
+  subgraph J["Jev and the caller"]
+    A["Choice · category and probability"] --> G{"App checks scope"}
+    B["Noul · probability of being in scope"] --> G
+    G -->|In scope| D["Specialist inbox"]
+    G -->|Out of scope| E["General inbox"]
+  end
+  subgraph N["nano-dora · Python"]
+    Q["Question and choices"] --> S["Science rules · candidate and evidence"]
+    S --> H{"HDS core verifies evidence"}
+    H -->|Accepted| C["COMMIT · answer and evidence"]
+    H -->|Insufficient| W["SUSPEND · unresolved evidence"]
+  end
+```
 
 | Design question | [Jev 1.14](https://docs.typesafe.ai/models) | nano-dora |
 | --- | --- | --- |
@@ -94,7 +143,7 @@ for enabled, first in [(False, "54 L"), (True, "54 L"), (True, "49.23 L")]:
 
 Jev’s `Choice` returns the [highest-probability option](https://docs.typesafe.ai/primitives/choice). In [TypeSafe’s repeated-input study](https://docs.typesafe.ai/cookbooks/consistency_choice_cookbook), estimated probabilities varied across calls with identical inputs. Near a threshold, that variation can change the action taken by the caller.
 
-nano-dora applies deterministic rules to the evidence it receives. Two tests probe different properties of that process.
+[GitHub Actions](https://github.com/gatchimuchio/nano-dora/actions/workflows/ci.yml) checks [repeated CLI calls](tests/test_cli_repeatability.py), [all permutations of the public examples](tests/test_public_demo.py), the Python and C11 tests, and the public GPQA totals. The original GPQA permutation results come from the separate R8 measurement below.
 
 - **Repeat the same input.** On Linux x86-64 with Python 3.12.16 and R8, we ran the original ideal gas example in ten fresh processes per setting, with scientific modules off and on. Within each setting, all ten runs produced byte-identical standard output. For runs with live retrieval, the retrieved material also needs to be held fixed for a repeatable comparison.
 - **Change the order of the choices.** For the [two questions newly correct in R8](benchmarks/gpqa/2026-12-14-science6r8-4-LOCAL.json), the selected text and evidence matched across all 24 orderings per question. The [comparison](benchmarks/gpqa/python-live-modules/measure_residual_r8.py) omitted the choice index and the ordered-choice hash, both of which depend on position.
@@ -115,6 +164,25 @@ for flags in ([], ["--scientific-modules"]):
 ```
 
 </details>
+
+<a name="performance"></a>
+
+## CPU time and memory for one decision
+
+We measured the [original gas example](examples/ideal-gas.jsonl) on an Intel Xeon Platinum 8573C running Linux x86-64 and Python 3.12.16, without a GPU or external retrieval.
+
+| Python API | Decision | Median wall time | Median CPU time | Peak RSS |
+| --- | --- | ---: | ---: | ---: |
+| Core only | `SUSPEND` | 406.08 ms | 406.08 ms | 95.7 MiB |
+| Science enabled | `COMMIT` | 440.00 ms | 439.98 ms | 98.0 MiB |
+
+Each configuration ran in its own process with five warmups followed by 31 timed calls. The timers cover `判断()` on an already parsed input. Peak RSS measures resident memory across the entire process lifetime, including startup and imports. These figures describe one local example. GPQA runs and Jev calls fall outside this measurement.
+
+[Measurement script](benchmarks/local/ideal_gas.py) · [Environment and raw samples (JSON)](benchmarks/local/2026-12-14-ideal-gas.json) · Run on Linux after [setup](#run)
+
+```sh
+python benchmarks/local/ideal_gas.py
+```
 
 <a name="gpqa"></a>
 
@@ -204,5 +272,5 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/tes
 ```
 
 - [Measurements, exclusions and reproduction requirements](benchmarks/gpqa/README.en.md) · [Results by revision](docs/GPQA_SCIENCE6_NOTES.en.md) · [Module assumptions and commands](docs/PYTHON_SCIENTIFIC_MODULES.en.md)
-- When citing [nano-dora](CITATION.cff), include the commit, measurement scope and corresponding JSON report.
+- When citing [v0.2.0b12](https://github.com/gatchimuchio/nano-dora/releases/tag/v0.2.0b12), use [CITATION.cff](CITATION.cff) and include the commit, measurement scope and corresponding JSON report.
 - [Apache-2.0](LICENSE-APACHE-2.0) covers software and tests. [CC BY 4.0](LICENSE-CC-BY-4.0) covers documentation and figures. See [license scope](LICENSE) and [attribution](NOTICE).
