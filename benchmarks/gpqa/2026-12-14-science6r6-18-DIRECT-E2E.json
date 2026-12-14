@@ -1,0 +1,121 @@
+{
+  "baseline_denominator": 198,
+  "baseline_full_score": 180,
+  "baseline_run_id": "4d02980dcc97426eb3f4f58515d946f5",
+  "baseline_sha256": "f1bf13f75a143b55ff05ac4a2091370a7b117c95e416fb2927c0d97cd4b75e64",
+  "benchmark": "GPQA Diamond",
+  "by_decision_origin": {
+    "fallback": {
+      "core_correct": 1,
+      "correct": 1,
+      "gain": 0,
+      "incorrect_answered": 3,
+      "n": 5,
+      "regression": 0,
+      "suspended": 1,
+      "with_references": 5
+    },
+    "module": {
+      "core_correct": 3,
+      "correct": 13,
+      "gain": 10,
+      "incorrect_answered": 0,
+      "n": 13,
+      "regression": 0,
+      "suspended": 0,
+      "with_references": 13
+    }
+  },
+  "by_previous_terminal": {
+    "COMMIT": {
+      "core_correct": 4,
+      "correct": 11,
+      "gain": 7,
+      "incorrect_answered": 3,
+      "n": 14,
+      "regression": 0,
+      "suspended": 0,
+      "with_references": 14
+    },
+    "SUSPEND": {
+      "core_correct": 0,
+      "correct": 3,
+      "gain": 3,
+      "incorrect_answered": 0,
+      "n": 4,
+      "regression": 0,
+      "suspended": 1,
+      "with_references": 4
+    }
+  },
+  "core_correct": 4,
+  "correct": 14,
+  "dataset_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "ended_utc": "2026-12-13T23:50:47.512702+00:00",
+  "execution_failures": 0,
+  "frozen_identity": {
+    "baseline_runner_source_sha256": "676c615cfbdbad9cc109c931420821774e5e471a2e3643fd802b8bf4a49f6bdb",
+    "trace_source_sha256": "ce9885af0be91c1f4e0fc79db800b2d5c261ef5a85984cecc524781dc0b700a4",
+    "transport_source_sha256": "bc491e56f7e063306addca9e7c1121390c73f1297776508a29a20f421cefaca5",
+    "upstream": "fe5822de63644bdaea9208a98046f71684dffae2",
+    "upstream_files_sha256": "a3f2a3bc8b97872c7bafcaeabb80b178a0f624a12934faf047b7375d9ac9be60"
+  },
+  "full_rerun": false,
+  "full_score": null,
+  "gain": 10,
+  "identity_sha256": "bcfb299fb195b412a3f049d8add675320898aed221dcf8d63388d8144bfbac68",
+  "incorrect_answered": 3,
+  "interpretation": "This is an aggregate regression measurement on selected development items with newly fetched references. Do not add it to the previous full score. The model was developed on the questions and correctness feedback. No test result used for inference.",
+  "ledger_sha256": "190943f480fc9c8708fb8924c9b36b33d02b1345b3ff0ebff79f101a9c9bcb66",
+  "live_queries": {
+    "取得": 110,
+    "失敗": 24,
+    "空": 2,
+    "縮退": 329
+  },
+  "manifest_sha256": "db22a671bcdd1d94ab19d3803d5738440d04a262a8143da846f2d78e2291eed9",
+  "measured_denominator": 18,
+  "n": 18,
+  "profile": {
+    "answers_released_to_inference": false,
+    "cross_question_memory": false,
+    "engine": "Python nanoDora, run_modules_live.infer",
+    "execution": "fresh_direct_e2e",
+    "external_ai": false,
+    "overall_wall_clock_limit": null,
+    "paired": "same per-question kernel and final LIVE references",
+    "preacquisition": false,
+    "prior_run_reuse": false,
+    "reference_replay": false,
+    "shuffle_seed": 0,
+    "standard_providers": [
+      "Europe PMC",
+      "Crossref",
+      "English Wikipedia"
+    ],
+    "workers": 12
+  },
+  "provider_status": {
+    "Crossref:取得": 149,
+    "Crossref:失敗": 313,
+    "Crossref:空": 3,
+    "EuropePMC:取得": 146,
+    "EuropePMC:失敗": 72,
+    "EuropePMC:空": 247,
+    "Wikipedia:en:取得": 38,
+    "Wikipedia:en:失敗": 221,
+    "Wikipedia:en:空": 205,
+    "Wikipedia:en:縮退": 1
+  },
+  "regression": 0,
+  "run_id": "5457c04f600d4f83ac7b9cc99faa4c85",
+  "runner_sha256": "8be2a6c26879da8a9ddfda902da64736725a9743fb6b97c9ac656fc1f96501ce",
+  "scorer_sha256": "7c9071646fc2cf5ee13d260dcfff2c90d9f337b465f3df7250f2aa4d58caa259",
+  "started_utc": "2026-12-13T23:14:05.088543+00:00",
+  "state": "COMPLETED_TARGETED_DIRECT_E2E",
+  "subset": "All previously missed or suspended items from the R4 direct run",
+  "suspended": 1,
+  "version": "science-6r6",
+  "wall_seconds": 2202.424,
+  "with_references": 18
+}

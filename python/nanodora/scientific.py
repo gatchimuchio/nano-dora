@@ -18,6 +18,17 @@ from minidora.HDS中間表現 import 値状態
 from minidora.HDS選択継承循環 import 入力残差影成果名, 回答成果名, 選択閉包状態
 from minidora.HDS駆動コア import HDS駆動コア
 from minidora.科学専門能力_共通 import 問合せ正規化, 候補支持成立
+from .functional_classes_r6 import find_functional_classes_r6
+from .channel_observation_r6 import find_channel_observation_r6
+from .constraints_r6 import find_constraints_r6
+from .arene_r6 import find_arene_r6
+from .observations_r6 import find_observations_r6
+from .orbits_r6 import find_orbits_r6
+from .org_readout_r6 import find_org_readout_r6
+from .physical_r6 import find_physical_r6
+from .pointgroup_r6 import find_pointgroup_r6
+from .rearrangement_r6 import find_rearrangement_r6
+from .symmetry_r6 import find_symmetry_r6
 from .born import find_born
 from .rate_laws import find_exponential
 from .symbolic_laws import find_symbolic_laws
@@ -67,7 +78,7 @@ from .two_body6 import find_two_body6
 from .validation_conventions_r4 import find_validation_conventions_r4
 
 
-VERSION = "science-6r5"
+VERSION = "science-6r6"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -356,6 +367,21 @@ _R5 = (
 )
 
 
+_R6 = (
+    (find_channel_observation_r6, "observed-channel-dependencies"),
+    (find_functional_classes_r6, "functional-group-comparison"),
+    (find_constraints_r6, "quantitative-constraints"),
+    (find_arene_r6, "substitution-reachability"),
+    (find_observations_r6, "descriptive-biological-concepts"),
+    (find_orbits_r6, "hydrogen-environments"),
+    (find_org_readout_r6, "organic-structure-readout"),
+    (find_physical_r6, "physical-invariants"),
+    (find_pointgroup_r6, "fused-ring-symmetries"),
+    (find_rearrangement_r6, "rearrangement-connectivity"),
+    (find_symmetry_r6, "carbonyl-symmetry"),
+)
+
+
 def _expansion_proof(question,choices,*, readers=None, verify_order=False):
     proposals=[]
     for solve,kind in _EXPANSION if readers is None else readers:
@@ -413,7 +439,8 @@ class ScientificCore(HDS駆動コア):
                 _expansion_proof(question, choices, readers=_R3, verify_order=True) or
                 _expansion_proof(question, choices, readers=_R5_COLOR_CONTEXT, verify_order=True) or
                 _expansion_proof(question, choices, readers=_R4, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R5, verify_order=True))
+                _expansion_proof(question, choices, readers=_R5, verify_order=True) or
+                _expansion_proof(question, choices, readers=_R6, verify_order=True))
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):
         choices = tuple(選択肢)

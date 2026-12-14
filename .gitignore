@@ -17,6 +17,7 @@ __pycache__/
 /benchmarks/gpqa/python-live-modules/science6-fresh-live/
 /benchmarks/gpqa/python-live-modules/science6-verdict.private.json
 /benchmarks/gpqa/python-live-modules/science6r4-direct-fresh-live/
+/benchmarks/gpqa/python-live-modules/science6r6-direct-fresh-live/
 /benchmarks/gpqa/python-live-modules/**/*.private.json
 /benchmarks/gpqa/python-live-modules/*-blind-seal.json
 /benchmarks/gpqa/python-live-modules/*-fresh/

@@ -1,0 +1,60 @@
+{
+  "by_domain": {
+    "Biology": {
+      "open": 4,
+      "r5": 1,
+      "r6": 2
+    },
+    "Chemistry": {
+      "open": 1,
+      "r5": 4,
+      "r6": 4
+    },
+    "Physics": {
+      "r5": 2
+    }
+  },
+  "by_prior_terminal": {
+    "COMMIT": {
+      "open": 4,
+      "r5": 7,
+      "r6": 3
+    },
+    "SUSPEND": {
+      "open": 1,
+      "r6": 3
+    }
+  },
+  "limitations": [
+    "Conditional text interpretations count as selected options. Abstract group agreement is not a molecular point-group identification.",
+    "Five cases have no verified recovery. No full score can be inferred."
+  ],
+  "method": "HDS proposal preflight followed by a public API check only on the 13 recovered cases. No external reference data in the API check. Versions were developed with correctness feedback.",
+  "new_live_e2e": "stopped at user request without a new score",
+  "newly_recovered_laws": [
+    "direct_hydrolase_action_exception",
+    "conditional_equivalent_arms_abstract_group_proxy",
+    "conditional_ether_migration_and_fused_pi_inventory",
+    "immune_compartment_and_antibody_region",
+    "formal_removable_director_pattern",
+    "formal_acidity_and_functional_class_comparison"
+  ],
+  "not_live_e2e": true,
+  "population": "Previous science-6r4 LIVE E2E errors and suspensions",
+  "previous_ledgers": {
+    "r4_ledger_sha256": "f1bf13f75a143b55ff05ac4a2091370a7b117c95e416fb2927c0d97cd4b75e64",
+    "r4_run_id": "4d02980dcc97426eb3f4f58515d946f5",
+    "r5_preflight_sha256": "d629ffda97f9f82ef77ba5c54133c7dd4f5c15983bfd75c2bf5de61ea643f74b",
+    "r6_preflight_sha256": "a2f49de6ae9804216666c9eb3701e70fa8b929fcc36419b0317f1271884ff0b1"
+  },
+  "public_api_committed_correct": 13,
+  "public_api_rechecked": 13,
+  "public_api_seal_sha256": "a3e0d9611c23296f22e8480e2ab4fc39e2b875ab787c13f8baa622f992e105d9",
+  "r4_failed_or_suspended": 18,
+  "recovery_stage": {
+    "open": 5,
+    "r5": 7,
+    "r6": 6
+  },
+  "state": "TARGETED_DEVELOPMENT_CHECK_ONLY"
+}

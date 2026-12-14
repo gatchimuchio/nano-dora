@@ -6,6 +6,15 @@ MINIDORAで既に実現しているJEV相当の判断機能を取り出し、依
 
 Pythonの実行経路はC11の移植とは別です。凍結MINIDORA-BETAの判断コアに、[任意の科学計算モジュール](docs/PYTHON_SCIENTIFIC_MODULES.md)を追加できます。
 
+## Python版のGPQA Diamond計測
+
+| 計測対象 | コア単体 | モジュール有効 |
+| --- | ---: | ---: |
+| [science-6r4 全198問](benchmarks/gpqa/2026-12-14-python-science6r4-ALL198-DIRECT-E2E.json) | 32/198 | 180/198 |
+| [science-6r6 前回の未正解18問](benchmarks/gpqa/2026-12-14-science6r6-18-DIRECT-E2E.json) | 4/18 | 14/18 |
+
+いずれも新たに外部参照を取得し、同じ入力・参照でコア単体とモジュール有効時を比較した。R6は対象を限定した再測定で、誤答3問、保留1問。R6の全198問の得点は未測定。開発中に問題文、選択肢、正誤を確認して規則を調整しており、条件付きの近似も含む。[計測条件と限界](docs/GPQA_SCIENCE6_NOTES.md) · [対象を限定した再実行](benchmarks/gpqa/python-live-modules/TARGETED_R6.md)
+
 ## 実装状態
 
 Cコアは、候補ごとの根拠得点と出典・証明情報を受け取り、次の判断を行います。

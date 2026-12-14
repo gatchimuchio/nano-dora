@@ -68,3 +68,25 @@ python score_science6r4_direct_live.py science6r4-direct-fresh-live/direct-verdi
 run_science5_delta.py は完了済み science-4 の198ペアを起点にする。差分版では入力とモジュールのソースをハッシュで固定し、判断が変わった箇所だけを再取得する。GPQAの出題・候補形式を見て入力処理を開発したため、独立した未知問題の評価ではない。実装・推論に正答キーや設問識別子を渡さず、採点器が実行後に正答と照合する。
 
 科学モジュール内の参考資料。スペクトルの基礎はOpenStax『Organic Chemistry』§20.8、天体の概算距離は[NASA Scienceの用語集](https://science.nasa.gov/universe/glossary/)、触媒系の可能性は[Schwerdtfegerら](https://doi.org/10.1021/ma100545q)を参照。粒子・場の概念は[スキルミオン上を伝播する長波長モードの区別](https://doi.org/10.1103/PhysRevD.90.025010)と[摂動的超弦理論のUV領域](https://www.thphys.uni-heidelberg.de/courses/weigand/Strings11-12.pdf)を参照。
+
+## science-6r6 の全数直結実行
+
+配布物は Python 版 0.2.0b10。science-6r5 に続けて、観測された免疫現象、定義の矛盾、単一形質の数値比較、物理量、点群、芳香環、転位と化学組成に関するモジュールを追加した。従来の提案がない場合だけ新しいモジュールを呼ぶ。選択肢の逆順で根拠を照合し、HDS が提案を再計算して採用する。変更しなかったコアの参照と判断は、モジュールなしでも別に記録する。
+
+Linux 上で本リポジトリの Python パッケージとその依存をインストールし、正規の diamond.csv を実行スクリプトと同じディレクトリに置く。次のコマンドは作業ディレクトリを benchmarks/gpqa/python-live-modules にした状態で順番に実行する。
+
+```bash
+export PYTHONHASHSEED=0
+export PYTHONPATH="$(python -c 'import nanodora,pathlib;print(pathlib.Path(nanodora.__file__).resolve().parent.parent)')"
+python -u run_science6r6_direct_live.py --run-root science6r6-direct-fresh-live --frozen-python-root "$PYTHONPATH"
+python score_science6r6_direct_live.py science6r6-direct-fresh-live/direct-verdict.private.json science6r6-summary.json
+```
+
+実行が中断された場合は、同じソースと入力を使い、実行コマンドに --resume を足す。完了済みの台帳では再開できない。別測定には新しいディレクトリ名と集計ファイル名を指定する。配布物は生の設問、個々の解答、参照本文を含まない。
+
+この版は Diamond の出題、選択肢、開発中の正誤フィードバックを見て調整した。出題形式の限定、未指定条件を補う仮定、消去による推定を含む。正答との一致は、各仮定が実験的に実証されたことも、未見の設問で同じ正答率になることも意味しない。根拠の trace と law を併せて確認する。
+
+- 分子点群に関する近似の一つは、理想化した等価な二本の腕を仮定する。想定した点群が選択肢にない場合は、同型な抽象群を代理に用いた。鏡映面の方向や反転中心の有無を含めた分子点群の一致は保証しない。
+- 紙面で全候補に共通の炭素数の不整合がある場合、環数一定の条件で水素数も比較する。文字の誤りを仮定した場合は根拠に残す。
+- 芳香環の三つの置換位置を評価する形式モデルでは、仮の配向基が働くと仮定した場合の位置関係だけを比べる。反応の実現性や収率は判定していない。
+- 観測の欠落から別の測定対象の状態を断定しない。合成参照での候補照合と、各設問で新しく参照を取得する全問直結実行の結果は別に記録する。

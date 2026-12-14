@@ -6,6 +6,15 @@ This repository extracts a JEV-like judgment capability already demonstrated by 
 
 The Python runtime is separate from the C11 port. It adds [optional scientific calculation](docs/PYTHON_SCIENTIFIC_MODULES.md) to the frozen MINIDORA-BETA judgment core.
 
+## GPQA Diamond results for Python
+
+| Direct run | Core only | Modules enabled |
+| --- | ---: | ---: |
+| [science-6r4, full run](benchmarks/gpqa/2026-12-14-python-science6r4-ALL198-DIRECT-E2E.json) | 32/198 | 180/198 |
+| [science-6r6, previous misses only](benchmarks/gpqa/2026-12-14-science6r6-18-DIRECT-E2E.json) | 4/18 | 14/18 |
+
+Each run retrieved fresh references and paired both decisions on the same input. R6 made three incorrect selections and suspended once. Its full-set score remains unmeasured. Development used the questions, options and correctness feedback. Several modules use conditional approximations. [Measurement notes](docs/GPQA_SCIENCE6_NOTES.md) · [Targeted rerun](benchmarks/gpqa/python-live-modules/TARGETED_R6.md)
+
 ## Implementation status
 
 The C core accepts candidate evidence scores with source and proof information, then:
