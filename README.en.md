@@ -1,8 +1,122 @@
 # nano-dora
 
-[日本語](README.md) · **English**　｜　[Results and exclusions](benchmarks/gpqa/README.en.md) · [Scientific modules](docs/PYTHON_SCIENTIFIC_MODULES.en.md) · [Cite this work](CITATION.cff)
+[日本語](README.md) · **English**　｜　[Jev comparison](#jev) · [Example](#example) · [Quick start](#run) · [GPQA results and exclusions](benchmarks/gpqa/README.en.md) · [Cite this work](CITATION.cff)
 
-**How many more questions can a system answer if we add scientific knowledge and calculation rules while keeping its decision process fixed?** nano-dora studies this question with the MINIDORA judgment core.
+## When should a decision engine abstain?
+
+**If the calculation gives 49.234419648 L, should the system select 49.2 L?** In the [included example](examples/ideal-gas.jsonl), nano-dora does. Change another choice from 54 L to 49.23 L and the system abstains. The calculation still works, but now two answers are consistent with the result at their respective precisions.
+
+nano-dora is a research implementation that **separates proposing an answer from accepting it**. Scientific rules produce candidates and evidence. MINIDORA’s hierarchical decision structure (HDS) governs acceptance. The decision and calculation paths run in code without neural networks or an external LLM.
+
+**[GPQA Diamond results](#gpqa)** · Across development runs, Python nano-dora answered **196/196 (100%)** of the questions in scope correctly at least once after [two exclusions](benchmarks/gpqa/README.en.md#exclusions), or **196/198 (98.99%)** of the original set. In a paired comparison on all 198 questions, enabling scientific calculation raised the correct count **from 32 to 180**.
+
+<a name="jev"></a>
+
+## How Jev and nano-dora handle a choice
+
+On September 15, 2026, TypeSafe AI [introduced Jev, its first System One Model](https://typesafe.ai/blog/introducing-system-one-models-and-jev). Both systems return decisions that software can use directly without parsing generated prose. Two questions distinguish their designs. **What can the caller inspect, and who decides to withhold an answer?**
+
+| Design question | [Jev 1.14](https://docs.typesafe.ai/models) | nano-dora |
+| --- | --- | --- |
+| How does it evaluate an option? | A trained model estimates probabilities from the supplied state and question. | In Python, scientific rules supply evidence and the fixed HDS core checks the proposal. |
+| What does it return? | `Choice` selects an option, `Score` rates against ordered levels, `Noul` estimates the probability of yes, and `Box` locates an image region. | Python returns a status such as `COMMIT` or `SUSPEND`, reasons and unresolved information. C11 returns a status such as `APPROVE` or `SUSPEND` and a reason code. |
+| Who can abstain? | `Choice` selects one option. The caller can decline to use it based on probabilities or a companion question. | The core can withhold a selection. The caller decides how to handle the abstention. |
+| What can an auditor inspect? | The returned distribution and the application’s branching rules. Jev does not generate an explanation of its reasoning. | For an accepted calculation, the rule, value and unit can be traced to the code and recomputed. |
+| Where does it run? | TypeSafe HTTP API or SDK | Python runs locally. The standalone C11 core takes caller-supplied evidence. |
+
+This comparison draws on [TypeSafe’s published interface](https://docs.typesafe.ai/concepts/system-one) and nano-dora’s implementation and measurements. The GPQA numbers below compare configurations of nano-dora only.
+
+### Why the application skips the desk team even when Jev assigns “desk” 0.96
+
+In [TypeSafe’s example](https://docs.typesafe.ai/patterns/companion-noul), a customer asks about a desk lamp. Given a choice of desk, chair or monitor arm, Jev assigns **0.96** to the desk. A second question asks whether the message concerns any product the company sells. Its `Noul` answer is **0.02**. The application checks that answer first and sends the message to the general inbox.
+
+TypeSafe trains Jev with [Reinforcement Learning for Calibrated Decisions (RLCD)](https://docs.typesafe.ai/introduction/machine-learning-primer). The calibration goal is that among many predictions assigned probability 0.9, about nine in ten prove correct. A `Choice` answer also includes [`confidence`](https://docs.typesafe.ai/confidence), which measures how concentrated the distribution is. Here it is 0.94. An auditor needs to know which question and which number controlled the routing decision.
+
+<a name="example"></a>
+
+### Why nano-dora can calculate a value and still abstain
+
+The [ideal gas example](examples/ideal-gas.jsonl) asks for the volume of 3 mol of gas at 400 K and 2 atm. It supplies no external references. The [calculation rule](python/nanodora/scientific.py) evaluates `V = nRT / P` and obtains 49.234419648 L. The HDS core reruns the proposal step to check the evidence before accepting the answer.
+
+| Scientific modules | Choice A | Choice B | Python result |
+| --- | --- | --- | --- |
+| Off | 54 L | 49.2 L | `SUSPEND` · Insufficient evidence |
+| On | 54 L | 49.2 L | `COMMIT` · Only B matches the calculation |
+| On | 49.23 L | 49.2 L | `SUSPEND` · Both A and B fit the rounding intervals |
+
+In the third run, the [quantity rules](python/nanodora/quantity_laws.py) account for each option’s displayed precision. The calculations cannot isolate a single answer, and the ordinary core has insufficient evidence to choose. **The abstention log records the final state and the evidence gap.** Changing one option and inspecting the matching code reveals where the ambiguity arose.
+
+<details>
+<summary>Inspect the output excerpts and reproduce all three cases in Python</summary>
+
+**Core only**
+
+```json
+{
+  "状態": "SUSPEND",
+  "採用": null,
+  "残差": ["HDS選択:観測不足"]
+}
+```
+
+**Scientific modules enabled**
+
+```json
+{
+  "状態": "COMMIT",
+  "採用": {"ラベル": "B", "本文": "49.2 L"},
+  "残差": [],
+  "科学計算根拠": {
+    "law": "ideal_gas_volume",
+    "value": 49.234419648,
+    "unit": "L"
+  }
+}
+```
+
+After [setup](#run), run this code from the repository root. It changes only choice A in memory. The example file stays intact.
+
+```python
+import json
+from pathlib import Path
+from nanodora import 判断
+
+case = json.loads(Path("examples/ideal-gas.jsonl").read_bytes())
+for enabled, first in [(False, "54 L"), (True, "54 L"), (True, "49.23 L")]:
+    request = {**case, "候補": [first, *case["候補"][1:]]}
+    result = 判断(request, 科学モジュール=enabled)
+    print(first, enabled, result["状態"], result["採用"], result["残差"])
+```
+
+</details>
+
+### Determinism and repeatability
+
+Jev’s `Choice` returns the [highest-probability option](https://docs.typesafe.ai/primitives/choice). In [TypeSafe’s repeated-input study](https://docs.typesafe.ai/cookbooks/consistency_choice_cookbook), estimated probabilities varied across calls with identical inputs. Near a threshold, that variation can change the action taken by the caller.
+
+nano-dora applies deterministic rules to the evidence it receives. Two tests probe different properties of that process.
+
+- **Repeat the same input.** On Linux x86-64 with Python 3.12.16 and R8, we ran the original ideal gas example in ten fresh processes per setting, with scientific modules off and on. Within each setting, all ten runs produced byte-identical standard output. For runs with live retrieval, the retrieved material also needs to be held fixed for a repeatable comparison.
+- **Change the order of the choices.** For the [two questions newly correct in R8](benchmarks/gpqa/2026-12-14-science6r8-4-LOCAL.json), the selected text and evidence matched across all 24 orderings per question. The [comparison](benchmarks/gpqa/python-live-modules/measure_residual_r8.py) omitted the choice index and the ordered-choice hash, both of which depend on position.
+
+<details>
+<summary>Check the command-line output for repeatability</summary>
+
+Run this from the repository root after [setup](#run). The last two numbers on each line are the run count and the number of distinct outputs. Both settings produced `10 1` here.
+
+```python
+import subprocess
+import sys
+
+for flags in ([], ["--scientific-modules"]):
+    cmd = [sys.executable, "-m", "nanodora", *flags, "examples/ideal-gas.jsonl"]
+    outputs = [subprocess.check_output(cmd) for _ in range(10)]
+    print(flags, len(outputs), len(set(outputs)))
+```
+
+</details>
+
+<a name="gpqa"></a>
 
 ## GPQA Diamond | Cumulative coverage of the development set · 196/196 (100%)
 
@@ -20,9 +134,13 @@ The cumulative count credits each question once, at its first correct answer in 
 
 In the [paired R4 comparison](benchmarks/gpqa/README.en.md#paired), the core alone answered **32 of 198** correctly. Enabling the modules on the same inputs and references yielded **180 of 198 (90.91%)**. **148 decisions became correct, and all 32 previously correct decisions stayed correct.**
 
-- **Separate knowledge from judgment.** Scientific modules propose an answer with supporting evidence. The fixed core uses MINIDORA’s hierarchical decision structure (HDS) to check the proposal. It can abstain when support is insufficient.
-- **Inspect the calculation.** The output records the rule, value, unit and applicable assumptions. For both newly correct R8 answers, the selected text and normalized evidence stayed the same across all 24 orderings of each question’s choices.
-- **Run inference without an external LLM.** Explicit code implements the decision rules and calculations without neural networks or Transformers. When a benchmark run retrieves external references, the material returned can vary over time.
+## Where each approach fits
+
+For tasks such as recognizing intent or urgency across varied wording, [combine Jev’s judgments with application rules](https://typesafe.ai/blog/dont-call-it-a-decision-model). When a decision depends on an explicit calculation and a reviewer needs to reconstruct why a particular answer was accepted or withheld, nano-dora separates the calculation from the decision to accept it.
+
+Consider an inspection report. Classifying a technician’s note, checking a measurement against a specification and authorizing work are three distinct decisions. **Selecting a candidate does not authorize work.** The research here evaluates candidate selection.
+
+<a name="run"></a>
 
 ## Try it locally
 
@@ -56,13 +174,6 @@ python -m nanodora examples/ideal-gas.jsonl
 python -m nanodora --scientific-modules examples/ideal-gas.jsonl
 ```
 
-The [ideal gas example](examples/ideal-gas.jsonl) asks for the volume of 3 mol of gas at 400 K and 2 atm. Both commands use the same input without references. Only the module setting changes.
-
-| Run | Status | Result |
-| --- | --- | --- |
-| Core only | `SUSPEND` | Insufficient evidence to choose |
-| Scientific modules enabled | `COMMIT` | `ideal_gas_volume` computes 49.234419648 L and selects **B (49.2 L)** |
-
 The [Python API](python/nanodora/__init__.py) uses Japanese field names. The [CLI](python/nanodora/__main__.py) processes each UTF-8 JSONL line independently. Supply `問い` (question) and `候補` (2–26 choices), with optional `資料` (references). Read `状態` (status), `採用` (selected answer), `理由` (reasons), `残差` (unresolved information) and, when enabled, `科学計算根拠` (calculation evidence).
 
 ### C11 · Inspect an individual decision
@@ -78,7 +189,7 @@ Look for `status=APPROVE` and `selected=B: Hydrochloric acid`, followed by the s
 
 [Public header](include/nano_dora.h) · [C implementation](src/nano_dora.c)
 
-- `nd_judge` reconciles duplicate sources and weights up to three supporting and three refuting records per candidate using weights of 1.0, 0.35 and 0.15. Scores represent evidence strength. When the top two scores differ by at most `max(0.12, leading score × 0.02)`, the function abstains.
+- `nd_judge` reconciles duplicate sources and weights up to three supporting and three refuting records per candidate using weights of 1.0, 0.35 and 0.15. Scores represent evidence strength. When multiple candidates have support and the top two scores differ by at most `max(0.12, leading score × 0.02)`, the function abstains.
 - `nd_judge_hds` accepts per-candidate diagnostics and supports four modes covering standard decisions, exception elimination, direct relations and model references.
 
 ## Verification and citation

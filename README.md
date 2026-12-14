@@ -1,8 +1,122 @@
 # nano-dora（ナノドラ）
 
-**日本語** · [English](README.en.md)　｜　[計測記録と2問の扱い](benchmarks/gpqa/README.md) · [科学計算の仕組み](docs/PYTHON_SCIENTIFIC_MODULES.md) · [引用情報](CITATION.cff)
+**日本語** · [English](README.en.md)　｜　[Jevとの比較](#jev) · [実行例](#example) · [導入手順](#run) · [GPQAの記録と2問の扱い](benchmarks/gpqa/README.md) · [引用情報](CITATION.cff)
 
-**答えを選ぶ仕組みを固定したまま、科学の知識と計算規則を追加すると、解ける問題はどれだけ増えるか。** nano-dora は、MINIDORA の判断機構を使ってこの問いを調べる研究用ソフトウェアです。
+## 「文章を書かないAI」は、どこで判断を止めるのか
+
+**計算結果が 49.234419648 L なら、選択肢の 49.2 L を採用してよいでしょうか。** [同梱の例](examples/ideal-gas.jsonl)で、nano-dora は 49.2 L を採用します。ところが、別の選択肢を 54 L から 49.23 L に替えると、同じ計算ができても判断を保留します。どちらも表示された桁数に丸めた値として成立するからです。
+
+nano-dora は、**候補を出すことと、その候補を採用することを分けて扱う**研究用の判断エンジンです。科学計算の規則が候補と根拠を提示し、MINIDORAの階層的意思決定構造（HDS）に基づくコアが採否を決めます。判断と計算はニューラルネットワークや外部LLMに頼らず、コードで実行します。
+
+**[GPQA Diamondの研究成果](#gpqa)**　Python版の累積正解は[2問を除く](benchmarks/gpqa/README.md#exclusions)開発対象 **196/196（100%）**、元の全設問では **196/198（98.99%）**。全198問の同一条件比較では、科学計算を加えて **32問から180問** に増えました。
+
+<a name="jev"></a>
+
+## Jevとnano-doraの設計を比べる
+
+2026年9月15日、TypeSafe AIは[初のSystem One Model「Jev」](https://typesafe.ai/blog/introducing-system-one-models-and-jev)を発表しました。Jevもnano-doraも、呼び出し側がそのまま処理できる構造化された判断を返します。設計の違いは、**どの情報を返し、誰が採用を見送るか**に表れます。
+
+| 比較項目 | [Jev 1.14](https://docs.typesafe.ai/models) | nano-dora |
+| --- | --- | --- |
+| 判断の作り方 | 学習したモデルが、与えられた状況と質問から候補ごとの確率を推定 | Python版では、知識・計算規則が根拠を提示し、固定したHDSコアが検証 |
+| 出力 | 選択の `Choice`、段階評価の `Score`、肯定確率の `Noul`、画像領域の `Box` | Python版は `COMMIT`（採用）や `SUSPEND`（保留）、理由、残差。C11版は `APPROVE` や `SUSPEND` と理由コード |
+| 保留の判断 | `Choice` は候補を1つ返す。アプリ側で確率や別の質問への回答を使って採用を見送れる | コア自身が候補を確定せずに保留できる。保留後の処理は呼び出し側が決める |
+| 1件ごとの監査 | 返された確率分布とアプリの分岐条件を追える。モデルは推論理由の説明文を生成しない | 採用した科学計算の法則・値・単位を確認し、実装に戻って再計算できる |
+| 実行環境 | TypeSafeのHTTP APIまたはSDK | Python版はローカル実行。根拠を外部から渡すC11版は単独で動作 |
+
+比較に使ったのは[Jevの公開仕様](https://docs.typesafe.ai/concepts/system-one)と本リポジトリの実装・計測記録です。以下のGPQAの数値はnano-dora内で構成を変えて測定したものです。
+
+### Jevで「机」の確率が0.96でも、机の担当に送らない理由
+
+[TypeSafeの公式例](https://docs.typesafe.ai/patterns/companion-noul)では、卓上ランプの問い合わせを机・椅子・モニターアームの3択にかけると、`Choice` は机に **0.96** を付けます。同時に「自社製品のどれかについての問い合わせか」と聞くと、`Noul` は **0.02** を返します。アプリは後者を先に確認し、総合窓口に送ります。
+
+Jevの学習手法[RLCD（Reinforcement Learning for Calibrated Decisions）](https://docs.typesafe.ai/introduction/machine-learning-primer)は、例えば確率0.9を付けた予測を多数集めたとき、約9割が当たるように確率を較正することを目指します。`Choice` の [`confidence`](https://docs.typesafe.ai/confidence) は確率分布の偏りを表し、この例では0.94です。監査では、どの問いのどの数値を分岐に使ったかが重要です。
+
+<a name="example"></a>
+
+### nano-doraで計算できても、回答を保留する理由
+
+[理想気体の問題](examples/ideal-gas.jsonl)では、3 mol、400 K、2 atm から体積を求めます。外部資料は与えません。[計算規則](python/nanodora/scientific.py)は `V = nRT / P` から 49.234419648 L を得ます。HDSコアは採用前に候補を再計算し、提示された根拠と照合します。
+
+| 科学計算 | 候補A | 候補B | Python版の実行結果 |
+| --- | --- | --- | --- |
+| 無効 | 54 L | 49.2 L | `SUSPEND`。判断材料が不足 |
+| 有効 | 54 L | 49.2 L | `COMMIT`。Bだけが計算結果に対応 |
+| 有効 | 49.23 L | 49.2 L | `SUSPEND`。AとBの両方が丸めの範囲内 |
+
+3行目では、[数値と単位を照合する規則](python/nanodora/quantity_laws.py)が、表示桁数を考慮して候補を調べます。科学計算で1つに絞れず、通常のコアに戻っても根拠が足りないため保留します。**保留のログには最終状態と、判断材料の不足を示す残差が残ります。** 候補が競合した経緯は、入力を1か所だけ変えた比較と実装から追えます。
+
+<details>
+<summary>実行ログの抜粋と、3通りの判断を再現するPythonコード</summary>
+
+**コア単体**
+
+```json
+{
+  "状態": "SUSPEND",
+  "採用": null,
+  "残差": ["HDS選択:観測不足"]
+}
+```
+
+**科学計算あり**
+
+```json
+{
+  "状態": "COMMIT",
+  "採用": {"ラベル": "B", "本文": "49.2 L"},
+  "残差": [],
+  "科学計算根拠": {
+    "law": "ideal_gas_volume",
+    "value": 49.234419648,
+    "unit": "L"
+  }
+}
+```
+
+[導入手順](#run)のあと、リポジトリのルートで実行します。ファイルを書き換えずに、候補Aだけを変更します。
+
+```python
+import json
+from pathlib import Path
+from nanodora import 判断
+
+case = json.loads(Path("examples/ideal-gas.jsonl").read_bytes())
+for enabled, first in [(False, "54 L"), (True, "54 L"), (True, "49.23 L")]:
+    request = {**case, "候補": [first, *case["候補"][1:]]}
+    result = 判断(request, 科学モジュール=enabled)
+    print(first, enabled, result["状態"], result["採用"], result["残差"])
+```
+
+</details>
+
+### 決定論と再現性をどう確かめるか
+
+Jevの `Choice` は[確率が最も高い候補](https://docs.typesafe.ai/primitives/choice)を返します。[TypeSafeによる反復測定](https://docs.typesafe.ai/cookbooks/consistency_choice_cookbook)では、同じ入力でも推定確率に変動がありました。採用の閾値付近では、その差が処理の分岐を変え得ます。
+
+nano-doraは与えられた根拠に決定論的な規則を適用します。再現性を確かめるため、入力を固定する試験と、候補の順序を変える試験を分けました。
+
+- **同じ入力を反復。** Linux x86-64・Python 3.12.16・R8で、同梱の理想気体の例を科学計算なし・ありで各10回、毎回別プロセスで実行しました。各設定内で標準出力が10回ともバイト単位で一致しました。外部資料を検索する場合、再現には取得した資料の固定も必要です。
+- **選択肢の順序を変更。** [R8で新たに正解した2問](benchmarks/gpqa/2026-12-14-science6r8-4-LOCAL.json)は、4択を各24通りに並べ替えても回答本文と根拠が一致しました。[根拠の比較](benchmarks/gpqa/python-live-modules/measure_residual_r8.py)では、並べ替えで変わる候補位置と選択肢列のハッシュを除きました。
+
+<details>
+<summary>標準出力の一致を手元で調べる</summary>
+
+[導入手順](#run)のあと、リポジトリのルートで実行します。各行の末尾には、実行回数と出力が何種類あったかが表示されます。今回の結果は両設定とも `10 1` です。
+
+```python
+import subprocess
+import sys
+
+for flags in ([], ["--scientific-modules"]):
+    cmd = [sys.executable, "-m", "nanodora", *flags, "examples/ideal-gas.jsonl"]
+    outputs = [subprocess.check_output(cmd) for _ in range(10)]
+    print(flags, len(outputs), len(set(outputs)))
+```
+
+</details>
+
+<a name="gpqa"></a>
 
 ## GPQA Diamond ｜ 開発対象の累積正解 196/196（100%）
 
@@ -20,9 +134,13 @@ Python版は、物理・化学・生物の四択問題198問のうち、**196問
 
 [全198問を同じ入力・資料で比較したR4](benchmarks/gpqa/README.md#paired)では、判断コア単体で **32問**、科学計算を有効にすると **180問（90.91%）** に正解しました。**148問が新たに正解し、正解から誤答・保留に変わった問題は0問**でした。
 
-- **判断と知識を分離。** 計算モジュールは候補と根拠を提示します。階層的意思決定構造（HDS）に基づく固定の判断コアが採否を決め、根拠が足りなければ保留できます。
-- **計算を追跡。** 採用した法則、計算値、単位、仮定を出力から確認できます。R8で新たに正解した2問では、選択肢を各24通りに並べ替えても回答本文が一致し、選択位置と選択肢列のハッシュを除いた根拠も一致しました。
-- **推論時の外部LLM呼び出しは不要。** 判断と計算には、ニューラルネットワークやTransformerを使わず、コードで記述した規則を使います。外部資料を検索する計測では、取得内容が時期によって変わります。
+## どこに組み込むか
+
+問い合わせの意図や緊急度のように、表現の違いを読み取る仕事では、[Jevの判断を業務規則と組み合わせる](https://typesafe.ai/blog/dont-call-it-a-decision-model)設計が使えます。計算や明示した規則に従い、1件ごとに「なぜ採用したか」「どこで保留したか」を検証したい場合は、nano-doraの判断コアと知識モジュールの分離が役立ちます。
+
+例えば点検記録を扱うなら、自由記述の分類、測定値の規格照合、作業の承認を別々に設計できます。**候補の採用と、現場での実行許可は別の判断です。** この研究で評価した範囲は選択判断までです。
+
+<a name="run"></a>
 
 ## 手元で試す
 
@@ -56,13 +174,6 @@ python -m nanodora examples/ideal-gas.jsonl
 python -m nanodora --scientific-modules examples/ideal-gas.jsonl
 ```
 
-[理想気体の例](examples/ideal-gas.jsonl)では、3 mol、400 K、2 atm の気体の体積を問います。外部資料を与えず、同じ入力で計算機能だけを切り替えます。
-
-| 実行 | 状態 | 結果 |
-| --- | --- | --- |
-| コア単体 | `SUSPEND` | 根拠が足りず保留 |
-| 科学計算あり | `COMMIT` | `ideal_gas_volume` が 49.234419648 L を算出し、**B（49.2 L）** を採用 |
-
 [コマンドライン版](python/nanodora/__main__.py) はUTF-8のJSONLを1行ずつ独立に処理し、[Python API](python/nanodora/__init__.py) に渡します。必須項目は `問い` と `候補`（2〜26件）、任意項目は `資料` です。出力の `採用`、`理由`、`残差` と、科学計算を有効にした場合の `科学計算根拠` を確認できます。
 
 ### C11版で判断だけを試す
@@ -78,7 +189,7 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c examples/
 
 [公開ヘッダー](include/nano_dora.h) · [C実装](src/nano_dora.c)
 
-- `nd_judge` は同じ出典の重複を整理し、候補を区別できる支持と反証をそれぞれ上位3件まで重み付けします（1.0、0.35、0.15）。得点は根拠の強さを表します。上位2候補の差が `max(0.12, 首位得点 × 0.02)` 以下なら保留します。
+- `nd_judge` は同じ出典の重複を整理し、候補を区別できる支持と反証をそれぞれ上位3件まで重み付けします（1.0、0.35、0.15）。得点は根拠の強さを表します。支持を得た候補が複数あり、上位2候補の得点差が `max(0.12, 首位得点 × 0.02)` 以下なら保留します。
 - `nd_judge_hds` は候補ごとの診断を受け取り、標準判断、例外の消去法、直接関係、モデル参照の4モードで判断します。
 
 ## 検証と引用
