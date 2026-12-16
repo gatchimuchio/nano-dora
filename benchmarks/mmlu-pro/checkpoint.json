@@ -1,0 +1,45 @@
+{
+  "benchmark": "TIGER-Lab/MMLU-Pro",
+  "split": "test",
+  "mode": "core_only",
+  "scientific_modules": false,
+  "as_of_jst": "2026-12-16T13:08:27+09:00",
+  "source_archive": "nano-dora_MMLU-Pro_CORE_LIVE.zip",
+  "archive_bytes": 1482338,
+  "progress": {
+    "target": 12032,
+    "completed": 1878,
+    "remaining": 10154,
+    "prior_off": 839,
+    "core_only": 1039,
+    "with_final_references": 1876,
+    "no_final_references": 2
+  },
+  "fixed_prefix": {
+    "scored": 1722,
+    "correct": 181,
+    "accuracy_pct": 10.511034,
+    "saved_outside_prefix": 156
+  },
+  "workers_max": 64,
+  "python": "3.12.16",
+  "revisions": {
+    "gatchimuchio/nano-dora": "13ba1011b16ec20d197e33673c3078bce57ff307",
+    "gatchimuchio/MINIDORA-BETA": "fe5822de63644bdaea9208a98046f71684dffae2",
+    "TIGER-Lab/MMLU-Pro": "b189ec765aa7ed75c8acfea42df31fdae71f97be"
+  },
+  "data_sha256": {
+    "data/test-00000-of-00001.parquet": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+    "questions.jsonl": "1203af11613173f80609f16cda9bb140482d965aa04829d2fcf654c9d3226772",
+    "labels.jsonl": "8ae39a4902024575bc8eb249a049915b9f90dedef1c676ebf2c1b652959aebed"
+  },
+  "pinned_sha256": {
+    "core_live/core_infer.py": "f093b2cfe0acc9f94e1f23fe407523e4de542f3ae2a7274549e62e4124073875",
+    "core_live/lineage.json": "b25b4b76ecc4d95d3f3dd745585f9a45e856a8b6ee5d6e2748f078f3686064c9",
+    "core_live/live_transport_backoff.py": "bc491e56f7e063306addca9e7c1121390c73f1297776508a29a20f421cefaca5",
+    "core_live/order.json": "c5b65ef066a84d7e0246132051608cdf111de88f540be27b9f0dd314b2a51a3a",
+    "core_live/parallel.py": "2180e8101234bc1cb82dae166c5f8706e1a7bedaf6754ed74a4760d16edf7572",
+    "core_live/prior_hashes.json": "d93bcfb882f6daa4788d27473e3cb5758bc0db0e763123cabbe501e80137e03f",
+    "core_live/runner.py": "99281337a04c8ffca576ca0a18a300128cd3c558c299b75a72503cbe86fcd803"
+  }
+}
