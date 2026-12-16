@@ -1,0 +1,250 @@
+{
+  "format_version": 1,
+  "benchmark": "Artificial Analysis Decision Index",
+  "benchmark_version": "2.1",
+  "configuration": "core-only",
+  "status": "PARTIAL_BASELINE_COMPLETE",
+  "total_decision_index_score": null,
+  "overall_note": "Full-population core-only measurement and scoring completed for two executable public items. Four official items remain unavailable or gated, and the EvalSafe reconstruction differs from the official population by 29 rows. No six-item total is reported.",
+  "instruction": {
+    "file": "nano-dora_Decision-Index_v2.1_Codex施工指示書_v1.0.jsonl",
+    "version": "1.0",
+    "sha256": "1F57E516BC504D448648242CAFE10F01080C8E25BE5442CA16E4056866A7A6D6",
+    "records": 31
+  },
+  "core_revision": "7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3",
+  "execution": {
+    "status": "COMPLETE_FOR_AVAILABLE_PUBLIC_ITEMS",
+    "total": 10034,
+    "completed": 10034,
+    "remaining": 0,
+    "workers": 8,
+    "targets_loaded_by_runner": false,
+    "started_at_utc": "2026-12-16T12:57:54.240527+00:00",
+    "finished_at_utc": "2026-12-16T16:12:12.959426+00:00",
+    "state_counts": {
+      "evalsafe-public-agreement-6611:COMMIT": 6214,
+      "evalsafe-public-agreement-6611:ERROR": 58,
+      "evalsafe-public-agreement-6611:SUSPEND": 339,
+      "when2call-filtered-3423:COMMIT": 2740,
+      "when2call-filtered-3423:SUSPEND": 683
+    },
+    "result_sha256": "fbcef950795bab1d771a9856b977155ff8a5049ae913cec5b0a6d4e6a4faaec2",
+    "local_result_directory": "$HOME/nano-dora-runs/decision-index-v2.1-core/runs",
+    "environment": {
+      "os": "WSL Ubuntu 24.04",
+      "architecture": "x86_64",
+      "cpu": "AMD Ryzen 5 3500U with Radeon Vega Mobile Gfx",
+      "logical_cpus": 8,
+      "python": "3.12.16",
+      "nano_dora_version": "0.2.0b12",
+      "minidora_notnn_version": "0.6.0b1",
+      "minidora_notnn_revision": "fe5822de63644bdaea9208a98046f71684dffae2",
+      "pyarrow_version": "19.0.1"
+    },
+    "runner_sha256": "d971d8706a9ec51bf97c72c03da8e0fbc2f5b50599a3f3e96618133dfa22ac46",
+    "core_revision": "7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3",
+    "result_file": "$HOME/nano-dora-runs/decision-index-v2.1-core/runs/core-public-results-corrected.jsonl",
+    "manifest_checkpoint_completed": 10034,
+    "input_files": [
+      {
+        "path": "/home/ohira/nano-dora-runs/decision-index-v2.1-core/inputs/evalsafe-public-agreement-6611.jsonl",
+        "sha256": "2f63d77da92b96a6dfceb15bf3fe5a0b92fa20959234c03a964fff0339a786c7"
+      },
+      {
+        "path": "/home/ohira/nano-dora-runs/decision-index-v2.1-core/inputs/when2call-filtered-3423.jsonl",
+        "sha256": "744393c3d1c20932507359037ed0edd89e166f8983601f0daebb277e3220860f"
+      }
+    ]
+  },
+  "source_provenance": {
+    "methodology_url": "https://artificialanalysis.ai/methodology/decision-index",
+    "methodology_version": "2.1",
+    "methodology_retrieved_at_utc": "2026-12-16T21:36:08.870502+09:00",
+    "methodology_html_sha256": "dbfe4428893592493d2b849f41729eba6bd423d321ff0f0b8fec882f35846487",
+    "source_manifest_sha256": "88118c012ca8ca487d09a6d123270f0365ac9597ef34cb4e039dfd46af0d3568",
+    "preparation_manifest_sha256": "1b04ce3e8d3d7bfe71b2175e9ba65ee714fa2f20fb99d86d49ddd734d7dcd68c",
+    "evalsafe_source": {
+      "repository": "typesafeAI/evalsafe-onet",
+      "revision": "bda14bdd85be4d93140a842332359f526543b314",
+      "license": "Apache-2.0",
+      "input_sha256": "2f63d77da92b96a6dfceb15bf3fe5a0b92fa20959234c03a964fff0339a786c7",
+      "target_sha256": "b5e406fc4822f32f0e4b4105954bf2c10ff76a590a26566aabe6ef3f2b6a0ad6",
+      "source_rows": 7500,
+      "reconstructed_rows": 6611,
+      "requested_official_rows": 6582,
+      "gap": 29,
+      "selection_rule": "Both public reference outputs status=ok, each has one unique maximum probability, and normalized top option keys are equal.",
+      "no_unsupported_rows_dropped": true
+    },
+    "when2call_source": {
+      "repository": "nvidia/When2Call",
+      "revision": "0582f7749df63a96fdc3070932e83e72396ace53",
+      "license": "CC BY 4.0",
+      "input_sha256": "744393c3d1c20932507359037ed0edd89e166f8983601f0daebb277e3220860f",
+      "target_sha256": "37a98f20ec76e15b64db4911673a36de07e19c09934c74f93c1fda95fa9ffc01",
+      "source_rows": 3652,
+      "excluded_exact_rows": 229,
+      "retained_rows": 3423,
+      "rows_sharing_excluded_source_ids": 687,
+      "same_source_id_rows_retained": 458,
+      "source_id_only_filter_used": false,
+      "option_shuffle_seed": 20261216
+    },
+    "preparation_script_sha256": "9bc06a9d245d489f33811aeb89a5b80ea199614fd565037b316ada73921e1ab6",
+    "scorer_script_sha256": "9aef53040dedb4beede503c201f294d25f53fe40ada42114cfd38a3e9e8fb723"
+  },
+  "scoring": {
+    "scored_after_complete": true,
+    "targets_loaded_by_runner": false,
+    "scored_result_sha256": "fbcef950795bab1d771a9856b977155ff8a5049ae913cec5b0a6d4e6a4faaec2",
+    "scorer_sha256": "9aef53040dedb4beede503c201f294d25f53fe40ada42114cfd38a3e9e8fb723",
+    "unanswered_and_errors": "Scored using the instruction-specified uniform-guess expectation for unanswered or errored single questions. No model probability was emitted.",
+    "random_baselines": "Single random pick and uniform-probability reporting are shown separately.",
+    "status": "SCORED_FOR_AVAILABLE_ITEMS",
+    "scored_at_utc": "2026-12-16T16:15:09.646465+00:00",
+    "score_file": "$HOME/nano-dora-runs/decision-index-v2.1-core/runs/core-public-corrected-scored.json",
+    "score_file_sha256": "123a7b53f6965c512c844e322616e71748326c7fb896c4f7faf3c0e7ec057d1b",
+    "datasets_scored": 2
+  },
+  "datasets": [
+    {
+      "accuracy": 0.3252500451453326,
+      "answer_rate": 0.9399485705642112,
+      "answered": 6214,
+      "by_kind": {
+        "choice": {
+          "accuracy_all": 0.18896713615023475,
+          "accuracy_answered": 0.20747422680412372,
+          "answer_rate": 0.9107981220657277,
+          "answered": 776,
+          "correct": 161,
+          "decision_score": 23.389808932018955,
+          "n": 852,
+          "random_single_pick_accuracy": 0.1459360201258899,
+          "random_single_pick_decision_score": 14.59360201258899,
+          "unanswered": 76,
+          "uniform_probability_decision_score": 51.36337563576588
+        },
+        "noul": {
+          "accuracy_all": 0.5023746701846966,
+          "accuracy_answered": 0.5449341728677733,
+          "answer_rate": 0.9218997361477572,
+          "answered": 3494,
+          "correct": 1904,
+          "decision_score": 55.11873350923483,
+          "n": 3790,
+          "random_single_pick_accuracy": 0.5,
+          "random_single_pick_decision_score": 50.0,
+          "unanswered": 296,
+          "uniform_probability_decision_score": 62.5
+        },
+        "score": {
+          "accuracy_all": 0.2844083291010665,
+          "accuracy_answered": 0.2880658436213992,
+          "answer_rate": 0.9873031995937024,
+          "answered": 1944,
+          "correct": 560,
+          "decision_score": 29.113728062750408,
+          "n": 1969,
+          "random_single_pick_accuracy": 0.24032503809039907,
+          "random_single_pick_decision_score": 24.03250380903991,
+          "unanswered": 25,
+          "uniform_probability_decision_score": 52.928474691044606
+        }
+      },
+      "dataset": "evalsafe-public-agreement-6611",
+      "decision_score": 43.28438175247855,
+      "error_type_counts": {
+        "入力不正": 58
+      },
+      "n": 6611,
+      "official_n": 6582,
+      "population_matches_official_count": false,
+      "random_single_pick_accuracy": 0.37702881396872695,
+      "random_single_pick_decision_score": 37.70288139687269,
+      "state_counts": {
+        "COMMIT": 6214,
+        "ERROR": 58,
+        "SUSPEND": 339
+      },
+      "unanswered": 397,
+      "uniform_probability_decision_score": 58.214001317249945
+    },
+    {
+      "accuracy": 0.31463628396143734,
+      "answer_rate": 0.8004674262342975,
+      "answered": 2740,
+      "by_kind": {
+        "choice": {
+          "accuracy_all": 0.31463628396143734,
+          "accuracy_answered": 0.39306569343065695,
+          "answer_rate": 0.8004674262342975,
+          "answered": 2740,
+          "correct": 1077,
+          "decision_score": 42.063796377446685,
+          "n": 3423,
+          "random_single_pick_accuracy": 0.25,
+          "random_single_pick_decision_score": 25.0,
+          "unanswered": 683,
+          "uniform_probability_decision_score": 53.125
+        }
+      },
+      "dataset": "when2call-filtered-3423",
+      "decision_score": 42.063796377446685,
+      "error_type_counts": {},
+      "n": 3423,
+      "official_n": 3423,
+      "population_matches_official_count": true,
+      "random_single_pick_accuracy": 0.25,
+      "random_single_pick_decision_score": 25.0,
+      "state_counts": {
+        "COMMIT": 2740,
+        "SUSPEND": 683
+      },
+      "unanswered": 683,
+      "uniform_probability_decision_score": 53.125
+    }
+  ],
+  "unavailable_official_items": [
+    {
+      "item": "AA-Paperclip",
+      "status": "UNAVAILABLE_PRIVATE",
+      "official_population": 1500,
+      "note": "Official corpus is private."
+    },
+    {
+      "item": "AA-Omniscience-Decision v1.1",
+      "status": "UNAVAILABLE_PRIVATE",
+      "official_population": 500,
+      "note": "Official corpus is private."
+    },
+    {
+      "item": "HLE-MultiChoice v1.1",
+      "status": "OWNER_ACCEPTANCE_PENDING",
+      "official_population": 509,
+      "note": "Retrieve only after owner has personally reviewed and accepted Hugging Face terms."
+    },
+    {
+      "item": "AA-Symmetry v1.1",
+      "status": "UNAVAILABLE_SOURCE",
+      "official_population": 460,
+      "note": "Official set depends on private AA-Omniscience material."
+    }
+  ],
+  "invalid_trials": [
+    {
+      "result_sha256": "a121af2b16c291163463bf737488d4553fcb28df6b15b249362a2e407d85bf98",
+      "completed": 10034,
+      "note": "Documents and tool definitions were embedded in question text instead of API materials.",
+      "status": "INVALID_INPUT_MAPPING"
+    },
+    {
+      "result_sha256": "c98fbeed06ceea435640e20e70581a103b1f774ff62e1821904e7d42414504a5",
+      "output_rows": 337,
+      "note": "Diagnostic replay stopped after identifying the same mapping defect.",
+      "status": "STOPPED_INVALID_INPUT_MAPPING",
+      "manifest_checkpoint": 300
+    }
+  ]
+}

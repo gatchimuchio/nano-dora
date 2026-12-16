@@ -1,0 +1,71 @@
+# Artificial Analysis Decision Index v2.1 コア単体基準
+
+施工指示書 v1.0（31項目、SHA-256 `1F57E516BC504D448648242CAFE10F01080C8E25BE5442CA16E4056866A7A6D6`）に基づくコア単体の部分基準記録です。方法論は[Decision Index v2.1](https://artificialanalysis.ai/methodology/decision-index)を参照しています。
+
+## 現在の成立範囲
+
+| 評価 | 対象母数 | 取得・処理 | 結果 | 状態 |
+| --- | ---: | ---: | --- | --- |
+| AA-Paperclip | 1,500文書 | 0 | 未測定 | 公式データ非公開 |
+| EvalSafe-O*NET-AA | 6,582問 | 公開再構成6,611問 | Decision score 43.284、accuracy 32.525%、answer rate 93.995% | 29問差があり補助測定 |
+| When2Call | 3,423問 | 3,423問 | Decision score 42.064、accuracy 31.464%、answer rate 80.047% | 公開された除外条件に一致 |
+| AA-Omniscience-Decision v1.1 | 500問 | 0 | 未測定 | 公式データ非公開 |
+| HLE-MultiChoice v1.1 | 509問 | 0 | 未測定 | owner本人の利用条件受諾待ち |
+| AA-Symmetry v1.1 | 460形式 | 0 | 未測定 | 公式集合に非公開由来データを含む |
+
+重み付きのDecision Index総合点は算出していません。EvalSafeの公開再構成は公式の6,582問に対し6,611問となりました。公式の厳密な除外集合が得られていない29問は削除していません。公開データ由来の補助測定として扱います。
+
+コア単体の利用可能な全10,034行は2026-12-16T12:57:54Zから16:12:12Zまでに処理し、2026-12-16T16:15:09Zに採点しました。状態はCOMMIT 8,954、SUSPEND 1,022、入力契約上限を超える候補数によるERROR 58です。結果SHA-256は `fbcef950795bab1d771a9856b977155ff8a5049ae913cec5b0a6d4e6a4faaec2` です。採点ファイルSHA-256は `123a7b53f6965c512c844e322616e71748326c7fb896c4f7faf3c0e7ec057d1b` で、行別予測とtargetはローカルWSLに保持しています。
+
+初回の10,034件試行は無効です。EvalSafe文書と設問を一つの問い文へ連結し、When2Callのツール定義も問い文へ連結していました。APIの資料欄に与えるべき文脈が欠けていたため、旧出力はローカルの `runs/invalid-input-mapping/` に分離して保全し、現在の基準結果に含めていません。
+
+再計測ではEvalSafeの全文書を `資料`、個々の設問を `問い` として分け、When2Callでは会話を `問い`、各ツール定義を個別の `資料` として与えます。候補と候補順を維持し、targetは採点完了まで分離します。公開API上限を超える32〜35候補の行は切り詰めず入力不正として記録します。
+
+## 実行条件と記録
+
+- 対象APIは `nanodora.判断(要求, 科学モジュール=False)`
+- 正しい文書・ツール定義マッピングの基準revisionは `7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3`
+- 実行環境はWSL Ubuntu 24.04、x86_64、AMD Ryzen 5 3500U、8論理CPU、Python 3.12.16
+- packageは `nano-dora 0.2.0b12`、`minidora-notnn 0.6.0b1`（revision `fe5822de63644bdaea9208a98046f71684dffae2`）、`pyarrow 19.0.1`
+- worker数は8、順序は固定入力JSONLの行順を維持し、完了順に追記
+- 推論runnerは問い・候補・資料だけを読み、採点用targetは全件終了後にscorerが読み込む
+- EvalSafeはCOMMIT 6,214、SUSPEND 339、ERROR 58で、When2CallはCOMMIT 2,740、SUSPEND 683でした。コアは確率を返していません。未回答と入力不正は施工指示書の採点方法に従い一様推測期待値で処理しています
+- 有効な再計測の進捗と完了後の指標は[集計JSON](core-public-baseline.json)へ記録します
+- 詳細な行別予測と採点データはローカルWSLの `$HOME/nano-dora-runs/decision-index-v2.1-core/` に保持し、リポジトリには問題文、選択肢、正解、非公開資料を格納していません
+
+公開ソースは `typesafeAI/evalsafe-onet` revision `bda14bdd85be4d93140a842332359f526543b314`（Apache-2.0）と `nvidia/When2Call` revision `0582f7749df63a96fdc3070932e83e72396ace53`（CC BY 4.0）です。When2Callは公式方法論の229 task IDを行単位で照合して除外し、同じsource IDを持つ別カテゴリの行は保持しています。配列シャッフルseedは `20261216` です。
+
+再実行時は、上記revisionのソースを作業用ディレクトリへ取得し、固定したnano-dora core revisionを使って次を実行します。元データとtargetは作業用ディレクトリに置き、Gitへ追加しません。
+
+```bash
+export NANO_DORA_DI_ROOT="$HOME/nano-dora-runs/decision-index-v2.1-core"
+mkdir -p "$NANO_DORA_DI_ROOT/source"
+git clone https://github.com/typesafeAI/evalsafe-onet.git "$NANO_DORA_DI_ROOT/source/evalsafe-onet"
+git -C "$NANO_DORA_DI_ROOT/source/evalsafe-onet" checkout --detach bda14bdd85be4d93140a842332359f526543b314
+git clone https://github.com/nvidia/When2Call.git "$NANO_DORA_DI_ROOT/source/when2call"
+git -C "$NANO_DORA_DI_ROOT/source/when2call" checkout --detach 0582f7749df63a96fdc3070932e83e72396ace53
+git clone https://github.com/gatchimuchio/nano-dora.git "$NANO_DORA_DI_ROOT/source/nano-dora"
+git -C "$NANO_DORA_DI_ROOT/source/nano-dora" checkout --detach 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3
+python3.12 -m venv "$NANO_DORA_DI_ROOT/venv"
+"$NANO_DORA_DI_ROOT/venv/bin/python" -m pip install "$NANO_DORA_DI_ROOT/source/nano-dora" pyarrow==19.0.1
+"$NANO_DORA_DI_ROOT/venv/bin/python" benchmarks/decision-index/prepare_public.py
+"$NANO_DORA_DI_ROOT/venv/bin/python" benchmarks/decision-index/run_core_public.py \
+  --input "$NANO_DORA_DI_ROOT/inputs/evalsafe-public-agreement-6611.jsonl" \
+  --input "$NANO_DORA_DI_ROOT/inputs/when2call-filtered-3423.jsonl" \
+  --out "$NANO_DORA_DI_ROOT/runs/core-public-results-corrected.jsonl" \
+  --workers 8 \
+  --core-revision 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3
+export NANO_DORA_DI_RESULTS="$NANO_DORA_DI_ROOT/runs/core-public-results-corrected.jsonl"
+"$NANO_DORA_DI_ROOT/venv/bin/python" benchmarks/decision-index/score_core_public.py
+```
+
+`prepare_public.py` は評価ソースを固定revisionで作業用ディレクトリに用意する工程を含みません。固定revisionのソースファイルを先に配置してください。HLEの取得はowner本人による利用条件受諾後に限ります。
+
+## 残件
+
+- Official EvalSafeの6,582問を確定できる除外集合を取得し、固定済みコアで再測定する
+- 非公開データへの正規アクセスが成立した評価だけを追加し、各対象をコア単体で全件測定する
+- HLEはowner本人が利用条件を確認・受諾した後に取得する
+- E01の不足能力分析は測定済みのEvalSafe公開再構成とWhen2Callから進めます。非公開またはownerの利用条件確認待ちの4項目だけを保留し、6項目総合点と全項目100点達成の判定は行いません
+
+この記録はnano-doraによる自己測定です。Artificial Analysisの独立評価や公式掲載を示すものではありません。
