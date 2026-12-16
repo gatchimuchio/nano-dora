@@ -67,9 +67,30 @@ export NANO_DORA_DI_RESULTS="$NANO_DORA_DI_ROOT/runs/core-public-results-correct
 
 行別の入力・予測・targetはローカルだけで照合し、集計した診断を[診断JSON](e01-core-diagnostics.json)に記録しています。EvalSafeでは候補31〜35件の58問が、公開APIの最大26件制限により入力エラーになりました。候補は切り詰めていません。When2Callでは683問が保留となり、そのうち667問は参照由来の差を作れず、16問はHDSのK質問射影が質問関係を保持できず選択前に停止しました。参照文脈の未解決など残差数は重複を含みます。
 
-When2Callの全3423行ではCOMMIT 2740問のうち1077問が正解、1663問が誤答でした。ツール定義を含まない258問はすべて保留し、targetを用いた事後診断では全258問が `cannot_answer` カテゴリでした。この観測は不足ツールを扱う一般規則の候補ですが、まだ実装も独立検証もしていません。HDSの意味損失16問も誤答に変換せず、現在は保留として記録しています。
+When2Callの全3423行ではCOMMIT 2740問のうち1077問が正解、1663問が誤答でした。ツール定義を含まない258問はすべて保留し、targetを用いた事後診断では全258問が `cannot_answer` カテゴリでした。この観測を受け、E02で定義のないツール名だけを除外する選択式モジュールを試作しました。全件での効果と独立検証は未測定です。HDSの意味損失16問も誤答に変換せず、現在は保留として記録しています。
 
 これはE01の途中経過です。API上限の拡張、ツール可用性の扱い、英語質問の意味射影について原因と安全な改善範囲を検証し、規則を採用した場合は対象全件を同じ条件で再測定します。確率はコアから返らないため、確信度校正は未測定です。
+
+## E02 ツール可用性モジュール
+
+`tool_schema_availability` は候補中の関数呼び出しが `資料` の定義済みツール名を参照しているかを判定する選択式モジュールです。定義のないツール名を持つ候補だけを候補集合から外し、残った候補の最終採否は同じ `nanodora.判断` に委ねます。候補順と元の候補位置を維持して記録します。ツール定義が曖昧または解釈不能な場合は除外せず確認扱いにします。引数の意味検査は行いません。既定のコア単体動作には適用しません。
+
+入力だけを使ったWhen2Call事前検査では、3423行のうち1295候補が定義済みツール名に一致しませんでした。完了済みbaseline targetとの事後照合では、対象カテゴリはすべて `cannot_answer` で、`tool_call` 正解候補の除外は0件でした。別途試作した引数スキーマ照合では146候補に不一致が出て、そのうち103件はtarget上の正解 `tool_call` 候補でした。この検査は不完全と判断し、候補除外には採用していません。事後照合は候補集合と正解カテゴリを比べるだけで、モジュール実行へtargetは渡しません。
+
+単体テスト10件がPASSし、WSLの固定コアで実入力3件を通す疎通確認がPASSしました。確認にはモジュール適用なし、除外後も保留となるケース、除外後にCOMMITして元の候補位置へ正しく対応させるケースを含みます。全件のコア＋モジュール測定と採点は以下のコマンドで再開できます。module flagを指定しない実行がコア単体です。
+
+```bash
+"$NANO_DORA_DI_ROOT/venv/bin/python" benchmarks/decision-index/run_core_public.py \
+  --input "$NANO_DORA_DI_ROOT/inputs/evalsafe-public-agreement-6611.jsonl" \
+  --input "$NANO_DORA_DI_ROOT/inputs/when2call-filtered-3423.jsonl" \
+  --out "$NANO_DORA_DI_ROOT/runs/core-tool-schema-results.jsonl" \
+  --workers 8 \
+  --core-revision 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3 \
+  --module tool_schema_availability
+NANO_DORA_DI_RESULTS="$NANO_DORA_DI_ROOT/runs/core-tool-schema-results.jsonl" \
+  "$NANO_DORA_DI_ROOT/venv/bin/python" benchmarks/decision-index/score_core_public.py
+```
+
 ## 残件
 
 - Official EvalSafeの6,582問を確定できる除外集合を取得し、固定済みコアで再測定する

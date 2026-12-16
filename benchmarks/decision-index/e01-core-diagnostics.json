@@ -5,7 +5,10 @@
   "instruction_sha256": "1F57E516BC504D448648242CAFE10F01080C8E25BE5442CA16E4056866A7A6D6",
   "status": "IN_PROGRESS",
   "scope": {
-    "datasets": ["evalsafe-public-agreement-6611", "when2call-filtered-3423"],
+    "datasets": [
+      "evalsafe-public-agreement-6611",
+      "when2call-filtered-3423"
+    ],
     "core_revision": "7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3",
     "result_sha256": "fbcef950795bab1d771a9856b977155ff8a5049ae913cec5b0a6d4e6a4faaec2",
     "scored_file_sha256": "123a7b53f6965c512c844e322616e71748326c7fb896c4f7faf3c0e7ec057d1b",
@@ -16,12 +19,25 @@
     {
       "dataset": "evalsafe-public-agreement-6611",
       "population": 6611,
-      "states": {"COMMIT": 6214, "SUSPEND": 339, "ERROR": 58},
-      "committed": {"correct": 2625, "incorrect": 3589},
+      "states": {
+        "COMMIT": 6214,
+        "SUSPEND": 339,
+        "ERROR": 58
+      },
+      "committed": {
+        "correct": 2625,
+        "incorrect": 3589
+      },
       "input_contract": {
         "public_api_max_candidates": 26,
         "over_limit_rows": 58,
-        "candidate_count_distribution": {"31": 3, "32": 40, "33": 11, "34": 3, "35": 1},
+        "candidate_count_distribution": {
+          "31": 3,
+          "32": 40,
+          "33": 11,
+          "34": 3,
+          "35": 1
+        },
         "interpretation": "All 58 errors exceed the public API candidate limit. Candidate lists were preserved without truncation. This is a measured interface-capacity gap, not a scored model decision."
       },
       "suspension_observations": {
@@ -32,19 +48,53 @@
         "unclosed_state_transition_residual": 1,
         "counts_are_nonexclusive": true
       },
-      "limitations": ["The public reconstruction contains 29 more rows than the official 6582-row population."]
+      "limitations": [
+        "The public reconstruction contains 29 more rows than the official 6582-row population."
+      ]
     },
     {
       "dataset": "when2call-filtered-3423",
       "population": 3423,
-      "states": {"COMMIT": 2740, "SUSPEND": 683},
-      "committed": {"correct": 1077, "incorrect": 1663},
-      "suspension_reasons": {"no_reference_contribution_and_no_guess": 667, "question_semantic_loss_gate": 16},
-      "residuals": {"observation_insufficient": 672, "unresolved_reference_context": 149, "question_semantic_loss": 16, "counts_are_nonexclusive": true},
+      "states": {
+        "COMMIT": 2740,
+        "SUSPEND": 683
+      },
+      "committed": {
+        "correct": 1077,
+        "incorrect": 1663
+      },
+      "suspension_reasons": {
+        "no_reference_contribution_and_no_guess": 667,
+        "question_semantic_loss_gate": 16
+      },
+      "residuals": {
+        "observation_insufficient": 672,
+        "unresolved_reference_context": 149,
+        "question_semantic_loss": 16,
+        "counts_are_nonexclusive": true
+      },
       "selected_category_confusion": {
-        "cannot_answer": {"suspend": 511, "cannot_answer": 94, "direct": 66, "request_for_info": 212, "tool_call": 412},
-        "request_for_info": {"suspend": 53, "cannot_answer": 35, "direct": 22, "request_for_info": 189, "tool_call": 534},
-        "tool_call": {"suspend": 119, "cannot_answer": 65, "direct": 48, "request_for_info": 269, "tool_call": 794}
+        "cannot_answer": {
+          "suspend": 511,
+          "cannot_answer": 94,
+          "direct": 66,
+          "request_for_info": 212,
+          "tool_call": 412
+        },
+        "request_for_info": {
+          "suspend": 53,
+          "cannot_answer": 35,
+          "direct": 22,
+          "request_for_info": 189,
+          "tool_call": 534
+        },
+        "tool_call": {
+          "suspend": 119,
+          "cannot_answer": 65,
+          "direct": 48,
+          "request_for_info": 269,
+          "tool_call": 794
+        }
       },
       "missing_tool_definitions": {
         "rows_without_materials": 258,
@@ -57,11 +107,14 @@
         "rows_blocked_by_k_question_semantic_loss": 16,
         "interpretation": "The pinned HDS selection path suspends when the K-question projection cannot form a supported question relation, avoiding selection from a topic-only projection."
       },
-      "probability": {"rows_with_returned_probability": 0, "calibration_status": "NOT_MEASURABLE_FROM_CORE_OUTPUT"}
+      "probability": {
+        "rows_with_returned_probability": 0,
+        "calibration_status": "NOT_MEASURABLE_FROM_CORE_OUTPUT"
+      }
     }
   ],
   "hypotheses_not_yet_accepted": [
-    "Add a general tool-availability and candidate-schema compatibility capability, then test it independently of the Decision Index target labels.",
+    "The opt-in tool-availability module has an initial implementation. Its effect on the full fixed population remains unmeasured. Argument-schema mismatches remain review-only.",
     "Improve the English question-to-relation projection for the 16 semantic-loss cases without converting unresolved questions into guesses.",
     "Investigate supporting more than 26 candidates without changing candidate order or silently truncating choices."
   ],
@@ -70,5 +123,22 @@
     "problem_text_or_target_rows_in_repository": false,
     "full_remeasurement_after_changes_required": true,
     "overall_decision_index_score_reported": false
+  },
+  "tool_availability_preflight": {
+    "rows": 3423,
+    "structurally_recognized_tool_calls": 3423,
+    "calls_with_names_absent_from_declared_tools": 1295,
+    "incomplete_tool_context_rows": 0,
+    "posthoc_target_category_counts": {
+      "cannot_answer": 1295
+    },
+    "correct_tool_call_rows_filtered": 0,
+    "correct_tool_call_rows_among_argument_mismatch_signals": 103,
+    "action": "Only unavailable tool names are filtered. Argument-schema mismatch remains review-only because it would remove target-positive tool-call candidates.",
+    "target_labels_used_by_module": false,
+    "target_labels_used_only_for_posthoc_validation": true,
+    "unparseable_tool_context_fails_open": true,
+    "conflicting_tool_definitions_fail_open": true,
+    "exploratory_argument_schema_mismatch_flags": 146
   }
 }
