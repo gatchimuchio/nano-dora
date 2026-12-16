@@ -1,0 +1,234 @@
+name: MMLU-Pro core-only continuation
+
+on:
+  workflow_dispatch:
+    inputs:
+      seed_ref:
+        description: Temporary encrypted checkpoint branch for the first run
+        required: false
+        type: string
+        default: ""
+  schedule:
+    - cron: "13 */6 * * *"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: mmlu-pro-core-only
+  cancel-in-progress: false
+
+jobs:
+  continue:
+    name: Resume and checkpoint MMLU-Pro core-only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check out the benchmark instructions and helper
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Set up the pinned Python version
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: 3.12.16
+
+      - name: Stop after the aggregate has reached main
+        id: guard
+        run: |
+          if [ -f benchmarks/mmlu-pro/results/core_only.json ]; then
+            echo "complete=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "complete=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Select the seed branch or latest encrypted checkpoint
+        id: source
+        if: steps.guard.outputs.complete != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEED_REF: ${{ github.event.inputs.seed_ref || '' }}
+        run: |
+          set -euo pipefail
+          if [ -n "$SEED_REF" ]; then
+            [[ "$SEED_REF" =~ ^codex/mmlu-core-seed-[0-9a-f]{8}$ ]]
+            echo "mode=seed" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          artifacts="$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=mmlu-core-state&per_page=100")"
+          selected="$(jq -c '[.artifacts[] | select(.name == "mmlu-core-state" and .expired == false)] | sort_by(.created_at) | if length == 0 then null else .[-1] end' <<< "$artifacts")"
+          [ "$selected" != "null" ] || { echo "No encrypted checkpoint artifact is available" >&2; exit 1; }
+          echo "mode=artifact" >> "$GITHUB_OUTPUT"
+          echo "run_id=$(jq -r '.workflow_run.id' <<< "$selected")" >> "$GITHUB_OUTPUT"
+          echo "artifact_id=$(jq -r '.id' <<< "$selected")" >> "$GITHUB_OUTPUT"
+
+      - name: Download the latest checkpoint artifact
+        if: steps.guard.outputs.complete != 'true' && steps.source.outputs.mode == 'artifact'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mmlu-core-state
+          path: ${{ runner.temp }}/mmlu-core-state
+          repository: ${{ github.repository }}
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Fetch the encrypted seed from its temporary branch
+        if: steps.guard.outputs.complete != 'true' && steps.source.outputs.mode == 'seed'
+        env:
+          SEED_REF: ${{ github.event.inputs.seed_ref }}
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin "$SEED_REF"
+          mkdir -p "$RUNNER_TEMP/mmlu-core-state"
+          git show FETCH_HEAD:.codex-transfer/mmlu-core-state.enc > "$RUNNER_TEMP/mmlu-core-state/state.enc"
+
+      - name: Decrypt and authenticate the checkpoint bundle
+        if: steps.guard.outputs.complete != 'true'
+        env:
+          MMLU_CORE_AES_KEY: ${{ secrets.MMLU_CORE_AES_KEY }}
+        run: |
+          set -euo pipefail
+          python benchmarks/mmlu-pro/actions_state.py decrypt-bundle \
+            --input "$RUNNER_TEMP/mmlu-core-state/state.enc" \
+            --out-dir "$RUNNER_TEMP/mmlu-core-input"
+
+      - name: Verify the original attached archive
+        if: steps.guard.outputs.complete != 'true'
+        run: python benchmarks/mmlu-pro/resume_core.py "$RUNNER_TEMP/mmlu-core-input/source.zip" --check-only
+
+      - name: Restore the latest checkpoint without changing the source ZIP
+        if: steps.guard.outputs.complete != 'true'
+        id: restore
+        run: |
+          set -euo pipefail
+          python benchmarks/mmlu-pro/actions_state.py restore-workspace \
+            --source-zip "$RUNNER_TEMP/mmlu-core-input/source.zip" \
+            --checkpoint-zip "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip" \
+            --work-dir "$RUNNER_TEMP/mmlu-pro-core"
+
+      - name: Read the current checkpoint status
+        if: steps.guard.outputs.complete != 'true'
+        id: status
+        run: |
+          python benchmarks/mmlu-pro/actions_state.py validate-checkpoint \
+            --checkpoint-zip "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Prepare the pinned runtime and data
+        if: steps.guard.outputs.complete != 'true' && steps.status.outputs.complete != 'true'
+        id: bootstrap
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/mmlu-pro-core"
+          timeout --signal=TERM 40m bash "$work/core_live/bootstrap.sh"
+          touch "$work/.prepared"
+
+      - name: Resume with the maximum 64-worker dispatch limit
+        if: steps.guard.outputs.complete != 'true' && steps.status.outputs.complete != 'true' && steps.bootstrap.outcome == 'success'
+        id: resume
+        run: |
+          set -uo pipefail
+          work="$RUNNER_TEMP/mmlu-pro-core"
+          set +e
+          timeout --signal=TERM --kill-after=5m 300m \
+            python benchmarks/mmlu-pro/resume_core.py \
+              "$RUNNER_TEMP/mmlu-core-input/source.zip" \
+              --work-dir "$work"
+          status=$?
+          set -e
+          if [ "$status" -eq 124 ]; then
+            echo "exit_code=0" >> "$GITHUB_OUTPUT"
+            echo "timeboxed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+            echo "timeboxed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create a final checkpoint for this runner
+        if: always() && steps.guard.outputs.complete != 'true' && steps.restore.outcome == 'success'
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/mmlu-pro-core"
+          if [ -f "$work/.prepared" ] && [ -x "$work/.venv/bin/python" ]; then
+            cd "$work"
+            source .venv/bin/activate
+            source env.sh
+            export PYTHONPATH="$PWD/core_live:$PWD/datasource/packages:$PYTHONPATH"
+            python core_live/checkpoint.py
+          fi
+
+      - name: Select the most recent checkpoint ZIP
+        if: always() && steps.guard.outputs.complete != 'true'
+        id: checkpoint
+        run: |
+          work="$RUNNER_TEMP/mmlu-pro-core/$STATE_ARCHIVE_NAME"
+          initial="$RUNNER_TEMP/mmlu-core-input/checkpoint.zip"
+          if [ -s "$work" ]; then
+            echo "path=$work" >> "$GITHUB_OUTPUT"
+          elif [ -s "$initial" ]; then
+            echo "path=$initial" >> "$GITHUB_OUTPUT"
+          else
+            echo "No checkpoint ZIP is available" >&2
+            exit 1
+          fi
+        env:
+          STATE_ARCHIVE_NAME: nano-dora_MMLU-Pro_CORE_LIVE.zip
+
+      - name: Encrypt the updated checkpoint bundle
+        if: always() && steps.checkpoint.outcome == 'success'
+        id: package_state
+        env:
+          MMLU_CORE_AES_KEY: ${{ secrets.MMLU_CORE_AES_KEY }}
+          CHECKPOINT_ZIP: ${{ steps.checkpoint.outputs.path }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mmlu-core-output"
+          python benchmarks/mmlu-pro/actions_state.py encrypt-bundle \
+            --source-zip "$RUNNER_TEMP/mmlu-core-input/source.zip" \
+            --checkpoint-zip "$CHECKPOINT_ZIP" \
+            --output "$RUNNER_TEMP/mmlu-core-output/state.enc"
+
+      - name: Save the encrypted checkpoint for the next run
+        if: always() && steps.package_state.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mmlu-core-state
+          path: ${{ runner.temp }}/mmlu-core-output/state.enc
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+      - name: Export an aggregate-only progress report
+        if: always() && steps.checkpoint.outcome == 'success'
+        id: report
+        env:
+          CHECKPOINT_ZIP: ${{ steps.checkpoint.outputs.path }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/mmlu-core-report"
+          python benchmarks/mmlu-pro/actions_state.py export-report \
+            --checkpoint-zip "$CHECKPOINT_ZIP" \
+            --output "$RUNNER_TEMP/mmlu-core-report/core_only.json"
+          python benchmarks/mmlu-pro/actions_state.py validate-checkpoint \
+            --checkpoint-zip "$CHECKPOINT_ZIP" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Publish the aggregate-only progress report
+        if: always() && steps.report.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mmlu-core-report
+          path: ${{ runner.temp }}/mmlu-core-report/core_only.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Report a benchmark error after preserving its checkpoint
+        if: always() && steps.resume.outputs.exit_code != '' && steps.resume.outputs.exit_code != '0'
+        env:
+          RESUME_EXIT_CODE: ${{ steps.resume.outputs.exit_code }}
+        run: |
+          echo "The benchmark exited with code $RESUME_EXIT_CODE after its latest checkpoint was packaged." >&2
+          exit 1
