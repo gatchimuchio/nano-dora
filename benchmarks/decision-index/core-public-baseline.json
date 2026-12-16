@@ -102,6 +102,8 @@
     "unanswered_and_errors": "Scored using the instruction-specified uniform-guess expectation for unanswered or errored single questions. No model probability was emitted.",
     "random_baselines": "Single random pick and uniform-probability reporting are shown separately.",
     "status": "SCORED_FOR_AVAILABLE_ITEMS",
+    "decision_score_method": "Per D01, a valid COMMIT without a returned probability is scored with p=1.0 only in the scorer. This does not claim the core returned probability. Per D02, unanswered or errored single questions receive the uniform 1/K expected score.",
+    "accuracy_aggregation": "Per D03, EvalSafe accuracy is the unweighted mean across choice, noul, and score forms. When2Call has one form and is row-weighted.",
     "scored_at_utc": "2026-12-16T16:15:09.646465+00:00",
     "score_file": "$HOME/nano-dora-runs/decision-index-v2.1-core/runs/core-public-corrected-scored.json",
     "score_file_sha256": "123a7b53f6965c512c844e322616e71748326c7fb896c4f7faf3c0e7ec057d1b",
