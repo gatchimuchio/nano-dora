@@ -8,9 +8,6 @@ on:
         required: false
         type: string
         default: ""
-  schedule:
-    - cron: "13 */6 * * *"
-
 permissions:
   actions: read
   contents: read
