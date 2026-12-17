@@ -112,7 +112,7 @@ NANO_DORA_DI_RESULTS="$NANO_DORA_DI_ROOT/runs/evalsafe-large-candidate-results.j
 
 owner本人のアクセス承認をHugging Face上で確認し、公式 `cais/hle` の固定revision `5a81a4c7271a2a2a312b9a690f0c2fde837e4c29` の原本Parquetを取得しました。原本2,500問から画像なしの選択式513問を選び、Artificial Analysis方法論に明示された4 IDを除外して509問を確定しました。件数、入出力分離、ID一意性、ハッシュの再現性を検証しています。
 
-[抽出スクリプト](prepare_hle.py)・[抽出マニフェスト](hle-source-extraction-manifest.json)を公開します。生データ、選択肢、正解、行別出力は公開しません。今回はChatGPTの非公開実行環境の作業用ディレクトリに保存したもので、既存のowner WSLへ転送済みという意味ではありません。
+[抽出スクリプト](prepare_hle.py)・[抽出マニフェスト](hle-source-extraction-manifest.json)を公開します。生データ、選択肢、正解、行別出力は公開しません。初回の抽出はChatGPTの非公開実行環境で行い、その時点ではowner WSLへ転送していませんでした。2026-12-18にowner WSLで固定Parquetを別途取得し、サイズ274,276,147 bytesとSHA-256 `6d0ee0602e8aea6b159509577e884f48ecac7b8e3f6822a35f51335a446c726a` を照合しました。`pyarrow 19.0.1` で509問を再抽出し、入力・正解のハッシュは公開マニフェストの値と一致しました。問題・正解を含む原本と行別ファイルはWSL作業領域に置き、Gitへ追加していません。公式の設問別辞退選択肢の文言は未取得のため、測定は未実施です。
 
 ownerのアクセス権がある環境で固定原本を取得し、同じ抽出を再現できます。データセットの公開再配布は行わないでください。
 
