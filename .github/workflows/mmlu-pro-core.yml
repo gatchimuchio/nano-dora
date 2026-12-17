@@ -123,7 +123,7 @@ jobs:
           timeout --signal=TERM 40m bash "$work/core_live/bootstrap.sh"
           touch "$work/.prepared"
 
-      - name: Resume with the maximum 64-worker dispatch limit
+      - name: Resume with the checkpoint-controlled adaptive slot target
         if: steps.guard.outputs.complete != 'true' && steps.status.outputs.complete != 'true' && steps.bootstrap.outcome == 'success'
         id: resume
         run: |

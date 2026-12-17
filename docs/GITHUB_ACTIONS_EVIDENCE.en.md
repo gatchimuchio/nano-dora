@@ -8,6 +8,7 @@ Every GitHub Actions run executed for this repository is retained so reviewers c
 - Save shareable aggregate reports under `docs/github-actions-evidence/reports/<run-id>/`. Do not include raw datasets or encrypted checkpoints.
 - Add one record per run to `docs/github-actions-evidence/runs.jsonl`. Include the run ID and attempt, workflow path, run URL, event, branch, source commit, start and completion timestamps, runner OS and architecture, status and conclusion, input hashes, artifact ID and expiration, relative paths and SHA-256 hashes for saved logs and reports, and validation outcome.
 - Include both the Actions run URL and repository paths in the same JSONL record so the online record and committed evidence can be cross-checked.
+- Treat `reported_workers_max` and `dispatch_limits` as scheduler slot limits. Do not report them as observed simultaneous tasks unless task occupancy was measured separately.
 
 ## Checks before committing
 

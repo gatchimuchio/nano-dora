@@ -8,6 +8,7 @@
 - 共有可能な集計 report は `docs/github-actions-evidence/reports/<run-id>/` に保存する。生データや暗号化checkpointは入れない。
 - `docs/github-actions-evidence/runs.jsonl` に run ごとの記録を置く。run ID、attempt、workflow path、run URL、event、branch、source commit、開始・完了時刻、runner OS・architecture、状態・結論、入力hash、artifact IDと期限、保存したlog/reportの相対パスとSHA-256、検証結果を記録する。
 - Actions上の記録とコミット済みファイルを相互参照できるよう、run URLと保存パスを同じJSONL行に含める。
+- `reported_workers_max` と `dispatch_limits` はschedulerのslot上限の記録として扱う。taskの実同時稼働数を別途観測していない限り、実際の並列数として報告しない。
 
 ## 保存前の確認
 
