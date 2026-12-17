@@ -1,0 +1,22 @@
+{
+  "dataset": "HLE-MultiChoice v1.1 source subset",
+  "decline_option": "official per-question wording unavailable; not appended to source rows",
+  "input_rows": 509,
+  "input_sha256": "60371ef0a65f117f2fab9450f834f607a9d00078b7cfe11dae8715d22ed55275",
+  "measurement": "not performed; source extraction only",
+  "methodology": "https://artificialanalysis.ai/methodology/decision-index",
+  "official_excluded_rows": 4,
+  "pyarrow_version": "19.0.1",
+  "raw_data_publication": false,
+  "retained_rows": 509,
+  "source_bytes": 274276147,
+  "source_file": "data/test-00000-of-00001.parquet",
+  "source_order": "ascending source ID; request IDs independent of source IDs",
+  "source_repository": "cais/hle",
+  "source_revision": "5a81a4c7271a2a2a312b9a690f0c2fde837e4c29",
+  "source_rows": 2500,
+  "source_sha256": "6d0ee0602e8aea6b159509577e884f48ecac7b8e3f6822a35f51335a446c726a",
+  "target_rows": 509,
+  "target_sha256": "86057be7169feb94b3e520d2b2e584796a18eaca1139e59024f1c5b946d782ce",
+  "text_only_multiple_choice_rows": 513
+}
