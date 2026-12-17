@@ -55,7 +55,6 @@ python3.12 -m venv "$NANO_DORA_DI_ROOT/venv"
   --input "$NANO_DORA_DI_ROOT/inputs/evalsafe-public-agreement-6611.jsonl" \
   --input "$NANO_DORA_DI_ROOT/inputs/when2call-filtered-3423.jsonl" \
   --out "$NANO_DORA_DI_ROOT/runs/core-public-results-corrected.jsonl" \
-  --workers 8 \
   --core-revision 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3
 export NANO_DORA_DI_RESULTS="$NANO_DORA_DI_ROOT/runs/core-public-results-corrected.jsonl"
 "$NANO_DORA_DI_ROOT/venv/bin/python" benchmarks/decision-index/score_core_public.py
@@ -67,17 +66,25 @@ export NANO_DORA_DI_RESULTS="$NANO_DORA_DI_ROOT/runs/core-public-results-correct
 
 行別の入力・予測・targetはローカルだけで照合し、集計した診断を[診断JSON](e01-core-diagnostics.json)に記録しています。EvalSafeでは候補31〜35件の58問が、公開APIの最大26件制限により入力エラーになりました。候補は切り詰めていません。When2Callでは683問が保留となり、そのうち667問は参照由来の差を作れず、16問はHDSのK質問射影が質問関係を保持できず選択前に停止しました。参照文脈の未解決など残差数は重複を含みます。
 
-When2Callの全3423行ではCOMMIT 2740問のうち1077問が正解、1663問が誤答でした。ツール定義を含まない258問はすべて保留し、targetを用いた事後診断では全258問が `cannot_answer` カテゴリでした。この観測を受け、E02で定義のないツール名だけを除外する選択式モジュールを試作しました。HDSの意味損失16問も誤答に変換せず、現在は保留として記録しています。
+When2Callの全3423行ではCOMMIT 2740問のうち1077問が正解、1663問が誤答でした。ツール定義を含まない258問はすべて保留し、targetを用いた事後診断では全258問が `cannot_answer` カテゴリでした。この観測を受け、E02で定義のないツール名だけを除外する選択式モジュールを試作しました。HDSの意味損失16問も誤答に変換せず、現在は保留として記録しています。16件の再現実行では、12件がThai・Devanagari・Hangul文字を含み、4件がLatin文字を含む入力でした。すべて同じ固定MINIDORA revisionで `HDS_K_QUESTION_意味_LOSS` となりました。Latinの長文は質問文ではなく画像説明JSONで、問いとしての意図が入力に含まれるかも未確定です。文字種は観測値で、原因仮説の検証は続いています。
 
 これはE01の途中経過です。ツール可用性の規則はE02で全件測定しました。API上限の拡張と英語質問の意味射影について原因と安全な改善範囲を引き続き検証します。確率はコアから返らないため、確信度校正は未測定です。
 
-## E02 ツール可用性モジュール
+## E02 ベンチマーク専用モジュール
 
-`tool_schema_availability` は候補中の関数呼び出しが `資料` の定義済みツール名を参照しているかを判定する選択式モジュールです。定義のないツール名を持つ候補だけを候補集合から外し、残った候補の最終採否は同じ `nanodora.判断` に委ねます。候補順と元の候補位置を維持して記録します。ツール定義が曖昧または解釈不能な場合は除外せず確認扱いにします。引数の意味検査は行いません。既定のコア単体動作には適用しません。
+Decision Indexの各ベンチ専用モジュールを `benchmarks/decision-index/modules/<benchmark>/` に置き、runner registryでモジュールIDと適用datasetを固定します。対象外datasetではモジュールをimportせず、コア単体入力のまま処理します。測定時は対象ベンチの入力だけをrunnerへ渡し、scorerにも同じdatasetを明示します。GPQA専用モジュールはGPQAの範囲で管理し、このregistryへ登録しません。
+
+現時点で入力を固定して実測できるEvalSafeとWhen2Callには個別モジュールを実装しています。PaperclipとOmniscienceは公式問題が非公開、HLEはowner本人の利用条件受諾待ち、Symmetryは必要な公式形式・非公開由来入力を未取得のため、それぞれの専用モジュールは未実装です。入力を取得した評価ごとに、まず固定コア単体を測り、その評価専用モジュールを作成して同じ入力で比較します。別評価のモジュールを代用しません。
+
+`--workers` を省略すると、実行プロセスのCPU affinity、CPU quota、論理CPU数からその環境で利用できる最大並列数を選び、manifestに実数を記録します。明示値は並列数を意図的に制限する場合だけ指定します。再開時はmanifest記録の並列数と一致する必要があります。
+
+`when2call.tool_schema_availability` はWhen2Call候補中の関数呼び出しが `資料` の定義済みツール名を参照しているかを判定する選択式モジュールです。定義のないツール名を持つ候補だけを候補集合から外し、残った候補の最終採否は同じ `nanodora.判断` に委ねます。候補順と元の候補位置を維持して記録します。ツール定義が曖昧または解釈不能な場合は除外せず確認扱いにします。引数の意味検査は行いません。EvalSafe・Paperclip・Omniscience・HLE・Symmetryには適用しません。
+
+`evalsafe.large_candidate_bracketing` はEvalSafeの候補31〜35件を扱う専用モジュールです。最大26候補の重複窓を複数作り、全候補を同じコアへ渡して安定した最終候補群を提案します。各窓と最終候補群で候補順を逆転した比較を行い、コアの選択が変われば候補を絞らずfail-openします。最後の採否はrunnerが同じコアへ最終候補群を渡して決めます。正解情報は読みません。全候補の網羅とrunner接続を含む専用テスト6件はPASSしています。実データでの接続スコアは未測定です。
 
 入力だけを使ったWhen2Call事前検査では、3423行のうち1295候補が定義済みツール名に一致しませんでした。完了済みbaseline targetとの事後照合では、対象カテゴリはすべて `cannot_answer` で、`tool_call` 正解候補の除外は0件でした。別途試作した引数スキーマ照合では146候補に不一致が出て、そのうち103件はtarget上の正解 `tool_call` 候補でした。この検査は不完全と判断し、候補除外には採用していません。事後照合は候補集合と正解カテゴリを比べるだけで、モジュール実行へtargetは渡しません。
 
-単体テスト10件がPASSし、WSLの固定コアで実入力3件を通す疎通確認がPASSしました。確認にはモジュール適用なし、除外後も保留となるケース、除外後にCOMMITして元の候補位置へ正しく対応させるケースを含みます。続いて固定コアと同一入力の全10,034行を8 workersで実行し、2026-12-16T17:26:40Zから20:41:49Zまでに完了しました。実行結果SHA-256は `29fb22cdba6a1f81d66135cfe1932ba6b75e82c7dbc7927896c24c7ecb8ac579`、採点ファイルSHA-256は `8262e33b215002cadde56b5b961f130a653be93652d18753551e998a3daf2afb` です。入力ハッシュ、runner・module・scorerのハッシュ、集計結果と比較遷移は[コア＋モジュール全件比較JSON](tool-schema-availability-comparison.json)に記録しました。問題文、候補、target、行別予測はリポジトリへ追加していません。
+過去の10,034行モジュール比較は、旧ID `tool_schema_availability` が両datasetを通るrunnerで実行されました。EvalSafeの指標と状態は変わらず、効果はWhen2Callに限られます。この結果は当時の固定開発集合の記録として保持し、ベンチ境界を明示する現在のrunnerによる個別比較と区別します。実行結果SHA-256は `29fb22cdba6a1f81d66135cfe1932ba6b75e82c7dbc7927896c24c7ecb8ac579`、採点ファイルSHA-256は `8262e33b215002cadde56b5b961f130a653be93652d18753551e998a3daf2afb` です。入力ハッシュ、runner・module・scorerのハッシュ、集計結果と比較遷移は[当時の比較JSON](tool-schema-availability-comparison.json)に記録しています。
 
 When2CallのD01は42.063796377446685から44.149868536371606へ2.086072158924921点増えました。正解数は1,077から1,167、回答率は80.04674262342975%から81.0692375109553%へ変化しました。状態遷移はSUSPENDからCOMMITが43問、COMMITからSUSPENDが8問です。正誤遷移は誤答から正答が114問、正答から誤答が24問で、正解数の純増は90問でした。EvalSafe公開再構成の指標と状態は変わらず、公式6,582問との母集団差29問も残っています。
 
@@ -85,14 +92,20 @@ When2CallのD01は42.063796377446685から44.149868536371606へ2.086072158924921
 
 ```bash
 "$NANO_DORA_DI_ROOT/venv/bin/python" benchmarks/decision-index/run_core_public.py \
-  --input "$NANO_DORA_DI_ROOT/inputs/evalsafe-public-agreement-6611.jsonl" \
   --input "$NANO_DORA_DI_ROOT/inputs/when2call-filtered-3423.jsonl" \
-  --out "$NANO_DORA_DI_ROOT/runs/core-tool-schema-results.jsonl" \
-  --workers 8 \
+  --out "$NANO_DORA_DI_ROOT/runs/when2call-tool-schema-results.jsonl" \
   --core-revision 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3 \
-  --module tool_schema_availability
-NANO_DORA_DI_RESULTS="$NANO_DORA_DI_ROOT/runs/core-tool-schema-results.jsonl" \
-  "$NANO_DORA_DI_ROOT/venv/bin/python" benchmarks/decision-index/score_core_public.py
+  --module when2call.tool_schema_availability
+NANO_DORA_DI_RESULTS="$NANO_DORA_DI_ROOT/runs/when2call-tool-schema-results.jsonl" \
+  "$NANO_DORA_DI_ROOT/venv/bin/python" benchmarks/decision-index/score_core_public.py --dataset when2call-filtered-3423
+
+"$NANO_DORA_DI_ROOT/venv/bin/python" benchmarks/decision-index/run_core_public.py \
+  --input "$NANO_DORA_DI_ROOT/inputs/evalsafe-public-agreement-6611.jsonl" \
+  --out "$NANO_DORA_DI_ROOT/runs/evalsafe-large-candidate-results.jsonl" \
+  --core-revision 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3 \
+  --module evalsafe.large_candidate_bracketing
+NANO_DORA_DI_RESULTS="$NANO_DORA_DI_ROOT/runs/evalsafe-large-candidate-results.jsonl" \
+  "$NANO_DORA_DI_ROOT/venv/bin/python" benchmarks/decision-index/score_core_public.py --dataset evalsafe-public-agreement-6611
 ```
 
 ## 残件

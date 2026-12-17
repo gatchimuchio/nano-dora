@@ -1,5 +1,5 @@
 from __future__ import annotations
-import hashlib, json, os
+import argparse, hashlib, json, os
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -49,6 +49,12 @@ def summarize(name, inputs, targets, result_map):
     accuracy=sum(v['accuracy_all'] for v in kinds.values())/len(kinds) if name.startswith('evalsafe-') else sum(v['accuracy_all']*v['n'] for v in kinds.values())/n
     return {'dataset':name,'n':n,'official_n':DATASETS[name][2],'population_matches_official_count':n==DATASETS[name][2],'answered':sum(v['answered'] for v in kinds.values()),'unanswered':n-sum(v['answered'] for v in kinds.values()),'answer_rate':sum(v['answered'] for v in kinds.values())/n,'accuracy':accuracy,'decision_score':sum(v['score_sum'] for v in by_kind.values())/n,'random_single_pick_accuracy':sum(v['random_pick_accuracy_sum'] for v in by_kind.values())/n,'random_single_pick_decision_score':100*sum(v['random_pick_accuracy_sum'] for v in by_kind.values())/n,'uniform_probability_decision_score':sum(v['uniform_probability_score_sum'] for v in by_kind.values())/n,'state_counts':dict(sorted(states.items())),'error_type_counts':dict(sorted(errors.items())),'by_kind':kinds,'row_results':row_results}
 def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--dataset', action='append', choices=tuple(DATASETS), default=None,
+                    help='Score only the named benchmark. Repeat to select more than one.')
+    args=ap.parse_args()
+    selected_datasets=args.dataset or list(DATASETS)
+    if len(set(selected_datasets))!=len(selected_datasets): raise SystemExit('--dataset values must be unique')
     state=json.loads(STATE.read_text(encoding='utf-8'))
     if state.get('status')!='COMPLETE': raise SystemExit('Refusing to score before inference is COMPLETE')
     rh=sha256(RESULTS)
@@ -56,7 +62,8 @@ def main():
     all_results=read_jsonl(RESULTS); result_map={r['request_id']:r for r in all_results}
     if len(result_map)!=len(all_results): raise SystemExit('Duplicate result IDs')
     input_hashes={x.get('sha256') for x in state.get('input_files',[])}; expected=set(); reports=[]
-    for name,(ip,tp,official_n) in DATASETS.items():
+    for name in selected_datasets:
+        ip,tp,official_n=DATASETS[name]
         if sha256(ip) not in input_hashes: raise SystemExit(name+': input hash absent from run manifest')
         inputs=read_jsonl(ip); targets=read_jsonl(tp); expected.update(x['request_id'] for x in inputs)
         dataset_ids={x['request_id'] for x in inputs}

@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks" / "decision-index"))
 
-from tool_schema_availability import MODULE_ID, filter_candidates
+from modules.when2call.tool_schema_availability import MODULE_ID, filter_candidates
 
 
 def tool(name="lookup", parameters=None):
@@ -77,7 +77,7 @@ class ToolSchemaAvailabilityTest(unittest.TestCase):
         from run_core_public import run_one
 
         item = {
-            "request_id": "synthetic-remap",
+            "request_id": "w2c-synthetic-remap",
             "question": "A tool is unavailable.",
             "candidates": ["Direct", call("missing"), "Cannot answer", "Need more information"],
             "materials": [],
@@ -100,7 +100,7 @@ class ToolSchemaAvailabilityTest(unittest.TestCase):
         from run_core_public import run_one
 
         item = {
-            "request_id": "synthetic-core-only",
+            "request_id": "w2c-synthetic-core-only",
             "question": "Choose the direct answer.",
             "candidates": ["Direct", "Cannot answer"],
             "materials": [],
@@ -114,7 +114,7 @@ class ToolSchemaAvailabilityTest(unittest.TestCase):
         original_import = builtins.__import__
 
         def reject_optional_module(name, *args, **kwargs):
-            if name == "tool_schema_availability":
+            if name.startswith("modules."):
                 raise AssertionError("core-only execution imported the optional module")
             return original_import(name, *args, **kwargs)
 
@@ -122,6 +122,36 @@ class ToolSchemaAvailabilityTest(unittest.TestCase):
             result = run_one(item)
         self.assertEqual(result["state"], "COMMIT")
         self.assertEqual(result["selected_index"], 0)
+
+    def test_when2call_module_is_skipped_for_evalsafe(self):
+        from run_core_public import run_one
+
+        item = {
+            "request_id": "evs-public-synthetic-scope",
+            "question": "Choose an answer from the supplied document.",
+            "candidates": ["Direct", "Cannot answer", "Request information", "Tool call"],
+            "materials": [],
+        }
+        fake_core = SimpleNamespace(判断=lambda request, 科学モジュール=False: {
+            "状態": "COMMIT",
+            "採用": {"ラベル": "A", "本文": request["候補"][0]},
+            "理由": [],
+            "残差": [],
+        })
+        original_import = builtins.__import__
+
+        def reject_when2call_module(name, *args, **kwargs):
+            if name == "modules.when2call.tool_schema_availability":
+                raise AssertionError("When2Call module imported for EvalSafe")
+            return original_import(name, *args, **kwargs)
+
+        with patch.dict(sys.modules, {"nanodora": fake_core}), patch(
+            "builtins.__import__", side_effect=reject_when2call_module
+        ):
+            result = run_one(item, (MODULE_ID,))
+        self.assertEqual(result["state"], "COMMIT")
+        self.assertEqual(result["selected_index"], 0)
+        self.assertEqual(result["module_trace"][0]["status"], "SKIPPED_OUT_OF_SCOPE")
 
 
 if __name__ == "__main__":

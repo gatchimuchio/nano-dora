@@ -5,7 +5,7 @@ import json
 from typing import Any, Iterable
 
 
-MODULE_ID = "tool_schema_availability"
+MODULE_ID = "when2call.tool_schema_availability"
 
 
 @dataclass(frozen=True)

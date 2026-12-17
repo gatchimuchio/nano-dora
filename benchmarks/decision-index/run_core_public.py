@@ -1,12 +1,63 @@
 from __future__ import annotations
-import argparse, hashlib, json, multiprocessing, os, platform, sys, time
+import argparse, hashlib, json, math, multiprocessing, os, platform, sys, time
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, FIRST_COMPLETED, wait
 from datetime import datetime, timezone
 from pathlib import Path
 
 
-MODULE_ID = 'tool_schema_availability'
+MODULES = {
+    'evalsafe.large_candidate_bracketing': {
+        'dataset': 'evalsafe-public-agreement-6611',
+        'source': Path(__file__).parent / 'modules' / 'evalsafe' / 'large_candidate_bracketing.py',
+    },
+    'when2call.tool_schema_availability': {
+        'dataset': 'when2call-filtered-3423',
+        'source': Path(__file__).parent / 'modules' / 'when2call' / 'tool_schema_availability.py',
+    },
+}
+
+
+def available_worker_count() -> int:
+    """Return the CPU concurrency available to this process, including cgroup limits."""
+    counts = []
+    process_cpu_count = getattr(os, 'process_cpu_count', None)
+    if process_cpu_count is not None:
+        try:
+            count = process_cpu_count()
+            if count:
+                counts.append(count)
+        except OSError:
+            pass
+    if hasattr(os, 'sched_getaffinity'):
+        try:
+            count = len(os.sched_getaffinity(0))
+            if count:
+                counts.append(count)
+        except OSError:
+            pass
+    count = os.cpu_count()
+    if count:
+        counts.append(count)
+    available = min(counts) if counts else 1
+
+    quota = None
+    period = None
+    try:
+        fields = Path('/sys/fs/cgroup/cpu.max').read_text(encoding='ascii').split()
+        if len(fields) == 2 and fields[0] != 'max':
+            quota, period = int(fields[0]), int(fields[1])
+    except (OSError, ValueError):
+        pass
+    if quota is None:
+        try:
+            quota = int(Path('/sys/fs/cgroup/cpu/cpu.cfs_quota_us').read_text(encoding='ascii').strip())
+            period = int(Path('/sys/fs/cgroup/cpu/cpu.cfs_period_us').read_text(encoding='ascii').strip())
+        except (OSError, ValueError):
+            quota = None
+    if quota is not None and period and quota > 0:
+        available = min(available, max(1, math.ceil(quota / period)))
+    return max(1, available)
 
 
 def sha256(path: Path) -> str:
@@ -31,24 +82,59 @@ def run_one(item, enabled_modules=()):
     candidate_indices = list(range(len(item['candidates'])))
     try:
         for module_name in enabled_modules:
-            if module_name != MODULE_ID:
+            module_spec = MODULES.get(module_name)
+            if module_spec is None:
                 raise ValueError('Unknown decision module')
-            from tool_schema_availability import filter_candidates
-            module_result = filter_candidates(
-                [item['candidates'][index] for index in candidate_indices],
-                item['materials'],
-            )
+            benchmark = dataset_key(item['request_id'])
+            if benchmark != module_spec['dataset']:
+                module_trace.append({
+                    'module': module_name,
+                    'scope': module_spec['dataset'],
+                    'status': 'SKIPPED_OUT_OF_SCOPE',
+                    'benchmark': benchmark,
+                })
+                continue
+            local_candidates = [item['candidates'][index] for index in candidate_indices]
+            if module_name == 'when2call.tool_schema_availability':
+                from modules.when2call.tool_schema_availability import filter_candidates
+                module_result = filter_candidates(local_candidates, item['materials'])
+            elif module_name == 'evalsafe.large_candidate_bracketing':
+                import nanodora
+                from modules.evalsafe.large_candidate_bracketing import propose_candidates
+
+                def judge(request):
+                    return nanodora.判断(request, 科学モジュール=False)
+
+                module_result = propose_candidates(
+                    item['question'], local_candidates, item['materials'], judge
+                )
+            else:
+                raise ValueError('Decision module has no registered implementation')
             observation = dict(module_result.observation)
-            local_to_original = candidate_indices
-            observation['eligible_candidate_indices'] = [local_to_original[index] for index in module_result.candidate_indices]
-            observation['excluded'] = [
-                {**entry, 'candidate_index': local_to_original[entry['candidate_index']]}
-                for entry in observation['excluded']
+            observation['scope'] = module_spec['dataset']
+            local_to_original = list(candidate_indices)
+            if any(not isinstance(index, int) or not 0 <= index < len(local_to_original)
+                   for index in module_result.candidate_indices):
+                raise ValueError('Decision module returned an index outside its candidate set')
+            if len(set(module_result.candidate_indices)) != len(module_result.candidate_indices):
+                raise ValueError('Decision module returned duplicate candidate indices')
+            mapped_indices = [
+                local_to_original[index] for index in module_result.candidate_indices
             ]
-            observation['review'] = [
-                {**entry, 'candidate_index': local_to_original[entry['candidate_index']]}
-                for entry in observation['review']
-            ]
+            if len(mapped_indices) < 2:
+                raise ValueError('Decision module returned fewer than two candidates')
+            if mapped_indices != sorted(mapped_indices):
+                raise ValueError('Decision module changed original candidate order')
+            observation['eligible_candidate_indices'] = mapped_indices
+            for index_key in ('finalist_candidate_indices', 'group_winner_indices'):
+                if index_key in observation:
+                    observation[index_key] = [local_to_original[index] for index in observation[index_key]]
+            for entries_key in ('excluded', 'review'):
+                if entries_key in observation:
+                    observation[entries_key] = [
+                        {**entry, 'candidate_index': local_to_original[entry['candidate_index']]}
+                        for entry in observation[entries_key]
+                    ]
             module_trace.append(observation)
             candidate_indices = observation['eligible_candidate_indices']
 
@@ -113,16 +199,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--input', action='append', required=True, type=Path)
     ap.add_argument('--out', required=True, type=Path)
-    ap.add_argument('--workers', type=int, required=True)
+    ap.add_argument('--workers', type=int, default=None,
+                    help='worker-process count; defaults to the CPU maximum available to this process')
     ap.add_argument('--core-revision', required=True)
-    ap.add_argument('--module', action='append', choices=(MODULE_ID,), default=[])
+    ap.add_argument('--module', action='append', choices=tuple(MODULES), default=[])
     args = ap.parse_args()
     if len(set(args.module)) != len(args.module):
         raise SystemExit('--module values must be unique')
-    module_source_sha256s = {MODULE_ID: sha256(Path(__file__).with_name('tool_schema_availability.py'))} if args.module else {}
-    result_schema = 'decision-index-core-result-v3' if args.module else 'decision-index-core-result-v2'
-    if args.workers < 1:
+    module_source_sha256s = {name: sha256(MODULES[name]['source']) for name in args.module}
+    result_schema = 'decision-index-core-result-v4' if args.module else 'decision-index-core-result-v2'
+    if args.workers is not None and args.workers < 1:
         raise SystemExit('--workers must be positive')
+    workers = args.workers if args.workers is not None else available_worker_count()
     inputs = []
     seen = set()
     for path in args.input:
@@ -156,7 +244,7 @@ def main():
         previous = json.loads(manifest_path.read_text(encoding='utf-8'))
         if [x.get('sha256') for x in previous.get('input_files', [])] != [x['sha256'] for x in input_manifest]:
             raise ValueError('Cannot resume with different input file contents or order')
-        if previous.get('core_revision') != args.core_revision or previous.get('workers') != args.workers:
+        if previous.get('core_revision') != args.core_revision or previous.get('workers') != workers:
             raise ValueError('Cannot resume with a different core revision or worker count')
         if previous.get('modules', []) != args.module or previous.get('module_source_sha256s', {}) != module_source_sha256s:
             raise ValueError('Cannot resume with a different module configuration')
@@ -193,13 +281,15 @@ def main():
         'status': 'RUNNING', 'started_at_utc': started_at,
         'input_files': input_manifest,
         'result_file': str(args.out), 'core_revision': args.core_revision,
-        'workers': args.workers, 'requests_total': len(inputs),
+        'workers': workers, 'worker_selection': 'explicit' if args.workers is not None else 'available_cpu_max',
+        'requests_total': len(inputs),
         'already_completed': len(completed), 'remaining_at_start': len(pending),
         'targets_loaded_by_runner': False, 'probabilities_returned_by_core': False,
         'runner_sha256': runner_sha256,
         'result_schema': result_schema,
         'modules': args.module,
         'module_source_sha256s': module_source_sha256s,
+        'module_scopes': {name: MODULES[name]['dataset'] for name in args.module},
         'runtime': {'python': sys.version.split()[0], 'platform': platform.platform(), 'logical_cpus': os.cpu_count()},
     }
     write_state(manifest_path, meta)
@@ -216,8 +306,8 @@ def main():
     ctx = multiprocessing.get_context('spawn')
     iterator = iter(pending)
     futures = {}
-    with out, ProcessPoolExecutor(max_workers=args.workers, mp_context=ctx) as pool:
-        for _ in range(min(args.workers, len(pending))):
+    with out, ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as pool:
+        for _ in range(min(workers, len(pending))):
             item = next(iterator, None)
             if item is not None:
                 futures[pool.submit(run_one, item, tuple(args.module))] = item
