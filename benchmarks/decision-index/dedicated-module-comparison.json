@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "benchmark": "Artificial Analysis Decision Index v2.1",
+  "core_revision": "7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3",
+  "runtime": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "workers": 8,
+    "worker_selection": "available_cpu_max"
+  },
+  "scoring": {
+    "scorer_sha256": "ae24ea18d9257cc9626149a8f38b6af32f6c020d2b99c33d742248dc27ad5d89",
+    "probabilities_returned_by_core": false,
+    "targets_loaded_by_runner": false,
+    "same_input_populations": true,
+    "row_level_results_retained_outside_repository": true
+  },
+  "baseline": {
+    "configuration": "core-only",
+    "started_at_utc": "2026-12-16T12:57:54.240527+00:00",
+    "finished_at_utc": "2026-12-16T16:12:12.959426+00:00",
+    "runner_sha256": "d971d8706a9ec51bf97c72c03da8e0fbc2f5b50599a3f3e96618133dfa22ac46",
+    "result_sha256": "fbcef950795bab1d771a9856b977155ff8a5049ae913cec5b0a6d4e6a4faaec2",
+    "workers": 8
+  },
+  "module_run": {
+    "configuration": [
+      "evalsafe.noul_paragraph_context",
+      "when2call.tool_schema_availability"
+    ],
+    "started_at_utc": "2026-12-17T15:49:32.774112+00:00",
+    "finished_at_utc": "2026-12-17T19:30:47.635983+00:00",
+    "runner_sha256": "c8417d748c0c8f8e88437c4c6ae1feb76ba3b01c8589b92ef31e20c6981d09a1",
+    "module_source_sha256s": {
+      "evalsafe.noul_paragraph_context": "7c17334cece9474767c13eb56629bcf8e3683765281001058a3aa50c60adcba9",
+      "when2call.tool_schema_availability": "49af2b9e78343f7b8ccd96fbcf29745b7d2352c9388c8621f26af9431ac24e05"
+    },
+    "result_sha256": "db32a4295ba65138a1ae16e18bbdcb0c086e0eb1794915066610b4e8d89f979f",
+    "state_sha256": "79d89bac0a6c4fa2a71abcfa14f84f20fc2259dba53b6705e01729cea0a3ff5f",
+    "workers": 8
+  },
+  "datasets": [
+    {
+      "dataset": "evalsafe-public-agreement-6611",
+      "module_scope": "evalsafe.noul_paragraph_context",
+      "input_sha256": "2f63d77da92b96a6dfceb15bf3fe5a0b92fa20959234c03a964fff0339a786c7",
+      "measured_count": 6611,
+      "methodology_count": 6582,
+      "count_difference": 29,
+      "baseline": {
+        "decision_score": 43.28438175247855,
+        "accuracy": 0.3252500451453326,
+        "answered": 6214,
+        "correct": 2625,
+        "wrong_answers": 3589,
+        "state_counts": {
+          "COMMIT": 6214,
+          "ERROR": 58,
+          "SUSPEND": 339
+        }
+      },
+      "module": {
+        "decision_score": 43.70980907058474,
+        "accuracy": 0.3256897988832394,
+        "answered": 6177,
+        "correct": 2630,
+        "wrong_answers": 3547,
+        "state_counts": {
+          "COMMIT": 6177,
+          "ERROR": 58,
+          "SUSPEND": 376
+        }
+      },
+      "decision_score_delta": 0.4254273181061876,
+      "row_transitions": {
+        "COMMIT_to_COMMIT": 6161,
+        "COMMIT_to_SUSPEND": 53,
+        "ERROR_to_ERROR": 58,
+        "SUSPEND_to_COMMIT": 16,
+        "SUSPEND_to_SUSPEND": 323
+      },
+      "changed_choice_or_state_rows_by_kind": {
+        "noul": 588
+      },
+      "correctness_flips": {
+        "wrong_to_correct": 279,
+        "correct_to_wrong": 274
+      },
+      "random_single_pick_decision_score": 37.70288139687269,
+      "uniform_probability_decision_score": 58.214001317249945
+    },
+    {
+      "dataset": "when2call-filtered-3423",
+      "module_scope": "when2call.tool_schema_availability",
+      "input_sha256": "744393c3d1c20932507359037ed0edd89e166f8983601f0daebb277e3220860f",
+      "measured_count": 3423,
+      "methodology_count": 3423,
+      "count_difference": 0,
+      "baseline": {
+        "decision_score": 42.063796377446685,
+        "accuracy": 0.31463628396143734,
+        "answered": 2740,
+        "correct": 1077,
+        "wrong_answers": 1663,
+        "state_counts": {
+          "COMMIT": 2740,
+          "SUSPEND": 683
+        }
+      },
+      "module": {
+        "decision_score": 44.149868536371606,
+        "accuracy": 0.3409290096406661,
+        "answered": 2775,
+        "correct": 1167,
+        "wrong_answers": 1608,
+        "state_counts": {
+          "COMMIT": 2775,
+          "SUSPEND": 648
+        }
+      },
+      "decision_score_delta": 2.086072158924921,
+      "row_transitions": {
+        "COMMIT_to_COMMIT": 2732,
+        "COMMIT_to_SUSPEND": 8,
+        "SUSPEND_to_COMMIT": 43,
+        "SUSPEND_to_SUSPEND": 640
+      },
+      "changed_choice_or_state_rows_by_kind": {
+        "choice": 499
+      },
+      "correctness_flips": {
+        "wrong_to_correct": 114,
+        "correct_to_wrong": 24
+      },
+      "random_single_pick_decision_score": 25.0,
+      "uniform_probability_decision_score": 53.125
+    }
+  ],
+  "limitations": [
+    "The baseline and module run used different runner source hashes. Both used the same core revision, input hashes, and current scorer. The runner source difference is preserved above for review.",
+    "EvalSafe is a public reconstruction with 6611 rows. Its count exceeds the 6582-row methodology population by 29.",
+    "The module development and post-hoc target comparison used these fixed evaluation rows. The results are not independent validation and do not establish performance on unseen questions.",
+    "Raw questions, targets, and row-level predictions are excluded from this public aggregate."
+  ]
+}

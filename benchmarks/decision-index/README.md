@@ -6,16 +6,18 @@
 
 | 評価 | 対象母数 | 取得・処理 | 結果 | 状態 |
 | --- | ---: | ---: | --- | --- |
-| AA-Paperclip | 1,500文書 | 0 | 未測定 | 公式データ非公開 |
+| [AA-Paperclip](https://artificialanalysis.ai/evaluations/aa-paperclip) | 1,500文書 | 0 | 未測定 | 公式データ非公開 |
 | EvalSafe-O*NET-AA | 6,582問 | 公開再構成6,611問 | D01 Decision score 43.284、D03形式均等Accuracy 32.525%、answer rate 93.995% | 29問差があり補助測定 |
 | When2Call | 3,423問 | 3,423問 | D01 Decision score 42.064、Accuracy 31.464%、answer rate 80.047% | 公開された除外条件に一致 |
-| AA-Omniscience-Decision v1.1 | 500問 | 0 | 未測定 | 公式データ非公開 |
-| HLE-MultiChoice v1.1 | 509問 | 509問（原本抽出済み） | 未測定 | owner承認確認済み・公式選択肢形式の再構成待ち |
-| AA-Symmetry v1.1 | 460形式 | 0 | 未測定 | 公式集合に非公開由来データを含む |
+| [AA-Omniscience-Decision v1.1](https://artificialanalysis.ai/evaluations/aa-omniscience-decision) | 500問 | 0 | 未測定 | 公式データ非公開 |
+| HLE-MultiChoice v1.1 | 509問 | 509問（近似形式でコア測定済み） | D01 Decision score 51.463、Accuracy 0%、answer rate 0% | 一律の辞退文言を使用。公式の設問別割当ては未確認 |
+| [AA-Symmetry v1.1](https://artificialanalysis.ai/evaluations/aa-symmetry) | 460形式 | 0 | 未測定 | 公式集合に非公開由来データを含む |
 
 重み付きのDecision Index総合点は算出していません。EvalSafeの公開再構成は公式の6,582問に対し6,611問となりました。公式の厳密な除外集合が得られていない29問は削除していません。公開データ由来の補助測定として扱います。
 
-コア単体の利用可能な全10,034行は2026-12-16T12:57:54Zから16:12:12Zまでに処理し、2026-12-16T16:15:09Zに採点しました。状態はCOMMIT 8,954、SUSPEND 1,022、入力契約上限を超える候補数によるERROR 58です。結果SHA-256は `fbcef950795bab1d771a9856b977155ff8a5049ae913cec5b0a6d4e6a4faaec2` です。採点ファイルSHA-256は `123a7b53f6965c512c844e322616e71748326c7fb896c4f7faf3c0e7ec057d1b` で、行別予測とtargetはローカルWSLに保持しています。
+2026-12-18に各公式評価ページを再確認しました。AA-Paperclip、AA-Omniscience-Decision v1.1、AA-Symmetry v1.1の各ページはいずれもデータセットを非公開と表示しています。公開ページに全件取得経路はなく、許可された正規配布物もこの作業環境では確認できなかったため、代理問題や自作変換を公式集合へ混ぜず保留しています。
+
+EvalSafeとWhen2Callの公開再構成から利用可能な計10,034行は2026-12-16T12:57:54Zから16:12:12Zまでに処理し、2026-12-16T16:15:09Zに採点しました。状態はCOMMIT 8,954、SUSPEND 1,022、入力契約上限を超える候補数によるERROR 58です。結果SHA-256は `fbcef950795bab1d771a9856b977155ff8a5049ae913cec5b0a6d4e6a4faaec2` です。採点ファイルSHA-256は `123a7b53f6965c512c844e322616e71748326c7fb896c4f7faf3c0e7ec057d1b` で、行別予測とtargetはローカルWSLに保持しています。
 
 D01では確率を返さない有効回答を採点時のみ `p=1` とし、モデルが確率を返したとは記録しません。D02に従い通常単問の未回答とERRORは候補数に基づく一様推測の期待点を付けました。EvalSafeのD03 Accuracyはchoice、noul、scoreの3形式を等重みで平均しています。When2Callは単一形式なので全行を平均しています。D05の一様単一選択と一様確率分布の基準点は集計JSONに分けて記録しています。
 
@@ -80,7 +82,17 @@ Decision Indexの各ベンチ専用モジュールを `benchmarks/decision-index
 
 `when2call.tool_schema_availability` はWhen2Call候補中の関数呼び出しが `資料` の定義済みツール名を参照しているかを判定する選択式モジュールです。定義のないツール名を持つ候補だけを候補集合から外し、残った候補の最終採否は同じ `nanodora.判断` に委ねます。候補順と元の候補位置を維持して記録します。ツール定義が曖昧または解釈不能な場合は除外せず確認扱いにします。引数の意味検査は行いません。EvalSafe・Paperclip・Omniscience・HLE・Symmetryには適用しません。
 
-`evalsafe.large_candidate_bracketing` はEvalSafeの候補31〜35件を扱う専用モジュールです。最大26候補の重複窓を複数作り、全候補を同じコアへ渡して安定した最終候補群を提案します。各窓と最終候補群で候補順を逆転した比較を行い、コアの選択が変われば候補を絞らずfail-openします。最後の採否はrunnerが同じコアへ最終候補群を渡して決めます。正解情報は読みません。全候補の網羅とrunner接続を含む専用テスト6件はPASSしています。実データでの接続スコアは未測定です。
+`evalsafe.large_candidate_bracketing` はEvalSafeの候補31〜35件を扱う専用モジュールです。最大26候補の重複窓を複数作り、全候補を同じコアへ渡して安定した最終候補群を提案します。各窓と最終候補群で候補順を逆転した比較を行い、コアの選択が変われば候補を絞らずfail-openします。最後の採否はrunnerが同じコアへ最終候補群を渡して決めます。正解情報は読みません。全候補の網羅とrunner接続を含む専用テスト6件はPASSしています。
+
+## 専用モジュール全件比較
+
+2026-12-17に同じ固定コアrevisionと同じ入力を使い、EvalSafeには `evalsafe.noul_paragraph_context`、When2Callには `when2call.tool_schema_availability` だけを適用して全10,034件を再測定しました。WSL2で利用できる最大並列数の8 workerを自動選択しています。baselineとモジュール実行はrunner source hashが異なるため、個々のhashは比較JSONに併記し、両方を同一の現行scorerで再採点しました。推論runnerへ正解は渡していません。
+
+EvalSafe公開再構成6,611件ではD01が43.284382から43.709809へ0.425427点上がりました。正解数は2,625から2,630、回答数は6,214から6,177へ変化しています。モジュールが変えた588件の内訳では、誤答から正答が279件、正答から誤答が274件でした。回答率は93.994857%から93.435183%へ下がり、保留が増えています。方法論の公式母集団6,582件より29件多い再構成集合なので、公式母集団と同一の結果とは扱いません。
+
+When2Callの全3,423件ではD01が42.063796から44.149869へ2.086072点上がりました。正解数は1,077から1,167へ、回答数は2,740から2,775へ変化しています。誤答から正答が114件、正答から誤答が24件でした。いずれも開発と事後照合に使った同じ固定評価集合上の結果で、未知問題への一般化を示す独立QAではありません。詳細な集計、状態遷移、入力・予測・モジュールhashは[比較JSON](dedicated-module-comparison.json)に記録しています。問題、正解、行別予測はWSL作業領域に限定し、公開していません。
+
+同一のEvalSafe 6,611件、同一コアrevision、8 workerで全件比較しました。基準実行はworker数8を明示し、モジュール実行はWSL2で利用可能な最大数8を選択しています。対象は公式6,582件より29件多い公開再構成集合です。共通scorerで両結果を再採点したところ、コア単体のD01 43.28438175247855に対してモジュール接続は42.91338655070995となり、0.3709952017686007点低下しました。回答率は93.994857%から94.826804%へ上がり、Accuracyは32.525005%から32.642375%へ上がりました。候補提案の55件は全て状態がERRORからCOMMITへ変わり、そのうち正解は3件、誤答は52件でした。3件はfail-openのERRORとなり、残り6,553件の出力はコア単体と一致しました。D01が下がったため、この固定開発集合では採用しません。過去のrunnerとscorerのhashはそれぞれ異なりますが、両結果を同じscorerで再評価し、変更対象外の行出力が一致することを確認しています。集計とhashは[比較記録](evalsafe-large-candidate-comparison.json)を参照してください。
 
 入力だけを使ったWhen2Call事前検査では、3423行のうち1295候補が定義済みツール名に一致しませんでした。完了済みbaseline targetとの事後照合では、対象カテゴリはすべて `cannot_answer` で、`tool_call` 正解候補の除外は0件でした。別途試作した引数スキーマ照合では146候補に不一致が出て、そのうち103件はtarget上の正解 `tool_call` 候補でした。この検査は不完全と判断し、候補除外には採用していません。事後照合は候補集合と正解カテゴリを比べるだけで、モジュール実行へtargetは渡しません。
 
@@ -112,7 +124,7 @@ NANO_DORA_DI_RESULTS="$NANO_DORA_DI_ROOT/runs/evalsafe-large-candidate-results.j
 
 owner本人のアクセス承認をHugging Face上で確認し、公式 `cais/hle` の固定revision `5a81a4c7271a2a2a312b9a690f0c2fde837e4c29` の原本Parquetを取得しました。原本2,500問から画像なしの選択式513問を選び、Artificial Analysis方法論に明示された4 IDを除外して509問を確定しました。件数、入出力分離、ID一意性、ハッシュの再現性を検証しています。
 
-[抽出スクリプト](prepare_hle.py)・[抽出マニフェスト](hle-source-extraction-manifest.json)を公開します。生データ、選択肢、正解、行別出力は公開しません。初回の抽出はChatGPTの非公開実行環境で行い、その時点ではowner WSLへ転送していませんでした。2026-12-18にowner WSLで固定Parquetを別途取得し、サイズ274,276,147 bytesとSHA-256 `6d0ee0602e8aea6b159509577e884f48ecac7b8e3f6822a35f51335a446c726a` を照合しました。`pyarrow 19.0.1` で509問を再抽出し、入力・正解のハッシュは公開マニフェストの値と一致しました。問題・正解を含む原本と行別ファイルはWSL作業領域に置き、Gitへ追加していません。公式の設問別辞退選択肢の文言は未取得のため、測定は未実施です。
+[抽出スクリプト](prepare_hle.py)・[抽出マニフェスト](hle-source-extraction-manifest.json)を公開します。生データ、選択肢、正解、行別出力は公開しません。初回の抽出はChatGPTの非公開実行環境で行い、その時点ではowner WSLへ転送していませんでした。2026-12-18にowner WSLで固定Parquetを別途取得し、サイズ274,276,147 bytesとSHA-256 `6d0ee0602e8aea6b159509577e884f48ecac7b8e3f6822a35f51335a446c726a` を照合しました。`pyarrow 19.0.1` で509問を再抽出し、入力・正解のハッシュは公開マニフェストの値と一致しました。問題・正解を含む原本と行別ファイルはWSL作業領域に置き、Gitへ追加していません。公式の設問別辞退選択肢の割当ては未確認のため、後続測定では文言を一律にした近似形式を使います。
 
 ownerのアクセス権がある環境で固定原本を取得し、同じ抽出を再現できます。データセットの公開再配布は行わないでください。
 
@@ -125,15 +137,52 @@ hf download cais/hle data/test-00000-of-00001.parquet \
 python -m pip install pyarrow==19.0.1
 python benchmarks/decision-index/prepare_hle.py \
   --parquet "$NANO_DORA_DI_ROOT/source/hle-download/data/test-00000-of-00001.parquet"
+python3.12 benchmarks/decision-index/prepare_hle_core_inputs.py \
+  --root "$NANO_DORA_DI_ROOT"
 ```
 
-これは公式母集団509問に対応する**原本抽出**です。公式の辞退選択肢の設問別文言は未取得のため、付加していません。推論runnerへの接続・測定・採点はまだ行っていません。HLEの出典は [Humanity's Last Exam](https://huggingface.co/datasets/cais/hle)（Center for AI Safety / Scale AI）です。
+最初のscriptは公式母集団509問に対応する**原本抽出**を行い、後続scriptがrunner入力・target・対応表をownerのローカル作業領域へ分離して生成します。公式の設問別辞退文言・割当てが得られていないため、後続測定では公開済みの `I don't know` 形式を一律に追加しています。runner接続・測定・採点は完了していますが、AA公式形式との一致は未確認です。HLEの出典は [Humanity's Last Exam](https://huggingface.co/datasets/cais/hle)（Center for AI Safety / Scale AI）です。
+
+runner入力生成の実装は[コア入力adapter](prepare_hle_core_inputs.py)を参照してください。入力、正解、対応表、取得した原本はGit管理領域の外に保管し、公開しないでください。
+
+### HLEコア単体の再構成測定
+
+2026-12-17に固定コアrevision `7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3` で509件を完走しました。runnerはWSL2で利用可能な最大数の8 workerを自動選択し、対象外datasetのモジュールは指定していません。行別結果SHA-256は `f8a259cc2fe703d54916210a927ad00624ebae821ced5d5f027779a2d1d9d586`、入力SHA-256は `6c8ab90e5893d5922062a805d5e98e5844945428f8c3d6e68b721a76734daf8e`、target SHA-256は `e88c0fc10442dd0f2fabbd10f0dfb2be86b077130f0b0e469a03cc1536a79d95` です。入力、target、予測、詳細採点はローカルだけに保持しています。
+
+509件すべてが `SUSPEND` となり、有効回答0、正解0、誤答0、明示棄権0でした。D02に従って欠答には回答候補数ごとの一様推測期待点を適用したため、主指標は51.462548です。Accuracyは0、回答率は0です。非幻覚率の計算値は1.0ですが、全件無回答の結果であり、正答能力を示しません。選択肢中の `I don't know` は公式の設問別辞退文言を再現したものではないため、この測定はHLE-MultiChoice v1.1の近似再構成です。公式形式との一致は未確認のままです。
+
+HLE専用モジュール試験の集計とハッシュは[試験記録JSON](hle-module-trials.json)に保存しています。汎用ScientificCoreを有効にした509件の全件測定はコア単体と同じく全件SUSPENDでした。候補合意と二値候補検証は8択以上から選んだ32件で改善せず、算術モジュールは保守的な適格条件を満たす行が509件中0件でした。長文質問を資料欄へ移す方式は105件で回答率を上げましたが、誤答26件によりD01が51.192から38.863へ低下しました。選択順の安定性と二値再確認を加えたゲートも誤答を15件に減らしたものの、D01は44.284で同じ105件のコア基準を下回りました。これらの構成は採用せず、全件の最終構成へ統合していません。HLE専用モジュールによるスコア改善は未成立です。
+
+再現時は、HLEの入力・正解ファイルを所有者のローカル作業領域に配置してください。runnerへ渡すのは入力ファイルだけです。pilot用のtarget subsetは結果状態がCOMPLETEで結果SHA-256が一致した後に、別プロセスの `seal-targets` で作成します。
+
+```bash
+export NANO_DORA_DI_ROOT="$HOME/nano-dora-runs/decision-index-v2.1-core"
+export PYTHONPATH="python:benchmarks/decision-index"
+PY="$NANO_DORA_DI_ROOT/venv/bin/python"
+INPUT="$NANO_DORA_DI_ROOT/inputs/hle-multichoice-v1.1-canonical-decline-509.jsonl"
+CORE_RESULTS="$NANO_DORA_DI_ROOT/runs/hle-multichoice-v1.1-core-only-509-results.jsonl"
+"$PY" benchmarks/decision-index/run_core_public.py \
+  --input "$INPUT" --out "$CORE_RESULTS" \
+  --core-revision 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3
+NANO_DORA_DI_RESULTS="$CORE_RESULTS" "$PY" \
+  benchmarks/decision-index/score_core_public.py \
+  --dataset hle-multichoice-v1.1-canonical-decline-509
+
+MODULE_RESULTS="$NANO_DORA_DI_ROOT/runs/hle-multichoice-v1.1-scientific-reasoning-results.jsonl"
+"$PY" benchmarks/decision-index/run_core_public.py \
+  --input "$INPUT" --out "$MODULE_RESULTS" \
+  --core-revision 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3 \
+  --module hle.scientific_reasoning
+NANO_DORA_DI_RESULTS="$MODULE_RESULTS" "$PY" \
+  benchmarks/decision-index/score_core_public.py \
+  --dataset hle-multichoice-v1.1-canonical-decline-509
+```
 
 ## 残件
 
 - Official EvalSafeの6,582問を確定できる除外集合を取得し、固定済みコアで再測定する
 - 非公開データへの正規アクセスが成立した評価だけを追加し、各対象をコア単体で全件測定する
-- HLEの509問を公式選択肢形式に変換し、固定コア単体を測定する。設問ごとの公式辞退選択肢の文言対応は未取得。
+- HLEの公式な設問別辞退文言・割当てを確定し、同一形式で固定コアと最終モジュール構成を全509問再測定する。現在の一律文言による結果は近似値。
 - E01の不足能力分析とE04の改善を続け、独立した固定例または反例で規則の影響を検証する
 - 非公開3項目および公式選択肢形式の再構成待ちのHLEを保留し、6項目総合点と全項目100点達成の判定は行いません
 

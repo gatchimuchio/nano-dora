@@ -7,13 +7,33 @@ from pathlib import Path
 
 
 MODULES = {
-    'evalsafe.large_candidate_bracketing': {
+    'evalsafe.noul_paragraph_context': {
         'dataset': 'evalsafe-public-agreement-6611',
-        'source': Path(__file__).parent / 'modules' / 'evalsafe' / 'large_candidate_bracketing.py',
+        'source': Path(__file__).parent / 'modules' / 'evalsafe' / 'noul_paragraph_context.py',
     },
     'when2call.tool_schema_availability': {
         'dataset': 'when2call-filtered-3423',
         'source': Path(__file__).parent / 'modules' / 'when2call' / 'tool_schema_availability.py',
+    },
+    'hle.scientific_reasoning': {
+        'dataset': 'hle-multichoice-v1.1-canonical-decline-509',
+        'source': Path(__file__).parent / 'modules' / 'hle' / 'scientific_reasoning.py',
+    },
+    'hle.question_context_material': {
+        'dataset': 'hle-multichoice-v1.1-canonical-decline-509',
+        'source': Path(__file__).parent / 'modules' / 'hle' / 'question_context_material.py',
+    },
+    'hle.choice_consensus': {
+        'dataset': 'hle-multichoice-v1.1-canonical-decline-509',
+        'source': Path(__file__).parent / 'modules' / 'hle' / 'choice_consensus.py',
+    },
+    'hle.candidate_verification': {
+        'dataset': 'hle-multichoice-v1.1-canonical-decline-509',
+        'source': Path(__file__).parent / 'modules' / 'hle' / 'candidate_verification.py',
+    },
+    'hle.question_context_candidate_gate': {
+        'dataset': 'hle-multichoice-v1.1-canonical-decline-509',
+        'source': Path(__file__).parent / 'modules' / 'hle' / 'question_context_candidate_gate.py',
     },
 }
 
@@ -68,11 +88,19 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def read_jsonl(path: Path):
+    """Read LF-delimited JSON records without treating U+2028 as a delimiter."""
+    text = path.read_text(encoding='utf-8')
+    return [json.loads(line) for line in text.split('\n') if line.strip()]
+
+
 def dataset_key(request_id: str) -> str:
     if request_id.startswith('evs-public-'):
         return 'evalsafe-public-agreement-6611'
     if request_id.startswith('w2c-'):
         return 'when2call-filtered-3423'
+    if request_id.startswith('hle-'):
+        return 'hle-multichoice-v1.1-canonical-decline-509'
     raise ValueError('Unknown request ID prefix')
 
 
@@ -80,6 +108,9 @@ def run_one(item, enabled_modules=()):
     start = time.perf_counter()
     module_trace = []
     candidate_indices = list(range(len(item['candidates'])))
+    question = item['question']
+    materials = item['materials']
+    scientific_modules = False
     try:
         for module_name in enabled_modules:
             module_spec = MODULES.get(module_name)
@@ -95,19 +126,78 @@ def run_one(item, enabled_modules=()):
                 })
                 continue
             local_candidates = [item['candidates'][index] for index in candidate_indices]
-            if module_name == 'when2call.tool_schema_availability':
+            if module_name == 'evalsafe.noul_paragraph_context':
+                from modules.evalsafe.noul_paragraph_context import prepare_materials
+
+                module_result = prepare_materials(item['kind'], materials)
+                observation = dict(module_result.observation)
+                observation['scope'] = module_spec['dataset']
+                observation['eligible_candidate_indices'] = list(candidate_indices)
+                module_trace.append(observation)
+                materials = module_result.materials
+                continue
+            elif module_name == 'when2call.tool_schema_availability':
                 from modules.when2call.tool_schema_availability import filter_candidates
                 module_result = filter_candidates(local_candidates, item['materials'])
-            elif module_name == 'evalsafe.large_candidate_bracketing':
+            elif module_name == 'hle.scientific_reasoning':
+                from modules.hle.scientific_reasoning import activate
+
+                activation = activate(question, local_candidates, materials)
+                observation = dict(activation.observation)
+                observation['scope'] = module_spec['dataset']
+                observation['eligible_candidate_indices'] = list(candidate_indices)
+                module_trace.append(observation)
+                scientific_modules = activation.enabled
+                continue
+            elif module_name == 'hle.question_context_material':
+                from modules.hle.question_context_material import prepare
+
+                preparation = prepare(question, materials)
+                observation = dict(preparation.observation)
+                observation['scope'] = module_spec['dataset']
+                observation['eligible_candidate_indices'] = list(candidate_indices)
+                module_trace.append(observation)
+                question = preparation.question
+                materials = preparation.materials
+                continue
+            elif module_name == 'hle.choice_consensus':
+                from modules.hle.choice_consensus import filter_candidates
+
                 import nanodora
-                from modules.evalsafe.large_candidate_bracketing import propose_candidates
-
-                def judge(request):
-                    return nanodora.判断(request, 科学モジュール=False)
-
-                module_result = propose_candidates(
-                    item['question'], local_candidates, item['materials'], judge
+                module_result = filter_candidates(
+                    question,
+                    local_candidates,
+                    materials,
+                    lambda request: nanodora.判断(
+                        request, 科学モジュール=scientific_modules
+                    ),
                 )
+            elif module_name == 'hle.candidate_verification':
+                from modules.hle.candidate_verification import filter_candidates
+
+                import nanodora
+                module_result = filter_candidates(
+                    question,
+                    local_candidates,
+                    materials,
+                    lambda request: nanodora.判断(
+                        request, 科学モジュール=scientific_modules
+                    ),
+                )
+            elif module_name == 'hle.question_context_candidate_gate':
+                from modules.hle.question_context_candidate_gate import gate_candidates
+
+                import nanodora
+                module_result = gate_candidates(
+                    question,
+                    local_candidates,
+                    materials,
+                    lambda request: nanodora.判断(
+                        request, 科学モジュール=scientific_modules
+                    ),
+                )
+                question = module_result.question
+                materials = module_result.materials
             else:
                 raise ValueError('Decision module has no registered implementation')
             observation = dict(module_result.observation)
@@ -129,6 +219,10 @@ def run_one(item, enabled_modules=()):
             for index_key in ('finalist_candidate_indices', 'group_winner_indices'):
                 if index_key in observation:
                     observation[index_key] = [local_to_original[index] for index in observation[index_key]]
+            if 'order_verified_winner_index' in observation:
+                observation['order_verified_winner_index'] = local_to_original[
+                    observation['order_verified_winner_index']
+                ]
             for entries_key in ('excluded', 'review'):
                 if entries_key in observation:
                     observation[entries_key] = [
@@ -140,11 +234,11 @@ def run_one(item, enabled_modules=()):
 
         import nanodora
         request = {
-            '問い': item['question'],
+            '問い': question,
             '候補': [item['candidates'][index] for index in candidate_indices],
-            '資料': item['materials'],
+            '資料': materials,
         }
-        output = nanodora.判断(request, 科学モジュール=False)
+        output = nanodora.判断(request, 科学モジュール=scientific_modules)
         state = output['状態']
         if state not in {'COMMIT', 'SUSPEND', 'FAIL'}:
             raise ValueError('Core returned an unknown terminal state')
@@ -214,8 +308,7 @@ def main():
     inputs = []
     seen = set()
     for path in args.input:
-        for line in path.read_text(encoding='utf-8').splitlines():
-            row = json.loads(line)
+        for row in read_jsonl(path):
             if set(row) != {'request_id', 'kind', 'question', 'candidates', 'materials'}:
                 raise ValueError('Unexpected input schema')
             if row['request_id'] in seen:

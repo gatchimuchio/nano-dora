@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import sys
 import unittest
 from pathlib import Path
@@ -6,111 +8,186 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks" / "decision-index"))
 
-from modules.evalsafe.large_candidate_bracketing import MODULE_ID, propose_candidates
+from modules.evalsafe.noul_paragraph_context import MODULE_ID, prepare_materials
 
 
-def candidate(number):
-    return f"candidate-{number:02d}"
-
-
-def ranked_judge(request, seen=None):
-    choices = request["候補"]
-    if seen is not None:
-        seen.extend(choices)
-    index = max(range(len(choices)), key=lambda i: int(choices[i].split("-")[-1]))
-    return {
-        "状態": "COMMIT",
-        "採用": {"ラベル": chr(ord("A") + index), "本文": choices[index]},
-    }
-
-
-class EvalSafeLargeCandidateBracketingTest(unittest.TestCase):
-    def test_every_candidate_is_seen_and_original_index_is_preserved(self):
-        candidates = [candidate(i) for i in range(35)]
-        seen = []
-        result = propose_candidates(
-            "Select the answer supported by the supplied document.",
-            candidates,
-            [],
-            lambda request: ranked_judge(request, seen),
-        )
-        self.assertEqual(result.observation["module"], MODULE_ID)
-        self.assertEqual(result.observation["status"], "PROPOSED_STABLE_FINALISTS")
-        self.assertEqual(result.observation["candidate_coverage_count"], 35)
-        self.assertTrue(result.observation["all_candidates_seen"])
-        self.assertIn(34, result.candidate_indices)
-        self.assertLessEqual(len(result.candidate_indices), 26)
-        self.assertEqual(tuple(sorted(result.candidate_indices)), result.candidate_indices)
-        self.assertTrue(set(candidates).issubset(set(seen)))
-
-    def test_core_choice_sensitive_to_batch_order_fails_open(self):
-        candidates = [candidate(i) for i in range(31)]
-
-        def order_sensitive_judge(request):
-            choices = request["候補"]
-            return {
-                "状態": "COMMIT",
-                "採用": {"ラベル": "A", "本文": choices[0]},
+class EvalSafeNoulParagraphContextTest(unittest.TestCase):
+    def test_noul_paragraphs_remain_in_source_order_and_preserve_metadata(self):
+        original = [
+            {
+                "識別子": "document",
+                "題名": "Document title",
+                "出典": "provided source",
+                "category": "preserve-me",
+                "本文": "First evidence paragraph.\n\nSecond evidence paragraph.",
             }
+        ]
 
-        result = propose_candidates("Choose.", candidates, [], order_sensitive_judge)
-        self.assertEqual(result.candidate_indices, tuple(range(31)))
-        self.assertEqual(result.observation["status"], "FAIL_OPEN_CORE_CHOICE_CHANGED_WITHIN_BATCH_ORDER")
+        result = prepare_materials("noul", original)
 
-    def test_unresolved_subgroup_fails_open(self):
-        candidates = [candidate(i) for i in range(31)]
+        self.assertEqual(result.observation["module"], MODULE_ID)
+        self.assertEqual(result.observation["status"], "ALL_PARAGRAPHS")
+        self.assertEqual(
+            [material["本文"] for material in result.materials],
+            ["First evidence paragraph.", "Second evidence paragraph."],
+        )
+        self.assertEqual(
+            [material["識別子"] for material in result.materials],
+            ["document#p1", "document#p2"],
+        )
+        self.assertEqual([material["出典"] for material in result.materials], ["provided source"] * 2)
+        self.assertEqual([material["category"] for material in result.materials], ["preserve-me"] * 2)
 
-        def suspended_judge(_request):
-            return {"状態": "SUSPEND", "採用": None}
+    def test_other_evalsafe_formats_pass_through_unchanged(self):
+        original = [{
+            "識別子": "document",
+            "本文": "First paragraph.\n\nSecond paragraph.",
+        }]
 
-        result = propose_candidates("Choose.", candidates, [], suspended_judge)
-        self.assertEqual(result.candidate_indices, tuple(range(31)))
-        self.assertEqual(result.observation["status"], "FAIL_OPEN_CORE_DID_NOT_COMMIT")
+        for kind in ("choice", "score"):
+            with self.subTest(kind=kind):
+                result = prepare_materials(kind, original)
+                self.assertIs(result.materials, original)
+                self.assertEqual(result.observation["status"], "SKIPPED_NON_NOUL")
 
-    def test_small_candidate_set_does_not_call_core_from_module(self):
-        candidates = [candidate(i) for i in range(4)]
+    def test_documents_over_core_limit_fail_open_without_retrieval(self):
+        original = [{
+            "識別子": "document",
+            "本文": "\n\n".join(
+                ["Ordinary filler paragraph." for _ in range(67)]
+                + ["Orchid evidence appears in this paragraph."]
+                + ["More ordinary filler."]
+            ),
+        }]
 
-        def unexpected_judge(_request):
-            raise AssertionError("small sets must use the normal core call only")
+        result = prepare_materials("noul", original)
 
-        result = propose_candidates("Choose.", candidates, [], unexpected_judge)
-        self.assertEqual(result.candidate_indices, tuple(range(4)))
-        self.assertEqual(result.observation["status"], "NO_CHANGE_WITHIN_CORE_LIMIT")
+        self.assertIs(result.materials, original)
+        self.assertEqual(result.observation["status"], "TOO_MANY_PARAGRAPHS_FAIL_OPEN")
+        self.assertEqual(result.observation["paragraph_count"], 69)
+        self.assertEqual(result.observation["selected_paragraph_indices"], [])
 
-    def test_future_candidate_count_above_supported_range_fails_open(self):
-        candidates = [candidate(i) for i in range(36)]
+    def test_insufficient_paragraphs_pass_through_unchanged(self):
+        original = [{"識別子": "document", "本文": "One paragraph only."}]
 
-        def unexpected_judge(_request):
-            raise AssertionError("unsupported input must not be partitioned")
+        result = prepare_materials("noul", original)
 
-        result = propose_candidates("Choose.", candidates, [], unexpected_judge)
-        self.assertEqual(result.candidate_indices, tuple(range(36)))
-        self.assertEqual(result.observation["status"], "FAIL_OPEN_UNSUPPORTED_CANDIDATE_COUNT")
+        self.assertIs(result.materials, original)
+        self.assertEqual(result.observation["status"], "UNCHANGED_INSUFFICIENT_PARAGRAPHS")
 
-    def test_runner_connects_evalsafe_module_and_maps_original_index(self):
-        from run_core_public import run_one
+    def test_runner_passes_noul_context_to_the_existing_core(self):
+        from run_core_public import MODULES, run_one
 
-        candidates = [candidate(i) for i in range(35)]
-        calls = []
+        received = []
 
         def judge(request, 科学モジュール=False):
-            calls.append(len(request["候補"]))
-            return ranked_judge(request)
+            received.append(request)
+            return {
+                "状態": "COMMIT",
+                "採用": {"ラベル": "A", "本文": request["候補"][0]},
+                "理由": [],
+                "残差": [],
+            }
 
-        fake_core = SimpleNamespace(判断=judge)
         item = {
-            "request_id": "evs-public-synthetic-large-choice",
-            "question": "Select the answer supported by the document.",
-            "candidates": candidates,
+            "request_id": "evs-public-synthetic-noul-paragraph-context",
+            "kind": "noul",
+            "question": "Which statement is supported?",
+            "candidates": ["Supported candidate", "Unsupported candidate"],
+            "materials": [{
+                "識別子": "document",
+                "本文": "First paragraph.\n\nSecond paragraph.",
+            }],
+        }
+        with patch.dict(sys.modules, {"nanodora": SimpleNamespace(判断=judge)}):
+            result = run_one(item, (MODULE_ID,))
+
+        self.assertEqual(MODULES[MODULE_ID]["dataset"], "evalsafe-public-agreement-6611")
+        self.assertEqual(result["state"], "COMMIT")
+        self.assertEqual(len(received[0]["資料"]), 2)
+        self.assertEqual(result["module_trace"][0]["scope"], "evalsafe-public-agreement-6611")
+
+    def test_runner_keeps_choice_and_score_materials_unchanged(self):
+        from run_core_public import run_one
+
+        for kind in ("choice", "score"):
+            with self.subTest(kind=kind):
+                received = []
+
+                def judge(request, 科学モジュール=False):
+                    received.append(request)
+                    return {
+                        "状態": "COMMIT",
+                        "採用": {"ラベル": "A", "本文": request["候補"][0]},
+                        "理由": [],
+                        "残差": [],
+                    }
+
+                materials = [{
+                    "識別子": "document",
+                    "本文": "First paragraph.\n\nSecond paragraph.",
+                }]
+                item = {
+                    "request_id": f"evs-public-synthetic-{kind}-scope-check",
+                    "kind": kind,
+                    "question": "Select the supported answer.",
+                    "candidates": ["First candidate", "Second candidate"],
+                    "materials": materials,
+                }
+                with patch.dict(sys.modules, {"nanodora": SimpleNamespace(判断=judge)}):
+                    result = run_one(item, (MODULE_ID,))
+
+                self.assertIs(received[0]["資料"], materials)
+                self.assertEqual(result["module_trace"][0]["status"], "SKIPPED_NON_NOUL")
+
+    def test_evalsafe_module_is_skipped_for_when2call(self):
+        from run_core_public import run_one
+
+        received = []
+
+        def judge(request, 科学モジュール=False):
+            received.append(request)
+            return {
+                "状態": "COMMIT",
+                "採用": {"ラベル": "B", "本文": request["候補"][1]},
+                "理由": [],
+                "残差": [],
+            }
+
+        item = {
+            "request_id": "w2c-synthetic-evalsafe-scope-check",
+            "kind": "choice",
+            "question": "Select the supported answer.",
+            "candidates": ["First candidate", "Second candidate"],
+            "materials": [{"識別子": "tool-1", "本文": "Tool definition."}],
+        }
+        with patch.dict(sys.modules, {"nanodora": SimpleNamespace(判断=judge)}):
+            result = run_one(item, (MODULE_ID,))
+
+        self.assertEqual(received[0]["資料"], item["materials"])
+        self.assertEqual(result["module_trace"][0]["status"], "SKIPPED_OUT_OF_SCOPE")
+
+    def test_evalsafe_module_fails_closed_on_gpqa_input(self):
+        from run_core_public import MODULES, run_one
+
+        core_calls = []
+        item = {
+            "request_id": "gpqa-public-synthetic-scope-check",
+            "kind": "choice",
+            "question": "Select the supported answer.",
+            "candidates": ["First candidate", "Second candidate"],
             "materials": [],
         }
-        with patch.dict(sys.modules, {"nanodora": fake_core}):
+        with patch.dict(
+            sys.modules,
+            {"nanodora": SimpleNamespace(判断=lambda request, 科学モジュール=False: core_calls.append(request))},
+        ):
             result = run_one(item, (MODULE_ID,))
-        self.assertEqual(result["state"], "COMMIT")
-        self.assertEqual(result["selected_index"], 34)
-        self.assertLessEqual(max(calls), 26)
-        self.assertEqual(result["module_trace"][0]["scope"], "evalsafe-public-agreement-6611")
-        self.assertEqual(result["module_trace"][0]["status"], "PROPOSED_STABLE_FINALISTS")
+
+        self.assertFalse(any(spec["dataset"].startswith("gpqa-") for spec in MODULES.values()))
+        self.assertEqual(result["state"], "ERROR")
+        self.assertEqual(result["module_trace"], [])
+        self.assertEqual(core_calls, [])
 
 
 if __name__ == "__main__":

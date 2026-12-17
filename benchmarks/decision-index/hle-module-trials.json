@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "benchmark": "Artificial Analysis Decision Index v2.1",
+  "dataset": "hle-multichoice-v1.1-canonical-decline-509",
+  "core_baseline": "hle-core-baseline.json",
+  "core_revision": "7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3",
+  "source_revision": "5a81a4c7271a2a2a312b9a690f0c2fde837e4c29",
+  "source_parquet_sha256": "6d0ee0602e8aea6b159509577e884f48ecac7b8e3f6822a35f51335a446c726a",
+  "decline_option": {
+    "text_used": "I don't know",
+    "official_per_question_assignment_available": false,
+    "measurement_status": "approximate_format"
+  },
+  "runtime": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "workers": 8,
+    "worker_selection": "available_cpu_max",
+    "dependency_source_commit": "2af077309b37ad2df172d232d0c1a1b3521c57be"
+  },
+  "target_status": {
+    "targets_loaded_by_inference": false,
+    "target_subsets_created_after_result_hash_seal": true,
+    "row_level_predictions_committed": false,
+    "source_data_committed": false
+  },
+  "trials": [
+    {
+      "module": "hle.scientific_reasoning",
+      "status": "FULL_RUN_NO_GAIN",
+      "rows": 509,
+      "input_sha256": "6c8ab90e5893d5922062a805d5e98e5844945428f8c3d6e68b721a76734daf8e",
+      "module_sha256": "66cfab208e44108a0a73cf9e7cf836138511a7360492e8d1609fc6e98f073699",
+      "runner_sha256": "7d41053a43ecc0538740c566614ae1ad79b7d4fe907f56468ce349a0515c51a3",
+      "result_sha256": "3ce6580ceb657e810ce38203f822140d845e3d6c12e21d61c203f5c0885216d3",
+      "state_sha256": "7200665a4bf2b1a2830cdc1637757ad99088c802bd08c1197f57cfc1141abcad",
+      "score_sha256": "d3ac7c5631d260c2210cf1e5e5f4269b52698e9eab75ddbd69a620d9c37dde7f",
+      "score": 51.4625475385571,
+      "baseline_score": 51.4625475385571,
+      "decision_score_delta": 0.0,
+      "accuracy": 0.0,
+      "answer_rate": 0.0,
+      "state_counts": {
+        "SUSPEND": 509
+      },
+      "private_result_path": "runs/hle-multichoice-v1.1-scientific-reasoning-results.jsonl"
+    },
+    {
+      "module": "hle.choice_consensus",
+      "status": "PILOT_NO_GAIN",
+      "selection": "first 32 input rows with at least 8 answer choices; choice count excludes the final decline option",
+      "rows": 32,
+      "input_sha256": "3d43283e10ff870491b77d7d28a5f41c6f8cb74169212a4f49558124006f6651",
+      "module_sha256": "6f3e6b25a46bae5ed42c65e46f3a7721f64095374f30093a01e5179de33e27e8",
+      "runner_sha256": "ff3142933bf3416d6ea8dd6b1cbcc8f6e3c50a8dc1c950b1eac28a8974a0bcab",
+      "result_sha256": "cecc27629f635853c1be7028f23be7f0de1021a78ffce98c59f42fbba9172e39",
+      "state_sha256": "9bbd943dd61a49d4f04c27a145d95d465657fcaccb169189f70c505bbc7e24cf",
+      "score_sha256": "b0d446d9b4b8ea697a2632f0b75edaac0d18f1e712e0dc6651a17eb9012d6fa2",
+      "score": 50.53999178766796,
+      "baseline_score": 50.53999178766796,
+      "decision_score_delta": 0.0,
+      "accuracy": 0.0,
+      "answer_rate": 0.0,
+      "state_counts": {
+        "SUSPEND": 32
+      },
+      "private_result_path": "experiments/hle-candidate-method-pilot/runs/hle-choice-consensus-pilot-results.jsonl"
+    },
+    {
+      "module": "hle.candidate_verification",
+      "status": "PILOT_NO_GAIN",
+      "selection": "same fixed 32-row input used by hle.choice_consensus",
+      "rows": 32,
+      "input_sha256": "3d43283e10ff870491b77d7d28a5f41c6f8cb74169212a4f49558124006f6651",
+      "module_sha256": "31c2f472da607e84a8151da93e752dea78ccf89cbe5dbce10f2c0622b8dd1b8b",
+      "runner_sha256": "ff3142933bf3416d6ea8dd6b1cbcc8f6e3c50a8dc1c950b1eac28a8974a0bcab",
+      "result_sha256": "f2706ba711554cb25dcfbd048c25d63e8e97a1625985fe020fc5cfd24db32ce6",
+      "state_sha256": "d905c3888b0fda73aef6777d22f5443b081595a901943ada328dcee232005966",
+      "score_sha256": "fc264cdecb882d7a8acc9e6ef2e96943acabc3c25e9faf11080c5313c2905243",
+      "score": 50.53999178766796,
+      "baseline_score": 50.53999178766796,
+      "decision_score_delta": 0.0,
+      "accuracy": 0.0,
+      "answer_rate": 0.0,
+      "state_counts": {
+        "SUSPEND": 32
+      },
+      "private_result_path": "experiments/hle-candidate-method-pilot/runs/hle-candidate-verification-pilot-results.jsonl"
+    },
+    {
+      "module": "hle.arithmetic_evidence",
+      "status": "NOT_RUN_NO_ELIGIBLE_ROWS",
+      "rows_audited": 509,
+      "input_sha256": "6c8ab90e5893d5922062a805d5e98e5844945428f8c3d6e68b721a76734daf8e",
+      "module_sha256": "79e1d005a68d1b877d0c21ab5769280412979532e00cb7fc28a07a08a0bd1151",
+      "audit_script": "experiments/audit_hle_arithmetic_eligibility.py",
+      "audit_counts": {
+        "rows": 509,
+        "no_unambiguous_cued_expression": 508,
+        "non_numeric_answer_options": 1,
+        "eligible_rows": 0
+      },
+      "targets_read": false,
+      "inference_run": false
+    },
+    {
+      "module": "hle.question_context_material",
+      "status": "REJECTED_PILOT_SCORE_REGRESSION",
+      "selection": "input questions with at least 1024 Unicode characters",
+      "rows": 105,
+      "input_sha256": "7ed72064745a56b54b8328ef6bf9c735fb1e5449e70cfb4eac2fed601f5b7411",
+      "target_subset_sha256": "588dbe65c1992ca2e04f06dd41d397b013b74b8f5c89de82f20deea48f4fabf0b",
+      "module_sha256": "31a69c59c9b9b8dff30519559b2258aaf5c711106579d5a29e0b917ef3daaeb4",
+      "runner_sha256": "614d6fe5780d6c50f000e3824011065c83b43bbe8aa651e9e4db66bf64628fdb",
+      "result_sha256": "4c81229b96f2629fdd7a5f33bda702ce14a71cc738c01ef2e9364b0f7620f1f4",
+      "state_sha256": "09af5ff695417bd0330db2ce05587007da2543d94440f04e617a552aa8ab7f11",
+      "score_sha256": "9d291b64df762e0e88383b25a72350a43dfbf6e8c219a0d81c0fc03c0ae23a23",
+      "score": 38.86282216766571,
+      "baseline_score": 51.191966132351425,
+      "decision_score_delta": -12.329143964685713,
+      "answered": 27,
+      "declined": 4,
+      "correct": 1,
+      "wrong_answers": 26,
+      "accuracy": 0.009523809523809525,
+      "answer_rate": 0.2571428571428571,
+      "question_meaning_loss_reason_rows": {
+        "baseline": 35,
+        "trial": 0
+      },
+      "private_result_path": "experiments/hle-question-context-material-pilot/runs/hle-question-context-material-pilot-results.jsonl"
+    },
+    {
+      "module": "hle.question_context_candidate_gate",
+      "status": "REJECTED_PILOT_SCORE_REGRESSION",
+      "selection": "same 105-row input as hle.question_context_material",
+      "rows": 105,
+      "input_sha256": "7ed72064745a56b54b8328ef6bf9c735fb1e5449e70cfb4eac2fed601f5b7411",
+      "target_subset_sha256": "588dbe65c1992ca2e04f06dd41d397b013b74b8f5c89de82f20deea48f4fabf0b",
+      "module_sha256": "0fda17ba62264cec099941022649e9e42d3be4b9ed01b9e46f9166b1c60c2116",
+      "runner_sha256": "1e1714c93054d514e1e50e5442b07a5d0dbcfb753e126fd12d62d8ff611e9c82",
+      "result_sha256": "11dfc349b61b2084a0e2da1a8a8562930a28933cc528ee6e476cdd4e687dd070",
+      "state_sha256": "7ceb879288dc7b0b9ea15350a0bab70d76973f07fab37fa2404ec87a730a30a9",
+      "score_sha256": "af28afbc9797ae01c9148eb332d1b9daa1b88e865407bc2778ce5cfe5a63d7a2",
+      "score": 44.2842509078116,
+      "baseline_score": 51.191966132351425,
+      "decision_score_delta": -6.907715224539825,
+      "answered": 16,
+      "correct": 1,
+      "wrong_answers": 15,
+      "accuracy": 0.009523809523809525,
+      "answer_rate": 0.1523809523809524,
+      "private_result_path": "experiments/hle-context-gate-pilot/runs/hle-context-gate-pilot-results.jsonl"
+    }
+  ],
+  "conclusion": "No HLE module trial so far improves the measured HLE core baseline. The best full-population result remains the core-only approximate-format score, which is not an exact Artificial Analysis reproduction.",
+  "privacy": {
+    "source_data_committed": false,
+    "target_data_committed": false,
+    "row_level_predictions_committed": false,
+    "private_inputs_targets_and_predictions_retained_locally": true
+  }
+}

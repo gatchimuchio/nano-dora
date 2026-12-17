@@ -1,0 +1,99 @@
+{
+  "format_version": 1,
+  "benchmark": "Artificial Analysis Decision Index",
+  "benchmark_version": "2.1",
+  "configuration": "core_plus_evalsafe.large_candidate_bracketing",
+  "module": "evalsafe.large_candidate_bracketing",
+  "status": "MEASURED_FULL_FIXED_POPULATION_NOT_ADOPTED",
+  "scope": {
+    "dataset": "evalsafe-public-agreement-6611",
+    "population": 6611,
+    "official_population": 6582,
+    "population_matches_official_count": false,
+    "input_sha256": "2f63d77da92b96a6dfceb15bf3fe5a0b92fa20959234c03a964fff0339a786c7",
+    "core_revision": "7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3",
+    "baseline": {
+      "result_sha256": "fbcef950795bab1d771a9856b977155ff8a5049ae913cec5b0a6d4e6a4faaec2",
+      "runner_sha256": "d971d8706a9ec51bf97c72c03da8e0fbc2f5b50599a3f3e96618133dfa22ac46",
+      "scorer_sha256_at_original_scoring": "9aef53040dedb4beede503c201f294d25f53fe40ada42114cfd38a3e9e8fb723",
+      "workers": 8,
+      "worker_selection": "explicit",
+      "decision_score": 43.28438175247855,
+      "accuracy": 0.3252500451453326,
+      "answer_rate": 0.9399485705642112,
+      "correct": 2625,
+      "state_counts": {
+        "COMMIT": 6214,
+        "ERROR": 58,
+        "SUSPEND": 339
+      }
+    },
+    "module": {
+      "result_sha256": "d509e246b67a89ca16c0b377915ccd09f63689e353f755a5551c95663df0befa",
+      "runner_sha256": "9f1f7bcfb892ebb3f33c5e0ea28fc2aea8215bc370f09a39c3d4a3da88a61ae5",
+      "module_source_sha256": "daf16b40a07035158d76312351eae3b76dca52e4c92faa1129bcc0846a4f3007",
+      "scorer_sha256_at_original_scoring": "9e89f1a766d0db78a950f114dee0c43d9d1af93cf9fa947d3a5884c755f32394",
+      "workers": 8,
+      "worker_selection": "available_cpu_max",
+      "decision_score": 42.91338655070995,
+      "accuracy": 0.32642375406552043,
+      "answer_rate": 0.9482680381182877,
+      "correct": 2628,
+      "state_counts": {
+        "COMMIT": 6269,
+        "ERROR": 3,
+        "SUSPEND": 339
+      }
+    },
+    "common_rescoring": {
+      "scorer_sha256": "ae24ea18d9257cc9626149a8f38b6af32f6c020d2b99c33d742248dc27ad5d89",
+      "baseline_decision_score": 43.28438175247855,
+      "module_decision_score": 42.91338655070995,
+      "decision_score_delta": -0.3709952017686007,
+      "baseline_accuracy": 0.3252500451453326,
+      "module_accuracy": 0.32642375406552043,
+      "baseline_answer_rate": 0.9399485705642112,
+      "module_answer_rate": 0.9482680381182877,
+      "correctness_transitions": {
+        "correct_to_correct": 2625,
+        "not_correct_to_correct": 3,
+        "not_correct_to_not_correct": 3983
+      }
+    }
+  },
+  "runtime": {
+    "platform": "Linux WSL2 x86_64",
+    "python": "3.12.16",
+    "logical_cpus": 8,
+    "workers": 8
+  },
+  "module_observations": {
+    "trace_status_counts": {
+      "NO_CHANGE_WITHIN_CORE_LIMIT": 6553,
+      "PROPOSED_STABLE_FINALISTS": 55,
+      "FAIL_OPEN_CORE_DID_NOT_COMMIT": 3
+    },
+    "candidate_rows_changed": 55,
+    "correct_among_changed_rows": 3,
+    "incorrect_among_changed_rows": 52,
+    "outputs_unchanged_for_core_limit_and_fail_open_rows": 6556,
+    "target_labels_used_by_module": false
+  },
+  "verification": {
+    "both_result_files_closed_and_hash_matched": true,
+    "same_input_sha256": true,
+    "same_core_revision": true,
+    "same_worker_count": true,
+    "both_results_recomputed_with_same_scorer": true,
+    "original_runner_hashes_differ": true,
+    "original_scorer_hashes_differ": true,
+    "row_level_inputs_predictions_or_targets_in_repository": false,
+    "overall_decision_index_score_reported": false,
+    "limitations": [
+      "The reconstructed EvalSafe population has 29 rows beyond the official 6,582, and the exact official exclusion set remains unavailable.",
+      "The core-only and module runner source hashes differ. A row-level comparison confirmed unchanged outputs for all 6,553 core-limit and 3 fail-open rows. Only the 55 rows with proposed finalists changed core outcomes.",
+      "The module was rejected for this fixed development population because its Decision Score decreased by 0.3709952017686007 points. The accuracy increase does not offset the score loss.",
+      "This comparison uses the same fixed development population used during module design and is not an estimate of generalization."
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "benchmark": "Artificial Analysis Decision Index v2.1",
+  "dataset": "hle-multichoice-v1.1-canonical-decline-509",
+  "measurement_status": "COMPLETE_APPROXIMATE_FORMAT",
+  "source_repository": "cais/hle",
+  "source_revision": "5a81a4c7271a2a2a312b9a690f0c2fde837e4c29",
+  "source_file_sha256": "6d0ee0602e8aea6b159509577e884f48ecac7b8e3f6822a35f51335a446c726a",
+  "methodology_url": "https://artificialanalysis.ai/methodology/decision-index",
+  "core_revision": "7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3",
+  "runner_sha256": "89728746140f6cbea0d9d2fb713b2f016515bd068c402daae4fe63b6032b6d16",
+  "input_sha256": "6c8ab90e5893d5922062a805d5e98e5844945428f8c3d6e68b721a76734daf8e",
+  "target_sha256": "e88c0fc10442dd0f2fabbd10f0dfb2be86b077130f0b0e469a03cc1536a79d95",
+  "result_sha256": "f8a259cc2fe703d54916210a927ad00624ebae821ced5d5f027779a2d1d9d586",
+  "state_sha256": "9c0fba4dae74dde16f56d9f9c730994709e8813e01a6e1c19661d96d18831f31",
+  "score_sha256": "24200946584e0331f625bad5c8dbf14aee8f01e5600102ca4dda78d5fe347ea6",
+  "scorer_sha256": "ae24ea18d9257cc9626149a8f38b6af32f6c020d2b99c33d742248dc27ad5d89",
+  "started_at_utc": "2026-12-17T19:41:06.459508+00:00",
+  "finished_at_utc": "2026-12-17T19:43:57.725404+00:00",
+  "runtime": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "workers": 8,
+    "worker_selection": "available_cpu_max"
+  },
+  "population": {
+    "source_questions": 2500,
+    "text_only_multiple_choice": 513,
+    "official_exclusions": 4,
+    "measured": 509,
+    "population_matches_methodology_count": true,
+    "option_count_min": 5,
+    "option_count_max": 23
+  },
+  "decline_option": {
+    "text_used": "I don't know",
+    "official_per_question_assignment_available": false,
+    "status": "single documented variant used uniformly as an approximation"
+  },
+  "configuration": {
+    "core_only": true,
+    "modules": [],
+    "targets_loaded_by_runner": false,
+    "probabilities_returned_by_core": false
+  },
+  "results": {
+    "decision_score": 51.4625475385571,
+    "accuracy": 0.0,
+    "accuracy_answered": null,
+    "answer_rate": 0.0,
+    "decline_rate": 0.0,
+    "non_hallucination_rate": 1.0,
+    "non_hallucination_interpretation": "All 509 rows were unanswered. The value is not evidence of correct answering.",
+    "answered": 0,
+    "declined": 0,
+    "unanswered": 509,
+    "correct": 0,
+    "wrong_answers": 0,
+    "state_counts": {
+      "SUSPEND": 509
+    },
+    "random_single_pick_accuracy": 0.16507437078753953,
+    "random_single_pick_decision_score": 16.507437078753952,
+    "uniform_probability_decision_score": 51.42646814988064
+  },
+  "privacy": {
+    "source_data_committed": false,
+    "targets_committed": false,
+    "row_level_predictions_committed": false,
+    "private_inputs_and_outputs_retained_locally": true
+  },
+  "limitations": [
+    "The official per-question decline wording is unavailable. This is a reconstruction using one documented wording for every row.",
+    "The core produced no answer on any row. The D02 missing-answer expectation raises the primary score above 50 and must not be interpreted as answer accuracy.",
+    "The HLE module candidate-division pilot changed no rows in a 32-item development sample and was rejected. A separate HLE-specific module experiment is in progress.",
+    "This is a local nano-dora measurement and is not an independent Artificial Analysis result."
+  ]
+}
