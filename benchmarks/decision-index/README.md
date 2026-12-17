@@ -10,7 +10,7 @@
 | EvalSafe-O*NET-AA | 6,582問 | 公開再構成6,611問 | D01 Decision score 43.284、D03形式均等Accuracy 32.525%、answer rate 93.995% | 29問差があり補助測定 |
 | When2Call | 3,423問 | 3,423問 | D01 Decision score 42.064、Accuracy 31.464%、answer rate 80.047% | 公開された除外条件に一致 |
 | AA-Omniscience-Decision v1.1 | 500問 | 0 | 未測定 | 公式データ非公開 |
-| HLE-MultiChoice v1.1 | 509問 | 0 | 未測定 | owner本人の利用条件受諾待ち |
+| HLE-MultiChoice v1.1 | 509問 | 509問（原本抽出済み） | 未測定 | owner承認確認済み・公式選択肢形式の再構成待ち |
 | AA-Symmetry v1.1 | 460形式 | 0 | 未測定 | 公式集合に非公開由来データを含む |
 
 重み付きのDecision Index総合点は算出していません。EvalSafeの公開再構成は公式の6,582問に対し6,611問となりました。公式の厳密な除外集合が得られていない29問は削除していません。公開データ由来の補助測定として扱います。
@@ -60,7 +60,7 @@ export NANO_DORA_DI_RESULTS="$NANO_DORA_DI_ROOT/runs/core-public-results-correct
 "$NANO_DORA_DI_ROOT/venv/bin/python" benchmarks/decision-index/score_core_public.py
 ```
 
-`prepare_public.py` は評価ソースを固定revisionで作業用ディレクトリに用意する工程を含みません。固定revisionのソースファイルを先に配置してください。HLEの取得はowner本人による利用条件受諾後に限ります。
+`prepare_public.py` は評価ソースを固定revisionで作業用ディレクトリに用意する工程を含みません。固定revisionのソースファイルを先に配置してください。HLEはowner本人の利用条件受諾とアクセス承認を確認し、別工程で原本から509問を抽出しました（下記）。過去の集計JSONは当時の状態を保持します。
 
 ## E01 コア単体の初期原因分析
 
@@ -74,7 +74,7 @@ When2Callの全3423行ではCOMMIT 2740問のうち1077問が正解、1663問が
 
 Decision Indexの各ベンチ専用モジュールを `benchmarks/decision-index/modules/<benchmark>/` に置き、runner registryでモジュールIDと適用datasetを固定します。対象外datasetではモジュールをimportせず、コア単体入力のまま処理します。測定時は対象ベンチの入力だけをrunnerへ渡し、scorerにも同じdatasetを明示します。GPQA専用モジュールはGPQAの範囲で管理し、このregistryへ登録しません。
 
-現時点で入力を固定して実測できるEvalSafeとWhen2Callには個別モジュールを実装しています。PaperclipとOmniscienceは公式問題が非公開、HLEはowner本人の利用条件受諾待ち、Symmetryは必要な公式形式・非公開由来入力を未取得のため、それぞれの専用モジュールは未実装です。入力を取得した評価ごとに、まず固定コア単体を測り、その評価専用モジュールを作成して同じ入力で比較します。別評価のモジュールを代用しません。
+現時点で入力を固定して実測できるEvalSafeとWhen2Callには個別モジュールを実装しています。PaperclipとOmniscienceは公式問題が非公開、HLEは公式選択肢形式の再構成待ち（原本509問抽出済み）、Symmetryは必要な公式形式・非公開由来入力を未取得のため、それぞれの専用モジュールは未実装です。入力を取得した評価ごとに、まず固定コア単体を測り、その評価専用モジュールを作成して同じ入力で比較します。別評価のモジュールを代用しません。
 
 `--workers` を省略すると、実行プロセスのCPU affinity、CPU quota、論理CPU数からその環境で利用できる最大並列数を選び、manifestに実数を記録します。明示値は並列数を意図的に制限する場合だけ指定します。再開時はmanifest記録の並列数と一致する必要があります。
 
@@ -108,12 +108,33 @@ NANO_DORA_DI_RESULTS="$NANO_DORA_DI_ROOT/runs/evalsafe-large-candidate-results.j
   "$NANO_DORA_DI_ROOT/venv/bin/python" benchmarks/decision-index/score_core_public.py --dataset evalsafe-public-agreement-6611
 ```
 
+## HLE-MultiChoice v1.1 原本取得・抽出（2026-12-18）
+
+owner本人のアクセス承認をHugging Face上で確認し、公式 `cais/hle` の固定revision `5a81a4c7271a2a2a312b9a690f0c2fde837e4c29` の原本Parquetを取得しました。原本2,500問から画像なしの選択式513問を選び、Artificial Analysis方法論に明示された4 IDを除外して509問を確定しました。件数、入出力分離、ID一意性、ハッシュの再現性を検証しています。
+
+[抽出スクリプト](prepare_hle.py)・[抽出マニフェスト](hle-source-extraction-manifest.json)を公開します。生データ、選択肢、正解、行別出力は公開しません。今回はChatGPTの非公開実行環境の作業用ディレクトリに保存したもので、既存のowner WSLへ転送済みという意味ではありません。
+
+ownerのアクセス権がある環境で固定原本を取得し、同じ抽出を再現できます。データセットの公開再配布は行わないでください。
+
+```bash
+export NANO_DORA_DI_ROOT="$HOME/nano-dora-runs/decision-index-v2.1-core"
+# Hugging Faceで承認済みのアカウントによる認証が必要
+hf download cais/hle data/test-00000-of-00001.parquet \
+  --repo-type dataset --revision 5a81a4c7271a2a2a312b9a690f0c2fde837e4c29 \
+  --local-dir "$NANO_DORA_DI_ROOT/source/hle-download"
+python -m pip install pyarrow==19.0.1
+python benchmarks/decision-index/prepare_hle.py \
+  --parquet "$NANO_DORA_DI_ROOT/source/hle-download/data/test-00000-of-00001.parquet"
+```
+
+これは公式母集団509問に対応する**原本抽出**です。公式の辞退選択肢の設問別文言は未取得のため、付加していません。推論runnerへの接続・測定・採点はまだ行っていません。HLEの出典は [Humanity's Last Exam](https://huggingface.co/datasets/cais/hle)（Center for AI Safety / Scale AI）です。
+
 ## 残件
 
 - Official EvalSafeの6,582問を確定できる除外集合を取得し、固定済みコアで再測定する
 - 非公開データへの正規アクセスが成立した評価だけを追加し、各対象をコア単体で全件測定する
-- HLEはowner本人が利用条件を確認・受諾した後に取得する
+- HLEの509問を公式選択肢形式に変換し、固定コア単体を測定する。設問ごとの公式辞退選択肢の文言対応は未取得。
 - E01の不足能力分析とE04の改善を続け、独立した固定例または反例で規則の影響を検証する
-- 非公開またはownerの利用条件確認待ちの4項目だけを保留し、6項目総合点と全項目100点達成の判定は行いません
+- 非公開3項目および公式選択肢形式の再構成待ちのHLEを保留し、6項目総合点と全項目100点達成の判定は行いません
 
 この記録はnano-doraによる自己測定です。Artificial Analysisの独立評価や公式掲載を示すものではありません。
