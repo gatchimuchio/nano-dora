@@ -1,0 +1,944 @@
+Resume and checkpoint MMLU-Pro core-only	Set up job	﻿2026-12-17T02:23:40.3642077Z Current runner version: '2.338.2'
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3671135Z ##[group]Runner Image Provisioner
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3672193Z Hosted Compute Agent
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3672995Z Version: 20261111.635
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3673811Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3674755Z Build Date: 2026-11-11T01:49:01Z
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3675934Z Worker ID: {7c522f18-63eb-4221-9ce4-47f6073cbfa0}
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3676895Z Region: centralus
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3677663Z Cloud: Azure
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3678379Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3680061Z ##[group]Operating System
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3680986Z Ubuntu
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3681670Z 24.04.5
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3682342Z LTS
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3682995Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3683676Z ##[group]Runner Image
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3684480Z Image: ubuntu-24.04
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3685278Z Version: 20261129.29.1
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3686890Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3689158Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3690563Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3692033Z ##[group]GITHUB_TOKEN Permissions
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3694521Z Actions: read
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3695256Z Contents: read
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3696183Z Metadata: read
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3696993Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3699386Z Secret source: Actions
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3700665Z Cache mode: write
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.3701775Z Prepare workflow directory
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.4041476Z Prepare all required actions
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.4096481Z Getting action download info
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.7657819Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.8611743Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:40.9829686Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:41.4182279Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-17T02:23:41.5998316Z Complete job name: Resume and checkpoint MMLU-Pro core-only
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	﻿2026-12-17T02:23:41.6748181Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6749120Z with:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6749516Z   persist-credentials: false
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6749982Z   repository: gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6753518Z   token: ***
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6753909Z   ssh-strict: true
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6754305Z   ssh-user: git
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6754684Z   clean: true
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6755079Z   sparse-checkout-cone-mode: true
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6755547Z   fetch-depth: 1
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6756090Z   fetch-tags: false
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6756509Z   show-progress: true
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6756908Z   lfs: false
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6757297Z   submodules: false
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6757698Z   set-safe-directory: true
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6758154Z   allow-unsafe-pr-checkout: false
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.6758805Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8683903Z Syncing repository: gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8686581Z ##[group]Getting Git version info
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8687453Z Working directory is '/home/runner/work/nano-dora/nano-dora'
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8688466Z [command]/usr/bin/git version
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8736221Z git version 2.56.1
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8755954Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8768799Z Temporarily overriding HOME='/home/runner/work/_temp/1e48c952-8b06-4294-ba72-7fd45e7fbca7' before making global git config changes
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8771058Z Adding repository directory to the temporary git global config as a safe directory
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8773143Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8816065Z Deleting the contents of '/home/runner/work/nano-dora/nano-dora'
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8821054Z ##[group]Determining repository object format
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8822743Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8823731Z ##[group]Initializing the repository
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8827401Z [command]/usr/bin/git init /home/runner/work/nano-dora/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8901146Z hint: Using 'master' as the name for the initial branch. This default branch name
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8902882Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8904536Z hint: to use in all of your new repositories, which will suppress this warning,
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8906007Z hint: call:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8907073Z hint:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8907941Z hint: 	git config --global init.defaultBranch <name>
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8908849Z hint:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8909712Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8910776Z hint: 'development'. The just-created branch can be renamed via this command:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8911516Z hint:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8911900Z hint: 	git branch -m <name>
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8912416Z hint:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8913031Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8913966Z Initialized empty Git repository in /home/runner/work/nano-dora/nano-dora/.git/
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8930920Z [command]/usr/bin/git remote add origin https://github.com/gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8966971Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8968354Z ##[group]Disabling automatic garbage collection
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.8969617Z [command]/usr/bin/git config --local gc.auto 0
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.9009715Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.9011221Z ##[group]Setting up auth
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.9012057Z Removing SSH command configuration
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.9015129Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.9059339Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.9389887Z Removing HTTP extra header
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.9396155Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.9432477Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.9647283Z Removing includeIf entries pointing to credentials config files
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.9652483Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.9689450Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.9899611Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:41.9970896Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.0006850Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.0044290Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.0134198Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.0166581Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.0167249Z ##[group]Fetching the repository
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.0174030Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1531c63eb8ce2055af4a841fe80c028414695a9a:refs/remotes/origin/main
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5122372Z From https://github.com/gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5123562Z  * [new ref]         1531c63eb8ce2055af4a841fe80c028414695a9a -> origin/main
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5131420Z [command]/usr/bin/git branch --list --remote origin/main
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5166047Z   origin/main
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5172569Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5200435Z 1531c63eb8ce2055af4a841fe80c028414695a9a
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5211536Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5213027Z ##[group]Determining the checkout info
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5214630Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5217200Z [command]/usr/bin/git sparse-checkout disable
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5271634Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5304800Z ##[group]Checking out the ref
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5308714Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5479666Z Switched to a new branch 'main'
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5483899Z branch 'main' set up to track 'origin/main'.
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5490864Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5533438Z [command]/usr/bin/git log -1 --format=%H
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5562589Z 1531c63eb8ce2055af4a841fe80c028414695a9a
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5571470Z ##[group]Removing auth
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5572570Z Removing SSH command configuration
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5574443Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5611041Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5822459Z Removing HTTP extra header
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5825663Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.5861701Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6062392Z Removing includeIf entries pointing to credentials config files
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6065437Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6097466Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6100142Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6102463Z includeif.gitdir:/github/workspace/.git.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6104461Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6109480Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6136283Z /home/runner/work/_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6146502Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6185090Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6212224Z /home/runner/work/_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6221564Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6266645Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6294180Z /github/runner_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6301356Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6335348Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6361749Z /github/runner_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6369232Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6403864Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6600936Z Removing credentials config '/home/runner/work/_temp/git-credentials-1d67274f-d687-4953-9ca3-8574cdd1adba.config'
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-17T02:23:42.6607815Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	﻿2026-12-17T02:23:42.6906173Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-17T02:23:42.6907703Z with:
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-17T02:23:42.6908427Z   python-version: 3.12.16
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-17T02:23:42.6909278Z   check-latest: false
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-17T02:23:42.6917166Z   token: ***
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-17T02:23:42.6917927Z   update-environment: true
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-17T02:23:42.6918797Z   allow-prereleases: false
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-17T02:23:42.6919653Z   freethreaded: false
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-17T02:23:42.6920423Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-17T02:23:42.8032535Z ##[group]Installed versions
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-17T02:23:42.8059147Z Successfully set up CPython (3.12.16)
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-17T02:23:42.8061179Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	﻿2026-12-17T02:23:42.8270803Z ##[group]Run if [ -f benchmarks/mmlu-pro/results/core_only.json ]; then
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8273039Z ^[[36;1mif [ -f benchmarks/mmlu-pro/results/core_only.json ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8274897Z ^[[36;1m  echo "complete=true" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8276486Z ^[[36;1melse^[[0m
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8277617Z ^[[36;1m  echo "complete=false" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8279011Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8349965Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8351090Z env:
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8351923Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8354353Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8357057Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8359033Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8360912Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8362817Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-17T02:23:42.8364354Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	﻿2026-12-17T02:23:42.8572976Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8573884Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8574721Z ^[[36;1mif [ -n "$SEED_REF" ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8575865Z ^[[36;1m  [[ "$SEED_REF" =~ ^codex/mmlu-core-seed-[0-9a-f]{8}$ ]]^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8577006Z ^[[36;1m  echo "mode=seed" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8577946Z ^[[36;1m  exit 0^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8578628Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8579973Z ^[[36;1martifacts="$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=mmlu-core-state&per_page=100")"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8582703Z ^[[36;1mselected="$(jq -c '[.artifacts[] | select(.name == "mmlu-core-state" and .expired == false)] | sort_by(.created_at) | if length == 0 then null else .[-1] end' <<< "$artifacts")"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8585282Z ^[[36;1m[ "$selected" != "null" ] || { echo "No encrypted checkpoint artifact is available" >&2; exit 1; }^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8586869Z ^[[36;1mecho "mode=artifact" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8588228Z ^[[36;1mecho "run_id=$(jq -r '.workflow_run.id' <<< "$selected")" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8589914Z ^[[36;1mecho "artifact_id=$(jq -r '.id' <<< "$selected")" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8628044Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8628861Z env:
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8629691Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8631039Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8632374Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8633598Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8634840Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8636297Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8644115Z   GH_TOKEN: ***
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8644800Z   SEED_REF: 
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-17T02:23:42.8645463Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	﻿2026-12-17T02:23:43.2819184Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2820459Z with:
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2821086Z   name: mmlu-core-state
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2821885Z   path: /home/runner/work/_temp/mmlu-core-state
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2822834Z   repository: gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2823665Z   run-id: 49908202552
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2831169Z   github-token: ***
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2831875Z   merge-multiple: false
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2832605Z   skip-decompress: false
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2833357Z   digest-mismatch: error
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2834063Z env:
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2834836Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2836201Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2837492Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2838663Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2839843Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2841062Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.2842067Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.3997864Z Downloading single artifact
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.7270448Z Preparing to download the following artifacts:
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.7273624Z - mmlu-core-state (ID: 17073905169, Size: 4686857, Expected Digest: sha256:19926c4a73d49c11b37879556c819b8ee9cc28a861984154027940eae6610d3e)
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:43.7280476Z Downloading artifact '17073905169' from 'gatchimuchio/nano-dora'
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:44.0192076Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/cd2b54b7-ca0b-4422-8a41-a7cd6afd963f/workflow-job-run-b4c0a2f7-2795-519c-8429-9c87cf28cbe3/artifacts/077b80f677a5583e6d65acd99b276dd25473625a46145b131864b644180f06e8.zip
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:44.0198069Z Starting download of artifact to: /home/runner/work/_temp/mmlu-core-state
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:44.1914253Z (node:2173) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:44.1917714Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:44.4446015Z SHA256 digest of downloaded artifact is 19926c4a73d49c11b37879556c819b8ee9cc28a861984154027940eae6610d3e
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:44.4447188Z Artifact download completed successfully.
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:44.4447805Z Total of 1 artifact(s) downloaded
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-17T02:23:44.4449504Z Download artifact has finished successfully
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	﻿2026-12-17T02:23:44.4587300Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4587674Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4588069Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py decrypt-bundle \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4588548Z ^[[36;1m  --input "$RUNNER_TEMP/mmlu-core-state/state.enc" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4588962Z ^[[36;1m  --out-dir "$RUNNER_TEMP/mmlu-core-input"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4629791Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4630117Z env:
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4630626Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4631102Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4631563Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4631995Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4632432Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4632857Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4633610Z   MMLU_CORE_AES_KEY: ***
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.4633902Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-17T02:23:44.9630293Z {"state": "PARTIAL_FIXED_PREFIX", "completed": 4265, "target": 12032}
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	﻿2026-12-17T02:23:44.9757193Z ##[group]Run python benchmarks/mmlu-pro/resume_core.py "$RUNNER_TEMP/mmlu-core-input/source.zip" --check-only
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-17T02:23:44.9757878Z ^[[36;1mpython benchmarks/mmlu-pro/resume_core.py "$RUNNER_TEMP/mmlu-core-input/source.zip" --check-only^[[0m
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-17T02:23:44.9797857Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-17T02:23:44.9798099Z env:
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-17T02:23:44.9798349Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-17T02:23:44.9798721Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-17T02:23:44.9799079Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-17T02:23:44.9799410Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-17T02:23:44.9799733Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-17T02:23:44.9800089Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-17T02:23:44.9800395Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-17T02:23:45.0790163Z Source rows: 1878 of 12032
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	﻿2026-12-17T02:23:45.0887603Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0887934Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0888262Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py restore-workspace \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0888682Z ^[[36;1m  --source-zip "$RUNNER_TEMP/mmlu-core-input/source.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0889117Z ^[[36;1m  --checkpoint-zip "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0889488Z ^[[36;1m  --work-dir "$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0930279Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0930552Z env:
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0930808Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0931206Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0931583Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0931929Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0932265Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0932642Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.0932938Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-17T02:23:45.8308615Z {"state": "PARTIAL_FIXED_PREFIX", "completed": 4265, "target": 12032}
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	﻿2026-12-17T02:23:45.8411478Z ##[group]Run python benchmarks/mmlu-pro/actions_state.py validate-checkpoint \
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-17T02:23:45.8411976Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py validate-checkpoint \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-17T02:23:45.8412402Z ^[[36;1m  --checkpoint-zip "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-17T02:23:45.8412759Z ^[[36;1m  --github-output "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-17T02:23:45.8449550Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-17T02:23:45.8449763Z env:
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-17T02:23:45.8449990Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-17T02:23:45.8450341Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-17T02:23:45.8450681Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-17T02:23:45.8451016Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-17T02:23:45.8451320Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-17T02:23:45.8451628Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-17T02:23:45.8452106Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-17T02:23:46.0775105Z {"complete": false, "state": "PARTIAL_FIXED_PREFIX", "completed": 4265, "remaining": 7767, "verification": "matched"}
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	﻿2026-12-17T02:23:46.0879039Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:46.0879314Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:46.0879548Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:46.0879860Z ^[[36;1mtimeout --signal=TERM 40m bash "$work/core_live/bootstrap.sh"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:46.0880174Z ^[[36;1mtouch "$work/.prepared"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:46.0917278Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:46.0917503Z env:
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:46.0917744Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:46.0918105Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:46.0918445Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:46.0918765Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:46.0919069Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:46.0919383Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:46.0919647Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:48.6214323Z Collecting SudachiPy==0.6.11
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:48.6767597Z   Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (12 kB)
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:48.7070539Z Collecting SudachiDict-core==20260723
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:48.7205661Z   Downloading sudachidict_core-20260723-py3-none-any.whl.metadata (2.7 kB)
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:48.9322396Z Collecting duckdb==2.0.1
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:48.9454125Z   Downloading duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.1 kB)
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:48.9664445Z Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.6 MB)
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:49.0345679Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 38.7 MB/s eta 0:00:00
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:49.0490456Z Downloading sudachidict_core-20260723-py3-none-any.whl (72.3 MB)
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:49.8777734Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.3/72.3 MB 87.1 MB/s eta 0:00:00
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:49.8911202Z Downloading duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (24.9 MB)
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:50.0900261Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.9/24.9 MB 126.6 MB/s eta 0:00:00
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:50.1594628Z Installing collected packages: SudachiPy, SudachiDict-core, duckdb
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:51.2038454Z Successfully installed SudachiDict-core-20260723 SudachiPy-0.6.11 duckdb-2.0.1
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:51.3139644Z 
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:51.3140778Z [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:51.3141651Z [notice] To update, run: pip install --upgrade pip
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:51.3654796Z Cloning into 'nano'...
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:51.9821063Z HEAD is now at 13ba101 Keep research CI read-only after publishing the beta
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:51.9836429Z Cloning into 'mini'...
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:55.2637914Z HEAD is now at fe5822de feat: import locked MINIDORA Engine 0.6.0b1 with provenance and acceptance surface
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:56.4472867Z questions.jsonl 1203af11613173f80609f16cda9bb140482d965aa04829d2fcf654c9d3226772
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-17T02:23:56.4473632Z labels.jsonl 8ae39a4902024575bc8eb249a049915b9f90dedef1c676ebf2c1b652959aebed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	﻿2026-12-17T02:23:56.4689333Z ##[group]Run set -uo pipefail
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4689616Z ^[[36;1mset -uo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4689842Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4690079Z ^[[36;1mset +e^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4690307Z ^[[36;1mtimeout --signal=TERM --kill-after=5m 300m \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4690608Z ^[[36;1m  python benchmarks/mmlu-pro/resume_core.py \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4690974Z ^[[36;1m    "$RUNNER_TEMP/mmlu-core-input/source.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4691247Z ^[[36;1m    --work-dir "$work"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4691458Z ^[[36;1mstatus=$?^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4691645Z ^[[36;1mset -e^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4691829Z ^[[36;1mif [ "$status" -eq 124 ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4692246Z ^[[36;1m  echo "exit_code=0" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4692519Z ^[[36;1m  echo "timeboxed=true" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4692759Z ^[[36;1melse^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4692967Z ^[[36;1m  echo "exit_code=$status" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4693254Z ^[[36;1m  echo "timeboxed=false" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4693525Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4730486Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4730697Z env:
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4730934Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4731288Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4731629Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4731933Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4732233Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4732539Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.4732819Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.5726350Z Source rows: 1878 of 12032
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:56.6186439Z Run directory: /home/runner/work/_temp/mmlu-pro-core
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:23:57.8109603Z resuming 4265 target 12032 slots 24
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:25:49.9077935Z 1797474350 6971 ok 4 refs | 4266 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:26:59.1865704Z 1797474419 4122 ok 12 refs | 4267 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:29:02.0908269Z 1797474542 4815 ok 20 refs | 4268 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:29:22.7277361Z 1797474563 6960 ok 4 refs | 4269 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:29:39.2597786Z 1797474579 8558 ok 12 refs | 4270 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:30:26.3793403Z 1797474626 2919 ok 12 refs | 4271 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:30:36.1353084Z 1797474636 2150 ok 4 refs | 4272 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:30:37.0637608Z 1797474637 3509 ok 4 refs | 4273 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:30:59.8316174Z 1797474660 4752 ok 8 refs | 4274 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:32:06.8309458Z 1797474727 12128 ok 0 refs | 4275 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:32:56.6494234Z 1797474777 10799 ok 20 refs | 4276 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:35:02.7166184Z 1797474903 1634 ok 6 refs | 4277 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:36:33.3244033Z 1797474993 10837 ok 4 refs | 4278 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:37:42.3158979Z 1797475062 9216 ok 0 refs | 4279 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:40:00.2987680Z 1797475200 4834 ok 7 refs | 4280 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:42:42.6398998Z 1797475363 10826 ok 12 refs | 4281 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:43:23.1498963Z 1797475403 457 ok 16 refs | 4282 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:43:23.9363813Z 1797475404 6861 ok 4 refs | 4283 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:44:40.7635929Z 1797475481 10535 ok 26 refs | 4284 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:46:00.0847746Z 1797475560 11703 ok 8 refs | 4285 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:47:26.9423668Z 1797475647 3382 ok 1 refs | 4286 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:48:32.4204385Z 1797475712 115 ok 32 refs | 4287 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:48:36.6858739Z 1797475717 6569 ok 0 refs | 4288 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:50:42.7248893Z 1797475843 8284 ok 4 refs | 4289 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:50:52.8127335Z 1797475853 1544 ok 2 refs | 4290 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:51:26.3933685Z 1797475886 5935 ok 32 refs | 4291 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:51:28.4860477Z 1797475888 714 ok 32 refs | 4292 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:52:00.9242911Z 1797475921 5784 ok 24 refs | 4293 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:52:07.3078227Z 1797475927 9077 ok 27 refs | 4294 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:52:39.2992763Z 1797475959 10497 ok 5 refs | 4295 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:52:55.6229307Z 1797475976 2421 ok 28 refs | 4296 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:53:14.7253809Z 1797475995 7620 ok 20 refs | 4297 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:53:31.7231370Z 1797476012 10725 ok 3 refs | 4298 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:53:40.0254719Z 1797476020 11008 ok 4 refs | 4299 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:53:49.7091424Z 1797476030 2194 ok 4 refs | 4300 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:53:59.0179802Z {"as_of_jst": "2026-12-17T11:53:58+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 4300, "target": 12032, "remaining": 7732, "prior_off": 839, "core_only": 3461, "with_final_references": 4183, "no_final_references": 117, "core_states": {"COMMIT": 3713, "SUSPEND": 587}, "scored_prefix": 4228, "overall": {"n": 4228, "answered": 3670, "correct": 378, "incorrect": 3292, "suspended": 558, "fail": 0, "accuracy_pct": 8.940397, "accuracy_answered_pct": 10.299728, "coverage_pct": 86.802271, "with_final_references": 4127, "no_final_references": 101, "prior_off": 839, "core_only": 3389}, "random_baselines": {"all_questions": {"questions": 4228, "options_histogram": {"3": 9, "4": 246, "5": 21, "6": 31, "7": 61, "8": 117, "9": 291, "10": 3452}, "expected_correct": 474.7392857142857, "actual_correct": 378, "excess_correct": -96.73928571428571, "expected_accuracy_pct": 11.228459927017164, "actual_accuracy_pct": 8.940397350993377, "expected_accuracy_over_all_pct": 11.228459927017164, "actual_accuracy_over_all_pct": 8.940397350993377}, "same_committed_questions": {"questions": 3670, "options_histogram": {"3": 6, "4": 191, "5": 16, "6": 26, "7": 53, "8": 105, "9": 268, "10": 3005}, "expected_correct": 408.2575396825397, "actual_correct": 378, "excess_correct": -30.257539682539683, "expected_accuracy_pct": 11.124183642576012, "actual_accuracy_pct": 10.299727520435967, "expected_accuracy_over_all_pct": 9.656043984922887, "actual_accuracy_over_all_pct": 8.940397350993377}}, "live_queries": {"失敗": 104858, "縮退": 107885, "取得": 188, "空": 2}, "provider_status": {"Crossref:失敗": 208961, "EuropePMC:取得": 52691, "EuropePMC:失敗": 111815, "EuropePMC:空": 48427, "Wikipedia:en:失敗": 204125, "Wikipedia:en:空": 7077, "Crossref:取得": 3902, "Wikipedia:en:縮退": 199, "Wikipedia:en:取得": 1532, "Crossref:空": 70}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:54:41.0068472Z 1797476081 7228 ok 4 refs | 4301 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:55:01.8712756Z 1797476102 2053 ok 0 refs | 4302 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:55:22.3566080Z 1797476122 1836 ok 4 refs | 4303 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:56:03.2086834Z 1797476163 854 ok 0 refs | 4304 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:56:40.3292053Z 1797476200 2137 ok 23 refs | 4305 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:56:43.0900814Z 1797476203 1350 ok 0 refs | 4306 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:56:43.7586036Z 1797476204 3240 ok 1 refs | 4307 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:57:02.9528302Z 1797476223 6122 ok 0 refs | 4308 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:57:37.1766583Z 1797476257 5736 ok 24 refs | 4309 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:58:50.2252478Z 1797476330 4932 ok 0 refs | 4310 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:59:03.3649627Z 1797476343 11425 ok 8 refs | 4311 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T02:59:33.0742030Z 1797476373 10629 ok 1 refs | 4312 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:02:10.5267977Z 1797476531 9664 ok 8 refs | 4313 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:02:25.8405375Z 1797476546 10508 ok 8 refs | 4314 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:02:44.9135495Z 1797476565 7696 ok 3 refs | 4315 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:05:38.8613075Z 1797476739 4977 ok 4 refs | 4316 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:06:11.2741152Z 1797476771 1208 ok 7 refs | 4317 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:06:23.8218528Z 1797476784 6363 ok 1 refs | 4318 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:06:40.1521698Z 1797476800 10625 ok 20 refs | 4319 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:07:49.6388805Z 1797476870 4454 ok 0 refs | 4320 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:08:28.6075319Z 1797476909 10855 ok 0 refs | 4321 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:10:53.7711540Z 1797477054 1885 ok 12 refs | 4322 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:11:06.8716606Z 1797477067 10953 ok 24 refs | 4323 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:11:51.4413811Z 1797477111 9276 ok 29 refs | 4324 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:11:56.6797447Z 1797477117 2047 ok 0 refs | 4325 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:12:09.5128639Z 1797477130 3266 ok 0 refs | 4326 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:12:41.0373278Z 1797477161 9455 ok 4 refs | 4327 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:16:49.1799913Z 1797477409 6319 ok 0 refs | 4328 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:17:30.6845549Z 1797477451 408 ok 1 refs | 4329 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:17:32.7532506Z 1797477453 559 ok 24 refs | 4330 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:17:56.0162699Z 1797477476 8003 ok 0 refs | 4331 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:18:04.5930446Z 1797477485 4924 ok 4 refs | 4332 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:18:13.2896937Z 1797477493 4725 ok 0 refs | 4333 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:20:18.0824478Z 1797477618 6679 ok 21 refs | 4334 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:22:40.6930047Z 1797477761 11040 ok 24 refs | 4335 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:22:51.4411979Z 1797477771 4127 ok 4 refs | 4336 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:23:18.5106739Z 1797477799 9389 ok 8 refs | 4337 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:23:27.2470152Z 1797477807 2724 ok 0 refs | 4338 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:23:44.6451573Z 1797477825 9833 ok 0 refs | 4339 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:24:01.8155421Z {"as_of_jst": "2026-12-17T12:24:01+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 4339, "target": 12032, "remaining": 7693, "prior_off": 839, "core_only": 3500, "with_final_references": 4208, "no_final_references": 131, "core_states": {"COMMIT": 3733, "SUSPEND": 606}, "scored_prefix": 4312, "overall": {"n": 4312, "answered": 3715, "correct": 384, "incorrect": 3331, "suspended": 597, "fail": 0, "accuracy_pct": 8.90538, "accuracy_answered_pct": 10.336474, "coverage_pct": 86.154917, "with_final_references": 4188, "no_final_references": 124, "prior_off": 839, "core_only": 3473}, "random_baselines": {"all_questions": {"questions": 4312, "options_histogram": {"3": 10, "4": 251, "5": 21, "6": 32, "7": 62, "8": 118, "9": 298, "10": 3520}, "expected_correct": 484.33492063492065, "actual_correct": 384, "excess_correct": -100.33492063492064, "expected_accuracy_pct": 11.232256972052891, "actual_accuracy_pct": 8.905380333951763, "expected_accuracy_over_all_pct": 11.232256972052891, "actual_accuracy_over_all_pct": 8.905380333951763}, "same_committed_questions": {"questions": 3715, "options_histogram": {"3": 6, "4": 194, "5": 16, "6": 26, "7": 53, "8": 105, "9": 273, "10": 3042}, "expected_correct": 413.2630952380952, "actual_correct": 384, "excess_correct": -29.26309523809524, "expected_accuracy_pct": 11.124174838172147, "actual_accuracy_pct": 10.336473755047106, "expected_accuracy_over_all_pct": 9.584023544482728, "actual_accuracy_over_all_pct": 8.905380333951763}}, "live_queries": {"失敗": 108998, "縮退": 107982, "取得": 188, "空": 2}, "provider_status": {"Crossref:失敗": 213176, "EuropePMC:取得": 52691, "EuropePMC:失敗": 116052, "EuropePMC:空": 48427, "Wikipedia:en:失敗": 208287, "Wikipedia:en:空": 7139, "Crossref:取得": 3924, "Wikipedia:en:縮退": 202, "Wikipedia:en:取得": 1542, "Crossref:空": 70}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:24:03.1195627Z 1797477843 402 ok 0 refs | 4340 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:25:28.5029542Z 1797477929 4550 ok 4 refs | 4341 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:25:31.5121139Z 1797477932 7186 ok 20 refs | 4342 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:26:29.9413486Z 1797477990 10402 ok 0 refs | 4343 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:26:35.3892907Z 1797477995 8414 ok 24 refs | 4344 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:29:37.2040383Z 1797478177 2142 ok 1 refs | 4345 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:30:02.9510091Z 1797478203 3243 ok 5 refs | 4346 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:30:39.3830941Z 1797478239 5731 ok 15 refs | 4347 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:31:16.3057838Z 1797478276 4002 ok 32 refs | 4348 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:31:43.0676925Z 1797478303 8181 ok 8 refs | 4349 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:31:50.4275692Z 1797478310 12103 ok 4 refs | 4350 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:31:57.8697891Z 1797478318 7127 ok 22 refs | 4351 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:32:05.7994061Z 1797478326 4770 ok 4 refs | 4352 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:32:08.8370792Z 1797478329 1210 ok 4 refs | 4353 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:32:09.8626886Z 1797478330 11422 ok 27 refs | 4354 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:34:21.8623960Z 1797478462 11258 ok 4 refs | 4355 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:35:11.7270416Z 1797478512 6049 ok 12 refs | 4356 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:35:45.7666128Z 1797478546 3631 ok 24 refs | 4357 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:35:48.7242810Z 1797478549 2368 ok 8 refs | 4358 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:36:09.5591128Z 1797478570 8439 ok 32 refs | 4359 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:36:19.4188674Z 1797478579 5556 ok 24 refs | 4360 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:36:53.0343679Z 1797478613 7184 ok 1 refs | 4361 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:37:04.3778661Z 1797478624 5257 ok 4 refs | 4362 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:37:11.1220439Z 1797478631 499 ok 4 refs | 4363 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:37:52.9458445Z 1797478673 10627 ok 0 refs | 4364 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:38:59.1344590Z 1797478739 6159 ok 0 refs | 4365 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:40:29.7430252Z 1797478830 124 ok 12 refs | 4366 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:41:02.7269743Z 1797478863 1214 ok 4 refs | 4367 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:43:01.1824459Z 1797478981 11037 ok 0 refs | 4368 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:43:06.3300367Z 1797478986 3417 ok 4 refs | 4369 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:43:12.1487793Z 1797478992 9712 ok 8 refs | 4370 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:43:38.7901014Z 1797479019 3369 ok 0 refs | 4371 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:43:41.1935005Z 1797479021 7414 ok 32 refs | 4372 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:44:22.0785688Z 1797479062 5972 ok 4 refs | 4373 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:44:50.3868954Z 1797479090 717 ok 4 refs | 4374 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:45:27.1236927Z 1797479127 10456 ok 26 refs | 4375 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:45:32.0715019Z 1797479132 1717 ok 0 refs | 4376 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:46:04.1544421Z 1797479164 11059 ok 4 refs | 4377 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:46:04.2239393Z 1797479164 6592 ok 4 refs | 4378 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:47:40.1217369Z 1797479260 5071 ok 0 refs | 4379 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:49:19.1515501Z 1797479359 7833 ok 0 refs | 4380 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:49:20.1326381Z 1797479360 11365 ok 32 refs | 4381 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:49:33.2156139Z 1797479373 4882 ok 4 refs | 4382 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:51:28.3909563Z 1797479488 10700 ok 19 refs | 4383 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:51:55.3106760Z 1797479515 9638 ok 22 refs | 4384 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:52:59.2470419Z 1797479579 349 ok 4 refs | 4385 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:54:04.7140511Z {"as_of_jst": "2026-12-17T12:54:04+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 4385, "target": 12032, "remaining": 7647, "prior_off": 839, "core_only": 3546, "with_final_references": 4245, "no_final_references": 140, "core_states": {"COMMIT": 3761, "SUSPEND": 624}, "scored_prefix": 4354, "overall": {"n": 4354, "answered": 3738, "correct": 386, "incorrect": 3352, "suspended": 616, "fail": 0, "accuracy_pct": 8.865411, "accuracy_answered_pct": 10.326378, "coverage_pct": 85.85209, "with_final_references": 4221, "no_final_references": 133, "prior_off": 839, "core_only": 3515}, "random_baselines": {"all_questions": {"questions": 4354, "options_histogram": {"3": 10, "4": 252, "5": 21, "6": 33, "7": 62, "8": 119, "9": 302, "10": 3555}, "expected_correct": 488.82103174603174, "actual_correct": 386, "excess_correct": -102.82103174603175, "expected_accuracy_pct": 11.226941473266692, "actual_accuracy_pct": 8.865411116214975, "expected_accuracy_over_all_pct": 11.226941473266692, "actual_accuracy_over_all_pct": 8.865411116214975}, "same_committed_questions": {"questions": 3738, "options_histogram": {"3": 6, "4": 194, "5": 16, "6": 27, "7": 53, "8": 106, "9": 275, "10": 3061}, "expected_correct": 415.6769841269841, "actual_correct": 386, "excess_correct": -29.676984126984127, "expected_accuracy_pct": 11.120304551283684, "actual_accuracy_pct": 10.326377742108079, "expected_accuracy_over_all_pct": 9.547013875217825, "actual_accuracy_over_all_pct": 8.865411116214975}}, "live_queries": {"失敗": 113730, "縮退": 108110, "取得": 188, "空": 2}, "provider_status": {"Crossref:失敗": 217995, "EuropePMC:取得": 52691, "EuropePMC:失敗": 120912, "EuropePMC:空": 48427, "Wikipedia:en:失敗": 213059, "Wikipedia:en:空": 7197, "Crossref:取得": 3965, "Wikipedia:en:縮退": 206, "Wikipedia:en:取得": 1568, "Crossref:空": 70}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:57:15.2393558Z 1797479835 8760 ok 4 refs | 4386 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:57:18.3758517Z 1797479838 11766 ok 15 refs | 4387 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:57:50.6036927Z 1797479871 3049 ok 0 refs | 4388 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:58:40.0927339Z 1797479920 2470 ok 3 refs | 4389 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:59:06.3090924Z 1797479946 5137 ok 0 refs | 4390 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:59:08.8518661Z 1797479949 3067 ok 4 refs | 4391 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:59:18.4214135Z 1797479958 4857 ok 4 refs | 4392 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:59:24.2522906Z 1797479964 11151 ok 12 refs | 4393 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T03:59:54.2939410Z 1797479994 7452 ok 16 refs | 4394 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:00:18.3982687Z 1797480018 10600 ok 4 refs | 4395 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:01:52.4499108Z 1797480112 2290 ok 4 refs | 4396 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:02:10.4597857Z 1797480130 7458 ok 4 refs | 4397 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:02:25.5805926Z 1797480146 3166 ok 8 refs | 4398 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:05:27.2752535Z 1797480327 837 ok 4 refs | 4399 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:06:27.6314217Z 1797480388 11256 ok 12 refs | 4400 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:06:27.7266210Z 1797480388 3570 ok 20 refs | 4401 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:06:32.6216924Z 1797480393 9189 ok 4 refs | 4402 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:06:39.8123122Z 1797480400 6895 ok 0 refs | 4403 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:07:21.5332713Z 1797480442 12155 ok 1 refs | 4404 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:07:57.9865068Z 1797480478 6607 ok 8 refs | 4405 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:07:58.5918645Z 1797480479 3213 ok 4 refs | 4406 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:08:00.4386752Z 1797480480 1916 ok 4 refs | 4407 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:09:02.2939225Z 1797480542 4775 ok 12 refs | 4408 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:09:18.1542637Z 1797480558 5101 ok 24 refs | 4409 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:10:37.1826841Z 1797480637 8918 ok 32 refs | 4410 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:10:43.4438968Z 1797480643 3882 ok 9 refs | 4411 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:12:36.3616863Z 1797480756 6001 ok 24 refs | 4412 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:13:51.4899887Z 1797480831 10452 ok 0 refs | 4413 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:14:14.6112130Z 1797480855 10421 ok 4 refs | 4414 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:15:19.0209181Z 1797480919 6040 ok 5 refs | 4415 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:15:43.7777512Z 1797480944 850 ok 12 refs | 4416 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:16:05.4141052Z 1797480965 8084 ok 4 refs | 4417 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:16:28.8420468Z 1797480989 1062 ok 4 refs | 4418 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:16:29.6294227Z 1797480990 7172 ok 4 refs | 4419 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:18:04.1283869Z 1797481084 9097 ok 24 refs | 4420 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:20:09.0774101Z 1797481209 11311 ok 16 refs | 4421 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:20:22.7571113Z 1797481223 11995 ok 28 refs | 4422 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:21:07.1002926Z 1797481267 4336 ok 20 refs | 4423 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:21:08.5321857Z 1797481269 11018 ok 0 refs | 4424 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:22:09.1630399Z 1797481329 4796 ok 4 refs | 4425 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:22:10.4430800Z 1797481330 878 ok 32 refs | 4426 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:23:17.5560320Z 1797481398 2700 ok 0 refs | 4427 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:24:07.1736708Z {"as_of_jst": "2026-12-17T13:24:06+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 4427, "target": 12032, "remaining": 7605, "prior_off": 839, "core_only": 3588, "with_final_references": 4281, "no_final_references": 146, "core_states": {"COMMIT": 3787, "SUSPEND": 640}, "scored_prefix": 4382, "overall": {"n": 4382, "answered": 3757, "correct": 387, "incorrect": 3370, "suspended": 625, "fail": 0, "accuracy_pct": 8.831584, "accuracy_answered_pct": 10.300772, "coverage_pct": 85.737106, "with_final_references": 4244, "no_final_references": 138, "prior_off": 839, "core_only": 3543}, "random_baselines": {"all_questions": {"questions": 4382, "options_histogram": {"3": 10, "4": 252, "5": 21, "6": 33, "7": 62, "8": 119, "9": 305, "10": 3580}, "expected_correct": 491.6543650793651, "actual_correct": 387, "excess_correct": -104.65436507936508, "expected_accuracy_pct": 11.21986227931002, "actual_accuracy_pct": 8.831583751711547, "expected_accuracy_over_all_pct": 11.21986227931002, "actual_accuracy_over_all_pct": 8.831583751711547}, "same_committed_questions": {"questions": 3757, "options_histogram": {"3": 6, "4": 194, "5": 16, "6": 27, "7": 53, "8": 106, "9": 277, "10": 3078}, "expected_correct": 417.5992063492063, "actual_correct": 387, "excess_correct": -30.599206349206348, "expected_accuracy_pct": 11.115230405887845, "actual_accuracy_pct": 10.300771892467393, "expected_accuracy_over_all_pct": 9.529876913491702, "actual_accuracy_over_all_pct": 8.831583751711547}}, "live_queries": {"失敗": 117662, "縮退": 108200, "取得": 188, "空": 2}, "provider_status": {"Crossref:失敗": 221986, "EuropePMC:取得": 52691, "EuropePMC:失敗": 124934, "EuropePMC:空": 48427, "Wikipedia:en:失敗": 217022, "Wikipedia:en:空": 7240, "Crossref:取得": 3996, "Wikipedia:en:縮退": 211, "Wikipedia:en:取得": 1579, "Crossref:空": 70}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:24:31.5963288Z 1797481472 10750 ok 7 refs | 4428 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:24:35.8041599Z 1797481476 3113 ok 1 refs | 4429 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:25:08.4458419Z 1797481508 7401 ok 4 refs | 4430 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:25:29.3159602Z 1797481529 2481 ok 3 refs | 4431 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:26:03.0713791Z 1797481563 11208 ok 0 refs | 4432 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:26:18.5738725Z 1797481579 12017 ok 5 refs | 4433 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:28:59.9531574Z 1797481740 6458 ok 0 refs | 4434 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:29:03.6099959Z 1797481744 1867 ok 19 refs | 4435 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:29:49.4695926Z 1797481789 7866 ok 0 refs | 4436 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:30:33.4829075Z 1797481833 5858 ok 19 refs | 4437 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:30:38.1878823Z 1797481838 12029 ok 18 refs | 4438 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:31:50.8895065Z 1797481911 5872 ok 8 refs | 4439 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:32:19.5607247Z 1797481940 6714 ok 0 refs | 4440 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:32:38.7086551Z 1797481959 5014 ok 2 refs | 4441 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:33:26.8094091Z 1797482007 6946 ok 24 refs | 4442 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:36:03.5608900Z 1797482164 8136 ok 28 refs | 4443 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:36:35.6638535Z 1797482196 1965 ok 4 refs | 4444 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:36:40.6502448Z 1797482201 4667 ok 22 refs | 4445 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:37:02.2822076Z 1797482222 9622 ok 9 refs | 4446 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:37:08.5915081Z 1797482229 12111 ok 10 refs | 4447 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:38:24.8325906Z 1797482305 2115 ok 4 refs | 4448 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:38:46.7211857Z 1797482327 10913 ok 0 refs | 4449 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:39:08.3602226Z 1797482348 5841 ok 8 refs | 4450 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:39:26.6760596Z 1797482367 2128 ok 0 refs | 4451 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:41:41.2167920Z 1797482501 4953 ok 32 refs | 4452 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:42:55.9613887Z 1797482576 9603 ok 1 refs | 4453 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:43:06.8827350Z 1797482587 2494 ok 0 refs | 4454 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:43:24.1728758Z 1797482604 10764 ok 0 refs | 4455 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:44:06.7820230Z 1797482647 4927 ok 20 refs | 4456 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:44:13.7064236Z 1797482654 5452 ok 4 refs | 4457 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:44:41.2009950Z 1797482681 7602 ok 4 refs | 4458 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:47:08.9528408Z 1797482829 3174 ok 4 refs | 4459 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:48:00.7438812Z 1797482881 9542 ok 12 refs | 4460 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:48:23.3992369Z 1797482903 4699 ok 1 refs | 4461 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:48:58.9403809Z 1797482939 4532 ok 12 refs | 4462 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:50:12.9447502Z 1797483013 9197 ok 8 refs | 4463 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:50:13.7050253Z 1797483014 10601 ok 2 refs | 4464 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:50:57.6406643Z 1797483058 8218 ok 11 refs | 4465 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:52:38.8965149Z 1797483159 374 ok 19 refs | 4466 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:52:51.9365356Z 1797483172 9572 ok 23 refs | 4467 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:53:01.3050545Z 1797483181 2753 ok 5 refs | 4468 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:53:01.5193195Z 1797483182 10529 ok 8 refs | 4469 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:53:53.6325109Z 1797483234 3589 ok 12 refs | 4470 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:54:09.6619755Z {"as_of_jst": "2026-12-17T13:54:09+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 4470, "target": 12032, "remaining": 7562, "prior_off": 839, "core_only": 3631, "with_final_references": 4316, "no_final_references": 154, "core_states": {"COMMIT": 3815, "SUSPEND": 655}, "scored_prefix": 4438, "overall": {"n": 4438, "answered": 3792, "correct": 389, "incorrect": 3403, "suspended": 646, "fail": 0, "accuracy_pct": 8.76521, "accuracy_answered_pct": 10.258439, "coverage_pct": 85.443894, "with_final_references": 4291, "no_final_references": 147, "prior_off": 839, "core_only": 3599}, "random_baselines": {"all_questions": {"questions": 4438, "options_histogram": {"3": 10, "4": 255, "5": 22, "6": 34, "7": 64, "8": 121, "9": 309, "10": 3623}, "expected_correct": 498.05119047619047, "actual_correct": 389, "excess_correct": -109.05119047619047, "expected_accuracy_pct": 11.222424300950664, "actual_accuracy_pct": 8.765209553853087, "expected_accuracy_over_all_pct": 11.222424300950664, "actual_accuracy_over_all_pct": 8.765209553853087}, "same_committed_questions": {"questions": 3792, "options_histogram": {"3": 6, "4": 195, "5": 16, "6": 28, "7": 54, "8": 108, "9": 280, "10": 3105}, "expected_correct": 421.4420634920635, "actual_correct": 389, "excess_correct": -32.44206349206349, "expected_accuracy_pct": 11.113978467617708, "actual_accuracy_pct": 10.2584388185654, "expected_accuracy_over_all_pct": 9.496215941686874, "actual_accuracy_over_all_pct": 8.765209553853087}}, "live_queries": {"失敗": 121422, "縮退": 108303, "取得": 188, "空": 2}, "provider_status": {"Crossref:失敗": 225819, "EuropePMC:取得": 52691, "EuropePMC:失敗": 128797, "EuropePMC:空": 48427, "Wikipedia:en:失敗": 220812, "Wikipedia:en:空": 7277, "Crossref:取得": 4024, "Wikipedia:en:縮退": 213, "Wikipedia:en:取得": 1613, "Crossref:空": 72}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:55:48.3934194Z 1797483348 7686 ok 8 refs | 4471 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:56:03.0268894Z 1797483363 6795 ok 1 refs | 4472 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:57:03.8616472Z 1797483424 2866 ok 4 refs | 4473 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:57:55.5534338Z 1797483476 1597 ok 32 refs | 4474 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:59:04.6735527Z 1797483545 1651 ok 4 refs | 4475 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T04:59:37.1316984Z 1797483577 11808 ok 8 refs | 4476 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:00:08.9303573Z 1797483609 6332 ok 4 refs | 4477 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:00:22.8970823Z 1797483623 3880 ok 4 refs | 4478 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:00:57.0912479Z 1797483657 3333 ok 4 refs | 4479 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:01:26.9681182Z 1797483687 7425 ok 4 refs | 4480 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:01:32.5888514Z 1797483693 1778 ok 1 refs | 4481 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:01:34.8566630Z 1797483695 5742 ok 4 refs | 4482 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:02:08.8353500Z 1797483729 3869 ok 1 refs | 4483 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:03:37.2521700Z 1797483817 3479 ok 20 refs | 4484 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:04:44.2682759Z 1797483884 578 ok 4 refs | 4485 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:05:04.1158446Z 1797483904 10873 ok 12 refs | 4486 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:05:38.8696626Z 1797483939 10898 ok 4 refs | 4487 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:06:00.2693905Z 1797483960 561 ok 5 refs | 4488 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:07:06.2807950Z 1797484026 2426 ok 12 refs | 4489 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:07:10.9813282Z 1797484031 6045 ok 4 refs | 4490 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:08:43.5468090Z 1797484124 10909 ok 4 refs | 4491 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:08:50.9677910Z 1797484131 3123 ok 12 refs | 4492 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:08:56.8884761Z 1797484137 11911 ok 7 refs | 4493 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:09:25.5280309Z 1797484166 939 ok 4 refs | 4494 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:11:09.1169100Z 1797484269 2125 ok 4 refs | 4495 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:11:29.8118436Z 1797484290 10026 ok 4 refs | 4496 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:12:28.7921862Z 1797484349 823 ok 0 refs | 4497 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:13:57.4321699Z 1797484437 394 ok 4 refs | 4498 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:14:10.7986826Z 1797484451 10536 ok 4 refs | 4499 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:14:35.7365138Z 1797484476 7641 ok 0 refs | 4500 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:14:41.9279954Z 1797484482 10484 ok 8 refs | 4501 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:15:42.7519707Z 1797484543 7994 ok 32 refs | 4502 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:15:52.8594923Z 1797484553 11448 ok 0 refs | 4503 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:17:32.0119855Z 1797484652 6086 ok 24 refs | 4504 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:18:07.6547955Z 1797484688 4345 ok 0 refs | 4505 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:18:38.1631188Z 1797484718 2563 ok 12 refs | 4506 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:19:17.6613128Z 1797484758 1854 ok 8 refs | 4507 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:19:42.5692307Z 1797484783 11073 ok 0 refs | 4508 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:20:00.0931388Z 1797484800 12140 ok 0 refs | 4509 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:20:02.5899149Z 1797484803 4777 ok 0 refs | 4510 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:20:17.8393198Z 1797484818 5262 ok 4 refs | 4511 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:20:57.0927302Z 1797484857 856 ok 32 refs | 4512 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:23:52.9233729Z 1797485033 10544 ok 0 refs | 4513 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:24:12.1429264Z {"as_of_jst": "2026-12-17T14:24:11+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 4513, "target": 12032, "remaining": 7519, "prior_off": 839, "core_only": 3674, "with_final_references": 4351, "no_final_references": 162, "core_states": {"COMMIT": 3840, "SUSPEND": 673}, "scored_prefix": 4480, "overall": {"n": 4480, "answered": 3816, "correct": 391, "incorrect": 3425, "suspended": 664, "fail": 0, "accuracy_pct": 8.727679, "accuracy_answered_pct": 10.246331, "coverage_pct": 85.178571, "with_final_references": 4325, "no_final_references": 155, "prior_off": 839, "core_only": 3641}, "random_baselines": {"all_questions": {"questions": 4480, "options_histogram": {"3": 10, "4": 259, "5": 23, "6": 34, "7": 64, "8": 121, "9": 312, "10": 3657}, "expected_correct": 502.9845238095238, "actual_correct": 391, "excess_correct": -111.98452380952381, "expected_accuracy_pct": 11.2273331207483, "actual_accuracy_pct": 8.727678571428571, "expected_accuracy_over_all_pct": 11.2273331207483, "actual_accuracy_over_all_pct": 8.727678571428571}, "same_committed_questions": {"questions": 3816, "options_histogram": {"3": 6, "4": 196, "5": 16, "6": 28, "7": 54, "8": 108, "9": 281, "10": 3127}, "expected_correct": 424.0031746031746, "actual_correct": 391, "excess_correct": -33.00317460317461, "expected_accuracy_pct": 11.111194303018202, "actual_accuracy_pct": 10.246331236897275, "expected_accuracy_over_all_pct": 9.464356575963718, "actual_accuracy_over_all_pct": 8.727678571428571}}, "live_queries": {"失敗": 124801, "縮退": 108422, "取得": 188, "空": 2}, "provider_status": {"Crossref:失敗": 229288, "EuropePMC:取得": 52691, "EuropePMC:失敗": 132295, "EuropePMC:空": 48427, "Wikipedia:en:失敗": 224215, "Wikipedia:en:空": 7353, "Crossref:取得": 4053, "Wikipedia:en:取得": 1631, "Wikipedia:en:縮退": 214, "Crossref:空": 72}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:26:27.1573461Z 1797485187 6639 ok 8 refs | 4514 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:28:33.9630695Z 1797485314 2793 ok 4 refs | 4515 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:28:37.1538053Z 1797485317 7747 ok 4 refs | 4516 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:31:13.6264108Z 1797485474 5020 ok 4 refs | 4517 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:32:39.5224697Z 1797485560 3366 ok 4 refs | 4518 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:33:29.8389129Z 1797485610 3595 ok 0 refs | 4519 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:34:17.7662448Z 1797485658 555 ok 0 refs | 4520 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:34:40.7524135Z 1797485681 3866 ok 6 refs | 4521 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:35:10.3550719Z 1797485710 8172 ok 24 refs | 4522 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:35:10.5807008Z 1797485711 9239 ok 0 refs | 4523 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:38:41.5506075Z 1797485922 9021 ok 27 refs | 4524 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:38:47.1769922Z 1797485927 6642 ok 1 refs | 4525 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:38:51.2793410Z 1797485931 5040 ok 23 refs | 4526 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:38:52.1771660Z 1797485932 3100 ok 20 refs | 4527 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:41:14.1588790Z 1797486074 2181 ok 2 refs | 4528 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:41:36.4425262Z 1797486096 7329 ok 4 refs | 4529 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:41:46.4790094Z 1797486106 5700 ok 13 refs | 4530 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:42:12.0756263Z 1797486132 3659 ok 4 refs | 4531 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:42:59.9429899Z 1797486180 5080 ok 0 refs | 4532 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:43:16.6561084Z 1797486197 8712 ok 4 refs | 4533 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:43:41.1799757Z 1797486221 4988 ok 8 refs | 4534 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:45:14.9203657Z 1797486315 11581 ok 4 refs | 4535 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:45:59.0418733Z 1797486359 8769 ok 32 refs | 4536 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:46:05.5592304Z 1797486366 3000 ok 0 refs | 4537 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:46:30.1509437Z 1797486390 10023 ok 24 refs | 4538 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:46:47.5336735Z 1797486408 5181 ok 32 refs | 4539 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:48:28.8913898Z 1797486509 5805 ok 1 refs | 4540 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:49:07.2271148Z 1797486547 4905 ok 0 refs | 4541 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:50:19.2530846Z 1797486619 247 ok 4 refs | 4542 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:50:28.3267272Z 1797486628 11273 ok 5 refs | 4543 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:52:13.4338385Z 1797486733 4188 ok 6 refs | 4544 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:53:05.2933335Z 1797486785 1102 ok 6 refs | 4545 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:53:13.5852848Z 1797486794 3821 ok 4 refs | 4546 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:53:36.1377401Z 1797486816 5047 ok 4 refs | 4547 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:54:14.6427249Z {"as_of_jst": "2026-12-17T14:54:14+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 4547, "target": 12032, "remaining": 7485, "prior_off": 839, "core_only": 3708, "with_final_references": 4379, "no_final_references": 168, "core_states": {"COMMIT": 3862, "SUSPEND": 685}, "scored_prefix": 4508, "overall": {"n": 4508, "answered": 3837, "correct": 392, "incorrect": 3445, "suspended": 671, "fail": 0, "accuracy_pct": 8.695652, "accuracy_answered_pct": 10.216315, "coverage_pct": 85.11535, "with_final_references": 4350, "no_final_references": 158, "prior_off": 839, "core_only": 3669}, "random_baselines": {"all_questions": {"questions": 4508, "options_histogram": {"3": 10, "4": 261, "5": 23, "6": 34, "7": 65, "8": 122, "9": 315, "10": 3678}, "expected_correct": 506.1857142857143, "actual_correct": 392, "excess_correct": -114.18571428571428, "expected_accuracy_pct": 11.228609456204842, "actual_accuracy_pct": 8.695652173913043, "expected_accuracy_over_all_pct": 11.228609456204842, "actual_accuracy_over_all_pct": 8.695652173913043}, "same_committed_questions": {"questions": 3837, "options_histogram": {"3": 6, "4": 197, "5": 16, "6": 28, "7": 55, "8": 109, "9": 284, "10": 3142}, "expected_correct": 426.3543650793651, "actual_correct": 392, "excess_correct": -34.35436507936508, "expected_accuracy_pct": 11.111659241057207, "actual_accuracy_pct": 10.216314829293719, "expected_accuracy_over_all_pct": 9.45772770806045, "actual_accuracy_over_all_pct": 8.695652173913043}}, "live_queries": {"失敗": 128014, "縮退": 108520, "取得": 188, "空": 2}, "provider_status": {"Crossref:失敗": 232569, "EuropePMC:取得": 52691, "EuropePMC:失敗": 135606, "EuropePMC:空": 48427, "Wikipedia:en:失敗": 227458, "Wikipedia:en:空": 7406, "Crossref:取得": 4083, "Wikipedia:en:取得": 1644, "Wikipedia:en:縮退": 216, "Crossref:空": 72}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:54:36.1471074Z 1797486876 9461 ok 21 refs | 4548 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:54:50.1903530Z 1797486890 557 ok 7 refs | 4549 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:55:11.7641249Z 1797486912 2231 ok 0 refs | 4550 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:58:30.4792774Z 1797487110 11519 ok 23 refs | 4551 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T05:59:02.6281199Z 1797487143 6862 ok 4 refs | 4552 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:00:11.9957042Z 1797487212 920 ok 20 refs | 4553 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:01:32.5159037Z 1797487293 9960 ok 25 refs | 4554 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:02:28.3683610Z 1797487348 10479 ok 4 refs | 4555 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:04:12.0064274Z 1797487452 12003 ok 4 refs | 4556 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:04:27.8197012Z 1797487468 11190 ok 9 refs | 4557 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:04:29.1812518Z 1797487469 884 ok 22 refs | 4558 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:05:54.6950380Z 1797487555 2249 ok 12 refs | 4559 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:06:20.0911542Z 1797487580 10706 ok 4 refs | 4560 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:06:51.1432324Z 1797487611 3314 ok 4 refs | 4561 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:07:51.7941197Z 1797487672 10297 ok 4 refs | 4562 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:09:04.7555999Z 1797487745 12056 ok 4 refs | 4563 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:09:36.6720953Z 1797487777 10579 ok 4 refs | 4564 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:09:41.7889890Z 1797487782 1596 ok 20 refs | 4565 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:09:53.0683496Z 1797487793 7030 ok 4 refs | 4566 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:11:52.1206215Z 1797487912 5895 ok 1 refs | 4567 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:12:38.9792173Z 1797487959 6615 ok 0 refs | 4568 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:15:40.7076054Z 1797488141 8115 ok 12 refs | 4569 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:15:57.0749599Z 1797488157 8453 ok 0 refs | 4570 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:16:02.0675684Z 1797488162 6310 ok 13 refs | 4571 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:17:28.0148980Z 1797488248 9443 ok 28 refs | 4572 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:18:52.3933866Z 1797488332 6921 ok 4 refs | 4573 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:19:17.0945680Z 1797488357 2789 ok 1 refs | 4574 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:20:43.6184685Z 1797488444 9405 ok 26 refs | 4575 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:21:44.3118852Z 1797488504 7273 ok 17 refs | 4576 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:21:50.8684394Z 1797488511 8674 ok 3 refs | 4577 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:22:50.5746256Z 1797488571 11081 ok 26 refs | 4578 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:23:32.3824232Z 1797488612 3031 ok 11 refs | 4579 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:24:17.1419495Z {"as_of_jst": "2026-12-17T15:24:16+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 4579, "target": 12032, "remaining": 7453, "prior_off": 839, "core_only": 3740, "with_final_references": 4408, "no_final_references": 171, "core_states": {"COMMIT": 3877, "SUSPEND": 702}, "scored_prefix": 4564, "overall": {"n": 4564, "answered": 3866, "correct": 393, "incorrect": 3473, "suspended": 698, "fail": 0, "accuracy_pct": 8.610868, "accuracy_answered_pct": 10.165546, "coverage_pct": 84.706398, "with_final_references": 4394, "no_final_references": 170, "prior_off": 839, "core_only": 3725}, "random_baselines": {"all_questions": {"questions": 4564, "options_histogram": {"3": 10, "4": 262, "5": 24, "6": 35, "7": 66, "8": 125, "9": 321, "10": 3721}, "expected_correct": 512.2869047619048, "actual_correct": 393, "excess_correct": -119.28690476190476, "expected_accuracy_pct": 11.224515879971621, "actual_accuracy_pct": 8.610867659947415, "expected_accuracy_over_all_pct": 11.224515879971621, "actual_accuracy_over_all_pct": 8.610867659947415}, "same_committed_questions": {"questions": 3866, "options_histogram": {"3": 6, "4": 197, "5": 16, "6": 29, "7": 56, "8": 111, "9": 288, "10": 3163}, "expected_correct": 429.4583333333333, "actual_correct": 393, "excess_correct": -36.458333333333336, "expected_accuracy_pct": 11.10859630970857, "actual_accuracy_pct": 10.16554578375582, "expected_accuracy_over_all_pct": 9.409691790826761, "actual_accuracy_over_all_pct": 8.610867659947415}}, "live_queries": {"失敗": 132093, "縮退": 108628, "取得": 188, "空": 2}, "provider_status": {"Crossref:失敗": 236726, "EuropePMC:取得": 52691, "EuropePMC:失敗": 139793, "EuropePMC:空": 48427, "Wikipedia:en:失敗": 231564, "Wikipedia:en:空": 7475, "Crossref:取得": 4112, "Wikipedia:en:取得": 1652, "Wikipedia:en:縮退": 220, "Crossref:空": 73}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:25:10.0269210Z 1797488710 4903 ok 0 refs | 4580 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:25:32.0538880Z 1797488732 512 ok 7 refs | 4581 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:26:16.3520590Z 1797488776 4987 ok 8 refs | 4582 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:26:27.6443730Z 1797488788 7524 ok 0 refs | 4583 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:26:34.5055272Z 1797488795 1216 ok 8 refs | 4584 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:26:51.0841890Z 1797488811 11097 ok 12 refs | 4585 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:27:37.2468608Z 1797488857 10506 ok 0 refs | 4586 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:28:07.3188773Z 1797488887 6670 ok 4 refs | 4587 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:28:33.7272831Z 1797488914 3285 ok 4 refs | 4588 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:29:17.5320281Z 1797488958 4176 ok 26 refs | 4589 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:30:18.7869680Z 1797489019 10840 ok 21 refs | 4590 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:31:24.0018193Z 1797489084 10821 ok 24 refs | 4591 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:31:40.1582662Z 1797489100 9507 ok 2 refs | 4592 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:32:36.4135146Z 1797489156 2372 ok 0 refs | 4593 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:32:43.5637832Z 1797489164 2860 ok 4 refs | 4594 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:32:56.1015886Z 1797489176 127 ok 0 refs | 4595 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:32:56.1228187Z 1797489176 4597 ok 0 refs | 4596 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:35:11.0802859Z 1797489311 4747 ok 8 refs | 4597 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:36:19.5174042Z 1797489380 6857 ok 4 refs | 4598 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:38:21.8687735Z 1797489502 758 ok 0 refs | 4599 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:38:24.4859040Z 1797489504 4295 ok 10 refs | 4600 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:39:42.1408796Z 1797489582 6824 ok 20 refs | 4601 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:39:46.1935179Z 1797489586 1864 ok 8 refs | 4602 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:40:08.9372588Z 1797489609 5828 ok 4 refs | 4603 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:40:23.7142182Z 1797489624 5024 ok 6 refs | 4604 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:40:34.0105304Z 1797489634 3455 ok 0 refs | 4605 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:40:47.1189196Z 1797489647 8858 ok 4 refs | 4606 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:42:52.5837078Z 1797489773 7416 ok 0 refs | 4607 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:43:48.4252314Z 1797489828 10392 ok 4 refs | 4608 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:44:32.8021286Z 1797489873 12044 ok 32 refs | 4609 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:45:44.4732303Z 1797489944 2051 ok 14 refs | 4610 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:46:16.9456537Z 1797489977 5298 ok 5 refs | 4611 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:46:17.2817294Z 1797489977 11701 ok 25 refs | 4612 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:47:44.7387269Z 1797490065 8624 ok 0 refs | 4613 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:48:01.2827209Z 1797490081 6809 ok 4 refs | 4614 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:48:22.8793239Z 1797490103 2136 ok 0 refs | 4615 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:48:50.8836442Z 1797490131 5364 ok 0 refs | 4616 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:48:58.5384519Z 1797490139 5414 ok 8 refs | 4617 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:51:29.8362244Z 1797490290 11173 ok 2 refs | 4618 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:52:04.9342018Z 1797490325 3613 ok 5 refs | 4619 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:53:36.1148250Z 1797490416 6505 ok 4 refs | 4620 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:53:51.9216235Z 1797490432 400 ok 4 refs | 4621 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:54:19.6595965Z {"as_of_jst": "2026-12-17T15:54:19+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 4621, "target": 12032, "remaining": 7411, "prior_off": 839, "core_only": 3782, "with_final_references": 4438, "no_final_references": 183, "core_states": {"COMMIT": 3899, "SUSPEND": 722}, "scored_prefix": 4592, "overall": {"n": 4592, "answered": 3882, "correct": 395, "incorrect": 3487, "suspended": 710, "fail": 0, "accuracy_pct": 8.601916, "accuracy_answered_pct": 10.175167, "coverage_pct": 84.538328, "with_final_references": 4419, "no_final_references": 173, "prior_off": 839, "core_only": 3753}, "random_baselines": {"all_questions": {"questions": 4592, "options_histogram": {"3": 10, "4": 263, "5": 24, "6": 35, "7": 66, "8": 126, "9": 322, "10": 3746}, "expected_correct": 515.2730158730159, "actual_correct": 395, "excess_correct": -120.27301587301588, "expected_accuracy_pct": 11.22110226204303, "actual_accuracy_pct": 8.60191637630662, "expected_accuracy_over_all_pct": 11.22110226204303, "actual_accuracy_over_all_pct": 8.60191637630662}, "same_committed_questions": {"questions": 3882, "options_histogram": {"3": 6, "4": 198, "5": 16, "6": 29, "7": 56, "8": 112, "9": 289, "10": 3176}, "expected_correct": 431.24444444444447, "actual_correct": 395, "excess_correct": -36.24444444444445, "expected_accuracy_pct": 11.1088213406606, "actual_accuracy_pct": 10.175167439464193, "expected_accuracy_over_all_pct": 9.39121176926055, "actual_accuracy_over_all_pct": 8.60191637630662}}, "live_queries": {"失敗": 136068, "縮退": 108738, "取得": 188, "空": 2}, "provider_status": {"Crossref:失敗": 240776, "EuropePMC:取得": 52691, "EuropePMC:失敗": 143878, "EuropePMC:空": 48427, "Wikipedia:en:失敗": 235572, "Wikipedia:en:空": 7535, "Crossref:取得": 4145, "Wikipedia:en:取得": 1668, "Wikipedia:en:縮退": 221, "Crossref:空": 75}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:55:06.7195217Z 1797490507 4794 ok 4 refs | 4622 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:56:02.1253407Z 1797490562 4311 ok 0 refs | 4623 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:56:18.0431678Z 1797490578 515 ok 4 refs | 4624 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:56:25.3022514Z 1797490585 10609 ok 4 refs | 4625 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:56:33.9864108Z 1797490594 8422 ok 6 refs | 4626 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:57:28.5072727Z 1797490649 12072 ok 27 refs | 4627 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T06:57:28.5307283Z 1797490649 11393 ok 8 refs | 4628 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:00:01.4927983Z 1797490801 5359 ok 4 refs | 4629 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:00:33.6467738Z 1797490834 4831 ok 4 refs | 4630 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:00:42.2186714Z 1797490842 1752 ok 4 refs | 4631 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:02:32.7510729Z 1797490953 10577 ok 19 refs | 4632 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:03:19.3940606Z 1797490999 6566 ok 4 refs | 4633 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:03:28.1283647Z 1797491008 6924 ok 0 refs | 4634 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:03:32.5084171Z 1797491013 11284 ok 24 refs | 4635 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:04:01.4194869Z 1797491041 6582 ok 4 refs | 4636 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:04:07.0427554Z 1797491047 1970 ok 0 refs | 4637 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:05:03.8762545Z 1797491104 7986 ok 4 refs | 4638 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:05:33.1155562Z 1797491133 805 ok 8 refs | 4639 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:05:53.7376548Z 1797491154 1644 ok 1 refs | 4640 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:06:06.2516771Z 1797491166 3962 ok 4 refs | 4641 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:06:11.9070536Z 1797491172 10502 ok 0 refs | 4642 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:07:22.5528178Z 1797491243 4356 ok 0 refs | 4643 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:08:41.9192505Z 1797491322 11757 ok 32 refs | 4644 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:09:54.7899027Z 1797491395 3091 ok 2 refs | 4645 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:10:37.7486584Z 1797491438 2292 ok 12 refs | 4646 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:10:37.9473359Z 1797491438 11140 ok 0 refs | 4647 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:10:54.8343570Z 1797491455 12104 ok 8 refs | 4648 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:12:31.9856635Z 1797491552 2850 ok 8 refs | 4649 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:13:16.7164661Z 1797491597 7317 ok 0 refs | 4650 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:13:24.5387026Z 1797491605 10949 ok 4 refs | 4651 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:13:28.4855659Z 1797491608 1560 ok 5 refs | 4652 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:14:43.0591500Z 1797491683 9709 ok 30 refs | 4653 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:14:49.1344654Z 1797491689 5867 ok 12 refs | 4654 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:15:04.2196579Z 1797491704 8817 ok 1 refs | 4655 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:15:38.1775598Z 1797491738 10803 ok 0 refs | 4656 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:16:07.7386353Z 1797491768 10622 ok 28 refs | 4657 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:16:10.2142668Z 1797491770 6311 ok 4 refs | 4658 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:16:32.1550881Z 1797491792 272 ok 28 refs | 4659 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:17:08.3290847Z 1797491828 1199 ok 4 refs | 4660 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:17:09.1183359Z 1797491829 8834 ok 1 refs | 4661 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:19:11.5549645Z 1797491952 2209 ok 0 refs | 4662 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:21:52.0103822Z 1797492112 4308 ok 4 refs | 4663 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:28.2303998Z 1797492208 9963 ok 6 refs | 4664 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:33.6879553Z 1797492214 7519 ok 20 refs | 4665 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:48.5552128Z 1797492229 1181 ok 4 refs | 4666 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:53.3950660Z 1797492233 4760 ok 6 refs | 4667 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:56.7075048Z 1797492237 7786 ok 0 refs | 4668 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:56.8301740Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:56.8302917Z   warnings.warn('resource_tracker: There appear to be %d '
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.2654473Z {"as_of_jst": "2026-12-17T16:23:58+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 4668, "target": 12032, "remaining": 7364, "prior_off": 839, "core_only": 3829, "with_final_references": 4475, "no_final_references": 193, "core_states": {"COMMIT": 3928, "SUSPEND": 740}, "scored_prefix": 4620, "overall": {"n": 4620, "answered": 3898, "correct": 396, "incorrect": 3502, "suspended": 722, "fail": 0, "accuracy_pct": 8.571429, "accuracy_answered_pct": 10.159056, "coverage_pct": 84.372294, "with_final_references": 4441, "no_final_references": 179, "prior_off": 839, "core_only": 3781}, "random_baselines": {"all_questions": {"questions": 4620, "options_histogram": {"3": 10, "4": 264, "5": 24, "6": 35, "7": 66, "8": 126, "9": 323, "10": 3772}, "expected_correct": 518.234126984127, "actual_correct": 396, "excess_correct": -122.23412698412699, "expected_accuracy_pct": 11.217188895760325, "actual_accuracy_pct": 8.571428571428571, "expected_accuracy_over_all_pct": 11.217188895760325, "actual_accuracy_over_all_pct": 8.571428571428571}, "same_committed_questions": {"questions": 3898, "options_histogram": {"3": 6, "4": 198, "5": 16, "6": 29, "7": 56, "8": 112, "9": 290, "10": 3191}, "expected_correct": 432.85555555555555, "actual_correct": 396, "excess_correct": -36.855555555555554, "expected_accuracy_pct": 11.104555042471922, "actual_accuracy_pct": 10.159055926115958, "expected_accuracy_over_all_pct": 9.36916786916787, "actual_accuracy_over_all_pct": 8.571428571428571}}, "live_queries": {"失敗": 140528, "縮退": 108877, "取得": 188, "空": 2}, "provider_status": {"Crossref:失敗": 245335, "EuropePMC:取得": 52691, "EuropePMC:失敗": 148477, "EuropePMC:空": 48427, "Wikipedia:en:失敗": 240069, "Wikipedia:en:空": 7610, "Crossref:取得": 4183, "Wikipedia:en:取得": 1694, "Wikipedia:en:縮退": 222, "Crossref:空": 77}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.2932758Z Traceback (most recent call last):
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.2938887Z   File "/home/runner/work/nano-dora/nano-dora/benchmarks/mmlu-pro/resume_core.py", line 179, in <module>
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.2939358Z     main()
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.2939750Z   File "/home/runner/work/nano-dora/nano-dora/benchmarks/mmlu-pro/resume_core.py", line 175, in main
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.2940128Z     run(work)
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.2940474Z   File "/home/runner/work/nano-dora/nano-dora/benchmarks/mmlu-pro/resume_core.py", line 127, in run
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.2940869Z     code = job.wait(timeout=1800)
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.2941095Z            ^^^^^^^^^^^^^^^^^^^^^^
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.2941520Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1264, in wait
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.3095477Z     return self._wait(timeout=timeout)
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.3095983Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.3096505Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 2047, in _wait
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.3099302Z     time.sleep(delay)
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.3099892Z   File "/home/runner/work/nano-dora/nano-dora/benchmarks/mmlu-pro/resume_core.py", line 147, in interrupt
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.3100544Z     raise KeyboardInterrupt
+Resume and checkpoint MMLU-Pro core-only	Resume with the maximum 64-worker dispatch limit	2026-12-17T07:23:59.3100846Z KeyboardInterrupt
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	﻿2026-12-17T07:23:59.3206867Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3207129Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3207356Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3207686Z ^[[36;1mif [ -f "$work/.prepared" ] && [ -x "$work/.venv/bin/python" ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3207980Z ^[[36;1m  cd "$work"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3208194Z ^[[36;1m  source .venv/bin/activate^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3208417Z ^[[36;1m  source env.sh^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3208718Z ^[[36;1m  export PYTHONPATH="$PWD/core_live:$PWD/datasource/packages:$PYTHONPATH"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3209062Z ^[[36;1m  python core_live/checkpoint.py^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3209297Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3246638Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3246938Z env:
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3247262Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3247855Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3248414Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3248957Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3249434Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3249879Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:23:59.3250233Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-17T07:24:01.8190500Z {"as_of_jst": "2026-12-17T16:24:01+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 4668, "target": 12032, "remaining": 7364, "prior_off": 839, "core_only": 3829, "with_final_references": 4475, "no_final_references": 193, "core_states": {"COMMIT": 3928, "SUSPEND": 740}, "scored_prefix": 4620, "overall": {"n": 4620, "answered": 3898, "correct": 396, "incorrect": 3502, "suspended": 722, "fail": 0, "accuracy_pct": 8.571429, "accuracy_answered_pct": 10.159056, "coverage_pct": 84.372294, "with_final_references": 4441, "no_final_references": 179, "prior_off": 839, "core_only": 3781}, "random_baselines": {"all_questions": {"questions": 4620, "options_histogram": {"3": 10, "4": 264, "5": 24, "6": 35, "7": 66, "8": 126, "9": 323, "10": 3772}, "expected_correct": 518.234126984127, "actual_correct": 396, "excess_correct": -122.23412698412699, "expected_accuracy_pct": 11.217188895760325, "actual_accuracy_pct": 8.571428571428571, "expected_accuracy_over_all_pct": 11.217188895760325, "actual_accuracy_over_all_pct": 8.571428571428571}, "same_committed_questions": {"questions": 3898, "options_histogram": {"3": 6, "4": 198, "5": 16, "6": 29, "7": 56, "8": 112, "9": 290, "10": 3191}, "expected_correct": 432.85555555555555, "actual_correct": 396, "excess_correct": -36.855555555555554, "expected_accuracy_pct": 11.104555042471922, "actual_accuracy_pct": 10.159055926115958, "expected_accuracy_over_all_pct": 9.36916786916787, "actual_accuracy_over_all_pct": 8.571428571428571}}, "live_queries": {"失敗": 140528, "縮退": 108877, "取得": 188, "空": 2}, "provider_status": {"Crossref:失敗": 245335, "EuropePMC:取得": 52691, "EuropePMC:失敗": 148477, "EuropePMC:空": 48427, "Wikipedia:en:失敗": 240069, "Wikipedia:en:空": 7610, "Crossref:取得": 4183, "Wikipedia:en:取得": 1694, "Wikipedia:en:縮退": 222, "Crossref:空": 77}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	﻿2026-12-17T07:24:01.8487715Z ##[group]Run work="$RUNNER_TEMP/mmlu-pro-core/$STATE_ARCHIVE_NAME"
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8488148Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core/$STATE_ARCHIVE_NAME"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8488506Z ^[[36;1minitial="$RUNNER_TEMP/mmlu-core-input/checkpoint.zip"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8488789Z ^[[36;1mif [ -s "$work" ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8489031Z ^[[36;1m  echo "path=$work" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8489278Z ^[[36;1melif [ -s "$initial" ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8489520Z ^[[36;1m  echo "path=$initial" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8489756Z ^[[36;1melse^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8489962Z ^[[36;1m  echo "No checkpoint ZIP is available" >&2^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8490208Z ^[[36;1m  exit 1^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8490380Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8526939Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8527154Z env:
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8527384Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8527742Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8528120Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8528431Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8528742Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8529046Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8529361Z   STATE_ARCHIVE_NAME: nano-dora_MMLU-Pro_CORE_LIVE.zip
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-17T07:24:01.8529611Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	﻿2026-12-17T07:24:01.8608826Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8609071Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8609301Z ^[[36;1mmkdir -p "$RUNNER_TEMP/mmlu-core-output"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8609635Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py encrypt-bundle \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8610006Z ^[[36;1m  --source-zip "$RUNNER_TEMP/mmlu-core-input/source.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8610324Z ^[[36;1m  --checkpoint-zip "$CHECKPOINT_ZIP" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8610648Z ^[[36;1m  --output "$RUNNER_TEMP/mmlu-core-output/state.enc"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8642266Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8642489Z env:
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8642715Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8643086Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8643430Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8643736Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8644062Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8644382Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8644873Z   MMLU_CORE_AES_KEY: ***
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8645200Z   CHECKPOINT_ZIP: /home/runner/work/_temp/mmlu-pro-core/nano-dora_MMLU-Pro_CORE_LIVE.zip
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:01.8645545Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-17T07:24:02.2523394Z {"encrypted_bytes": 4967605, "sha256": "18ca50a6024dafaf498330b70c695063dba81275ef14cfb60b90a0640c77f3cd"}
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	﻿2026-12-17T07:24:02.2707779Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2708289Z with:
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2708467Z   name: mmlu-core-state
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2708714Z   path: /home/runner/work/_temp/mmlu-core-output/state.enc
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2708989Z   if-no-files-found: error
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2709187Z   compression-level: 0
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2709377Z   retention-days: 14
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2709557Z   overwrite: false
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2709749Z   include-hidden-files: false
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2709951Z   archive: true
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2710117Z env:
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2710325Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2710664Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2711001Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2711311Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2711612Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2711941Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.2712205Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.3944790Z With the provided path, there will be 1 file uploaded
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.3945600Z Artifact name is valid!
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.3946087Z Root directory input is valid!
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.6390214Z Uploading artifact: mmlu-core-state.zip
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:02.6420089Z Beginning upload of artifact content to blob storage
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:03.1112649Z Uploaded bytes 4967737
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:03.1500535Z Finished uploading artifact content to blob storage!
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:03.1501517Z SHA256 digest of uploaded artifact is d92bd2c1098521d9b5eee50d664852335e13bfeceaf33583e870145182d38398
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:03.1502154Z Finalizing artifact upload
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:03.5400054Z Artifact mmlu-core-state successfully finalized. Artifact ID 17090976537
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:03.5400924Z Artifact mmlu-core-state has been successfully uploaded! Final size is 4967737 bytes. Artifact ID is 17090976537
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-17T07:24:03.5406530Z Artifact download URL: https://github.com/gatchimuchio/nano-dora/actions/runs/49928447292/artifacts/17090976537
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	﻿2026-12-17T07:24:03.5527909Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5528186Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5528433Z ^[[36;1mmkdir -p "$RUNNER_TEMP/mmlu-core-report"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5528772Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py export-report \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5529102Z ^[[36;1m  --checkpoint-zip "$CHECKPOINT_ZIP" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5529428Z ^[[36;1m  --output "$RUNNER_TEMP/mmlu-core-report/core_only.json"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5529805Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py validate-checkpoint \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5530142Z ^[[36;1m  --checkpoint-zip "$CHECKPOINT_ZIP" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5530404Z ^[[36;1m  --github-output "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5568164Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5568392Z env:
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5568624Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5568991Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5569342Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5569688Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5569996Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5570307Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5570728Z   CHECKPOINT_ZIP: /home/runner/work/_temp/mmlu-pro-core/nano-dora_MMLU-Pro_CORE_LIVE.zip
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.5571103Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:03.8180112Z {"complete": false, "state": "PARTIAL_FIXED_PREFIX", "completed": 4668, "report_sha256": "8967aeda08596257414a5c7c1fbc24c27235454790793f6ad9fbbadcf4c5d8ec"}
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-17T07:24:04.0683278Z {"complete": false, "state": "PARTIAL_FIXED_PREFIX", "completed": 4668, "remaining": 7364, "verification": "matched"}
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	﻿2026-12-17T07:24:04.0798965Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0799474Z with:
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0799686Z   name: mmlu-core-report
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0799978Z   path: /home/runner/work/_temp/mmlu-core-report/core_only.json
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0800273Z   if-no-files-found: error
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0800486Z   retention-days: 14
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0800680Z   compression-level: 6
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0800875Z   overwrite: false
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0801069Z   include-hidden-files: false
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0801283Z   archive: true
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0801458Z env:
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0801679Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0802032Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0802374Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0802681Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0802996Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0803360Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.0803628Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.1948794Z With the provided path, there will be 1 file uploaded
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.1967698Z Artifact name is valid!
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.1971466Z Root directory input is valid!
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.4787760Z Uploading artifact: mmlu-core-report.zip
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.4817176Z Beginning upload of artifact content to blob storage
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.6586658Z Uploaded bytes 4414
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.7036769Z Finished uploading artifact content to blob storage!
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.7037719Z SHA256 digest of uploaded artifact is 642c0bbcd18a1f1496c1010dcf49b6f7670d56657d04aa673ffb226538347042
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:04.7038479Z Finalizing artifact upload
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:05.0929349Z Artifact mmlu-core-report successfully finalized. Artifact ID 17090517270
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:05.0929940Z Artifact mmlu-core-report has been successfully uploaded! Final size is 4414 bytes. Artifact ID is 17090517270
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-17T07:24:05.0932719Z Artifact download URL: https://github.com/gatchimuchio/nano-dora/actions/runs/49928447292/artifacts/17090517270
+Resume and checkpoint MMLU-Pro core-only	Post Set up the pinned Python version	﻿2026-12-17T07:24:05.1103678Z Post job cleanup.
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	﻿2026-12-17T07:24:05.2263860Z Post job cleanup.
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3006343Z [command]/usr/bin/git version
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3039514Z git version 2.56.1
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3074868Z Temporarily overriding HOME='/home/runner/work/_temp/2dd822af-9cda-4c92-8a42-0b85e64d4ab0' before making global git config changes
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3075675Z Adding repository directory to the temporary git global config as a safe directory
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3082078Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3110336Z Removing SSH command configuration
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3116466Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3148129Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3407261Z Removing HTTP extra header
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3419146Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3451440Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3672800Z Removing includeIf entries pointing to credentials config files
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3681760Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-17T07:24:05.3718035Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Resume and checkpoint MMLU-Pro core-only	Complete job	﻿2026-12-17T07:24:05.4072846Z Cleaning up orphan processes
