@@ -3,6 +3,8 @@ name: Research checks
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/github-actions-evidence/**'
   pull_request:
   workflow_dispatch:
 
