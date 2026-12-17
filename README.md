@@ -274,3 +274,4 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/tes
 - [計測の読み方・実装制約・追試の条件](benchmarks/gpqa/README.md) · [開発段階ごとの結果](docs/GPQA_SCIENCE6_NOTES.md) · [モジュールの適用条件と実行手順](docs/PYTHON_SCIENTIFIC_MODULES.md)
 - 研究で[公開版 v0.2.0b12](https://github.com/gatchimuchio/nano-dora/releases/tag/v0.2.0b12)を引用する際は [CITATION.cff](CITATION.cff) と併せて、使用したコミット、測定範囲、該当する集計JSONを示してください。
 - コードとテストは [Apache-2.0](LICENSE-APACHE-2.0)、文書と図表は [CC BY 4.0](LICENSE-CC-BY-4.0) を適用します。[適用範囲](LICENSE) · [帰属と由来](NOTICE)
+- [GitHub Actions の実行記録と証拠の保存規則](docs/GITHUB_ACTIONS_EVIDENCE.md)

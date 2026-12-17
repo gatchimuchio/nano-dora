@@ -1,0 +1,2 @@
+/docs/github-actions-evidence/** -text
+/docs/github-actions-evidence/logs/** whitespace=-blank-at-eol

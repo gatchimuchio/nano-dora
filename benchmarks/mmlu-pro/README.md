@@ -39,3 +39,7 @@ ZIP には実行コードが含まれる。信頼できる元の保存物を使�
 - 完了時には新しい ZIP の `progress.json` で `state=COMPLETE`、保存・採点とも 12,032、失敗 0、`results/verification.json` で独立照合の `outcome=matched` を確認する。途中停止や未照合を完走として報告しない。
 - 全問基準の正答率、回答率、回答した設問の正答率を区別する。ランダム選択の期待正解数は各設問の選択肢数を k として 1/k を合計し、全問と実際に回答した集合を分けて `results/random_baselines.json` で確認する。
 - 問題文、選択肢、正答キー、取得した外部資料の本文はリポジトリに追加しない。入力・実行コードの版、固定順、引継ぎ時の集計は [checkpoint.json](checkpoint.json) に記録してある。
+
+## GitHub Actions の実行記録
+
+この計測で実行する全runの完全なActions log、集計report、run ID・commit・hash・照合結果を [実行証拠の保存規則](../../docs/GITHUB_ACTIONS_EVIDENCE.md) に従ってリポジトリへ保存する。

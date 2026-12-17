@@ -1,0 +1,1320 @@
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	﻿2026-12-16T11:17:00.4723128Z Current runner version: '2.338.2'
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4741980Z ##[group]Runner Image Provisioner
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4742671Z Hosted Compute Agent
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4743066Z Version: 20261111.635
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4743537Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4744074Z Build Date: 2026-11-11T01:49:01Z
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4744552Z Worker ID: {b4d2b407-369e-4252-a558-1f86c63b1318}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4745055Z Region: us-west-2
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4745458Z Cloud: AWS
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4745848Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4746722Z ##[group]Operating System
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4747149Z Ubuntu
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4747515Z 24.04.5
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4747871Z LTS
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4748241Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4748660Z ##[group]Runner Image
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4749068Z Image: ubuntu-24.04
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4749716Z Version: 20261129.29.1
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4750972Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4752409Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4753336Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4754566Z ##[group]GITHUB_TOKEN Permissions
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4757003Z Actions: read
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4757618Z Contents: read
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4758121Z Metadata: read
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4758667Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4761144Z Secret source: Actions
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4762006Z Cache mode: write
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4762571Z Prepare workflow directory
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.4998009Z Prepare all required actions
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:00.5034100Z Getting action download info
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:01.0601599Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:02.4754549Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:02.6795946Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.0655875Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4217921Z Complete job name: Resume and checkpoint MMLU-Pro core-only
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4836037Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4836586Z with:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4836842Z   persist-credentials: false
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4837246Z   repository: gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4839276Z   token: ***
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4839771Z   ssh-strict: true
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4840034Z   ssh-user: git
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4840322Z   clean: true
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4840613Z   sparse-checkout-cone-mode: true
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4840910Z   fetch-depth: 1
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4841179Z   fetch-tags: false
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4841455Z   show-progress: true
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4841698Z   lfs: false
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4841997Z   submodules: false
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4842263Z   set-safe-directory: true
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4842564Z   allow-unsafe-pr-checkout: false
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:03.4842986Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.1638196Z Syncing repository: gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.1639845Z ##[group]Getting Git version info
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.1640394Z Working directory is '/home/runner/work/nano-dora/nano-dora'
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.1641113Z [command]/usr/bin/git version
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.3654135Z git version 2.56.1
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.3671360Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.3683889Z Temporarily overriding HOME='/home/runner/work/_temp/ee514005-aae7-4235-bd87-349fa2b68c84' before making global git config changes
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.3684982Z Adding repository directory to the temporary git global config as a safe directory
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.3688563Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4094434Z Deleting the contents of '/home/runner/work/nano-dora/nano-dora'
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4098330Z ##[group]Determining repository object format
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4100020Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4100742Z ##[group]Initializing the repository
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4104406Z [command]/usr/bin/git init /home/runner/work/nano-dora/nano-dora
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4636232Z hint: Using 'master' as the name for the initial branch. This default branch name
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4636901Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4637538Z hint: to use in all of your new repositories, which will suppress this warning,
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4637925Z hint: call:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4638171Z hint:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4638556Z hint: 	git config --global init.defaultBranch <name>
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4638900Z hint:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4639352Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4640076Z hint: 'development'. The just-created branch can be renamed via this command:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4640543Z hint:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4640838Z hint: 	git branch -m <name>
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4641076Z hint:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4641402Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4651524Z Initialized empty Git repository in /home/runner/work/nano-dora/nano-dora/.git/
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4659109Z [command]/usr/bin/git remote add origin https://github.com/gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4700082Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4700502Z ##[group]Disabling automatic garbage collection
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4702560Z [command]/usr/bin/git config --local gc.auto 0
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4726359Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4726940Z ##[group]Setting up auth
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4727424Z Removing SSH command configuration
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4731928Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.4760346Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7491107Z Removing HTTP extra header
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7495658Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7522581Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7668241Z Removing includeIf entries pointing to credentials config files
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7673609Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7698145Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7851343Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7876934Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7898389Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7920744Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7944714Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7966350Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7966931Z ##[group]Fetching the repository
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:06.7973357Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3:refs/remotes/origin/main
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3489964Z From https://github.com/gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3490805Z  * [new ref]         7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3 -> origin/main
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3499790Z [command]/usr/bin/git branch --list --remote origin/main
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3534060Z   origin/main
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3551278Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3559872Z 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3563442Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3564121Z ##[group]Determining the checkout info
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3564903Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3567951Z [command]/usr/bin/git sparse-checkout disable
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3631599Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3651770Z ##[group]Checking out the ref
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3655162Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3799637Z Switched to a new branch 'main'
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3808056Z branch 'main' set up to track 'origin/main'.
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3811468Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3850957Z [command]/usr/bin/git log -1 --format=%H
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3870174Z 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3877033Z ##[group]Removing auth
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3877560Z Removing SSH command configuration
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3900523Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.3910976Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4055836Z Removing HTTP extra header
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4058245Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4084881Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4226598Z Removing includeIf entries pointing to credentials config files
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4250497Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4252216Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4253163Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4253765Z includeif.gitdir:/github/workspace/.git.path
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4254306Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4259042Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4277710Z /home/runner/work/_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4286760Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4313532Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4330022Z /home/runner/work/_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4336156Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4365888Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4384907Z /github/runner_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4394585Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4412849Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4435308Z /github/runner_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4440692Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4463261Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4606483Z Removing credentials config '/home/runner/work/_temp/git-credentials-8116612c-ce4d-4d97-862c-7251f185d641.config'
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4612541Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4809262Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4809899Z with:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4810136Z   python-version: 3.12.16
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4810382Z   check-latest: false
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4812311Z   token: ***
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4812560Z   update-environment: true
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4812814Z   allow-prereleases: false
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4813053Z   freethreaded: false
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.4813479Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.5871045Z ##[group]Installed versions
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.6627341Z Successfully set up CPython (3.12.16)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.6628103Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.6775107Z ##[group]Run if [ -f benchmarks/mmlu-pro/results/core_only.json ]; then
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.6775924Z ^[[36;1mif [ -f benchmarks/mmlu-pro/results/core_only.json ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.6776478Z ^[[36;1m  echo "complete=true" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.6776897Z ^[[36;1melse^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.6777219Z ^[[36;1m  echo "complete=false" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:07.6777586Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3172810Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3173264Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3173565Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3173977Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3174427Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3174764Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3175098Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3175583Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3175916Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3313476Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3313781Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3314096Z ^[[36;1mif [ -n "$SEED_REF" ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3314403Z ^[[36;1m  [[ "$SEED_REF" =~ ^codex/mmlu-core-seed-[0-9a-f]{8}$ ]]^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3314717Z ^[[36;1m  echo "mode=seed" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3315004Z ^[[36;1m  exit 0^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3315205Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3315582Z ^[[36;1martifacts="$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=mmlu-core-state&per_page=100")"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3316338Z ^[[36;1mselected="$(jq -c '[.artifacts[] | select(.name == "mmlu-core-state" and .expired == false)] | sort_by(.created_at) | if length == 0 then null else .[-1] end' <<< "$artifacts")"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3316988Z ^[[36;1m[ "$selected" != "null" ] || { echo "No encrypted checkpoint artifact is available" >&2; exit 1; }^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3317541Z ^[[36;1mecho "mode=artifact" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3317891Z ^[[36;1mecho "run_id=$(jq -r '.workflow_run.id' <<< "$selected")" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3318422Z ^[[36;1mecho "artifact_id=$(jq -r '.id' <<< "$selected")" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3344120Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3344400Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3344677Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3345063Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3345477Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3345840Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3346176Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3346533Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3348834Z   GH_TOKEN: ***
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3349123Z   SEED_REF: codex/mmlu-core-seed-37c298b2
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3349554Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3433136Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3433471Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3433759Z ^[[36;1mgit fetch --depth=1 origin "$SEED_REF"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3434055Z ^[[36;1mmkdir -p "$RUNNER_TEMP/mmlu-core-state"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3434552Z ^[[36;1mgit show FETCH_HEAD:.codex-transfer/mmlu-core-state.enc > "$RUNNER_TEMP/mmlu-core-state/state.enc"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3457334Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3457635Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3458158Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3458587Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3458965Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3459361Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3459880Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3460349Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3460678Z   SEED_REF: codex/mmlu-core-seed-37c298b2
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.3461020Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8651874Z From https://github.com/gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8652525Z  * branch            codex/mmlu-core-seed-37c298b2 -> FETCH_HEAD
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8653044Z  * [new branch]      codex/mmlu-core-seed-37c298b2 -> origin/codex/mmlu-core-seed-37c298b2
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8740664Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8740952Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8741315Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py decrypt-bundle \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8741732Z ^[[36;1m  --input "$RUNNER_TEMP/mmlu-core-state/state.enc" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8742099Z ^[[36;1m  --out-dir "$RUNNER_TEMP/mmlu-core-input"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8770368Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8770680Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8770951Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8771344Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8771761Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8772105Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8772472Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8772910Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8773544Z   MMLU_CORE_AES_KEY: ***
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:08.8773776Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.3476427Z {"state": "PARTIAL_FIXED_PREFIX", "completed": 2123, "target": 12032}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.3594795Z ##[group]Run python benchmarks/mmlu-pro/resume_core.py "$RUNNER_TEMP/mmlu-core-input/source.zip" --check-only
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.3595715Z ^[[36;1mpython benchmarks/mmlu-pro/resume_core.py "$RUNNER_TEMP/mmlu-core-input/source.zip" --check-only^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.3637276Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.3637628Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.3638075Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.3638820Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.3639335Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.3640124Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.3640605Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.3641165Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.3641621Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4519022Z Source rows: 1878 of 12032
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4607272Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4607577Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4607916Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py restore-workspace \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4608378Z ^[[36;1m  --source-zip "$RUNNER_TEMP/mmlu-core-input/source.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4608765Z ^[[36;1m  --checkpoint-zip "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4609166Z ^[[36;1m  --work-dir "$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4636260Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4636537Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4636835Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4637234Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4637615Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4637993Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4638419Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4638779Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.4639099Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8150425Z {"state": "PARTIAL_FIXED_PREFIX", "completed": 2123, "target": 12032}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8243193Z ##[group]Run python benchmarks/mmlu-pro/actions_state.py validate-checkpoint \
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8243730Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py validate-checkpoint \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8244193Z ^[[36;1m  --checkpoint-zip "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8244557Z ^[[36;1m  --github-output "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8272485Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8272780Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8273091Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8273501Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8273875Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8274241Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8274592Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8275043Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.8275340Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9536379Z {"complete": false, "state": "PARTIAL_FIXED_PREFIX", "completed": 2123, "remaining": 9909, "verification": "matched"}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9636323Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9636615Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9636879Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9637242Z ^[[36;1mtimeout --signal=TERM 40m bash "$work/core_live/bootstrap.sh"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9637600Z ^[[36;1mtouch "$work/.prepared"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9666229Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9666519Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9666772Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9667186Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9667556Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9667899Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9668243Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9668605Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:11.9668962Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:16.4135349Z Collecting SudachiPy==0.6.11
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:16.4546944Z   Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (12 kB)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:16.4727248Z Collecting SudachiDict-core==20260723
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:16.4820606Z   Downloading sudachidict_core-20260723-py3-none-any.whl.metadata (2.7 kB)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:16.6432428Z Collecting duckdb==2.0.1
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:16.6513212Z   Downloading duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.1 kB)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:16.6660196Z Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.6 MB)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:16.7034006Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 69.1 MB/s eta 0:00:00
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:16.7142242Z Downloading sudachidict_core-20260723-py3-none-any.whl (72.3 MB)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:17.0647498Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.3/72.3 MB 206.7 MB/s eta 0:00:00
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:17.0725747Z Downloading duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (24.9 MB)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:17.1472809Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.9/24.9 MB 340.6 MB/s eta 0:00:00
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:17.2213081Z Installing collected packages: SudachiPy, SudachiDict-core, duckdb
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:18.4015996Z Successfully installed SudachiDict-core-20260723 SudachiPy-0.6.11 duckdb-2.0.1
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:18.4822062Z 
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:18.4823342Z [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:18.4823911Z [notice] To update, run: pip install --upgrade pip
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:18.5425089Z Cloning into 'nano'...
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:19.1819334Z HEAD is now at 13ba101 Keep research CI read-only after publishing the beta
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:19.1831061Z Cloning into 'mini'...
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.0446257Z HEAD is now at fe5822de feat: import locked MINIDORA Engine 0.6.0b1 with provenance and acceptance surface
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.5893736Z questions.jsonl 1203af11613173f80609f16cda9bb140482d965aa04829d2fcf654c9d3226772
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.5894869Z labels.jsonl 8ae39a4902024575bc8eb249a049915b9f90dedef1c676ebf2c1b652959aebed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6135014Z ##[group]Run set -uo pipefail
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6135351Z ^[[36;1mset -uo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6135641Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6135925Z ^[[36;1mset +e^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6136175Z ^[[36;1mtimeout --signal=TERM --kill-after=5m 300m \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6136533Z ^[[36;1m  python benchmarks/mmlu-pro/resume_core.py \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6136842Z ^[[36;1m    "$RUNNER_TEMP/mmlu-core-input/source.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6137175Z ^[[36;1m    --work-dir "$work"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6137414Z ^[[36;1mstatus=$?^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6137626Z ^[[36;1mset -e^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6137880Z ^[[36;1mif [ "$status" -eq 124 ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6138139Z ^[[36;1m  echo "exit_code=0" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6138476Z ^[[36;1m  echo "timeboxed=true" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6138759Z ^[[36;1melse^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6138997Z ^[[36;1m  echo "exit_code=$status" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6139583Z ^[[36;1m  echo "timeboxed=false" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6139866Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6167980Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6168277Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6168581Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6168996Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6169377Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6169966Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6170310Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6170660Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.6170975Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.7023564Z Source rows: 1878 of 12032
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:22.7282823Z Run directory: /home/runner/work/_temp/mmlu-pro-core
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:17:23.6234711Z resuming 2123 target 12032 slots 24
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:19:37.8581483Z 1797419978 117 ok 16 refs | 2124 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:20:11.9660949Z 1797420012 2907 ok 16 refs | 2125 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:20:31.4577428Z 1797420031 10186 ok 16 refs | 2126 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:21:19.5900022Z 1797420080 7387 ok 16 refs | 2127 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:21:52.3705590Z 1797420112 10541 ok 16 refs | 2128 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:22:28.4648596Z 1797420148 6655 ok 16 refs | 2129 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:22:40.6994652Z 1797420161 10676 ok 16 refs | 2130 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:23:45.0642182Z 1797420225 11061 ok 16 refs | 2131 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:25:18.7743787Z 1797420319 11244 ok 16 refs | 2132 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:25:31.8669097Z 1797420332 5161 ok 16 refs | 2133 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:26:12.4231028Z 1797420372 4129 ok 16 refs | 2134 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:26:37.9570719Z 1797420398 6693 ok 16 refs | 2135 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:26:44.5425575Z 1797420405 1115 ok 16 refs | 2136 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:26:44.6314167Z 1797420405 5632 ok 16 refs | 2137 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:27:41.5948526Z 1797420462 3210 ok 16 refs | 2138 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:27:43.0271487Z 1797420463 4722 ok 16 refs | 2139 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:28:35.4361340Z 1797420515 4745 ok 16 refs | 2140 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:28:49.8631315Z 1797420530 7316 ok 16 refs | 2141 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:28:57.6310771Z 1797420538 140 ok 16 refs | 2142 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:29:01.0980783Z 1797420541 5695 ok 17 refs | 2143 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:29:03.8480847Z 1797420544 7845 ok 12 refs | 2144 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:29:13.3716986Z 1797420553 6195 ok 16 refs | 2145 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:29:44.8643050Z 1797420585 1455 ok 16 refs | 2146 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:30:28.4706427Z 1797420628 8457 ok 32 refs | 2147 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:30:44.6255402Z 1797420645 8721 ok 11 refs | 2148 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:31:04.1566869Z 1797420664 10769 ok 16 refs | 2149 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:31:22.2030967Z 1797420682 5787 ok 16 refs | 2150 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:31:29.6590810Z 1797420690 12037 ok 32 refs | 2151 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:32:09.4277820Z 1797420729 2899 ok 16 refs | 2152 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:33:37.0535067Z 1797420817 9537 ok 16 refs | 2153 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:33:53.6912694Z 1797420834 2693 ok 16 refs | 2154 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:33:58.6697456Z 1797420839 4930 ok 32 refs | 2155 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:34:03.0331605Z 1797420843 9628 ok 16 refs | 2156 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:34:25.5841901Z 1797420866 12228 ok 1 refs | 2157 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:35:10.0902293Z 1797420910 11099 ok 16 refs | 2158 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:35:35.8440627Z 1797420936 6375 ok 16 refs | 2159 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:35:43.0311111Z 1797420943 7485 ok 16 refs | 2160 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:35:53.0625145Z 1797420953 4809 ok 16 refs | 2161 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:36:10.3249717Z 1797420970 8233 ok 16 refs | 2162 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:36:45.5721910Z 1797421006 5335 ok 14 refs | 2163 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:37:38.6944158Z 1797421059 2046 ok 16 refs | 2164 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:38:15.4800648Z 1797421095 1923 ok 15 refs | 2165 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:38:17.5071044Z 1797421098 7266 ok 16 refs | 2166 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:39:21.3495954Z 1797421161 4907 ok 32 refs | 2167 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:39:24.1898344Z 1797421164 10572 ok 16 refs | 2168 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:40:11.1120732Z 1797421211 10300 ok 16 refs | 2169 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:40:29.9622603Z 1797421230 11955 ok 15 refs | 2170 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:41:02.4098333Z 1797421262 7142 ok 16 refs | 2171 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:41:02.7964759Z 1797421263 2348 ok 16 refs | 2172 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:43:00.9780582Z 1797421381 11000 ok 16 refs | 2173 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:43:27.8060751Z 1797421408 1097 ok 16 refs | 2174 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:43:31.7188671Z 1797421412 3408 ok 16 refs | 2175 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:43:46.6612004Z 1797421427 10372 ok 32 refs | 2176 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:43:55.4034296Z 1797421435 10825 ok 16 refs | 2177 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:45:10.6649876Z 1797421511 5737 ok 16 refs | 2178 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:45:27.1279965Z 1797421527 3125 ok 16 refs | 2179 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:46:02.4670777Z 1797421562 476 ok 18 refs | 2180 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:46:25.2556655Z 1797421585 4294 ok 32 refs | 2181 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:46:46.4526806Z 1797421606 808 ok 16 refs | 2182 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:47:11.2286810Z 1797421631 6232 ok 16 refs | 2183 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:47:24.1800214Z {"as_of_jst": "2026-12-16T20:47:23+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 2183, "target": 12032, "remaining": 9849, "prior_off": 839, "core_only": 1344, "with_final_references": 2181, "no_final_references": 2, "core_states": {"COMMIT": 1978, "SUSPEND": 205}, "scored_prefix": 2044, "overall": {"n": 2044, "answered": 1842, "correct": 210, "incorrect": 1632, "suspended": 202, "fail": 0, "accuracy_pct": 10.273973, "accuracy_answered_pct": 11.400651, "coverage_pct": 90.117417, "with_final_references": 2042, "no_final_references": 2, "prior_off": 839, "core_only": 1205}, "random_baselines": {"all_questions": {"questions": 2044, "options_histogram": {"3": 4, "4": 116, "5": 8, "6": 19, "7": 27, "8": 50, "9": 139, "10": 1681}, "expected_correct": 228.7515873015873, "actual_correct": 210, "excess_correct": -18.751587301587303, "expected_accuracy_pct": 11.191369241760631, "actual_accuracy_pct": 10.273972602739725, "expected_accuracy_over_all_pct": 11.191369241760631, "actual_accuracy_over_all_pct": 10.273972602739725}, "same_committed_questions": {"questions": 1842, "options_histogram": {"3": 4, "4": 100, "5": 8, "6": 15, "7": 26, "8": 46, "9": 134, "10": 1509}, "expected_correct": 205.68650793650792, "actual_correct": 210, "excess_correct": 4.313492063492063, "expected_accuracy_pct": 11.166477086672526, "actual_accuracy_pct": 11.400651465798045, "expected_accuracy_over_all_pct": 10.062940701394712, "actual_accuracy_over_all_pct": 10.273972602739725}}, "live_queries": {"失敗": 43326, "縮退": 51324, "取得": 172, "空": 2}, "provider_status": {"Crossref:失敗": 91921, "EuropePMC:取得": 25157, "EuropePMC:失敗": 48060, "EuropePMC:空": 21607, "Wikipedia:en:失敗": 88496, "Wikipedia:en:空": 5222, "Crossref:取得": 2847, "Wikipedia:en:縮退": 109, "Wikipedia:en:取得": 997, "Crossref:空": 56}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:47:24.4787482Z 1797421644 4500 ok 32 refs | 2184 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:48:00.4662207Z 1797421680 8394 ok 16 refs | 2185 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:48:13.7593026Z 1797421694 11820 ok 16 refs | 2186 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:48:14.2558998Z 1797421694 10395 ok 16 refs | 2187 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:51:04.6840646Z 1797421865 4692 ok 16 refs | 2188 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:51:07.3380490Z 1797421867 5997 ok 16 refs | 2189 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:51:16.1093213Z 1797421876 6190 ok 16 refs | 2190 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:52:11.1430050Z 1797421931 9223 ok 16 refs | 2191 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:52:44.0918716Z 1797421964 807 ok 16 refs | 2192 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:53:19.9512110Z 1797422000 1439 ok 16 refs | 2193 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:54:02.0217432Z 1797422042 10458 ok 12 refs | 2194 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:54:16.5130471Z 1797422057 3434 ok 16 refs | 2195 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:54:26.0747522Z 1797422066 11024 ok 14 refs | 2196 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:54:33.6958887Z 1797422074 8894 ok 16 refs | 2197 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:54:37.6272973Z 1797422078 4818 ok 16 refs | 2198 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:55:48.5999104Z 1797422149 2778 ok 32 refs | 2199 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:57:06.3369714Z 1797422226 2041 ok 14 refs | 2200 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:57:14.8341702Z 1797422235 4508 ok 16 refs | 2201 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:58:31.1760419Z 1797422311 11350 ok 32 refs | 2202 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:58:32.0979936Z 1797422312 11801 ok 18 refs | 2203 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:58:32.6880273Z 1797422313 11978 ok 32 refs | 2204 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:58:35.2450647Z 1797422315 10809 ok 12 refs | 2205 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:58:41.3176091Z 1797422321 5741 ok 12 refs | 2206 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:59:02.0780617Z 1797422342 8510 ok 16 refs | 2207 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:59:02.4240280Z 1797422342 1192 ok 16 refs | 2208 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:59:09.6820748Z 1797422350 4683 ok 16 refs | 2209 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T11:59:35.8080484Z 1797422376 7541 ok 9 refs | 2210 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:00:24.9500342Z 1797422425 701 ok 16 refs | 2211 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:00:46.3830739Z 1797422446 11945 ok 32 refs | 2212 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:00:59.9490340Z 1797422460 6114 ok 16 refs | 2213 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:01:07.0405673Z 1797422467 9316 ok 16 refs | 2214 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:01:08.9080498Z 1797422469 3877 ok 16 refs | 2215 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:01:13.2936435Z 1797422473 4022 ok 32 refs | 2216 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:01:37.9270343Z 1797422498 3762 ok 32 refs | 2217 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:02:20.1370728Z 1797422540 9826 ok 16 refs | 2218 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:02:25.0850078Z 1797422545 11708 ok 16 refs | 2219 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:03:10.5753402Z 1797422591 5789 ok 16 refs | 2220 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:04:00.7146943Z 1797422641 11187 ok 16 refs | 2221 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:04:17.9003964Z 1797422658 2132 ok 16 refs | 2222 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:04:32.2701420Z 1797422672 2862 ok 32 refs | 2223 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:05:05.2079773Z 1797422705 7544 ok 32 refs | 2224 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:05:21.4710068Z 1797422721 6320 ok 16 refs | 2225 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:06:07.6740647Z 1797422768 4978 ok 16 refs | 2226 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:06:36.3900695Z 1797422796 3740 ok 32 refs | 2227 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:07:40.2937980Z 1797422860 1844 ok 16 refs | 2228 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:07:42.5380648Z 1797422863 10598 ok 16 refs | 2229 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:08:18.0021787Z 1797422898 6406 ok 32 refs | 2230 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:08:18.9796490Z 1797422899 9024 ok 16 refs | 2231 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:08:21.9796342Z 1797422902 6831 ok 16 refs | 2232 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:08:46.4871512Z 1797422926 2560 ok 16 refs | 2233 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:09:08.1433867Z 1797422948 1495 ok 32 refs | 2234 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:09:11.6552473Z 1797422952 5527 ok 16 refs | 2235 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:09:24.1401314Z 1797422964 3594 ok 32 refs | 2236 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:11:10.0029303Z 1797423070 1825 ok 16 refs | 2237 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:11:15.2546742Z 1797423075 3581 ok 16 refs | 2238 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:11:16.2286513Z 1797423076 2935 ok 16 refs | 2239 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:11:33.0177288Z 1797423093 4744 ok 16 refs | 2240 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:11:40.0620072Z 1797423100 7051 ok 11 refs | 2241 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:13:21.0530320Z 1797423201 8522 ok 12 refs | 2242 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:13:25.3020476Z 1797423205 2173 ok 16 refs | 2243 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:13:26.8490481Z 1797423207 6294 ok 16 refs | 2244 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:14:05.8329101Z 1797423246 1768 ok 7 refs | 2245 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:14:17.6667522Z 1797423258 8880 ok 32 refs | 2246 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:14:18.2050435Z 1797423258 10510 ok 16 refs | 2247 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:14:32.3316926Z 1797423272 424 ok 32 refs | 2248 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:14:41.9682499Z 1797423282 12148 ok 16 refs | 2249 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:15:29.9072224Z 1797423330 11220 ok 16 refs | 2250 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:15:35.9400680Z 1797423336 602 ok 32 refs | 2251 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:16:02.2396662Z 1797423362 9843 ok 28 refs | 2252 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:16:06.4233785Z 1797423366 4675 ok 16 refs | 2253 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:16:07.6419503Z 1797423368 4392 ok 32 refs | 2254 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:16:17.0106491Z 1797423377 580 ok 16 refs | 2255 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:16:54.4950050Z 1797423414 10962 ok 9 refs | 2256 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:17:01.7885080Z 1797423422 3710 ok 16 refs | 2257 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:17:09.6210309Z 1797423430 7303 ok 16 refs | 2258 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:17:12.8718961Z 1797423433 2965 ok 16 refs | 2259 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:17:14.0644716Z 1797423434 6287 ok 16 refs | 2260 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:17:25.5759359Z {"as_of_jst": "2026-12-16T21:17:25+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 2260, "target": 12032, "remaining": 9772, "prior_off": 839, "core_only": 1421, "with_final_references": 2258, "no_final_references": 2, "core_states": {"COMMIT": 2040, "SUSPEND": 220}, "scored_prefix": 2198, "overall": {"n": 2198, "answered": 1981, "correct": 220, "incorrect": 1761, "suspended": 217, "fail": 0, "accuracy_pct": 10.009099, "accuracy_answered_pct": 11.105502, "coverage_pct": 90.127389, "with_final_references": 2196, "no_final_references": 2, "prior_off": 839, "core_only": 1359}, "random_baselines": {"all_questions": {"questions": 2198, "options_histogram": {"3": 4, "4": 123, "5": 8, "6": 20, "7": 28, "8": 54, "9": 151, "10": 1810}, "expected_correct": 245.54444444444445, "actual_correct": 220, "excess_correct": -25.544444444444444, "expected_accuracy_pct": 11.171266808209483, "actual_accuracy_pct": 10.009099181073703, "expected_accuracy_over_all_pct": 11.171266808209483, "actual_accuracy_over_all_pct": 10.009099181073703}, "same_committed_questions": {"questions": 1981, "options_histogram": {"3": 4, "4": 107, "5": 8, "6": 16, "7": 27, "8": 50, "9": 146, "10": 1623}, "expected_correct": 220.97936507936507, "actual_correct": 220, "excess_correct": -0.9793650793650793, "expected_accuracy_pct": 11.154940185732714, "actual_accuracy_pct": 11.10550227158001, "expected_accuracy_over_all_pct": 10.053656282045727, "actual_accuracy_over_all_pct": 10.009099181073703}}, "live_queries": {"失敗": 44392, "縮退": 54624, "取得": 176, "空": 2}, "provider_status": {"Crossref:失敗": 96241, "EuropePMC:取得": 26499, "EuropePMC:失敗": 49180, "EuropePMC:空": 23515, "Wikipedia:en:失敗": 92751, "Wikipedia:en:空": 5312, "Crossref:取得": 2896, "Wikipedia:en:縮退": 112, "Wikipedia:en:取得": 1019, "Crossref:空": 57}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:17:38.0751570Z 1797423458 10073 ok 15 refs | 2261 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:17:52.7206701Z 1797423473 2565 ok 16 refs | 2262 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:18:51.1678697Z 1797423531 1539 ok 16 refs | 2263 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:19:14.0340757Z 1797423554 5611 ok 32 refs | 2264 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:19:16.4466497Z 1797423556 4320 ok 8 refs | 2265 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:19:36.4304536Z 1797423576 2310 ok 12 refs | 2266 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:19:59.4680875Z 1797423599 4617 ok 12 refs | 2267 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:20:01.7523141Z 1797423602 7005 ok 10 refs | 2268 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:20:14.5180790Z 1797423615 10603 ok 32 refs | 2269 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:20:32.8395611Z 1797423633 9760 ok 17 refs | 2270 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:20:35.2080762Z 1797423635 5247 ok 16 refs | 2271 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:20:40.4769896Z 1797423640 11782 ok 29 refs | 2272 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:20:47.7407132Z 1797423648 4846 ok 16 refs | 2273 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:20:51.3098032Z 1797423651 10751 ok 16 refs | 2274 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:20:57.1500702Z 1797423657 8289 ok 16 refs | 2275 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:20:58.6040828Z 1797423659 6768 ok 16 refs | 2276 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:21:07.4610274Z 1797423667 11228 ok 16 refs | 2277 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:21:08.3295705Z 1797423668 8729 ok 16 refs | 2278 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:21:08.7135113Z 1797423669 11175 ok 16 refs | 2279 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:21:09.3167019Z 1797423669 108 ok 16 refs | 2280 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:21:31.9274975Z 1797423692 139 ok 32 refs | 2281 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:21:33.8263510Z 1797423694 9613 ok 16 refs | 2282 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:21:47.9387937Z 1797423708 4522 ok 16 refs | 2283 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:21:57.7289170Z 1797423718 677 ok 16 refs | 2284 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:22:14.8369381Z 1797423735 3058 ok 16 refs | 2285 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:22:20.0032284Z 1797423740 10698 ok 16 refs | 2286 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:23:25.5831415Z 1797423806 4877 ok 16 refs | 2287 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:23:35.9017104Z 1797423816 11306 ok 10 refs | 2288 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:23:39.0038747Z 1797423819 11152 ok 8 refs | 2289 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:24:16.6904219Z 1797423857 1473 ok 9 refs | 2290 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:24:19.2625115Z 1797423859 353 ok 32 refs | 2291 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:24:44.5460288Z 1797423885 5586 ok 12 refs | 2292 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:25:57.1934654Z 1797423957 5788 ok 16 refs | 2293 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:26:06.1510359Z 1797423966 6253 ok 16 refs | 2294 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:26:34.6607606Z 1797423995 2501 ok 16 refs | 2295 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:27:01.5356181Z 1797424022 7614 ok 32 refs | 2296 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:27:18.3625223Z 1797424038 6860 ok 16 refs | 2297 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:28:08.2298049Z 1797424088 9560 ok 14 refs | 2298 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:28:12.0481640Z 1797424092 601 ok 16 refs | 2299 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:29:07.1479331Z 1797424147 3157 ok 16 refs | 2300 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:29:39.7274594Z 1797424180 11725 ok 16 refs | 2301 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:29:58.6624115Z 1797424199 8391 ok 16 refs | 2302 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:30:29.7160611Z 1797424230 5030 ok 16 refs | 2303 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:30:32.9170310Z 1797424233 10075 ok 13 refs | 2304 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:30:43.9270579Z 1797424244 9742 ok 16 refs | 2305 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:31:08.7190507Z 1797424269 3622 ok 16 refs | 2306 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:31:10.9940401Z 1797424271 3126 ok 16 refs | 2307 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:31:19.1016544Z 1797424279 10634 ok 32 refs | 2308 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:31:30.9780510Z 1797424291 5222 ok 16 refs | 2309 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:31:54.3213037Z 1797424314 7198 ok 16 refs | 2310 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:32:17.5863428Z 1797424338 7678 ok 9 refs | 2311 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:32:30.3481002Z 1797424350 11596 ok 16 refs | 2312 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:32:44.1734779Z 1797424364 4609 ok 16 refs | 2313 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:32:47.6308121Z 1797424368 10585 ok 16 refs | 2314 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:32:49.6138801Z 1797424370 10445 ok 13 refs | 2315 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:33:37.9337702Z 1797424418 4780 ok 16 refs | 2316 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:34:25.4974092Z 1797424465 9017 ok 16 refs | 2317 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:34:26.2581636Z 1797424466 6000 ok 16 refs | 2318 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:34:31.7302704Z 1797424472 1467 ok 14 refs | 2319 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:34:35.3000399Z 1797424475 6692 ok 16 refs | 2320 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:34:38.0006868Z 1797424478 9301 ok 16 refs | 2321 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:34:48.8346196Z 1797424489 4264 ok 9 refs | 2322 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:34:58.1822417Z 1797424498 1492 ok 16 refs | 2323 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:35:02.3774457Z 1797424502 2728 ok 16 refs | 2324 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:36:06.7324217Z 1797424567 2577 ok 16 refs | 2325 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:36:18.0576012Z 1797424578 3494 ok 16 refs | 2326 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:37:05.3332558Z 1797424625 11125 ok 32 refs | 2327 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:37:21.0541167Z 1797424641 11291 ok 32 refs | 2328 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:37:26.5296995Z 1797424647 6162 ok 8 refs | 2329 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:37:36.6919042Z 1797424657 3386 ok 16 refs | 2330 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:38:39.1427421Z 1797424719 11755 ok 16 refs | 2331 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:39:48.0468520Z 1797424788 9872 ok 12 refs | 2332 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:40:02.5200938Z 1797424803 1116 ok 32 refs | 2333 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:40:13.8946646Z 1797424814 4992 ok 8 refs | 2334 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:40:14.0037638Z 1797424814 9014 ok 32 refs | 2335 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:41:20.0823771Z 1797424880 6110 ok 16 refs | 2336 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:42:10.5740800Z 1797424931 11376 ok 15 refs | 2337 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:42:18.3711906Z 1797424938 6140 ok 16 refs | 2338 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:42:21.7720573Z 1797424942 229 ok 12 refs | 2339 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:42:31.9667551Z 1797424952 11212 ok 32 refs | 2340 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:42:46.1660287Z 1797424966 10718 ok 16 refs | 2341 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:42:54.3690404Z 1797424974 1897 ok 15 refs | 2342 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:43:40.2785170Z 1797425020 7281 ok 16 refs | 2343 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:44:54.1881644Z 1797425094 4838 ok 16 refs | 2344 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:45:15.7290422Z 1797425116 11254 ok 16 refs | 2345 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:45:50.7320404Z 1797425151 4602 ok 16 refs | 2346 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:46:18.3250214Z 1797425178 9856 ok 16 refs | 2347 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:46:20.6000376Z 1797425181 2357 ok 16 refs | 2348 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:46:26.8920420Z 1797425187 2980 ok 16 refs | 2349 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:46:27.1110186Z 1797425187 8361 ok 16 refs | 2350 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:46:32.3280676Z 1797425192 190 ok 24 refs | 2351 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:47:27.5138154Z {"as_of_jst": "2026-12-16T21:47:27+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 2351, "target": 12032, "remaining": 9681, "prior_off": 839, "core_only": 1512, "with_final_references": 2349, "no_final_references": 2, "core_states": {"COMMIT": 2123, "SUSPEND": 228}, "scored_prefix": 2240, "overall": {"n": 2240, "answered": 2019, "correct": 225, "incorrect": 1794, "suspended": 221, "fail": 0, "accuracy_pct": 10.044643, "accuracy_answered_pct": 11.144131, "coverage_pct": 90.133929, "with_final_references": 2238, "no_final_references": 2, "prior_off": 839, "core_only": 1401}, "random_baselines": {"all_questions": {"questions": 2240, "options_histogram": {"3": 4, "4": 126, "5": 8, "6": 20, "7": 30, "8": 54, "9": 156, "10": 1842}, "expected_correct": 250.3357142857143, "actual_correct": 225, "excess_correct": -25.335714285714285, "expected_accuracy_pct": 11.175701530612244, "actual_accuracy_pct": 10.044642857142858, "expected_accuracy_over_all_pct": 11.175701530612244, "actual_accuracy_over_all_pct": 10.044642857142858}, "same_committed_questions": {"questions": 2019, "options_histogram": {"3": 4, "4": 110, "5": 8, "6": 16, "7": 29, "8": 50, "9": 151, "10": 1651}, "expected_correct": 225.37063492063493, "actual_correct": 225, "excess_correct": -0.37063492063492065, "expected_accuracy_pct": 11.162488108996282, "actual_accuracy_pct": 11.144130757800891, "expected_accuracy_over_all_pct": 10.061189058956916, "actual_accuracy_over_all_pct": 10.044642857142858}}, "live_queries": {"失敗": 45471, "縮退": 57095, "取得": 177, "空": 2}, "provider_status": {"Crossref:失敗": 99761, "EuropePMC:取得": 27781, "EuropePMC:失敗": 50296, "EuropePMC:空": 24668, "Wikipedia:en:失敗": 96220, "Wikipedia:en:空": 5373, "Crossref:取得": 2927, "Wikipedia:en:縮退": 116, "Wikipedia:en:取得": 1036, "Crossref:空": 57}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:47:31.9618487Z 1797425252 8339 ok 32 refs | 2352 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:47:38.5047895Z 1797425259 5821 ok 32 refs | 2353 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:47:40.5550676Z 1797425261 295 ok 16 refs | 2354 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:48:01.0554519Z 1797425281 4750 ok 12 refs | 2355 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:48:35.8879215Z 1797425316 10668 ok 25 refs | 2356 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:48:39.7441485Z 1797425320 7215 ok 16 refs | 2357 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:48:57.5289843Z 1797425338 6218 ok 16 refs | 2358 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:49:17.7305344Z 1797425358 2398 ok 16 refs | 2359 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:49:28.5262467Z 1797425369 5152 ok 16 refs | 2360 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:50:00.9687836Z 1797425401 8303 ok 16 refs | 2361 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:50:08.1136549Z 1797425408 966 ok 16 refs | 2362 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:51:02.5706717Z 1797425463 10851 ok 16 refs | 2363 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:51:28.9800525Z 1797425489 6985 ok 12 refs | 2364 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:51:53.7741779Z 1797425514 3056 ok 32 refs | 2365 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:52:17.5107943Z 1797425538 5074 ok 32 refs | 2366 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:52:18.7240791Z 1797425539 2266 ok 32 refs | 2367 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:52:41.5471379Z 1797425562 3442 ok 32 refs | 2368 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:53:20.3602723Z 1797425600 1858 ok 16 refs | 2369 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:53:44.3122971Z 1797425624 9250 ok 16 refs | 2370 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:53:47.8918386Z 1797425628 8408 ok 13 refs | 2371 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:54:02.7623890Z 1797425643 10410 ok 16 refs | 2372 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:54:07.3029785Z 1797425647 4808 ok 16 refs | 2373 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:54:59.3724524Z 1797425699 2427 ok 16 refs | 2374 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:55:54.7088080Z 1797425755 6361 ok 16 refs | 2375 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:57:32.0773977Z 1797425852 12002 ok 4 refs | 2376 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:57:38.5425513Z 1797425859 3086 ok 16 refs | 2377 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:58:10.9270956Z 1797425891 2614 ok 8 refs | 2378 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:59:20.5790766Z 1797425961 12230 ok 32 refs | 2379 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:59:53.1368059Z 1797425993 2928 ok 32 refs | 2380 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T12:59:53.9864666Z 1797425994 10944 ok 16 refs | 2381 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:00:32.3764945Z 1797426032 11829 ok 16 refs | 2382 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:00:37.8297541Z 1797426038 11896 ok 32 refs | 2383 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:00:41.1532506Z 1797426041 6758 ok 16 refs | 2384 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:00:58.2353631Z 1797426058 11994 ok 0 refs | 2385 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:01:57.0478192Z 1797426117 4788 ok 8 refs | 2386 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:02:01.6626221Z 1797426122 129 ok 16 refs | 2387 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:02:04.5464342Z 1797426125 7834 ok 8 refs | 2388 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:02:52.6393204Z 1797426173 1389 ok 11 refs | 2389 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:02:55.7438617Z 1797426176 2235 ok 12 refs | 2390 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:02:57.2477234Z 1797426177 7655 ok 9 refs | 2391 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:04:09.6185553Z 1797426250 4872 ok 32 refs | 2392 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:04:16.1613579Z 1797426256 9449 ok 16 refs | 2393 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:04:23.8557835Z 1797426264 10687 ok 16 refs | 2394 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:04:41.1124728Z 1797426281 7151 ok 12 refs | 2395 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:06:10.9407222Z 1797426371 10365 ok 16 refs | 2396 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:06:25.0059952Z 1797426385 11927 ok 16 refs | 2397 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:06:33.6763493Z 1797426394 5007 ok 8 refs | 2398 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:07:24.8982839Z 1797426445 3069 ok 16 refs | 2399 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:07:40.5710475Z 1797426461 1222 ok 16 refs | 2400 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:07:43.4428970Z 1797426463 6668 ok 16 refs | 2401 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:08:24.1540557Z 1797426504 5471 ok 16 refs | 2402 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:08:29.1850386Z 1797426509 11267 ok 16 refs | 2403 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:09:06.3782433Z 1797426546 2831 ok 16 refs | 2404 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:09:20.4505080Z 1797426560 3663 ok 32 refs | 2405 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:09:28.7989124Z 1797426569 10162 ok 16 refs | 2406 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:10:17.7626795Z 1797426618 6987 ok 25 refs | 2407 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:10:36.0359148Z 1797426636 7675 ok 16 refs | 2408 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:11:19.8170476Z 1797426680 871 ok 16 refs | 2409 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:11:23.8787623Z 1797426684 4284 ok 16 refs | 2410 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:12:42.5698372Z 1797426763 8686 ok 16 refs | 2411 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:14:40.7120893Z 1797426881 11115 ok 16 refs | 2412 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:15:19.5702942Z 1797426920 6347 ok 14 refs | 2413 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:15:23.6010075Z 1797426924 836 ok 16 refs | 2414 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:16:06.1552939Z 1797426966 2066 ok 16 refs | 2415 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:16:42.5663406Z 1797427003 2857 ok 16 refs | 2416 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:17:29.3670912Z 1797427049 10361 ok 16 refs | 2417 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:17:29.9607731Z {"as_of_jst": "2026-12-16T22:17:29+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 2416, "target": 12032, "remaining": 9616, "prior_off": 839, "core_only": 1577, "with_final_references": 2413, "no_final_references": 3, "core_states": {"COMMIT": 2179, "SUSPEND": 237}, "scored_prefix": 2324, "overall": {"n": 2324, "answered": 2094, "correct": 230, "incorrect": 1864, "suspended": 230, "fail": 0, "accuracy_pct": 9.89673, "accuracy_answered_pct": 10.983763, "coverage_pct": 90.10327, "with_final_references": 2322, "no_final_references": 2, "prior_off": 839, "core_only": 1485}, "random_baselines": {"all_questions": {"questions": 2324, "options_histogram": {"3": 4, "4": 130, "5": 9, "6": 21, "7": 31, "8": 57, "9": 161, "10": 1911}, "expected_correct": 259.67579365079365, "actual_correct": 230, "excess_correct": -29.67579365079365, "expected_accuracy_pct": 11.173657213889571, "actual_accuracy_pct": 9.896729776247849, "expected_accuracy_over_all_pct": 11.173657213889571, "actual_accuracy_over_all_pct": 9.896729776247849}, "same_committed_questions": {"questions": 2094, "options_histogram": {"3": 4, "4": 113, "5": 8, "6": 17, "7": 29, "8": 53, "9": 156, "10": 1714}, "expected_correct": 233.51785714285714, "actual_correct": 230, "excess_correct": -3.517857142857143, "expected_accuracy_pct": 11.151760130986492, "actual_accuracy_pct": 10.983763132760268, "expected_accuracy_over_all_pct": 10.048100565527415, "actual_accuracy_over_all_pct": 9.896729776247849}}, "live_queries": {"失敗": 46497, "縮退": 58942, "取得": 177, "空": 2}, "provider_status": {"Crossref:失敗": 102607, "EuropePMC:取得": 28728, "EuropePMC:失敗": 51363, "EuropePMC:空": 25527, "Wikipedia:en:失敗": 99027, "Wikipedia:en:空": 5421, "Crossref:取得": 2954, "Wikipedia:en:縮退": 117, "Wikipedia:en:取得": 1053, "Crossref:空": 57}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:17:57.1121640Z 1797427077 4768 ok 16 refs | 2418 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:18:11.0600579Z 1797427091 5561 ok 16 refs | 2419 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:18:12.7576593Z 1797427093 10414 ok 16 refs | 2420 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:18:21.4640610Z 1797427101 11879 ok 16 refs | 2421 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:18:24.9230418Z 1797427105 186 ok 32 refs | 2422 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:18:29.8330500Z 1797427110 6926 ok 16 refs | 2423 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:18:33.4470908Z 1797427113 2117 ok 16 refs | 2424 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:18:56.5840391Z 1797427137 5104 ok 32 refs | 2425 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:19:26.3280652Z 1797427166 1881 ok 16 refs | 2426 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:19:44.0029682Z 1797427184 290 ok 32 refs | 2427 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:20:16.9499613Z 1797427217 11046 ok 16 refs | 2428 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:20:50.6017494Z 1797427251 698 ok 16 refs | 2429 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:20:53.1600445Z 1797427253 5600 ok 16 refs | 2430 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:21:10.2823859Z 1797427270 4842 ok 2 refs | 2431 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:21:48.6580165Z 1797427309 10197 ok 26 refs | 2432 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:21:58.4380739Z 1797427318 7920 ok 20 refs | 2433 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:22:43.1616203Z 1797427363 11127 ok 32 refs | 2434 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:23:45.9348653Z 1797427426 2833 ok 4 refs | 2435 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:24:25.8701554Z 1797427466 4379 ok 13 refs | 2436 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:26:51.5840472Z 1797427612 4145 ok 32 refs | 2437 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:26:53.3093672Z 1797427613 6637 ok 8 refs | 2438 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:26:57.1110265Z 1797427617 9890 ok 9 refs | 2439 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:27:08.3627521Z 1797427628 6201 ok 16 refs | 2440 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:28:01.7650155Z 1797427682 1468 ok 16 refs | 2441 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:28:14.3164180Z 1797427694 10478 ok 8 refs | 2442 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:28:53.3085390Z 1797427733 12215 ok 30 refs | 2443 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:28:57.8471387Z 1797427738 5800 ok 32 refs | 2444 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:29:21.5575437Z 1797427762 11084 ok 16 refs | 2445 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:29:41.6040601Z 1797427782 11224 ok 32 refs | 2446 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:29:43.5565736Z 1797427784 7219 ok 16 refs | 2447 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:29:46.9213768Z 1797427787 4425 ok 16 refs | 2448 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:29:48.9656336Z 1797427789 3305 ok 16 refs | 2449 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:30:32.5000721Z 1797427832 2642 ok 16 refs | 2450 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:30:42.8657012Z 1797427843 2422 ok 16 refs | 2451 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:30:55.3610681Z 1797427855 10761 ok 32 refs | 2452 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:30:57.7240585Z 1797427858 8395 ok 16 refs | 2453 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:30:59.4920440Z 1797427859 4773 ok 16 refs | 2454 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:31:16.6880915Z 1797427877 1193 ok 16 refs | 2455 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:32:47.3686937Z 1797427967 11572 ok 22 refs | 2456 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:33:05.6839745Z 1797427986 10652 ok 5 refs | 2457 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:33:16.7502323Z 1797427997 5177 ok 12 refs | 2458 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:33:37.3203414Z 1797428017 11616 ok 32 refs | 2459 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:33:46.5112770Z 1797428027 5169 ok 11 refs | 2460 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:33:55.0010340Z 1797428035 4559 ok 19 refs | 2461 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:34:11.0253861Z 1797428051 667 ok 15 refs | 2462 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:34:45.2650828Z 1797428085 7486 ok 16 refs | 2463 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:34:52.6171817Z 1797428093 3894 ok 32 refs | 2464 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:35:14.4544901Z 1797428114 6107 ok 16 refs | 2465 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:36:14.5741221Z 1797428175 7525 ok 16 refs | 2466 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:36:23.4063576Z 1797428183 5043 ok 16 refs | 2467 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:36:52.9727179Z 1797428213 6154 ok 16 refs | 2468 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:37:14.2779214Z 1797428234 11841 ok 12 refs | 2469 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:37:20.3018248Z 1797428240 9022 ok 16 refs | 2470 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:37:26.6233738Z 1797428247 10887 ok 12 refs | 2471 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:37:33.8102794Z 1797428254 11915 ok 16 refs | 2472 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:37:40.6906661Z 1797428261 680 ok 32 refs | 2473 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:38:06.7627000Z 1797428287 10853 ok 32 refs | 2474 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:38:41.5569051Z 1797428322 372 ok 16 refs | 2475 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:38:43.2618375Z 1797428323 4974 ok 16 refs | 2476 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:38:52.6542971Z 1797428333 2921 ok 16 refs | 2477 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:39:44.9014034Z 1797428385 1910 ok 16 refs | 2478 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:39:49.1141336Z 1797428389 3088 ok 16 refs | 2479 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:39:49.6527957Z 1797428390 1037 ok 15 refs | 2480 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:40:11.4794619Z 1797428411 2089 ok 16 refs | 2481 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:40:54.4350565Z 1797428454 11317 ok 16 refs | 2482 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:41:06.3416378Z 1797428466 3780 ok 16 refs | 2483 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:41:08.2550538Z 1797428468 4841 ok 16 refs | 2484 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:41:15.6258874Z 1797428476 2400 ok 16 refs | 2485 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:41:31.5870451Z 1797428492 8028 ok 32 refs | 2486 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:41:31.9204765Z 1797428492 6790 ok 16 refs | 2487 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:42:04.1398010Z 1797428524 5830 ok 16 refs | 2488 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:43:21.4277016Z 1797428601 945 ok 15 refs | 2489 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:43:22.2080807Z 1797428602 10415 ok 16 refs | 2490 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:43:28.2104751Z 1797428608 2153 ok 16 refs | 2491 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:44:46.5850590Z 1797428687 9066 ok 32 refs | 2492 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:45:00.4020417Z 1797428700 6295 ok 16 refs | 2493 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:45:40.3567230Z 1797428740 554 ok 12 refs | 2494 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:45:57.3070434Z 1797428757 489 ok 32 refs | 2495 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:46:06.3779055Z 1797428766 3328 ok 16 refs | 2496 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:46:07.1692967Z 1797428767 9600 ok 32 refs | 2497 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:46:10.9925499Z 1797428771 10843 ok 12 refs | 2498 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:46:14.9310564Z 1797428775 1512 ok 8 refs | 2499 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:46:23.8138289Z 1797428784 11300 ok 15 refs | 2500 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:46:28.6782835Z 1797428789 8094 ok 16 refs | 2501 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:47:08.3152075Z 1797428828 286 ok 16 refs | 2502 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:47:08.8660348Z 1797428829 4829 ok 16 refs | 2503 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:47:11.1580480Z 1797428831 7413 ok 16 refs | 2504 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:47:16.2640360Z 1797428836 10489 ok 20 refs | 2505 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:47:36.3026334Z {"as_of_jst": "2026-12-16T22:47:35+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 2505, "target": 12032, "remaining": 9527, "prior_off": 839, "core_only": 1666, "with_final_references": 2502, "no_final_references": 3, "core_states": {"COMMIT": 2256, "SUSPEND": 249}, "scored_prefix": 2436, "overall": {"n": 2436, "answered": 2190, "correct": 242, "incorrect": 1948, "suspended": 246, "fail": 0, "accuracy_pct": 9.934319, "accuracy_answered_pct": 11.050228, "coverage_pct": 89.901478, "with_final_references": 2433, "no_final_references": 3, "prior_off": 839, "core_only": 1597}, "random_baselines": {"all_questions": {"questions": 2436, "options_histogram": {"3": 4, "4": 138, "5": 10, "6": 21, "7": 34, "8": 59, "9": 166, "10": 2004}, "expected_correct": 272.40992063492064, "actual_correct": 242, "excess_correct": -30.409920634920635, "expected_accuracy_pct": 11.182673260875232, "actual_accuracy_pct": 9.93431855500821, "expected_accuracy_over_all_pct": 11.182673260875232, "actual_accuracy_over_all_pct": 9.93431855500821}, "same_committed_questions": {"questions": 2190, "options_histogram": {"3": 4, "4": 117, "5": 9, "6": 17, "7": 32, "8": 55, "9": 161, "10": 1795}, "expected_correct": 244.05198412698414, "actual_correct": 242, "excess_correct": -2.051984126984127, "expected_accuracy_pct": 11.143926215844024, "actual_accuracy_pct": 11.050228310502282, "expected_accuracy_over_all_pct": 10.018554356608544, "actual_accuracy_over_all_pct": 9.93431855500821}}, "live_queries": {"失敗": 48170, "縮退": 62091, "取得": 177, "空": 2}, "provider_status": {"Crossref:失敗": 107377, "EuropePMC:取得": 30103, "EuropePMC:失敗": 53116, "EuropePMC:空": 27221, "Wikipedia:en:失敗": 103727, "Wikipedia:en:空": 5516, "Crossref:取得": 3006, "Wikipedia:en:縮退": 126, "Wikipedia:en:取得": 1071, "Crossref:空": 57}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:47:36.9530556Z 1797428857 10685 ok 16 refs | 2506 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:47:44.6500421Z 1797428865 10446 ok 7 refs | 2507 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:47:50.1887490Z 1797428870 5338 ok 16 refs | 2508 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:48:23.9450499Z 1797428904 2180 ok 16 refs | 2509 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:48:57.4850520Z 1797428937 6696 ok 12 refs | 2510 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:49:10.6980241Z 1797428951 8123 ok 16 refs | 2511 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:49:15.0940399Z 1797428955 5234 ok 16 refs | 2512 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:49:37.8501504Z 1797428978 11005 ok 16 refs | 2513 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:49:48.9310233Z 1797428989 3786 ok 32 refs | 2514 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:50:31.3671110Z 1797429031 4202 ok 32 refs | 2515 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:51:37.1115713Z 1797429097 72 ok 16 refs | 2516 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:52:19.8626355Z 1797429140 1465 ok 16 refs | 2517 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:53:45.7213397Z 1797429226 11713 ok 12 refs | 2518 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:54:09.0190653Z 1797429249 7104 ok 32 refs | 2519 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:54:09.7130377Z 1797429250 5016 ok 16 refs | 2520 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:54:11.2157358Z 1797429251 6464 ok 6 refs | 2521 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:54:31.6530650Z 1797429272 9381 ok 12 refs | 2522 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:54:34.1610608Z 1797429274 753 ok 16 refs | 2523 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:54:57.7957348Z 1797429298 2438 ok 16 refs | 2524 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:55:05.3220640Z 1797429305 11108 ok 16 refs | 2525 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:55:09.0730603Z 1797429309 9062 ok 4 refs | 2526 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:55:57.9850816Z 1797429358 10835 ok 32 refs | 2527 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:56:24.7600295Z 1797429385 2613 ok 16 refs | 2528 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:56:41.9910646Z 1797429402 4491 ok 16 refs | 2529 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:56:48.2510618Z 1797429408 2906 ok 16 refs | 2530 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:56:55.7380221Z 1797429416 9522 ok 28 refs | 2531 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:57:17.5051274Z 1797429438 3467 ok 16 refs | 2532 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:57:34.6793658Z 1797429455 3460 ok 32 refs | 2533 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:57:36.3916850Z 1797429456 11547 ok 16 refs | 2534 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:58:40.1393866Z 1797429520 4243 ok 32 refs | 2535 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:58:57.3265189Z 1797429537 8924 ok 16 refs | 2536 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T13:59:04.4728338Z 1797429544 106 ok 16 refs | 2537 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:00:22.0978188Z 1797429622 5585 ok 16 refs | 2538 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:00:32.5310365Z 1797429633 1043 ok 16 refs | 2539 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:00:42.5985872Z 1797429643 6726 ok 16 refs | 2540 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:00:47.9033134Z 1797429648 10839 ok 16 refs | 2541 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:01:15.2420726Z 1797429675 9997 ok 12 refs | 2542 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:01:31.7879821Z 1797429692 5689 ok 16 refs | 2543 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:01:49.7800707Z 1797429710 12039 ok 16 refs | 2544 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:01:51.8680260Z 1797429712 8844 ok 16 refs | 2545 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:01:58.9110371Z 1797429719 6940 ok 32 refs | 2546 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:02:12.6430657Z 1797429733 1458 ok 16 refs | 2547 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:02:15.1800334Z 1797429735 10561 ok 16 refs | 2548 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:02:17.5720520Z 1797429738 3807 ok 16 refs | 2549 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:02:34.3346068Z 1797429754 9096 ok 29 refs | 2550 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:02:40.7997080Z 1797429761 2274 ok 16 refs | 2551 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:03:11.7065411Z 1797429792 4982 ok 4 refs | 2552 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:03:13.5763559Z 1797429794 4378 ok 16 refs | 2553 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:03:27.0279759Z 1797429807 7175 ok 16 refs | 2554 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:03:28.6152645Z 1797429809 8699 ok 16 refs | 2555 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:04:25.6650467Z 1797429866 618 ok 16 refs | 2556 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:05:32.9946691Z 1797429933 10868 ok 16 refs | 2557 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:05:57.4103612Z 1797429957 5746 ok 16 refs | 2558 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:06:22.4048550Z 1797429982 4798 ok 12 refs | 2559 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:06:26.0617257Z 1797429986 6854 ok 16 refs | 2560 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:06:39.2234502Z 1797429999 2795 ok 8 refs | 2561 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:06:48.1353920Z 1797430008 11783 ok 1 refs | 2562 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:07:49.0658727Z 1797430069 6171 ok 16 refs | 2563 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:08:16.2070546Z 1797430096 5844 ok 32 refs | 2564 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:08:30.9370220Z 1797430111 8541 ok 32 refs | 2565 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:08:34.0571984Z 1797430114 974 ok 16 refs | 2566 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:08:36.5721756Z 1797430117 3080 ok 10 refs | 2567 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:08:50.8760147Z 1797430131 4687 ok 16 refs | 2568 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:08:54.8660593Z 1797430135 1955 ok 16 refs | 2569 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:09:08.7900578Z 1797430149 10407 ok 16 refs | 2570 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:09:15.2420367Z 1797430155 6681 ok 16 refs | 2571 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:09:50.7231136Z 1797430191 2383 ok 16 refs | 2572 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:10:13.5351916Z 1797430214 3905 ok 16 refs | 2573 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:11:26.8660429Z 1797430287 9247 ok 22 refs | 2574 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:11:40.7060695Z 1797430301 475 ok 16 refs | 2575 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:11:42.5980452Z 1797430303 4075 ok 16 refs | 2576 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:11:57.3349349Z 1797430317 7402 ok 16 refs | 2577 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:12:11.0447584Z 1797430331 8656 ok 16 refs | 2578 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:13:01.1358093Z 1797430381 4993 ok 16 refs | 2579 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:13:30.0677123Z 1797430410 10576 ok 5 refs | 2580 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:13:30.2705277Z 1797430410 6193 ok 12 refs | 2581 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:14:18.9220561Z 1797430459 5715 ok 16 refs | 2582 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:14:36.9580374Z 1797430477 7719 ok 16 refs | 2583 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:15:07.8634980Z 1797430508 8657 ok 32 refs | 2584 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:15:41.1787285Z 1797430541 10151 ok 32 refs | 2585 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:15:44.0427352Z 1797430544 11086 ok 9 refs | 2586 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:16:09.1006021Z 1797430569 3114 ok 16 refs | 2587 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:16:36.0450551Z 1797430596 7591 ok 12 refs | 2588 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:16:44.3700613Z 1797430604 11094 ok 32 refs | 2589 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:16:46.5680373Z 1797430607 7087 ok 16 refs | 2590 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:17:37.8863730Z {"as_of_jst": "2026-12-16T23:17:37+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 2590, "target": 12032, "remaining": 9442, "prior_off": 839, "core_only": 1751, "with_final_references": 2587, "no_final_references": 3, "core_states": {"COMMIT": 2333, "SUSPEND": 257}, "scored_prefix": 2520, "overall": {"n": 2520, "answered": 2263, "correct": 248, "incorrect": 2015, "suspended": 257, "fail": 0, "accuracy_pct": 9.84127, "accuracy_answered_pct": 10.958904, "coverage_pct": 89.801587, "with_final_references": 2517, "no_final_references": 3, "prior_off": 839, "core_only": 1681}, "random_baselines": {"all_questions": {"questions": 2520, "options_histogram": {"3": 4, "4": 148, "5": 11, "6": 22, "7": 36, "8": 63, "9": 171, "10": 2065}, "expected_correct": 282.71785714285716, "actual_correct": 248, "excess_correct": -34.71785714285714, "expected_accuracy_pct": 11.218962585034014, "actual_accuracy_pct": 9.841269841269842, "expected_accuracy_over_all_pct": 11.218962585034014, "actual_accuracy_over_all_pct": 9.841269841269842}, "same_committed_questions": {"questions": 2263, "options_histogram": {"3": 4, "4": 123, "5": 10, "6": 18, "7": 34, "8": 59, "9": 165, "10": 1850}, "expected_correct": 252.64880952380952, "actual_correct": 248, "excess_correct": -4.648809523809524, "expected_accuracy_pct": 11.164330955537318, "actual_accuracy_pct": 10.95890410958904, "expected_accuracy_over_all_pct": 10.025746409674982, "actual_accuracy_over_all_pct": 9.841269841269842}}, "live_queries": {"失敗": 49123, "縮退": 64809, "取得": 177, "空": 2}, "provider_status": {"Crossref:失敗": 111017, "EuropePMC:取得": 31613, "EuropePMC:失敗": 54105, "EuropePMC:空": 28393, "Wikipedia:en:失敗": 107334, "Wikipedia:en:空": 5561, "Crossref:取得": 3037, "Wikipedia:en:縮退": 127, "Wikipedia:en:取得": 1089, "Crossref:空": 57}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:17:54.3696789Z 1797430674 3418 ok 16 refs | 2591 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:17:55.6337000Z 1797430676 5376 ok 16 refs | 2592 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:18:33.6976682Z 1797430714 596 ok 16 refs | 2593 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:19:01.5797778Z 1797430742 2485 ok 16 refs | 2594 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:20:29.8965655Z 1797430830 2410 ok 16 refs | 2595 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:21:02.8366884Z 1797430863 10399 ok 32 refs | 2596 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:21:04.9772351Z 1797430865 3275 ok 32 refs | 2597 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:21:21.6564848Z 1797430882 898 ok 16 refs | 2598 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:21:59.4070591Z 1797430919 4547 ok 32 refs | 2599 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:22:07.7880342Z 1797430928 280 ok 16 refs | 2600 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:22:29.0157072Z 1797430949 9824 ok 16 refs | 2601 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:22:45.9973297Z 1797430966 10491 ok 32 refs | 2602 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:23:11.9310010Z 1797430992 3292 ok 16 refs | 2603 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:23:12.2165667Z 1797430992 4939 ok 6 refs | 2604 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:23:24.4920432Z 1797431004 11763 ok 16 refs | 2605 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:25:44.6101018Z 1797431145 1259 ok 16 refs | 2606 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:25:46.9484497Z 1797431147 5172 ok 16 refs | 2607 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:25:49.0317532Z 1797431149 8787 ok 16 refs | 2608 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:26:16.1390302Z 1797431176 6555 ok 16 refs | 2609 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:26:37.2920844Z 1797431197 6123 ok 12 refs | 2610 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:26:55.7130654Z 1797431216 3658 ok 4 refs | 2611 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:27:15.8180489Z 1797431236 8308 ok 16 refs | 2612 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:28:01.1330526Z 1797431281 2010 ok 16 refs | 2613 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:28:32.9439221Z 1797431313 10832 ok 32 refs | 2614 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:30:05.4395992Z 1797431405 11869 ok 32 refs | 2615 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:30:20.9859544Z 1797431421 857 ok 16 refs | 2616 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:30:41.6705166Z 1797431442 787 ok 6 refs | 2617 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:30:55.8070410Z 1797431456 4706 ok 16 refs | 2618 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:31:05.2978512Z 1797431465 9398 ok 16 refs | 2619 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:31:35.0343561Z 1797431495 11599 ok 16 refs | 2620 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:32:24.7760570Z 1797431545 1146 ok 16 refs | 2621 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:32:28.6280596Z 1797431549 7755 ok 16 refs | 2622 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:32:46.8183569Z 1797431567 7262 ok 16 refs | 2623 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:33:02.9717375Z 1797431583 10785 ok 16 refs | 2624 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:33:30.5214419Z 1797431611 3384 ok 12 refs | 2625 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:34:23.8060743Z 1797431664 6373 ok 16 refs | 2626 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:34:43.0298009Z 1797431683 7683 ok 32 refs | 2627 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:35:51.3303177Z 1797431751 3487 ok 14 refs | 2628 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:36:06.7405283Z 1797431767 12004 ok 12 refs | 2629 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:36:32.4300415Z 1797431792 7117 ok 16 refs | 2630 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:37:01.8630587Z 1797431822 1627 ok 16 refs | 2631 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:37:04.9655568Z 1797431825 7236 ok 16 refs | 2632 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:38:05.0102976Z 1797431885 4957 ok 16 refs | 2633 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:38:21.7956205Z 1797431902 6727 ok 16 refs | 2634 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:38:28.7109112Z 1797431909 10702 ok 16 refs | 2635 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:38:43.5182852Z 1797431924 2043 ok 12 refs | 2636 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:38:47.2528206Z 1797431927 4996 ok 32 refs | 2637 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:39:17.5230138Z 1797431958 10915 ok 14 refs | 2638 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:39:27.4600656Z 1797431967 11193 ok 16 refs | 2639 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:40:51.8130328Z 1797432052 9778 ok 16 refs | 2640 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:42:57.7514879Z 1797432178 9169 ok 32 refs | 2641 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:43:44.1087050Z 1797432224 5329 ok 32 refs | 2642 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:44:07.3210438Z 1797432247 8469 ok 16 refs | 2643 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:44:22.1980563Z 1797432262 10412 ok 15 refs | 2644 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:44:48.7820381Z 1797432289 4025 ok 0 refs | 2645 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:45:06.6320416Z 1797432307 10494 ok 32 refs | 2646 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:45:09.2570547Z 1797432309 1624 ok 16 refs | 2647 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:45:17.4710580Z 1797432317 4825 ok 16 refs | 2648 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:45:31.3300455Z 1797432331 2754 ok 16 refs | 2649 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:45:36.6864037Z 1797432337 4702 ok 16 refs | 2650 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:45:38.3150271Z 1797432338 3255 ok 16 refs | 2651 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:45:43.9850977Z 1797432344 6389 ok 16 refs | 2652 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:45:44.7080261Z 1797432345 814 ok 16 refs | 2653 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:45:53.0080797Z 1797432353 12005 ok 16 refs | 2654 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:45:59.9943697Z 1797432360 464 ok 32 refs | 2655 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:46:32.1466011Z 1797432392 5084 ok 16 refs | 2656 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:46:42.0077103Z 1797432402 10313 ok 16 refs | 2657 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:47:25.2739319Z 1797432445 11538 ok 32 refs | 2658 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:47:25.5780226Z 1797432446 10406 ok 16 refs | 2659 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:47:41.3957611Z {"as_of_jst": "2026-12-16T23:47:41+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 2659, "target": 12032, "remaining": 9373, "prior_off": 839, "core_only": 1820, "with_final_references": 2655, "no_final_references": 4, "core_states": {"COMMIT": 2390, "SUSPEND": 269}, "scored_prefix": 2562, "overall": {"n": 2562, "answered": 2302, "correct": 251, "incorrect": 2051, "suspended": 260, "fail": 0, "accuracy_pct": 9.797034, "accuracy_answered_pct": 10.903562, "coverage_pct": 89.851678, "with_final_references": 2559, "no_final_references": 3, "prior_off": 839, "core_only": 1723}, "random_baselines": {"all_questions": {"questions": 2562, "options_histogram": {"3": 4, "4": 151, "5": 11, "6": 22, "7": 37, "8": 68, "9": 174, "10": 2095}, "expected_correct": 287.56904761904764, "actual_correct": 251, "excess_correct": -36.569047619047616, "expected_accuracy_pct": 11.224396862570165, "actual_accuracy_pct": 9.797033567525371, "expected_accuracy_over_all_pct": 11.224396862570165, "actual_accuracy_over_all_pct": 9.797033567525371}, "same_committed_questions": {"questions": 2302, "options_histogram": {"3": 4, "4": 126, "5": 10, "6": 18, "7": 35, "8": 63, "9": 168, "10": 1878}, "expected_correct": 257.175, "actual_correct": 251, "excess_correct": -6.175, "expected_accuracy_pct": 11.171807124239791, "actual_accuracy_pct": 10.903562119895742, "expected_accuracy_over_all_pct": 10.038056206088992, "actual_accuracy_over_all_pct": 9.797033567525371}}, "live_queries": {"失敗": 50096, "縮退": 67194, "取得": 178, "空": 2}, "provider_status": {"Crossref:失敗": 114346, "EuropePMC:取得": 32799, "EuropePMC:失敗": 55120, "EuropePMC:空": 29551, "Wikipedia:en:失敗": 110613, "Wikipedia:en:空": 5620, "Crossref:取得": 3067, "Wikipedia:en:縮退": 129, "Wikipedia:en:取得": 1108, "Crossref:空": 57}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:47:49.8507332Z 1797432470 11003 ok 16 refs | 2660 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:49:30.5054651Z 1797432571 8037 ok 16 refs | 2661 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:49:40.4044041Z 1797432580 4059 ok 1 refs | 2662 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:50:54.6515876Z 1797432655 1769 ok 1 refs | 2663 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:51:29.9190347Z 1797432690 5454 ok 8 refs | 2664 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:51:46.9990544Z 1797432707 9953 ok 32 refs | 2665 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:52:26.7950371Z 1797432747 2672 ok 16 refs | 2666 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:52:36.1609506Z 1797432756 2950 ok 8 refs | 2667 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:52:38.4840431Z 1797432758 6711 ok 16 refs | 2668 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:52:49.3830271Z 1797432769 7209 ok 32 refs | 2669 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:52:51.8460408Z 1797432772 8184 ok 20 refs | 2670 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:53:03.1938214Z 1797432783 5002 ok 31 refs | 2671 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:53:38.9056068Z 1797432819 10517 ok 32 refs | 2672 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:53:53.2543113Z 1797432833 7631 ok 16 refs | 2673 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:54:40.1767784Z 1797432880 9559 ok 32 refs | 2674 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:54:59.9926747Z 1797432900 276 ok 16 refs | 2675 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:56:41.0181203Z 1797433001 1039 ok 16 refs | 2676 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:57:09.0197368Z 1797433029 7674 ok 9 refs | 2677 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:57:22.4076697Z 1797433042 11656 ok 18 refs | 2678 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:58:03.5271926Z 1797433084 4049 ok 18 refs | 2679 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:58:39.4474654Z 1797433119 11142 ok 8 refs | 2680 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:58:42.2369855Z 1797433122 8269 ok 8 refs | 2681 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:58:56.5114247Z 1797433137 3029 ok 16 refs | 2682 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:59:42.5426635Z 1797433183 12156 ok 5 refs | 2683 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:59:52.0320455Z 1797433192 6317 ok 16 refs | 2684 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:59:52.4991036Z 1797433192 10118 ok 16 refs | 2685 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T14:59:56.6477581Z 1797433197 9858 ok 32 refs | 2686 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:00:53.3885985Z 1797433253 5546 ok 32 refs | 2687 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:01:32.6086666Z 1797433293 11077 ok 32 refs | 2688 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:01:53.3450280Z 1797433313 4327 ok 8 refs | 2689 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:01:55.1100805Z 1797433315 6773 ok 16 refs | 2690 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:01:55.5100687Z 1797433316 7618 ok 16 refs | 2691 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:02:01.9604117Z 1797433322 3862 ok 7 refs | 2692 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:02:04.4221296Z 1797433324 365 ok 16 refs | 2693 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:02:06.0110217Z 1797433326 4682 ok 15 refs | 2694 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:02:08.1973542Z 1797433328 1106 ok 15 refs | 2695 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:02:12.7320600Z 1797433333 2304 ok 14 refs | 2696 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:02:48.5640661Z 1797433369 3664 ok 32 refs | 2697 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:02:51.7860593Z 1797433372 8789 ok 10 refs | 2698 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:02:58.5517785Z 1797433379 155 ok 16 refs | 2699 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:03:02.0700671Z 1797433382 2382 ok 15 refs | 2700 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:03:06.9510325Z 1797433387 5876 ok 16 refs | 2701 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:03:12.5850853Z 1797433393 10895 ok 16 refs | 2702 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:03:30.7190734Z 1797433411 1815 ok 16 refs | 2703 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:03:32.0130628Z 1797433412 2591 ok 16 refs | 2704 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:03:43.5710420Z 1797433424 6602 ok 16 refs | 2705 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:03:55.3220715Z 1797433435 3078 ok 16 refs | 2706 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:03:57.4560218Z 1797433437 6887 ok 16 refs | 2707 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:03:58.8900461Z 1797433439 4995 ok 16 refs | 2708 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:04:06.9790350Z 1797433447 5103 ok 32 refs | 2709 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:04:18.0890491Z 1797433458 733 ok 16 refs | 2710 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:04:22.3000658Z 1797433462 10793 ok 16 refs | 2711 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:04:28.1070707Z 1797433468 9836 ok 32 refs | 2712 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:04:59.5417769Z 1797433500 5368 ok 32 refs | 2713 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:05:16.2280326Z 1797433516 2882 ok 16 refs | 2714 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:05:23.1368979Z 1797433523 9606 ok 16 refs | 2715 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:05:45.5416554Z 1797433546 5107 ok 5 refs | 2716 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:06:04.6213650Z 1797433565 12171 ok 4 refs | 2717 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:06:13.0993155Z 1797433573 1516 ok 16 refs | 2718 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:06:16.0151652Z 1797433576 7168 ok 16 refs | 2719 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:06:19.6368331Z 1797433580 4833 ok 16 refs | 2720 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:06:43.7342910Z 1797433604 6743 ok 16 refs | 2721 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:07:27.9836878Z 1797433648 3162 ok 16 refs | 2722 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:08:14.4056340Z 1797433694 10726 ok 16 refs | 2723 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:08:57.7984778Z 1797433738 10036 ok 32 refs | 2724 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:09:13.6359771Z 1797433754 7807 ok 16 refs | 2725 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:10:05.7870400Z 1797433806 3447 ok 12 refs | 2726 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:10:10.1397544Z 1797433810 8751 ok 16 refs | 2727 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:11:13.1050800Z 1797433873 4055 ok 32 refs | 2728 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:11:21.5947469Z 1797433882 11702 ok 4 refs | 2729 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:11:26.6056319Z 1797433887 9257 ok 18 refs | 2730 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:12:08.7684545Z 1797433929 2308 ok 16 refs | 2731 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:12:37.0758710Z 1797433957 4034 ok 16 refs | 2732 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:12:47.5610454Z 1797433968 4881 ok 16 refs | 2733 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:12:56.2210302Z 1797433976 1765 ok 16 refs | 2734 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:13:00.3050431Z 1797433980 11858 ok 16 refs | 2735 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:13:19.5470336Z 1797434000 10643 ok 16 refs | 2736 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:13:20.8150114Z 1797434001 6191 ok 16 refs | 2737 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:13:30.2732439Z 1797434010 10894 ok 16 refs | 2738 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:13:38.2850481Z 1797434018 6899 ok 16 refs | 2739 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:13:52.6958823Z 1797434033 655 ok 32 refs | 2740 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:14:16.6620543Z 1797434057 10856 ok 16 refs | 2741 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:14:20.3407619Z 1797434060 469 ok 16 refs | 2742 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:15:12.8515004Z 1797434113 628 ok 16 refs | 2743 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:16:10.0710805Z 1797434170 3982 ok 16 refs | 2744 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:16:31.4859212Z 1797434191 1150 ok 16 refs | 2745 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:16:35.9188547Z 1797434196 11822 ok 32 refs | 2746 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:16:38.7548476Z 1797434199 2646 ok 28 refs | 2747 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:17:12.5855938Z 1797434233 6732 ok 8 refs | 2748 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:17:43.4588095Z {"as_of_jst": "2026-12-17T00:17:43+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 2748, "target": 12032, "remaining": 9284, "prior_off": 839, "core_only": 1909, "with_final_references": 2744, "no_final_references": 4, "core_states": {"COMMIT": 2468, "SUSPEND": 280}, "scored_prefix": 2632, "overall": {"n": 2632, "answered": 2362, "correct": 259, "incorrect": 2103, "suspended": 270, "fail": 0, "accuracy_pct": 9.840426, "accuracy_answered_pct": 10.965284, "coverage_pct": 89.741641, "with_final_references": 2629, "no_final_references": 3, "prior_off": 839, "core_only": 1793}, "random_baselines": {"all_questions": {"questions": 2632, "options_histogram": {"3": 4, "4": 160, "5": 11, "6": 22, "7": 37, "8": 71, "9": 178, "10": 2149}, "expected_correct": 296.0384920634921, "actual_correct": 259, "excess_correct": -37.038492063492065, "expected_accuracy_pct": 11.247663072321126, "actual_accuracy_pct": 9.840425531914894, "expected_accuracy_over_all_pct": 11.247663072321126, "actual_accuracy_over_all_pct": 9.840425531914894}, "same_committed_questions": {"questions": 2362, "options_histogram": {"3": 4, "4": 132, "5": 10, "6": 18, "7": 35, "8": 65, "9": 172, "10": 1926}, "expected_correct": 264.1694444444444, "actual_correct": 259, "excess_correct": -5.169444444444444, "expected_accuracy_pct": 11.184142440492991, "actual_accuracy_pct": 10.96528365791702, "expected_accuracy_over_all_pct": 10.036832995609592, "actual_accuracy_over_all_pct": 9.840425531914894}}, "live_queries": {"失敗": 51500, "縮退": 69690, "取得": 179, "空": 2}, "provider_status": {"Crossref:失敗": 118210, "EuropePMC:取得": 34319, "EuropePMC:失敗": 56591, "EuropePMC:空": 30461, "Wikipedia:en:失敗": 114422, "Wikipedia:en:空": 5685, "Crossref:取得": 3104, "Wikipedia:en:縮退": 133, "Wikipedia:en:取得": 1131, "Crossref:空": 57}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:17:47.1412075Z 1797434267 2552 ok 16 refs | 2749 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:19:23.1817274Z 1797434363 5110 ok 28 refs | 2750 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:19:36.8300705Z 1797434377 11178 ok 8 refs | 2751 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:19:37.0676031Z 1797434377 11364 ok 12 refs | 2752 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:20:18.1983761Z 1797434418 10433 ok 27 refs | 2753 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:20:19.1578983Z 1797434419 2876 ok 8 refs | 2754 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:20:34.8770237Z 1797434435 4948 ok 11 refs | 2755 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:21:07.3406089Z 1797434467 10106 ok 16 refs | 2756 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:21:25.1366011Z 1797434485 10666 ok 32 refs | 2757 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:21:34.8197404Z 1797434495 7014 ok 16 refs | 2758 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:21:46.5163052Z 1797434507 4754 ok 12 refs | 2759 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:21:50.3527344Z 1797434510 6455 ok 16 refs | 2760 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:22:16.3501351Z 1797434536 11466 ok 12 refs | 2761 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:22:28.2120223Z 1797434548 10518 ok 16 refs | 2762 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:22:29.9448665Z 1797434550 3402 ok 16 refs | 2763 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:22:32.1555615Z 1797434552 7075 ok 16 refs | 2764 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:22:41.6433684Z 1797434562 5523 ok 32 refs | 2765 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:23:20.7401562Z 1797434601 5045 ok 16 refs | 2766 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:23:25.3090441Z 1797434605 1785 ok 16 refs | 2767 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:23:52.9262579Z 1797434633 5179 ok 16 refs | 2768 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:24:33.1415705Z 1797434673 8927 ok 16 refs | 2769 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:24:35.6744925Z 1797434676 2253 ok 4 refs | 2770 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:24:43.0666004Z 1797434683 10993 ok 16 refs | 2771 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:24:43.2159337Z 1797434683 8706 ok 16 refs | 2772 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:24:58.9090813Z 1797434699 492 ok 16 refs | 2773 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:25:02.9866000Z 1797434703 8610 ok 32 refs | 2774 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:26:05.8551948Z 1797434766 9662 ok 16 refs | 2775 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:26:12.9453590Z 1797434773 2408 ok 16 refs | 2776 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:26:19.7830768Z 1797434780 10670 ok 32 refs | 2777 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:26:52.6530469Z 1797434813 2992 ok 16 refs | 2778 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:26:58.4945611Z 1797434818 6387 ok 16 refs | 2779 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:27:03.0485280Z 1797434823 5949 ok 16 refs | 2780 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:28:17.1722140Z 1797434897 11194 ok 12 refs | 2781 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:28:58.0600270Z 1797434938 2233 ok 16 refs | 2782 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:29:14.0487229Z 1797434954 5782 ok 16 refs | 2783 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:29:25.0823786Z 1797434965 7756 ok 16 refs | 2784 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:29:43.6883516Z 1797434984 434 ok 16 refs | 2785 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:30:22.1952277Z 1797435022 7261 ok 16 refs | 2786 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:31:09.1793435Z 1797435069 4544 ok 23 refs | 2787 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:31:09.8395508Z 1797435070 373 ok 16 refs | 2788 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:31:16.9125263Z 1797435077 991 ok 16 refs | 2789 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:31:20.7587255Z 1797435081 10808 ok 16 refs | 2790 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:32:23.2500546Z 1797435143 3919 ok 29 refs | 2791 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:32:25.7230655Z 1797435146 10538 ok 16 refs | 2792 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:32:25.7625212Z 1797435146 3440 ok 16 refs | 2793 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:32:46.8851517Z 1797435167 8855 ok 16 refs | 2794 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:32:51.5480157Z 1797435172 6340 ok 16 refs | 2795 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:33:27.9194926Z 1797435208 7021 ok 16 refs | 2796 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:33:33.2000079Z 1797435213 9158 ok 16 refs | 2797 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:34:22.6056887Z 1797435263 4879 ok 16 refs | 2798 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:34:30.4925350Z 1797435270 3857 ok 16 refs | 2799 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:34:40.2980700Z 1797435280 10439 ok 24 refs | 2800 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:34:52.0140639Z 1797435292 5662 ok 16 refs | 2801 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:35:14.7517977Z 1797435315 7243 ok 16 refs | 2802 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:35:52.4829293Z 1797435352 1601 ok 16 refs | 2803 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:35:55.1037369Z 1797435355 1633 ok 16 refs | 2804 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:36:31.0673777Z 1797435391 9274 ok 16 refs | 2805 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:36:57.7873056Z 1797435418 2743 ok 16 refs | 2806 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:36:59.6639393Z 1797435420 4884 ok 16 refs | 2807 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:37:41.7578875Z 1797435462 3254 ok 16 refs | 2808 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:38:36.4323984Z 1797435516 4007 ok 4 refs | 2809 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:39:42.4189101Z 1797435582 11531 ok 32 refs | 2810 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:39:44.3337429Z 1797435584 6316 ok 16 refs | 2811 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:39:47.1302401Z 1797435587 132 ok 16 refs | 2812 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:41:22.9978300Z 1797435683 4940 ok 12 refs | 2813 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:41:28.6352422Z 1797435689 11579 ok 15 refs | 2814 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:42:21.9883171Z 1797435742 5012 ok 12 refs | 2815 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:42:41.2664780Z 1797435761 6661 ok 16 refs | 2816 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:43:45.0193491Z 1797435825 1548 ok 8 refs | 2817 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:44:45.8547465Z 1797435886 10602 ok 32 refs | 2818 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:44:45.9168345Z 1797435886 3008 ok 16 refs | 2819 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:44:55.0657325Z 1797435895 10861 ok 16 refs | 2820 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:44:55.9605050Z 1797435896 11159 ok 12 refs | 2821 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:46:06.9839218Z 1797435967 2246 ok 16 refs | 2822 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:46:14.7474431Z 1797435975 8071 ok 16 refs | 2823 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:46:37.8178871Z 1797435998 5798 ok 32 refs | 2824 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:47:20.6976043Z 1797436041 2417 ok 16 refs | 2825 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:47:45.5896735Z {"as_of_jst": "2026-12-17T00:47:45+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 2825, "target": 12032, "remaining": 9207, "prior_off": 839, "core_only": 1986, "with_final_references": 2821, "no_final_references": 4, "core_states": {"COMMIT": 2541, "SUSPEND": 284}, "scored_prefix": 2744, "overall": {"n": 2744, "answered": 2460, "correct": 265, "incorrect": 2195, "suspended": 284, "fail": 0, "accuracy_pct": 9.657434, "accuracy_answered_pct": 10.772358, "coverage_pct": 89.650146, "with_final_references": 2740, "no_final_references": 4, "prior_off": 839, "core_only": 1905}, "random_baselines": {"all_questions": {"questions": 2744, "options_histogram": {"3": 5, "4": 165, "5": 11, "6": 22, "7": 38, "8": 73, "9": 184, "10": 2246}, "expected_correct": 308.3813492063492, "actual_correct": 265, "excess_correct": -43.381349206349206, "expected_accuracy_pct": 11.23838736174742, "actual_accuracy_pct": 9.657434402332362, "expected_accuracy_over_all_pct": 11.23838736174742, "actual_accuracy_over_all_pct": 9.657434402332362}, "same_committed_questions": {"questions": 2460, "options_histogram": {"3": 5, "4": 135, "5": 10, "6": 18, "7": 36, "8": 66, "9": 177, "10": 2013}, "expected_correct": 274.7761904761905, "actual_correct": 265, "excess_correct": -9.776190476190477, "expected_accuracy_pct": 11.169763840495548, "actual_accuracy_pct": 10.772357723577235, "expected_accuracy_over_all_pct": 10.013709565458836, "actual_accuracy_over_all_pct": 9.657434402332362}}, "live_queries": {"失敗": 52705, "縮退": 71733, "取得": 179, "空": 2}, "provider_status": {"Crossref:失敗": 121418, "EuropePMC:取得": 35437, "EuropePMC:失敗": 57839, "EuropePMC:空": 31343, "Wikipedia:en:失敗": 117607, "Wikipedia:en:空": 5724, "Crossref:取得": 3144, "Wikipedia:en:縮退": 135, "Wikipedia:en:取得": 1153, "Crossref:空": 57}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:47:48.4669294Z 1797436068 3989 ok 16 refs | 2826 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:48:20.9306660Z 1797436101 9605 ok 23 refs | 2827 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:48:45.6870564Z 1797436126 10543 ok 13 refs | 2828 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:48:56.3350739Z 1797436136 10447 ok 32 refs | 2829 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:48:58.6161602Z 1797436139 12010 ok 32 refs | 2830 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:49:16.9914674Z 1797436157 4817 ok 16 refs | 2831 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:49:17.5570607Z 1797436158 12207 ok 16 refs | 2832 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:49:21.0023539Z 1797436161 4580 ok 32 refs | 2833 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:50:28.6161601Z 1797436229 9412 ok 18 refs | 2834 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:51:06.8446772Z 1797436267 12106 ok 32 refs | 2835 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:51:15.9062703Z 1797436276 10770 ok 16 refs | 2836 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:51:33.3842133Z 1797436293 6187 ok 16 refs | 2837 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:51:43.1510407Z 1797436303 914 ok 10 refs | 2838 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:51:50.2930538Z 1797436310 5344 ok 32 refs | 2839 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:51:51.8889138Z 1797436312 11528 ok 16 refs | 2840 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:51:52.4510591Z 1797436312 1083 ok 11 refs | 2841 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:51:53.3154947Z 1797436313 641 ok 16 refs | 2842 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:51:57.6863918Z 1797436318 6856 ok 16 refs | 2843 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:52:20.7320141Z 1797436341 9587 ok 16 refs | 2844 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:53:14.9970492Z 1797436395 3511 ok 16 refs | 2845 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:53:15.1110696Z 1797436395 3634 ok 16 refs | 2846 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:53:26.0712655Z 1797436406 4963 ok 16 refs | 2847 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:53:34.6341216Z 1797436415 6125 ok 16 refs | 2848 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:53:52.5036473Z 1797436433 312 ok 16 refs | 2849 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:54:09.2930637Z 1797436449 3270 ok 16 refs | 2850 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:54:17.1610655Z 1797436457 2286 ok 32 refs | 2851 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:54:26.3108853Z 1797436466 5432 ok 16 refs | 2852 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:54:39.3380555Z 1797436479 2406 ok 16 refs | 2853 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:54:47.2660315Z 1797436487 6877 ok 16 refs | 2854 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:54:55.8420428Z 1797436496 11181 ok 32 refs | 2855 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:55:01.0320506Z 1797436501 360 ok 16 refs | 2856 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:55:14.5459388Z 1797436515 10480 ok 16 refs | 2857 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:55:43.5014134Z 1797436544 5840 ok 16 refs | 2858 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:56:29.8490252Z 1797436590 1302 ok 9 refs | 2859 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:56:43.2940249Z 1797436603 8166 ok 16 refs | 2860 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:56:51.3660483Z 1797436611 8343 ok 16 refs | 2861 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:57:05.1032066Z 1797436625 8676 ok 32 refs | 2862 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:57:08.1440813Z 1797436628 7958 ok 32 refs | 2863 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:57:37.9975031Z 1797436658 11251 ok 16 refs | 2864 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:57:53.4912304Z 1797436673 11035 ok 16 refs | 2865 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:58:43.0999349Z 1797436723 706 ok 16 refs | 2866 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:58:45.5290793Z 1797436726 2912 ok 1 refs | 2867 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:58:57.6790417Z 1797436738 10654 ok 16 refs | 2868 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:58:58.6680732Z 1797436739 7171 ok 32 refs | 2869 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:59:05.8380435Z 1797436746 9297 ok 16 refs | 2870 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:59:06.9171231Z 1797436747 5907 ok 16 refs | 2871 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:59:10.9500617Z 1797436751 2514 ok 16 refs | 2872 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:59:22.5417419Z 1797436763 6933 ok 16 refs | 2873 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T15:59:47.6696483Z 1797436788 3193 ok 16 refs | 2874 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:00:04.3559140Z 1797436804 1946 ok 16 refs | 2875 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:01:01.0792500Z 1797436861 4786 ok 10 refs | 2876 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:01:16.4712835Z 1797436876 7312 ok 16 refs | 2877 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:01:23.6942649Z 1797436884 10432 ok 32 refs | 2878 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:01:34.2668040Z 1797436894 6818 ok 14 refs | 2879 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:01:48.0353649Z 1797436908 10933 ok 16 refs | 2880 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:02:19.4271052Z 1797436939 5739 ok 24 refs | 2881 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:02:44.4330741Z 1797436964 2035 ok 16 refs | 2882 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:03:47.9861602Z 1797437028 1766 ok 16 refs | 2883 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:04:08.3203856Z 1797437048 2932 ok 12 refs | 2884 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:04:19.8869959Z 1797437060 7018 ok 16 refs | 2885 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:04:24.4849159Z 1797437064 250 ok 16 refs | 2886 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:04:28.1532878Z 1797437068 6105 ok 16 refs | 2887 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:04:58.1158091Z 1797437098 9346 ok 11 refs | 2888 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:05:49.2013547Z 1797437149 4362 ok 32 refs | 2889 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:06:42.2198744Z 1797437202 8860 ok 9 refs | 2890 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:07:33.8660431Z 1797437254 10660 ok 16 refs | 2891 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:07:44.6110584Z 1797437265 2744 ok 16 refs | 2892 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:07:49.9761471Z 1797437270 3640 ok 16 refs | 2893 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:08:03.0545406Z 1797437283 8581 ok 16 refs | 2894 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:09:26.9920395Z 1797437367 4784 ok 16 refs | 2895 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:09:32.3850437Z 1797437372 9064 ok 32 refs | 2896 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:09:35.9088465Z 1797437376 6456 ok 16 refs | 2897 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:09:41.6716386Z 1797437382 9394 ok 16 refs | 2898 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:09:48.5893352Z 1797437389 4238 ok 20 refs | 2899 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:10:51.2220425Z 1797437451 11704 ok 16 refs | 2900 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:10:56.0288203Z 1797437456 10707 ok 4 refs | 2901 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:10:59.6855363Z 1797437460 4937 ok 16 refs | 2902 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:11:02.6252919Z 1797437463 2829 ok 16 refs | 2903 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:11:25.5708221Z 1797437486 1621 ok 6 refs | 2904 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:12:55.0747367Z 1797437575 4374 ok 32 refs | 2905 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:13:00.3304710Z 1797437580 11045 ok 32 refs | 2906 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:13:24.4480268Z 1797437604 3737 ok 16 refs | 2907 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:14:33.9510363Z 1797437674 4480 ok 32 refs | 2908 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:14:39.0218337Z 1797437679 7187 ok 16 refs | 2909 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:15:29.0428485Z 1797437729 5132 ok 16 refs | 2910 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:16:40.9237793Z 1797437801 10678 ok 8 refs | 2911 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:16:50.8146383Z 1797437811 11438 ok 32 refs | 2912 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:16:53.7174840Z 1797437814 1889 ok 16 refs | 2913 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:16:54.9493378Z 1797437815 6417 ok 16 refs | 2914 completed
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:22.9502782Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:22.9520609Z   warnings.warn('resource_tracker: There appear to be %d '
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4518610Z {"as_of_jst": "2026-12-17T01:17:24+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 2914, "target": 12032, "remaining": 9118, "prior_off": 839, "core_only": 2075, "with_final_references": 2910, "no_final_references": 4, "core_states": {"COMMIT": 2625, "SUSPEND": 289}, "scored_prefix": 2828, "overall": {"n": 2828, "answered": 2541, "correct": 271, "incorrect": 2270, "suspended": 287, "fail": 0, "accuracy_pct": 9.582744, "accuracy_answered_pct": 10.665092, "coverage_pct": 89.851485, "with_final_references": 2824, "no_final_references": 4, "prior_off": 839, "core_only": 1989}, "random_baselines": {"all_questions": {"questions": 2828, "options_histogram": {"3": 5, "4": 170, "5": 11, "6": 22, "7": 41, "8": 75, "9": 189, "10": 2315}, "expected_correct": 317.7654761904762, "actual_correct": 271, "excess_correct": -46.76547619047619, "expected_accuracy_pct": 11.236402977032396, "actual_accuracy_pct": 9.582743988684582, "expected_accuracy_over_all_pct": 11.236402977032396, "actual_accuracy_over_all_pct": 9.582743988684582}, "same_committed_questions": {"questions": 2541, "options_histogram": {"3": 5, "4": 140, "5": 10, "6": 18, "7": 39, "8": 68, "9": 182, "10": 2079}, "expected_correct": 283.86031746031745, "actual_correct": 271, "excess_correct": -12.86031746031746, "expected_accuracy_pct": 11.171204937438704, "actual_accuracy_pct": 10.665092483274302, "expected_accuracy_over_all_pct": 10.037493545272895, "actual_accuracy_over_all_pct": 9.582743988684582}}, "live_queries": {"失敗": 54115, "縮退": 74183, "取得": 179, "空": 2}, "provider_status": {"Crossref:失敗": 125228, "EuropePMC:取得": 36609, "EuropePMC:失敗": 59329, "EuropePMC:空": 32541, "Wikipedia:en:失敗": 121375, "Wikipedia:en:空": 5798, "Crossref:取得": 3194, "Wikipedia:en:縮退": 135, "Wikipedia:en:取得": 1171, "Crossref:空": 57}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4837137Z Traceback (most recent call last):
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4843400Z   File "/home/runner/work/nano-dora/nano-dora/benchmarks/mmlu-pro/resume_core.py", line 179, in <module>
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4843848Z     main()
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4844219Z   File "/home/runner/work/nano-dora/nano-dora/benchmarks/mmlu-pro/resume_core.py", line 175, in main
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4844547Z     run(work)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4844847Z   File "/home/runner/work/nano-dora/nano-dora/benchmarks/mmlu-pro/resume_core.py", line 127, in run
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4845194Z     code = job.wait(timeout=1800)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4845383Z            ^^^^^^^^^^^^^^^^^^^^^^
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4845702Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1264, in wait
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4848967Z     return self._wait(timeout=timeout)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4849251Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4850009Z   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 2047, in _wait
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4856411Z     time.sleep(delay)
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4856947Z   File "/home/runner/work/nano-dora/nano-dora/benchmarks/mmlu-pro/resume_core.py", line 147, in interrupt
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4857494Z     raise KeyboardInterrupt
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4857918Z KeyboardInterrupt
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4968858Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4969123Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4969322Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4970240Z ^[[36;1mif [ -f "$work/.prepared" ] && [ -x "$work/.venv/bin/python" ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4970520Z ^[[36;1m  cd "$work"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4970724Z ^[[36;1m  source .venv/bin/activate^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4970922Z ^[[36;1m  source env.sh^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4971189Z ^[[36;1m  export PYTHONPATH="$PWD/core_live:$PWD/datasource/packages:$PYTHONPATH"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4971505Z ^[[36;1m  python core_live/checkpoint.py^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4971708Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4998943Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4999155Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4999357Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.4999822Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.5000186Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.5000464Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.5000742Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.5001020Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:24.5001252Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.0870970Z {"as_of_jst": "2026-12-17T01:17:25+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 2914, "target": 12032, "remaining": 9118, "prior_off": 839, "core_only": 2075, "with_final_references": 2910, "no_final_references": 4, "core_states": {"COMMIT": 2625, "SUSPEND": 289}, "scored_prefix": 2828, "overall": {"n": 2828, "answered": 2541, "correct": 271, "incorrect": 2270, "suspended": 287, "fail": 0, "accuracy_pct": 9.582744, "accuracy_answered_pct": 10.665092, "coverage_pct": 89.851485, "with_final_references": 2824, "no_final_references": 4, "prior_off": 839, "core_only": 1989}, "random_baselines": {"all_questions": {"questions": 2828, "options_histogram": {"3": 5, "4": 170, "5": 11, "6": 22, "7": 41, "8": 75, "9": 189, "10": 2315}, "expected_correct": 317.7654761904762, "actual_correct": 271, "excess_correct": -46.76547619047619, "expected_accuracy_pct": 11.236402977032396, "actual_accuracy_pct": 9.582743988684582, "expected_accuracy_over_all_pct": 11.236402977032396, "actual_accuracy_over_all_pct": 9.582743988684582}, "same_committed_questions": {"questions": 2541, "options_histogram": {"3": 5, "4": 140, "5": 10, "6": 18, "7": 39, "8": 68, "9": 182, "10": 2079}, "expected_correct": 283.86031746031745, "actual_correct": 271, "excess_correct": -12.86031746031746, "expected_accuracy_pct": 11.171204937438704, "actual_accuracy_pct": 10.665092483274302, "expected_accuracy_over_all_pct": 10.037493545272895, "actual_accuracy_over_all_pct": 9.582743988684582}}, "live_queries": {"失敗": 54115, "縮退": 74183, "取得": 179, "空": 2}, "provider_status": {"Crossref:失敗": 125228, "EuropePMC:取得": 36609, "EuropePMC:失敗": 59329, "EuropePMC:空": 32541, "Wikipedia:en:失敗": 121375, "Wikipedia:en:空": 5798, "Crossref:取得": 3194, "Wikipedia:en:縮退": 135, "Wikipedia:en:取得": 1171, "Crossref:空": 57}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1219588Z ##[group]Run work="$RUNNER_TEMP/mmlu-pro-core/$STATE_ARCHIVE_NAME"
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1220098Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core/$STATE_ARCHIVE_NAME"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1220519Z ^[[36;1minitial="$RUNNER_TEMP/mmlu-core-input/checkpoint.zip"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1220870Z ^[[36;1mif [ -s "$work" ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1221154Z ^[[36;1m  echo "path=$work" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1221451Z ^[[36;1melif [ -s "$initial" ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1221746Z ^[[36;1m  echo "path=$initial" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1222232Z ^[[36;1melse^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1222493Z ^[[36;1m  echo "No checkpoint ZIP is available" >&2^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1222787Z ^[[36;1m  exit 1^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1222972Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1257976Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1258197Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1258407Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1258784Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1259099Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1259377Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1259787Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1260082Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1260359Z   STATE_ARCHIVE_NAME: nano-dora_MMLU-Pro_CORE_LIVE.zip
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1260596Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1327700Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1327950Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1328163Z ^[[36;1mmkdir -p "$RUNNER_TEMP/mmlu-core-output"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1328472Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py encrypt-bundle \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1328816Z ^[[36;1m  --source-zip "$RUNNER_TEMP/mmlu-core-input/source.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1329101Z ^[[36;1m  --checkpoint-zip "$CHECKPOINT_ZIP" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1329366Z ^[[36;1m  --output "$RUNNER_TEMP/mmlu-core-output/state.enc"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1351471Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1351676Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1351878Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1352219Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1352544Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1352873Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1353162Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1353455Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1353922Z   MMLU_CORE_AES_KEY: ***
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1354221Z   CHECKPOINT_ZIP: /home/runner/work/_temp/mmlu-pro-core/nano-dora_MMLU-Pro_CORE_LIVE.zip
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.1354584Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.3941374Z {"encrypted_bytes": 3720277, "sha256": "4b9c7d264a07c91dbfd40e5b1eff7bd7830a9c3f9101495645a434579c2a21c6"}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4070428Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4070737Z with:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4070891Z   name: mmlu-core-state
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4071115Z   path: /home/runner/work/_temp/mmlu-core-output/state.enc
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4071367Z   if-no-files-found: error
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4071542Z   compression-level: 0
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4071707Z   retention-days: 14
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4071861Z   overwrite: false
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4072037Z   include-hidden-files: false
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4072215Z   archive: true
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4072365Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4072556Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4072874Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4073190Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4073469Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4073779Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4074061Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.4074298Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.5203509Z With the provided path, there will be 1 file uploaded
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.5206479Z Artifact name is valid!
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.5206786Z Root directory input is valid!
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.9770800Z Uploading artifact: mmlu-core-state.zip
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:26.9798064Z Beginning upload of artifact content to blob storage
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.0597488Z Uploaded bytes 3720409
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.1495542Z Finished uploading artifact content to blob storage!
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.1496043Z SHA256 digest of uploaded artifact is 5fdfd087569e76b61c771c99cfa2acb8d5ce4855d95e88126615060f8201d242
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.1496418Z Finalizing artifact upload
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7207337Z Artifact mmlu-core-state successfully finalized. Artifact ID 17021099099
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7208092Z Artifact mmlu-core-state has been successfully uploaded! Final size is 3720409 bytes. Artifact ID is 17021099099
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7208641Z Artifact download URL: https://github.com/gatchimuchio/nano-dora/actions/runs/49783947224/artifacts/17021099099
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7305224Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7305477Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7305695Z ^[[36;1mmkdir -p "$RUNNER_TEMP/mmlu-core-report"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7306051Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py export-report \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7306367Z ^[[36;1m  --checkpoint-zip "$CHECKPOINT_ZIP" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7306656Z ^[[36;1m  --output "$RUNNER_TEMP/mmlu-core-report/core_only.json"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7307006Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py validate-checkpoint \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7307323Z ^[[36;1m  --checkpoint-zip "$CHECKPOINT_ZIP" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7307561Z ^[[36;1m  --github-output "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7336990Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7337204Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7337419Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7337741Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7338095Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7338419Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7338708Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7339007Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7339374Z   CHECKPOINT_ZIP: /home/runner/work/_temp/mmlu-pro-core/nano-dora_MMLU-Pro_CORE_LIVE.zip
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.7340963Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:28.8962842Z {"complete": false, "state": "PARTIAL_FIXED_PREFIX", "completed": 2914, "report_sha256": "8aa9f68e4ec2b09f9fd9c29b4d1fe8ecb71e188cb75a0045633382a4b339e4d4"}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0567213Z {"complete": false, "state": "PARTIAL_FIXED_PREFIX", "completed": 2914, "remaining": 9118, "verification": "matched"}
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0677631Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0677927Z with:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0678077Z   name: mmlu-core-report
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0678313Z   path: /home/runner/work/_temp/mmlu-core-report/core_only.json
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0678569Z   if-no-files-found: error
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0678745Z   retention-days: 14
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0678915Z   compression-level: 6
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0679087Z   overwrite: false
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0679246Z   include-hidden-files: false
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0679862Z   archive: true
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0680114Z env:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0680311Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0680616Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0680977Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0681257Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0681569Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0681852Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.0682086Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.1797201Z With the provided path, there will be 1 file uploaded
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.1810335Z Artifact name is valid!
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.1820697Z Root directory input is valid!
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.5728391Z Uploading artifact: mmlu-core-report.zip
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.5755858Z Beginning upload of artifact content to blob storage
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:29.9201159Z Uploaded bytes 4245
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.0076015Z Finished uploading artifact content to blob storage!
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.0076649Z SHA256 digest of uploaded artifact is 311b2dd73840c2f637b5c5e408761f57cb6301c72b694298d32c5262c05423d6
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.0077143Z Finalizing artifact upload
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.6008697Z Artifact mmlu-core-report successfully finalized. Artifact ID 17020144151
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.6009548Z Artifact mmlu-core-report has been successfully uploaded! Final size is 4245 bytes. Artifact ID is 17020144151
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.6012338Z Artifact download URL: https://github.com/gatchimuchio/nano-dora/actions/runs/49783947224/artifacts/17020144151
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.6152748Z Post job cleanup.
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.7157893Z Post job cleanup.
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.7859938Z [command]/usr/bin/git version
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.7888988Z git version 2.56.1
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.7914614Z Temporarily overriding HOME='/home/runner/work/_temp/c1ad7a0e-1717-460a-bc08-7e3bcdc3ac1b' before making global git config changes
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.7915565Z Adding repository directory to the temporary git global config as a safe directory
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.7917922Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.7942384Z Removing SSH command configuration
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.7947403Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.7972719Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.8138417Z Removing HTTP extra header
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.8154600Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.8183730Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.8356115Z Removing includeIf entries pointing to credentials config files
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.8356730Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.8377741Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Resume and checkpoint MMLU-Pro core-only	UNKNOWN STEP	2026-12-16T16:17:30.8684834Z Cleaning up orphan processes
