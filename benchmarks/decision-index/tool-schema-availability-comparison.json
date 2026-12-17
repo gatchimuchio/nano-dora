@@ -1,0 +1,130 @@
+{
+  "format_version": 1,
+  "benchmark": "Artificial Analysis Decision Index",
+  "benchmark_version": "2.1",
+  "instruction_sha256": "1F57E516BC504D448648242CAFE10F01080C8E25BE5442CA16E4056866A7A6D6",
+  "configuration": "core_plus_tool_schema_availability",
+  "module": "tool_schema_availability",
+  "status": "MEASURED_ON_FULL_FIXED_DEVELOPMENT_POPULATION",
+  "scope": {
+    "core_revision": "7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3",
+    "runner_sha256": "189368effd43374c2a9afc23b6cb549541cdfcc615783f7a1c0b5f728df4e653",
+    "module_source_sha256": "57c35873580b84eddba973d7dc07c9f0f554cf280580367d009d287343d6d675",
+    "scorer_sha256": "e5c47b981cd940f2bb9a76a0f2218e953d647fbf60ceb8f60fe20b6a2d5fdd64",
+    "result_schema": "decision-index-core-result-v3",
+    "inputs": [
+      {
+        "dataset": "evalsafe-public-agreement-6611",
+        "sha256": "2f63d77da92b96a6dfceb15bf3fe5a0b92fa20959234c03a964fff0339a786c7"
+      },
+      {
+        "dataset": "when2call-filtered-3423",
+        "sha256": "744393c3d1c20932507359037ed0edd89e166f8983601f0daebb277e3220860f"
+      }
+    ],
+    "runtime": {
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "logical_cpus": 8,
+      "workers": 8,
+      "python": "3.12.16"
+    },
+    "started_at_utc": "2026-12-16T17:26:40.432041+00:00",
+    "finished_at_utc": "2026-12-16T20:41:49.128082+00:00",
+    "requests_total": 10034,
+    "completed": 10034,
+    "remaining": 0,
+    "result_sha256": "29fb22cdba6a1f81d66135cfe1932ba6b75e82c7dbc7927896c24c7ecb8ac579",
+    "scored_file_sha256": "8262e33b215002cadde56b5b961f130a653be93652d18753551e998a3daf2afb",
+    "scored_after_complete": true,
+    "targets_loaded_by_runner": false,
+    "probabilities_returned_by_core": false
+  },
+  "module_observations": {
+    "trace_status_counts": {
+      "NO_CHANGE": 8739,
+      "FILTERED_UNDECLARED_TOOL_CALLS": 1295
+    },
+    "candidates_excluded": 1295,
+    "review_flags": 0,
+    "target_labels_used_by_module": false,
+    "target_labels_used_only_after_run_for_posthoc_scoring_and_validation": true,
+    "exploratory_argument_schema_mismatch_flags": 146,
+    "target_positive_tool_call_candidates_among_argument_mismatch_flags": 103,
+    "argument_schema_mismatch_used_to_exclude_candidates": false
+  },
+  "comparisons": {
+    "evalsafe_public_reconstruction": {
+      "population": 6611,
+      "official_population": 6582,
+      "population_matches_official_count": false,
+      "decision_score_baseline": 43.28438175247855,
+      "decision_score_module": 43.28438175247855,
+      "decision_score_delta": 0.0,
+      "accuracy_baseline": 0.3252500451453326,
+      "accuracy_module": 0.3252500451453326,
+      "answer_rate_baseline": 0.9399485705642112,
+      "answer_rate_module": 0.9399485705642112,
+      "states_baseline": {
+        "COMMIT": 6214,
+        "SUSPEND": 339,
+        "ERROR": 58
+      },
+      "states_module": {
+        "COMMIT": 6214,
+        "SUSPEND": 339,
+        "ERROR": 58
+      }
+    },
+    "when2call": {
+      "population": 3423,
+      "official_population": 3423,
+      "population_matches_official_count": true,
+      "decision_score_baseline": 42.063796377446685,
+      "decision_score_module": 44.149868536371606,
+      "decision_score_delta": 2.086072158924921,
+      "accuracy_baseline": 0.31463628396143734,
+      "accuracy_module": 0.3409290096406661,
+      "accuracy_delta": 0.026292725679228746,
+      "answer_rate_baseline": 0.8004674262342975,
+      "answer_rate_module": 0.810692375109553,
+      "answer_rate_delta": 0.010224948875255602,
+      "correct_baseline": 1077,
+      "correct_module": 1167,
+      "correct_delta": 90,
+      "states_baseline": {
+        "COMMIT": 2740,
+        "SUSPEND": 683
+      },
+      "states_module": {
+        "COMMIT": 2775,
+        "SUSPEND": 648
+      },
+      "state_transitions": {
+        "COMMIT_to_COMMIT": 2732,
+        "COMMIT_to_SUSPEND": 8,
+        "SUSPEND_to_COMMIT": 43,
+        "SUSPEND_to_SUSPEND": 640
+      },
+      "correctness_transitions": {
+        "wrong_to_wrong": 2232,
+        "wrong_to_correct": 114,
+        "correct_to_wrong": 24,
+        "correct_to_correct": 1053
+      },
+      "random_single_pick_decision_score": 25.0,
+      "uniform_probability_decision_score": 53.125
+    }
+  },
+  "verification": {
+    "row_level_inputs_predictions_or_targets_in_repository": false,
+    "independent_validation_on_held_out_data": false,
+    "development_population_used_during_rule_design": true,
+    "overall_decision_index_score_reported": false,
+    "all_six_items_at_100": false,
+    "limitations": [
+      "EvalSafe contains 29 more rows than the official population and its exact exclusion set remains unavailable.",
+      "The When2Call gain is measured on the same fixed development population used during module design and is not an estimate of generalization.",
+      "Paperclip, Omniscience, HLE, and Symmetry remain unavailable or access-gated for this measurement."
+    ]
+  }
+}

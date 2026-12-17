@@ -114,7 +114,7 @@
     }
   ],
   "hypotheses_not_yet_accepted": [
-    "The opt-in tool-availability module has an initial implementation. Its effect on the full fixed population remains unmeasured. Argument-schema mismatches remain review-only.",
+    "The opt-in tool-availability module has been measured on the full fixed development population. The measured gain uses the same population examined during development and is not independent validation. Argument-schema mismatches remain review-only.",
     "Improve the English question-to-relation projection for the 16 semantic-loss cases without converting unresolved questions into guesses.",
     "Investigate supporting more than 26 candidates without changing candidate order or silently truncating choices."
   ],
