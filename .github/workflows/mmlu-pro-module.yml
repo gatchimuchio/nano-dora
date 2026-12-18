@@ -147,6 +147,7 @@ jobs:
           work="$RUNNER_TEMP/mmlu-pro-core"
           score="$RUNNER_TEMP/mmlu-pro-score-only"
           output="$RUNNER_TEMP/mmlu-pro-module-output"
+          runtime="/tmp/mmlu-pro-runtime"
           sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-mmlu-infer
           sudo install -d -o root -g root -m 700 "$score"
           sudo mv "$work/datasource/labels.jsonl" "$score/labels.jsonl"
@@ -154,37 +155,51 @@ jobs:
           sudo chown root:root "$score/labels.jsonl" "$score/test.parquet"
           sudo chmod 600 "$score/labels.jsonl" "$score/test.parquet"
           sudo install -d -o nano-mmlu-infer -g nogroup -m 700 "$INPUT_DIR" "$output"
+          test ! -e "$runtime"
+          sudo install -d -o root -g root -m 755 "$runtime"
+          sudo cp -a "$work/.venv" "$runtime/.venv"
+          sudo cp -a "$work/nano/python" "$runtime/nano-python"
+          sudo cp -a "$work/mini/src" "$runtime/mini-src"
+          sudo chown -R root:root "$runtime"
+          sudo chmod -R a+rX "$runtime"
           sudo chown root:root "$RUNNER_TEMP/mmlu-core-input" "$work"
           sudo chmod 700 "$RUNNER_TEMP/mmlu-core-input"
           sudo chmod 711 "$work"
           sudo chmod 700 "$work/core_live" "$work/datasource"
           if [ -d "$work/results" ]; then sudo chmod 700 "$work/results"; fi
           sudo find "$work" -maxdepth 1 -type f -name '*.zip' -exec chmod 600 {} +
-          sudo chmod -R a+rX "$work/.venv" "$work/nano/python" "$work/mini/src"
           sudo -u nano-mmlu-infer test ! -r "$score/labels.jsonl"
           sudo -u nano-mmlu-infer test ! -r "$score/test.parquet"
           sudo -u nano-mmlu-infer test ! -r "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip"
           sudo -u nano-mmlu-infer test ! -x "$work/core_live"
           sudo -u nano-mmlu-infer test ! -x "$work/datasource"
+          sudo -u nano-mmlu-infer test -x "$runtime/.venv/bin/python"
+          sudo -u nano-mmlu-infer test ! -r "$work/.venv/bin/python"
+          sudo -u nano-mmlu-infer env \
+            PYTHONPATH="$runtime/nano-python:$runtime/mini-src:$GITHUB_WORKSPACE/python:$GITHUB_WORKSPACE/benchmarks/mmlu-pro" \
+            LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            "$runtime/.venv/bin/python" -c 'import minidora, nanodora; print("restricted_runtime_import=PASS")'
           echo "output_dir=$output" >> "$GITHUB_OUTPUT"
           echo "score_dir=$score" >> "$GITHUB_OUTPUT"
+          echo "runtime_dir=$runtime" >> "$GITHUB_OUTPUT"
 
       - name: Run MMLU-Pro inference in a restricted account
         env:
           INPUT_DIR: ${{ steps.inputs.outputs.input_dir }}
           OUTPUT_DIR: ${{ steps.score_data.outputs.output_dir }}
+          RUNTIME_DIR: ${{ steps.score_data.outputs.runtime_dir }}
           BASELINE_RUN_ID: ${{ steps.baseline.outputs.run_id }}
           BASELINE_SOURCE_COMMIT: ${{ steps.baseline.outputs.source_commit }}
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/mmlu-pro-core"
           cd "$work"
-          source .venv/bin/activate
-          export PYTHONPATH="$work/nano/python:$work/mini/src:$GITHUB_WORKSPACE/python:$GITHUB_WORKSPACE/benchmarks/mmlu-pro"
+          export PYTHONPATH="$RUNTIME_DIR/nano-python:$RUNTIME_DIR/mini-src:$GITHUB_WORKSPACE/python:$GITHUB_WORKSPACE/benchmarks/mmlu-pro"
           sudo -u nano-mmlu-infer -- env \
             PYTHONPATH="$PYTHONPATH" PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 \
             OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
-            "$work/.venv/bin/python" "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_pro_module_eval.py" \
+            LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            "$RUNTIME_DIR/.venv/bin/python" "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_pro_module_eval.py" \
               --input-dir "$INPUT_DIR" \
               --output-dir "$OUTPUT_DIR" \
               --baseline-run-id "$BASELINE_RUN_ID" \
