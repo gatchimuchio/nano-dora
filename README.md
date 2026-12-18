@@ -32,7 +32,7 @@ nano-dora は、**候補を出すことと、その候補を採用すること�
 
 | 項目 | 測定範囲と結果 |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 参照資料なしの全12,032問で、コア単体は全問保留。追加後は1,162問正答、16問誤答、10,854問保留です。 |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 参照資料なしの全12,032問で、コア単体は全問保留。追加後は1,164問正答、16問誤答、10,852問保留です。 |
 | [MMLU-Pro（過去のLIVE測定）](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | LIVE第13版を使った別の測定では、全12,032問中、コア単体が1,027問、v3が1,033問正答しました。 |
 | [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 採用375件中375件が正答表と一致しました。全問の正答数は未確定です。公開資料から再構成した6,611問は、公式の問題数より29問多い集合です。 |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | 近似形式で測定したコア単体は509問すべて未回答。新モジュールの全問成績は未確定です。 |

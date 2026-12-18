@@ -77,6 +77,63 @@ class MMLUProHDSTests(unittest.TestCase):
         self.assertEqual(module_result.状態.成果辞書().get(回答成果名), plain_result.状態.成果辞書().get(回答成果名))
         self.assertEqual(module_result.状態.残差, plain_result.状態.残差)
 
+    def test_single_shift_preserves_an_auditable_endpoint(self):
+        from mmlu_pro_hds import TRANSITION_STATE
+        from minidora.HDS選択継承循環 import 入力残差影成果名
+
+        q = ("What happens to equilibrium if the aggregate demand curve shifts to the left? "
+             "Assume a vertical aggregate supply curve.")
+        c = ("Price rises and quantity falls", "Price falls and quantity remains unchanged",
+             "Price rises and quantity remains unchanged")
+        for options in (c, c[1:] + c[:1]):
+            k = self.compiler.問題コンパイル束(q, options)
+            old = k.コア入力.残差
+            result = self.core.module_only(q, options, カーネル正本=k)
+            self.assertEqual(result.終端.value, "COMMIT")
+            data = result.状態.成果辞書()
+            self.assertEqual(options[ord(data[回答成果名])-65], c[1])
+            self.assertEqual(data[入力残差影成果名], ())
+            original_id, original, premise, model, start, end, formula = data[TRANSITION_STATE]
+            self.assertEqual(original_id, old[0].ID)
+            self.assertEqual(original, old[0].原文)
+            self.assertIn("demand", premise)
+            self.assertEqual((model, start, end), ("vertical", ("equilibrium", 0, 0),
+                                                    ("price-output-signs", -1, 0)))
+            self.assertIn("q=d-a*p", formula)
+            self.assertEqual(k.コア入力.残差, old)
+
+    def test_transition_requires_an_explicit_slope_and_known_alternatives(self):
+        from mmlu_pro_hds import TRANSITION_STATE
+        q = "What happens to equilibrium if the aggregate supply curve shifts to the right?"
+        c = ("Price falls and quantity rises", "Price rises and quantity rises")
+        for text, choices in ((q, c), (q + " Assume an upward sloping aggregate supply curve.", c + ("Other",))):
+            result = self.core.module_only(text, choices)
+            self.assertIsNotNone(result)
+            self.assertEqual(result.終端.value, "SUSPEND")
+            self.assertNotIn(TRANSITION_STATE, result.状態.成果辞書())
+            self.assertTrue(any("未閉包状態遷移" in r for r in result.状態.残差))
+
+    def test_transition_does_not_clear_ambiguous_or_referenced_edges(self):
+        from mmlu_pro_hds import _market_binding
+        q = ("What happens to equilibrium if the aggregate supply curve shifts to the right? "
+             "Assume an upward sloping aggregate supply curve.")
+        c = ("Price rises and quantity falls", "Price falls and quantity rises")
+        k = self.compiler.問題コンパイル束(q, c)
+        p = find_proof(q, c)
+        binding = _market_binding(k, q, c, p)
+        self.assertIsNotNone(binding)
+        self.assertEqual(binding[1][-2], ("price-output-signs", -1, 1))
+        residual, = k.コア入力.残差
+        for pending in ((replace(residual, 影響参照=("選択肢:A",)),),
+                        (residual, replace(residual, ID="another-edge")),
+                        (replace(residual, 原文="? -> another"),), ()):
+            altered = replace(k, コア入力=replace(k.コア入力, 残差=pending))
+            self.assertIsNone(_market_binding(altered, q, c, p))
+        self.assertIsNone(_market_binding(k, q.replace("right", "left"), c, p))
+        self.assertIsNone(_market_binding(k, q, c, replace(p, value="(1, 1)")))
+        self.assertIsNone(_market_binding(k, q, c, replace(p, index=0)))
+        self.assertIsNone(_market_binding(k, q, c + (c[1],), p))
+
     def test_mmlu_adapter_does_not_reference_gpqa_scientific_module(self):
         source = (MODULE_DIR / "mmlu_pro_hds.py").read_text("utf-8")
         self.assertNotIn("nanodora.scientific", source)

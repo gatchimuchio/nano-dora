@@ -32,7 +32,7 @@ The core accepted 3,123 proposals and kept its original decision on the remainin
 
 | Benchmark | Scope and results |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,162 answers were correct, 16 were wrong and 10,854 remained suspended. |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,164 answers were correct, 16 were wrong and 10,852 remained suspended. |
 | [MMLU-Pro (earlier LIVE run)](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | In a separate run using the LIVE v13 baseline, the core scored 1,027/12,032 and v3 scored 1,033/12,032. |
 | [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 375 of 375 accepted proposals matched the key. The full score is pending. The public reconstruction has 6,611 questions, 29 more than the official count. |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | The core left all 509 questions unanswered in an approximate format. The new module has no full result yet. |

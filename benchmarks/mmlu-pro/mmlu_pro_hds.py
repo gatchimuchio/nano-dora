@@ -16,6 +16,7 @@ from mmlu_pro_proof import MMLUProof, find_proof, verify_proof
 MODULE_NAME = "MMLU-Pro structured mathematics, logic and graph theory"
 PROOF_STATE = "nanoDora:mmluPro:proof"
 PROPOSED_STATE = "nanoDora:mmluPro:proposed"
+TRANSITION_STATE = "nanoDora:mmluPro:marketTransition"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
 
 
@@ -27,6 +28,47 @@ def _choice_coordinate_order(item) -> int:
     if len(suffix) == 1 and "A" <= suffix <= "Z":
         return ord(suffix) - ord("A")
     return 10**9
+
+
+def _market_binding(kernel, question, choices, proof):
+    """Ground a split directional phrase only against its original source.
+
+    The English transition parser can retain just the article in 'to the
+    left/right'. Never resolve an arbitrary transition by its reason string:
+    the HDS reason representation may collapse distinct pending edges.
+    """
+    if proof.rule != "markets_shocks":
+        return None
+    from mmlu_markets import equilibrium_transition
+
+    pending = [x for x in kernel.コア入力.残差 if x.種別 == "未閉包状態遷移"]
+    if len(pending) != 1 or pending[0].影響参照:
+        return None
+    ir = kernel.意味IR
+    raw = [x for x in ir.残差 if x.種別 == "未閉包状態遷移"]
+    if (len(raw) != 1 or raw[0].影響座標 or raw[0].残差ID != pending[0].ID
+            or raw[0].原文 != pending[0].原文 or raw[0].理由 != pending[0].理由):
+        return None
+    if kernel.コア入力.原文 != question:
+        return None
+    sources = [x for x in ir.座標 if x.座標ID == "src"]
+    nodes = [x for x in ir.座標 if x.種別 == "動態.状態"]
+    premises = [x for x in ir.座標 if x.種別 == "条件.前提"]
+    conditions = [x for x in kernel.コア入力.条件 if x.種別 == "前提"]
+    if (any(len(group) != 1 for group in (sources, nodes, premises, conditions))
+            or any(x.値状態 in _BLOCKED for x in (*sources, *nodes, *premises))
+            or sources[0].内容 != question or conditions[0].状態 != "確定"
+            or conditions[0].ID != premises[0].座標ID or conditions[0].内容 != premises[0].内容):
+        return None
+    # Only the incomplete article-shaped endpoint can be resolved here.
+    article = str(nodes[0].内容)
+    if article.casefold() != "the" or pending[0].原文 != f"? -> {article}":
+        return None
+    endpoints = equilibrium_transition(sources[0].内容, choices, proof)
+    if not endpoints or endpoints[0] != " ".join(str(premises[0].内容).casefold().split()):
+        return None
+    item = pending[0]
+    return f"HDS残差:{item.種別}:{item.理由}", (item.ID, item.原文, *endpoints)
 
 
 class MMLUProCore(HDS駆動コア):
@@ -79,6 +121,10 @@ class MMLUProCore(HDS駆動コア):
             if item.種別 == "未解共参照" and not item.影響参照
         )
 
+        binding = _market_binding(kernel, question, choices, proof)
+        resolvable = unresolved | ({binding[0]} if binding else set())
+        extra_keys = (TRANSITION_STATE,) if binding else ()
+
         def propose(_state):
             return HDS作用結果(
                 HDS作用状態.成立,
@@ -92,13 +138,22 @@ class MMLUProCore(HDS駆動コア):
             if recorded != asdict(proof) or not verify_proof(question, choices, proof):
                 return HDS作用結果(HDS作用状態.保留, 理由=("MMLU_PROOF_MISMATCH",))
             shadow = frozenset(state.残差) & unresolved
+            resolved = shadow
+            extra = ()
+            if binding:
+                token, witness = binding
+                if token not in state.残差 or _market_binding(kernel, question, choices, proof) != binding:
+                    return HDS作用結果(HDS作用状態.保留, 理由=("MMLU_TRANSITION_MISMATCH",))
+                resolved = shadow | {token}
+                extra = ((TRANSITION_STATE, witness),)
             return HDS作用結果(
                 HDS作用状態.成立,
                 追加状態=frozenset({選択閉包状態}),
-                解消残差=shadow,
+                解消残差=resolved,
                 成果=(
                     (回答成果名, ascii_uppercase[proof.index]),
                     (入力残差影成果名, tuple(sorted(shadow))),
+                    *extra,
                 ),
                 理由=("MMLU_PROOF_UNIQUE_CHOICE_VERIFIED",),
             )
@@ -125,8 +180,8 @@ class MMLUProCore(HDS駆動コア):
                     入力状態=(PROPOSED_STATE,),
                     出力状態=(選択閉包状態,),
                     読取成果=(PROOF_STATE,),
-                    解消対象=tuple(sorted(unresolved)),
-                    生成成果=(回答成果名, 入力残差影成果名),
+                    解消対象=tuple(sorted(resolvable)),
+                    生成成果=(回答成果名, 入力残差影成果名, *extra_keys),
                 ),
             ),
         )

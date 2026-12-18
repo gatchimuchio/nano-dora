@@ -997,3 +997,59 @@ def infer(question: str, choices: tuple[str,...]) -> Result | None:
     except (ValueError,ZeroDivisionError,OverflowError):
         return None
     return None
+
+# A single displacement, with both observable axes and a stated supply model.
+# The result is an endpoint in sign space, not an absolute price or GDP.
+_SHIFT_QUESTION = re.compile(
+    r"(?:what (?:happens|will happen|would happen) to|how (?:will|would)) "
+    r"(?:the )?equilibrium(?: (?:price(?: level)?|quantity(?: of output)?) and "
+    r"(?:the )?(?:equilibrium )?(?:price(?: level)?|quantity(?: of output)?))?"
+    r"(?: change)? (?P<condition>if (?:the )?aggregate (?P<curve>demand|supply) curve "
+    r"shifts? to the (?P<direction>left|right))\? "
+    r"assume (?:an? )?(?P<model>upward[- ]sloping|vertical|classical) aggregate supply curve\.?"
+)
+
+
+def equilibrium_transition(question, choices, proof):
+    """Check the proposed price and output signs by clearing the market.
+
+    Let p and q denote deviations from the initial equilibrium. A typical
+    downward demand curve has q = d - a*p, a>0. Supply has q = s + b*p,
+    b>0 (upward) or b=0 (vertical). With a single nonzero d or s the
+    signs of p=(d-s)/(a+b), q=(b*d+a*s)/(a+b) are invariant to the
+    positive slopes. Use unit magnitudes only to represent those signs.
+    """
+    if proof.rule != "markets_shocks":
+        return None
+    q = " ".join(question.casefold().split())
+    m = _SHIFT_QUESTION.fullmatch(q)
+    if not m or (q.count("price") != q.count("quantity")):
+        return None
+    vertical = m["model"] in ("classical", "vertical")
+    if vertical and m["curve"] == "supply":
+        return None
+    shift = 1 if m["direction"] == "right" else -1
+    d, s = (shift, 0) if m["curve"] == "demand" else (0, shift)
+    b = 0 if vertical else 1
+    price = F(d - s, 1 + b)
+    output = d - price
+    if output != s + b * price:
+        return None
+    signs = tuple((x > 0) - (x < 0) for x in (price, output))
+    if str(signs) != proof.value:
+        return None
+    outcomes = []
+    for raw in choices:
+        alternative = " ".join(raw.lower().split()).rstrip(" .")
+        effect = _outcome(alternative)
+        if effect is None and re.fullmatch(
+                r"(?:the )?(?:equilibrium )?price(?: level)? and (?:equilibrium )?quantity"
+                r"(?: of output)? (?:both )?fluctuate unpredictably", alternative):
+            effect = ("?", "?")
+        if effect is None or any(x not in (-1, 0, 1, "?") for x in effect):
+            return None
+        outcomes.append(effect)
+    if outcomes.count(signs) != 1 or outcomes.index(signs) != proof.index:
+        return None
+    return (m["condition"], m["model"], ("equilibrium", 0, 0),
+            ("price-output-signs", *signs), "q=d-a*p=s+b*p; a>0, b=0 if vertical else b>0")
