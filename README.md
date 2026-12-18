@@ -3,15 +3,43 @@
 [![Research checks](https://github.com/gatchimuchio/nano-dora/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gatchimuchio/nano-dora/actions/workflows/ci.yml)
 [![Research release 0.2.0b12](https://img.shields.io/badge/research-v0.2.0b12-21548B)](https://github.com/gatchimuchio/nano-dora/releases/tag/v0.2.0b12)
 
-**日本語** · [English](README.en.md)　｜　[条件を変えるデモ](#perturb) · [CPU実測](#performance) · [Jevとの比較](#jev) · [実行例](#example) · [導入手順](#run) · [GPQAの記録と2問の扱い](benchmarks/gpqa/README.md) · [引用情報](CITATION.cff)
+**日本語** · [English](README.en.md)　｜　[ベンチマーク](#benchmarks) · [条件を変えるデモ](#perturb) · [CPU実測](#performance) · [Jevとの比較](#jev) · [実行例](#example) · [導入手順](#run) · [GPQAの記録と2問の扱い](benchmarks/gpqa/README.md) · [引用情報](CITATION.cff)
 
 ## 「文章を書かないAI」は、どこで判断を止めるのか
 
 **計算結果が 49.234419648 L なら、選択肢の 49.2 L を採用してよいでしょうか。** [同梱の例](examples/ideal-gas.jsonl)で、nano-dora は 49.2 L を採用します。ところが、別の選択肢を 54 L から 49.23 L に替えると、同じ計算ができても判断を保留します。どちらも表示された桁数に丸めた値として成立するからです。
 
-nano-dora は、**候補を出すことと、その候補を採用することを分けて扱う**研究用の判断エンジンです。科学計算の規則が候補と根拠を提示し、MINIDORAの階層的意思決定構造（HDS）に基づくコアが採否を決めます。判断と計算はニューラルネットワークや外部LLMに頼らず、コードで実行します。
+nano-dora は、**候補を出すことと、その候補を採用することを分けて扱う**研究用の判断エンジンです。分野ごとのモジュールが、計算結果、帳票の記録、ツールの仕様などを根拠に候補を提示します。共通の判断コアが、MINIDORAの階層的意思決定構造（HDS）に基づいて根拠を検証し、採否を決めます。判断と計算はCPU上で実行し、ニューラルネットワークや外部LLMは使いません。
 
 **[GPQA Diamondの研究成果](#gpqa)**　Python版の累積正解は[2問を除く](benchmarks/gpqa/README.md#exclusions)開発対象 **196/196（100%）**、元の全設問では **196/198（98.99%）**。全198問の同一条件比較では、科学計算を加えて **32問から180問** に増えました。
+
+<a name="benchmarks"></a>
+
+## モジュールで何問解けるようになったか
+
+**When2Call 全3,423問で、コア単体の1,077問から、モジュール追加後の3,227問（正答率94.27%）に増えました。** 利用者の依頼とツールの仕様を読み、4つの応答候補から選びます。実際にツールを呼び出す処理はありません。
+
+| 求められる応答 | 問題数 | コア単体の正答 | 追加後の正答 | 追加後の誤答 | 追加後の保留 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ツールを使う | 1,295 | 794 | 1,171 | 89 | 35 |
+| 不足情報を聞き返す | 833 | 189 | 761 | 60 | 12 |
+| 対応できないと伝える | 1,295 | 94 | 1,295 | 0 | 0 |
+| **合計** | **3,423** | **1,077** | **3,227** | **149** | **47** |
+
+コアは3,067件の提案を採用し、残る356件では元の判断を維持しました。**新たな正答は2,150問、正答から誤答・保留に変わったのは0問**です。[ローカルの採点規則](benchmarks/decision-index/README.md)によるDecision Scoreは42.0638から95.0035へ上がりました。この指標は保留にも一様推測の期待点を付けます。表の正答数には保留を含めていません。
+
+### ほかのベンチマーク
+
+| 項目 | 測定範囲と結果 |
+| --- | --- |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 固定済みのLIVE比較では全12,032問中、コア単体1,027問、v3で1,033問正答。新しいモジュールを参照資料なしで測定したところ、採用785件中772件が正答表と一致しました。 |
+| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 採用217件中217件が正答表と一致しました。公開資料から再構成した6,611問は、公式の問題数より29問多い集合です。 |
+| [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | 近似形式で測定したコア単体は509問すべて未回答。新モジュールの全問成績は未確定です。 |
+| AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry | 公式の全件入力は未取得です。[合成例での統合試験](tests/test_capability_integration.py)を実施しました。 |
+
+**測定条件（2026年12月19日）**　開発中に内容を確認した固定問題での結果です。When2Callは保存したコアの選択と、入力・根拠を照合したHDSの採用記録から全問を集計しました。採用件数を分母にした数値は、その範囲での一致数です。Decision Indexの公式総合点は算出していません。
+
+[集計と入力ハッシュ](benchmarks/capability-progress-20261219.json) · [適用条件と再現手順](benchmarks/CAPABILITIES.ja.md) · [意思決定モジュール](benchmarks/decision-index/modules/) · [MMLU-Proの実装](benchmarks/mmlu-pro/mmlu_pro_proof.py)
 
 <a name="perturb"></a>
 

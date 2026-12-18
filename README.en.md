@@ -3,15 +3,43 @@
 [![Research checks](https://github.com/gatchimuchio/nano-dora/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gatchimuchio/nano-dora/actions/workflows/ci.yml)
 [![Research release 0.2.0b12](https://img.shields.io/badge/research-v0.2.0b12-21548B)](https://github.com/gatchimuchio/nano-dora/releases/tag/v0.2.0b12)
 
-[日本語](README.md) · **English**　｜　[Perturbation demo](#perturb) · [CPU measurements](#performance) · [Jev comparison](#jev) · [Example](#example) · [Quick start](#run) · [GPQA results and exclusions](benchmarks/gpqa/README.en.md) · [Cite this work](CITATION.cff)
+[日本語](README.md) · **English**　｜　[Benchmarks](#benchmarks) · [Perturbation demo](#perturb) · [CPU measurements](#performance) · [Jev comparison](#jev) · [Example](#example) · [Quick start](#run) · [GPQA results and exclusions](benchmarks/gpqa/README.en.md) · [Cite this work](CITATION.cff)
 
 ## When should a decision engine abstain?
 
 **If the calculation gives 49.234419648 L, should the system select 49.2 L?** In the [included example](examples/ideal-gas.jsonl), nano-dora does. Change another choice from 54 L to 49.23 L and the system abstains. The calculation still works, but now two answers are consistent with the result at their respective precisions.
 
-nano-dora is a research implementation that **separates proposing an answer from accepting it**. Scientific rules produce candidates and evidence. MINIDORA’s hierarchical decision structure (HDS) governs acceptance. The decision and calculation paths run in code without neural networks or an external LLM.
+nano-dora is a research implementation that **separates proposing an answer from accepting it**. Domain modules use calculations, document fields or tool definitions to propose a candidate with evidence. The same MINIDORA hierarchical decision structure (HDS) checks that evidence and decides whether to accept the candidate. These computations run on a CPU without neural networks or an external LLM.
 
 **[GPQA Diamond results](#gpqa)** · Across development runs, Python nano-dora answered **196/196 (100%)** of the questions in scope correctly at least once after [two exclusions](benchmarks/gpqa/README.en.md#exclusions), or **196/198 (98.99%)** of the original set. In a paired comparison on all 198 questions, enabling scientific calculation raised the correct count **from 32 to 180**.
+
+<a name="benchmarks"></a>
+
+## What changed with benchmark modules?
+
+On **When2Call**, the core answered **1,077 of 3,423** questions correctly. With the module enabled, that rose to **3,227 of 3,423 (94.27%)**. The module compares four possible replies using the supplied tool definitions. It never calls a service.
+
+| Expected response | Questions | Core correct | With module correct | Wrong | Suspended |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Use a tool | 1,295 | 794 | 1,171 | 89 | 35 |
+| Ask for missing information | 833 | 189 | 761 | 60 | 12 |
+| Explain why the task cannot be done | 1,295 | 94 | 1,295 | 0 | 0 |
+| **Total** | **3,423** | **1,077** | **3,227** | **149** | **47** |
+
+The core accepted 3,067 proposals and kept its original decision on the remaining 356 questions. **2,150 additional answers were correct**, with 0 previously correct answers lost. The [local Decision Score](benchmarks/decision-index/README.md) rose from 42.0638 to 95.0035. Each unanswered item receives the expected score for a uniform guess. It still counts as unanswered in the table.
+
+### Other benchmarks
+
+| Benchmark | Scope and results |
+| --- | --- |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | In the frozen LIVE comparison, the core scored 1,027/12,032 and v3 scored 1,033/12,032. The newer local scan used no reference documents. Of 785 accepted proposals, 772 matched the key. |
+| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 217 of 217 accepted proposals matched the key. The public reconstruction has 6,611 questions, 29 more than the official count. |
+| [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | The core left all 509 questions unanswered in an approximate format. The new module has no full result yet. |
+| AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry | [Integration tests](tests/test_capability_integration.py) use synthetic examples. The complete official inputs were unavailable. |
+
+**Measurement notes · 19 December 2026.** These are development results on fixed inputs. The When2Call comparison combines saved core choices with HDS decisions verified against the inputs and evidence. The counts for accepted proposals cover only those rows. Review of this data informed development. No official composite Decision Index score is reported.
+
+[Results and input hashes](benchmarks/capability-progress-20261219.json) · [Rules and reproduction commands (Japanese)](benchmarks/CAPABILITIES.ja.md) · [Decision modules](benchmarks/decision-index/modules/) · [MMLU-Pro implementation](benchmarks/mmlu-pro/mmlu_pro_proof.py)
 
 <a name="perturb"></a>
 
