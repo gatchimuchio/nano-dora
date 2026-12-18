@@ -1,0 +1,51 @@
+"""Audit the published counts without loading private inputs or answer keys."""
+from pathlib import Path
+import json
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CapabilityProgress(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.docs = [(ROOT / name).read_text(encoding="utf-8") for name in ("README.md", "README.en.md")]
+        paths = [re.search(r"\((benchmarks/capability-progress-\d+\.json)\)", s) for s in cls.docs]
+        if not all(paths) or paths[0][1] != paths[1][1]:
+            raise AssertionError("Both READMEs must reference the same benchmark snapshot")
+        cls.data = json.loads((ROOT / paths[0][1]).read_bytes())
+
+    def test_full_populations_and_impacts(self):
+        for name in ("when2call", "mmlu_pro", "evalsafe"):
+            row = self.data[name]
+            impact = row["impact"]
+            self.assertEqual(row["net_correct"], impact["gain"] - impact["regression"])
+            self.assertLessEqual(impact["adopted_correct"], impact["adopted"])
+            self.assertLessEqual(impact["adopted"], impact["proposed"])
+            if "local_coverage" in row:
+                c = row["local_coverage"]
+                self.assertEqual(c["denominator"], row["rows"])
+                self.assertEqual(c["known_correct"] + c["known_noncorrect"] + c["unmeasured"], row["rows"])
+                self.assertEqual(c["max_possible_correct"], c["known_correct"] + c["unmeasured"])
+            if "on" not in row:
+                continue
+            for side in ("off", "on"):
+                v = row[side]
+                self.assertEqual(v["correct"] + v["wrong_answers"] + v["unanswered"], row["rows"])
+                self.assertAlmostEqual(v["accuracy"], v["correct"] / row["rows"])
+            self.assertEqual(row["net_correct"], row["on"]["correct"] - row["off"]["correct"])
+
+    def test_when2call_breakdown_in_both_languages(self):
+        row = self.data["when2call"]
+        groups = row["post_scoring_only_by_target_kind"].values()
+        fields = ("rows", "baseline_correct", "on_correct", "wrong", "suspended")
+        totals = [row["rows"], row["off"]["correct"], row["on"]["correct"],
+                  row["on"]["wrong_answers"], row["on"]["unanswered"]]
+        self.assertEqual([sum(g[k] for g in groups) for k in fields], totals)
+        for doc in self.docs:
+            text = doc.replace("**", "")
+            for values in [totals, *([g[k] for k in fields] for g in groups)]:
+                self.assertIn("| " + " | ".join(f"{v:,}" for v in values) + " |", text)
+            self.assertIn(f'{row["on"]["accuracy"]:.2%}', doc)
+            self.assertIn(f'{row["on"]["decision_score"]:.4f}', doc)

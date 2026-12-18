@@ -630,10 +630,14 @@ def propose(question, choices, materials, kind):
             return None
         label, _, text = choice.partition(":")
         label = _plain(label)
-        if not label or not text.strip() or label in labels:
+        if not label or not text.strip():
             return None
         labels.append(label)
         descriptions.append(_plain(text))
+    repeated = len(set(labels)) != len(labels)
+    if repeated and (kind != "choice" or len(set(labels)) != 1
+                     or len(set(descriptions)) != len(labels)):
+        return None
     if kind == "score":
         if any(not re.fullmatch(r"-?\d{1,14}(?:\.\d{1,8})?", label) for label in labels):
             return None
@@ -658,6 +662,13 @@ def propose(question, choices, materials, kind):
         else:
             from . import records
             return records.propose(question, choices, materials, kind)
+    elif repeated:
+        # A common heading is not a category. Only a reader that evaluates
+        # the complete, distinct descriptions may resolve this format.
+        from . import planning
+        result = planning.resolve(q, labels, descriptions, body, kind)
+        if result is None:
+            return None
     else:
         result = _field(q, labels, body)
         if result is None and kind == "choice":
@@ -670,6 +681,12 @@ def propose(question, choices, materials, kind):
         result = operations.resolve(q, labels, descriptions, body, kind)
         if prior is not None:
             return prior if result is None or result[0] == prior.index else None
+        if result is None and kind == "choice":
+            from . import arts, details, planning, visits
+            findings = [r for reader in (arts, details, planning, visits)
+                        if (r := reader.resolve(q, labels, descriptions, body, kind)) is not None]
+            if len({r[0] for r in findings}) == 1:
+                result = findings[0]
         if result is None:
             return None
     i, rule, facts = result

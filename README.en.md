@@ -17,28 +17,28 @@ nano-dora is a research implementation that **separates proposing an answer from
 
 ## What changed with benchmark modules?
 
-On **When2Call**, the core answered **1,077 of 3,423** questions correctly. With the module enabled, that rose to **3,264 of 3,423 (95.35%)**. The module compares four possible replies using the supplied tool definitions. It never calls a service.
+On **When2Call**, the core answered **1,077 of 3,423** questions correctly. With the module enabled, that rose to **3,268 of 3,423 (95.47%)**. The module compares four possible replies using the supplied tool definitions. It never calls a service.
 
 | Expected response | Questions | Core correct | With module correct | Wrong | Suspended |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Use a tool | 1,295 | 794 | 1,199 | 71 | 25 |
+| Use a tool | 1,295 | 794 | 1,203 | 69 | 23 |
 | Ask for missing information | 833 | 189 | 770 | 54 | 9 |
 | Explain why the task cannot be done | 1,295 | 94 | 1,295 | 0 | 0 |
-| **Total** | **3,423** | **1,077** | **3,264** | **125** | **34** |
+| **Total** | **3,423** | **1,077** | **3,268** | **123** | **32** |
 
-The core accepted 3,123 proposals and kept its original decision on the remaining 300 questions. **2,187 additional answers were correct**, with 0 previously correct answers lost. The [local Decision Score](benchmarks/decision-index/README.md) rose from 42.0638 to 95.8826. Each unanswered item receives the expected score for a uniform guess. It still counts as unanswered in the table.
+The core accepted 3,132 proposals and kept its original decision on the remaining 291 questions. **2,191 additional answers were correct**, with 0 previously correct answers lost. The [local Decision Score](benchmarks/decision-index/README.md) rose from 42.0638 to 95.9684. Each unanswered item receives the expected score for a uniform guess. It still counts as unanswered in the table.
 
 ### Other benchmarks
 
 | Benchmark | Scope and results |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,164 answers were correct, 16 were wrong and 10,852 remained suspended. |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,237 answers were correct (10.28%), 16 were wrong and 10,779 remained suspended. |
 | [MMLU-Pro (earlier LIVE run)](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | In a separate run using the LIVE v13 baseline, the core scored 1,027/12,032 and v3 scored 1,033/12,032. |
-| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 375 of 375 accepted proposals matched the key. The full score is pending. The public reconstruction has 6,611 questions, 29 more than the official count. |
+| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 396 of 398 accepted proposals matched the key. The candidate limit blocked 25 questions. This comparison left 6,188 unmeasured. The 6,611 public inputs exceed the official count by 29. The full score is pending. |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | The core left all 509 questions unanswered in an approximate format. The new module has no full result yet. |
 | AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry | [Integration tests](tests/test_capability_integration.py) use synthetic examples. The complete official inputs were unavailable. |
 
-**Measurement notes · 19 December 2026.** These are development results on fixed inputs. The When2Call comparison combines saved core choices with HDS decisions verified against the inputs and evidence. The counts for accepted proposals cover only those rows. Review of this data informed development. No official composite Decision Index score is reported.
+**Measurement notes · 19 December 2026.** We used these fixed questions during development. The When2Call comparison combines saved core choices with HDS decisions verified against the inputs and evidence. With all six modules loaded, the proposals matched those from individual modules on all 10,034 When2Call and EvalSafe inputs. This check compared proposal presence, rule and choice. It did not rerun the core. No official composite Decision Index score is reported.
 
 [Results and input hashes](benchmarks/capability-progress-20261219.json) · [Rules and reproduction commands (Japanese)](benchmarks/CAPABILITIES.ja.md) · [Decision modules](benchmarks/decision-index/modules/) · [MMLU-Pro implementation](benchmarks/mmlu-pro/mmlu_pro_proof.py)
 

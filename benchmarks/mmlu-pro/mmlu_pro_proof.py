@@ -30,6 +30,7 @@ from mmlu_optics import infer as infer_optics
 from mmlu_commerce import infer as infer_commerce
 from mmlu_numeric import infer as infer_numeric
 from mmlu_markets import infer as infer_markets
+from mmlu_geometry import infer as infer_geometry
 from mmlu_discrete import infer as infer_discrete
 from mmlu_logic import infer as infer_logic
 from mmlu_language import infer as infer_language
@@ -996,6 +997,28 @@ def _linear_equation(question: str, choices: tuple[str, ...]) -> MMLUProof | Non
     return _proof_for_value(question, choices, value, "linear_equation", raw.replace(" ", ""))
 
 
+def _dimensional_choices(question, choices):
+    """Only the geometry parser handles squared and cubed unit suffixes.
+
+    A scalar exponent or subscript must never reach a parser using NFKC.
+    Keep the original strings in both the geometry call and the proof.
+    """
+    if _UNSUPPORTED_DIGITS.search(question):
+        return False
+    units = set()
+    for choice in choices:
+        m = re.fullmatch(r"[0-9]{1,12}(?:\.[0-9]{1,12})?\s*(.+)", choice.strip())
+        if not m:
+            return False
+        unit = m[1]
+        tex = re.fullmatch(r"\$\\mathrm\{([a-z]+\^[23])\}\$", unit)
+        unit = tex[1] if tex else unit.replace("²", "^2").replace("³", "^3")
+        if not re.fullmatch(r"(?:mm|cm|m|km|in|ft|yd)\^[23]", unit):
+            return False
+        units.add(unit)
+    return len(units) == 1
+
+
 def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof | None:
     """Return a sealed proof only when one calculation uniquely matches a choice."""
     if not isinstance(question, str) or not question.strip():
@@ -1008,12 +1031,17 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
     if len(set(normalized_choices)) < 2 or len(question) > 20000 or any(len(c) > 4096 for c in choices):
         return None
     if any(_UNSUPPORTED_DIGITS.search(text) for text in (question, *normalized_choices)):
-        return None
+        if not _dimensional_choices(question, normalized_choices):
+            return None
+        match = infer_geometry(question, normalized_choices)
+        if match is None or type(match[0]) is not int or not 0 <= match[0] < len(normalized_choices):
+            return None
+        return MMLUProof(*match, _json_digest(question), _json_digest(normalized_choices))
     # Domain modules bind the whole task before arithmetic can see subexpressions.
     derived = []
     for infer in (infer_logic, infer_graph, infer_counting, infer_stats, infer_probability, infer_interest,
                   infer_language, infer_mechanics, infer_applied, infer_discrete, infer_physics, infer_circuits,
-                  infer_economics, infer_thermal, infer_optics, infer_commerce, infer_numeric, infer_markets):
+                  infer_economics, infer_thermal, infer_optics, infer_commerce, infer_numeric, infer_markets, infer_geometry):
         match = infer(question, normalized_choices)
         if match is not None:
             index, rule, expression, value = match
@@ -1058,8 +1086,10 @@ def verify_proof(question: str, choices: tuple[str, ...] | list[str], proof: MML
     if (not isinstance(proof, MMLUProof) or proof.version != VERSION
             or type(proof.index) is not int or not isinstance(question, str)
             or not isinstance(choices, (list, tuple))
-            or any(not isinstance(t, str) or _UNSUPPORTED_DIGITS.search(t)
-                   for t in (question, *choices))):
+            or not isinstance(proof.rule, str) or any(not isinstance(t, str) for t in choices)):
+        return False
+    if any(_UNSUPPORTED_DIGITS.search(t) for t in (question, *choices)) and (
+            not proof.rule.startswith("geometry_") or not _dimensional_choices(question, choices)):
         return False
     if proof.rule.startswith("percentage_") and _PERCENT_OF.search(_canonical(question)):
         return _verify_percentage(question, choices, proof)
