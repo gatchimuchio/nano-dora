@@ -1,0 +1,251 @@
+name: MMLU-Pro dedicated module A/B
+
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: mmlu-pro-module-ab
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    name: Evaluate the MMLU-Pro-specific module
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check out the module and benchmark procedure
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Set up pinned Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: 3.12.16
+
+      - name: Verify the complete core-only baseline committed to main
+        id: baseline
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          run_id = "50313039467"
+          source_commit = "a62980053879a1c3d133996ab9178e9427edb243"
+          lines = [json.loads(line) for line in Path("docs/github-actions-evidence/runs.jsonl").read_text("utf-8").splitlines() if line.strip()]
+          run = next((item for item in lines if str(item.get("run_id")) == run_id), None)
+          if not run or run.get("conclusion") != "success" or run.get("source_commit") != source_commit:
+              raise SystemExit("the pinned core-only Actions run is not recorded as successful")
+          if not run.get("benchmark_progress", {}).get("complete") or run["benchmark_progress"].get("completed") != 12032:
+              raise SystemExit("the pinned core-only baseline is incomplete")
+          checkpoint_artifacts = [item for item in run.get("artifacts", []) if item.get("name") == "mmlu-core-state"]
+          if len(checkpoint_artifacts) != 1:
+              raise SystemExit("the pinned core checkpoint artifact is not uniquely recorded")
+          checkpoint_artifact = checkpoint_artifacts[0]
+          report_path = Path("docs/github-actions-evidence/reports/50313039467/core_only.json")
+          report = json.loads(report_path.read_text("utf-8"))
+          measurement = report.get("measurement", {})
+          if (report.get("mode") != "core_only" or measurement.get("complete") is not True
+                  or measurement.get("target") != 12032 or measurement.get("completed") != 12032
+                  or measurement.get("verification", {}).get("outcome") != "matched"):
+              raise SystemExit("the archived core report failed its completion checks")
+          print(json.dumps({"baseline_run_id": run_id, "source_commit": source_commit,
+                            "rows": measurement["completed"], "core_correct": measurement["overall"]["correct"],
+                            "verification": measurement["verification"]["outcome"]}))
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"run_id={run_id}\nsource_commit={source_commit}\n")
+              output.write(f"artifact_id={checkpoint_artifact['id']}\nartifact_digest={checkpoint_artifact['digest']}\n")
+          PY
+
+      - name: Select the retained checkpoint from the pinned core run
+        id: artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASELINE_RUN_ID: ${{ steps.baseline.outputs.run_id }}
+          EXPECTED_ARTIFACT_ID: ${{ steps.baseline.outputs.artifact_id }}
+          EXPECTED_ARTIFACT_DIGEST: ${{ steps.baseline.outputs.artifact_digest }}
+        run: |
+          set -euo pipefail
+          metadata="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${BASELINE_RUN_ID}/artifacts?per_page=100")"
+          selected="$(jq -c --arg id "$EXPECTED_ARTIFACT_ID" '[.artifacts[] | select((.id|tostring) == $id and .name == "mmlu-core-state" and .expired == false)] | if length == 1 then .[0] else null end' <<< "$metadata")"
+          [ "$selected" != "null" ] || { echo "Pinned encrypted core checkpoint artifact is missing or expired" >&2; exit 1; }
+          [ "$(jq -r '.digest' <<< "$selected")" = "$EXPECTED_ARTIFACT_DIGEST" ] || { echo "Pinned checkpoint artifact digest changed" >&2; exit 1; }
+          echo "artifact_id=$(jq -r '.id' <<< "$selected")" >> "$GITHUB_OUTPUT"
+          echo "artifact_digest=$(jq -r '.digest' <<< "$selected")" >> "$GITHUB_OUTPUT"
+          echo "artifact_expires_at=$(jq -r '.expires_at' <<< "$selected")" >> "$GITHUB_OUTPUT"
+
+      - name: Download the encrypted complete core checkpoint
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ steps.artifact.outputs.artifact_id }}
+          path: ${{ runner.temp }}/mmlu-core-state
+          repository: ${{ github.repository }}
+          run-id: ${{ steps.baseline.outputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Decrypt and authenticate the checkpoint
+        env:
+          MMLU_CORE_AES_KEY: ${{ secrets.MMLU_CORE_AES_KEY }}
+        run: |
+          set -euo pipefail
+          python benchmarks/mmlu-pro/actions_state.py decrypt-bundle \
+            --input "$RUNNER_TEMP/mmlu-core-state/state.enc" \
+            --out-dir "$RUNNER_TEMP/mmlu-core-input"
+          python benchmarks/mmlu-pro/resume_core.py "$RUNNER_TEMP/mmlu-core-input/source.zip" --check-only
+          python benchmarks/mmlu-pro/actions_state.py validate-checkpoint \
+            --checkpoint-zip "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip" --require-complete
+
+      - name: Restore the frozen MMLU-Pro run
+        run: |
+          set -euo pipefail
+          python benchmarks/mmlu-pro/actions_state.py restore-workspace \
+            --source-zip "$RUNNER_TEMP/mmlu-core-input/source.zip" \
+            --checkpoint-zip "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip" \
+            --work-dir "$RUNNER_TEMP/mmlu-pro-core"
+
+      - name: Prepare the pinned runtime and benchmark data
+        timeout-minutes: 45
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/mmlu-pro-core"
+          timeout --signal=TERM 40m bash "$work/core_live/bootstrap.sh"
+
+      - name: Verify MMLU module rules and HDS admission
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/mmlu-pro-core"
+          cd "$work"
+          source .venv/bin/activate
+          source env.sh
+          export PYTHONPATH="$GITHUB_WORKSPACE/python:$GITHUB_WORKSPACE/benchmarks/mmlu-pro:$PYTHONPATH"
+          python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p 'test_mmlu_pro_module.py' -v
+          python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p 'test_mmlu_pro_hds.py' -v
+
+      - name: Prepare question-only inference files
+        id: inputs
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/mmlu-pro-core"
+          input="$RUNNER_TEMP/mmlu-pro-module-input"
+          python benchmarks/mmlu-pro/prepare_module_inputs.py \
+            --work-dir "$work" \
+            --input-dir "$input" \
+            --baseline-report docs/github-actions-evidence/reports/50313039467/core_only.json
+          printf 'input_dir=%s\n' "$input" >> "$GITHUB_OUTPUT"
+
+      - name: Isolate score-only data from the inference user
+        id: score_data
+        env:
+          INPUT_DIR: ${{ steps.inputs.outputs.input_dir }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/mmlu-pro-core"
+          score="$RUNNER_TEMP/mmlu-pro-score-only"
+          output="$RUNNER_TEMP/mmlu-pro-module-output"
+          sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-mmlu-infer
+          sudo install -d -o root -g root -m 700 "$score"
+          sudo mv "$work/datasource/labels.jsonl" "$score/labels.jsonl"
+          sudo mv "$work/datasource/test.parquet" "$score/test.parquet"
+          sudo chown root:root "$score/labels.jsonl" "$score/test.parquet"
+          sudo chmod 600 "$score/labels.jsonl" "$score/test.parquet"
+          sudo install -d -o nano-mmlu-infer -g nogroup -m 700 "$INPUT_DIR" "$output"
+          sudo chown root:root "$RUNNER_TEMP/mmlu-core-input" "$work"
+          sudo chmod 700 "$RUNNER_TEMP/mmlu-core-input"
+          sudo chmod 711 "$work"
+          sudo chmod 700 "$work/core_live" "$work/datasource"
+          if [ -d "$work/results" ]; then sudo chmod 700 "$work/results"; fi
+          sudo find "$work" -maxdepth 1 -type f -name '*.zip' -exec chmod 600 {} +
+          sudo chmod -R a+rX "$work/.venv" "$work/nano/python" "$work/mini/src"
+          sudo -u nano-mmlu-infer test ! -r "$score/labels.jsonl"
+          sudo -u nano-mmlu-infer test ! -r "$score/test.parquet"
+          sudo -u nano-mmlu-infer test ! -r "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip"
+          sudo -u nano-mmlu-infer test ! -x "$work/core_live"
+          sudo -u nano-mmlu-infer test ! -x "$work/datasource"
+          echo "output_dir=$output" >> "$GITHUB_OUTPUT"
+          echo "score_dir=$score" >> "$GITHUB_OUTPUT"
+
+      - name: Run MMLU-Pro inference in a restricted account
+        env:
+          INPUT_DIR: ${{ steps.inputs.outputs.input_dir }}
+          OUTPUT_DIR: ${{ steps.score_data.outputs.output_dir }}
+          BASELINE_RUN_ID: ${{ steps.baseline.outputs.run_id }}
+          BASELINE_SOURCE_COMMIT: ${{ steps.baseline.outputs.source_commit }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/mmlu-pro-core"
+          cd "$work"
+          source .venv/bin/activate
+          export PYTHONPATH="$work/nano/python:$work/mini/src:$GITHUB_WORKSPACE/python:$GITHUB_WORKSPACE/benchmarks/mmlu-pro"
+          sudo -u nano-mmlu-infer -- env \
+            PYTHONPATH="$PYTHONPATH" PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 \
+            OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+            "$work/.venv/bin/python" "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_pro_module_eval.py" \
+              --input-dir "$INPUT_DIR" \
+              --output-dir "$OUTPUT_DIR" \
+              --baseline-run-id "$BASELINE_RUN_ID" \
+              --baseline-source-commit "$BASELINE_SOURCE_COMMIT" \
+              --source-commit "$GITHUB_SHA"
+
+      - name: Score sealed predictions after inference has exited
+        id: score
+        env:
+          INPUT_DIR: ${{ steps.inputs.outputs.input_dir }}
+          OUTPUT_DIR: ${{ steps.score_data.outputs.output_dir }}
+          SCORE_DIR: ${{ steps.score_data.outputs.score_dir }}
+          MODULE_SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          sudo chown -R "$USER":"$USER" "$OUTPUT_DIR"
+          sudo chown -R "$USER":"$USER" "$INPUT_DIR"
+          sudo chown -R "$USER":"$USER" "$SCORE_DIR"
+          chmod 700 "$OUTPUT_DIR" "$INPUT_DIR" "$SCORE_DIR"
+          chmod 600 "$SCORE_DIR/labels.jsonl" "$SCORE_DIR/test.parquet"
+          report="$RUNNER_TEMP/mmlu-pro-module-report.json"
+          python benchmarks/mmlu-pro/score_mmlu_pro_module.py \
+            --predictions "$OUTPUT_DIR/predictions.jsonl" \
+            --predictions-manifest "$OUTPUT_DIR/predictions_manifest.json" \
+            --labels "$SCORE_DIR/labels.jsonl" \
+            --test-parquet "$SCORE_DIR/test.parquet" \
+            --questions "$INPUT_DIR/questions.jsonl" \
+            --baseline-report docs/github-actions-evidence/reports/50313039467/core_only.json \
+            --expected-source-commit "$MODULE_SOURCE_COMMIT" \
+            --output "$report"
+          echo "report=$report" >> "$GITHUB_OUTPUT"
+
+      - name: Encrypt per-question predictions for private retention
+        id: protect
+        env:
+          MMLU_CORE_AES_KEY: ${{ secrets.MMLU_CORE_AES_KEY }}
+          OUTPUT_DIR: ${{ steps.score_data.outputs.output_dir }}
+        run: |
+          set -euo pipefail
+          encrypted="$RUNNER_TEMP/mmlu-pro-module-predictions.enc"
+          python benchmarks/mmlu-pro/module_state.py encrypt-predictions \
+            --predictions "$OUTPUT_DIR/predictions.jsonl" \
+            --manifest "$OUTPUT_DIR/predictions_manifest.json" \
+            --output "$encrypted"
+          echo "encrypted_path=$encrypted" >> "$GITHUB_OUTPUT"
+
+      - name: Publish encrypted per-question module results
+        if: always() && steps.protect.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mmlu-pro-module-predictions
+          path: ${{ steps.protect.outputs.encrypted_path }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 90
+
+      - name: Publish aggregate-only module report
+        if: always() && steps.score.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mmlu-pro-module-report
+          path: ${{ steps.score.outputs.report }}
+          if-no-files-found: error
+          retention-days: 90

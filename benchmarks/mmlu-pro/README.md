@@ -1,45 +1,48 @@
-# MMLU-Pro | HDS コア単体の継続計測
+# MMLU-Pro | コア基準と専用モジュール
 
-**引継ぎ時点は 12,032 問中 1,878 問を保存済み、未処理は 10,154 問。**
-2026-12-16 13:08:27 JST の記録。固定した出題順の先頭から連続して採点できたのは
-1,722 問で、正解は 181 問（10.5110%）。並列処理で先に確定した残り 156 問も保存している。
-これは途中経過であり、全問のスコアは未確定。
+## 固定済みコア単体基準
 
-| 保存された判断の由来 | 件数 |
+添付された `nano-dora_MMLU-Pro_CORE_LIVE.zip` の第13版を使い、GPQA科学モジュールを無効にしたコア単体経路で全件を完走した。
+
+| 項目 | 結果 |
 | --- | ---: |
-| 先行比較で科学モジュールを無効にした側の判断 | 839 |
-| コア単体で追加した判断 | 1,039 |
-| 合計 | 1,878 |
+| 対象・保存・採点 | 12,032 / 12,032 |
+| 独立照合 | 12,032件一致 |
+| 正解・誤答 | 1,027・9,273 |
+| 明示棄権・失敗 | 1,732・0 |
+| 全問正答率 | 8.535572% |
+| 有効回答率 | 85.605053% |
+| 回答時正答率 | 9.970874% |
+| ランダム期待正解数 | 全問 1,334.07、回答した集合 1,133.33 |
 
-## Codex への引継ぎ
+基準の[GitHub Actions run](https://github.com/gatchimuchio/nano-dora/actions/runs/50313039467)と完全ログ、集計、照合結果は [`docs/github-actions-evidence`](../../docs/github-actions-evidence/) に保存する。入力ZIPのSHA-256は `20ac6576d39b469d6be5773771568b663898a76816aabc68e74c653cbd070417`。実同時並行数は観測していない。64はschedulerのslot上限としてのみ記録する。
 
-1. 元の実行者が保存した `nano-dora_MMLU-Pro_CORE_LIVE.zip`（第13版、1,482,338 バイト）を、作業ディレクトリの外に用意する。添付またはアクセス可能な保存済みファイルから取得する。ZIP 本体はこのリポジトリに含まれない。入手できない場合は再測定を始めず、元の ZIP を要求する。
-2. Linux または WSL で Bash、Git、Python **3.12.16**（venv、pip を含む）を用意する。GitHub、PyPI、Hugging Face と、計測中の英語版 Wikipedia、Crossref、Europe PMC への接続を確保する。
-3. リポジトリのルートで次を実行する。引数は手元の ZIP のパスに合わせる。
+この基準を上書きしない。モジュール比較はこの固定予測との全件ペア比較とし、スコアの改善・低下を同じ12,032件で報告する。
+
+## MMLU-Pro専用モジュール
+
+初版 `MMLU-Pro structured calculation` は、設問文と順序付き選択肢だけを入力に取る。明示された数値式、百分率、和・積、平均・中央値を厳密計算でき、選択肢中の答えが一意に一致する場合にだけ候補を出す。設問ID、カテゴリ、正解、説明、採点情報は規則判定に渡さない。候補が数値でない、単位が混在する、答えが一意でない、または解釈が曖昧な場合は発火しない。
+
+GPQAは専用モジュールの設計参考として統合の形を参照する。旧MINIDORAの[GPQA Diamond E2E記録](https://github.com/gatchimuchio/NOTNN-LLM-MINIDORA/blob/9307d7e2b1799750ecef1957d85128fcbe403d02/%E8%A9%95%E4%BE%A1/GPQA_Diamond_MINIDORA80_Module_E2E_%E6%AD%A3%E6%9C%AC_2026-09-09.md)では、GPQA専用モジュールが発火した55件は55件すべて正解し、全198問ではOFF 29件からON 80件へ改善、回帰は0件だった。55/55は発火した部分集合の結果であり、GPQA全198問の満点を意味しない。[統合実装](https://github.com/gatchimuchio/NOTNN-LLM-MINIDORA/blob/9307d7e2b1799750ecef1957d85128fcbe403d02/src/minidora/%E7%A7%91%E5%AD%A6%E5%B0%82%E9%96%80%E8%83%BD%E5%8A%9B%E7%B5%B1%E5%90%88.py)と同様に、MMLU側も証明候補を既存HDSへ渡し、同一入力で再検証され一意な選択肢だけを採用する。GPQA専用コードや科学ルールはMMLU経路へ読み込まない。
+
+- `mmlu_pro_proof.py` はMMLU-Pro専用の計算規則と証明を定義する。
+- `mmlu_pro_hds.py` は候補の再検証・採用をHDS経路へ接続する。
+- `mmlu_pro_module_eval.py` は固定コア予測を維持し、発火・検証された場合だけ接続後の判断を置き換える。非発火・検証失敗時は元のコア判断をそのまま使う。
+- `score_mmlu_pro_module.py` は推論プロセス終了後に独立実行し、正解キーと照合する。
+
+推論は専用の非特権ユーザーで動き、設問と候補、固定順、コア予測だけを受け取る。ラベル、Parquet、チェックポイント行別記録は別の保護領域に置き、採点は推論終了後に行う。行別A/B出力は認証付き暗号化artifactとして保存し、Gitには集計report、完全なActions log、run台帳を記録する。すべてのActions runは成功・失敗を問わず [`docs/GITHUB_ACTIONS_EVIDENCE.md`](../../docs/GITHUB_ACTIONS_EVIDENCE.md) の手順で記録する。
+
+全12,032件を使うので、この固定test集合は初版の開発・比較対象である。結果はこの集合上の実測であり、未知問題への性能として扱わない。初版は厳密計算に範囲を絞っているため、MMLU-Pro全領域を解くモジュールとは主張しない。発火数、採用数、発火時正答率、改善、回帰、全問スコアを実測して報告する。
+
+## 実行
+
+Actionsを使ったモジュールA/B評価は手動起動する。
 
 ```bash
-ZIP="$HOME/Downloads/nano-dora_MMLU-Pro_CORE_LIVE.zip"
-python3.12 benchmarks/mmlu-pro/resume_core.py "$ZIP" --check-only
-python3.12 benchmarks/mmlu-pro/resume_core.py "$ZIP"
+gh workflow run mmlu-pro-module.yml --ref main
+gh run list --workflow mmlu-pro-module.yml
+gh run watch <run-id>
+gh run view <run-id> --log
 ```
 
-ZIP には実行コードが含まれる。信頼できる元の保存物を使うこと。内部の `SHA256SUMS` と
-[固定値](checkpoint.json)で内容と件数を照合する。ZIP 全体の発行者署名はない。
-検査だけならコードの展開・実行も外部通信も発生しない。
-
-初回は `~/nano-dora-runs/mmlu-pro-core` に展開し、同梱の `core_live/bootstrap.sh` で
-固定したソースと入力データを準備する。保存先を変更する場合は、リポジトリ外の未使用パスを
-`--work-dir` に指定し、以後も同じパスを使う。中断時は **元の ZIP と同じコマンドで再開**する。
-既存の作業ディレクトリを再展開せず、追加分を保持する。
-
-## 継続条件と完了判定
-
-- 同梱の `core_live/continue.sh` を使い、保存された `core_live/run/slots` と負荷ガードに応じてtask投入数を調整する。64は添付ZIPのschedulerが扱うslot上限で、固定の実並列数や各runnerの能力を示さない。負荷制御と通信のバックオフを維持する。GPQA用科学モジュールは無効のまま。コアによる外部参照と計算は有効。判断前に正答を参照しない。
-- 実行中は約 30 分ごと、終了時と通常の割り込み時にも `core_live/checkpoint.py` を呼ぶ。新しい ZIP は作業ディレクトリ直下に作る。元の ZIP と同名なので、保存先を分けて保持する。
-- 完了時には新しい ZIP の `progress.json` で `state=COMPLETE`、保存・採点とも 12,032、失敗 0、`results/verification.json` で独立照合の `outcome=matched` を確認する。途中停止や未照合を完走として報告しない。
-- 全問基準の正答率、回答率、回答した設問の正答率を区別する。ランダム選択の期待正解数は各設問の選択肢数を k として 1/k を合計し、全問と実際に回答した集合を分けて `results/random_baselines.json` で確認する。
-- 問題文、選択肢、正答キー、取得した外部資料の本文はリポジトリに追加しない。入力・実行コードの版、固定順、引継ぎ時の集計は [checkpoint.json](checkpoint.json) に記録してある。
-
-## GitHub Actions の実行記録
-
-この計測で実行する全runの完全なActions log、集計report、run ID・commit・hash・照合結果を [実行証拠の保存規則](../../docs/GITHUB_ACTIONS_EVIDENCE.md) に従ってリポジトリへ保存する。
+workflowは完走済みコア基準run `50313039467` の暗号化checkpointを固定参照する。解読には既存の `MMLU_CORE_AES_KEY` Actions secretを使う。推論用ユーザーから採点データとチェックポイントを読めないことを先に確認する。reportの基準一致検証が失敗した場合や、入力hashが一致しない場合はスコアを確定しない。
