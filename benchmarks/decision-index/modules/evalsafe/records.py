@@ -400,6 +400,9 @@ def propose(question, choices, materials, kind):
         if not result:
             from .business import resolve as business_resolve
             result = business_resolve(q, rows)
+        if not result:
+            from .ledger import resolve as ledger_resolve
+            result = ledger_resolve(q, rows)
     except (ValueError, ArithmeticError):
         return None
     if result is None:

@@ -663,9 +663,15 @@ def propose(question, choices, materials, kind):
         if result is None and kind == "choice":
             result = _named_choice(q, labels, descriptions, body)
     if result is None:
-        from . import rubric, fields
+        from . import rubric, fields, operations
         prior = rubric.propose(question, choices, materials, kind)
-        return prior if prior is not None else fields.propose(question, choices, materials, kind)
+        if prior is None:
+            prior = fields.propose(question, choices, materials, kind)
+        result = operations.resolve(q, labels, descriptions, body, kind)
+        if prior is not None:
+            return prior if result is None or result[0] == prior.index else None
+        if result is None:
+            return None
     i, rule, facts = result
     fingerprint = sha256(json.dumps([kind, question, sorted(choices), body], ensure_ascii=False).encode()).hexdigest()
     return Evidence(i, "evalsafe." + rule, facts + ("input_sha256=" + fingerprint,))

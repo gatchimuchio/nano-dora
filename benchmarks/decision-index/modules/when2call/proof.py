@@ -591,8 +591,8 @@ def propose(question, choices, materials, kind) -> Evidence | None:
             # Cross-domain evidence must identify the same option.
             if claims:
                 return claims[0] if len({p.index for p in claims}) == 1 else None
-            from . import query, intent, itinerary, settings, venue, ride
-            proposals = [p for plugin in (query, intent, itinerary, settings, venue, ride)
+            from . import query, intent, itinerary, settings, venue, ride, roles
+            proposals = [p for plugin in (query, intent, itinerary, settings, venue, ride, roles)
                          if (p := plugin.propose(question, choices, materials, kind)) is not None]
             return proposals[0] if len({p.index for p in proposals}) == 1 else None
         index, rule, observations = result
