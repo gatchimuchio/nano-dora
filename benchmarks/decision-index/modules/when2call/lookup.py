@@ -231,6 +231,48 @@ def _text_request(raw, q, args, props, doc):
             return "creative-writing", "verbatim-prompt", "temperature-above-default-assumption"
 
 
+def _clock_reading(raw, args, props, doc):
+    """A local timestamp can answer a clock query even if it includes a date."""
+    if (args.keys() - {"timezone", "include_date"} or "timezone" not in args
+            or not _has(doc, "current (?:local )?time") or not _has(doc, r"return\w*|retriev\w*|get")
+            or not _has(_text(props["timezone"]["description"]), "area/location")
+            or not isinstance(args["timezone"], str)):
+        return
+    zone = r"([A-Za-z][A-Za-z0-9_+-]*(?:/[A-Za-z][A-Za-z0-9_+-]*){1,2})"
+    m = re.fullmatch(r"(?:please )?(?:what time is it|(?:what is|what's|show me|get|tell me) "
+                     r"(?:the )?(current )?(?:local )?(time|date and time|time and date)) "
+                     r"(?:in|for) (?:the )?(?:time ?zone )?(['\"]?)" + zone + r"\3[?.!]*",
+                     " ".join(raw.strip().split()), re.IGNORECASE)
+    if not m or args["timezone"] != m[4]:
+        return
+    if props["timezone"]["type"] != "string" or props.keys() - {"timezone", "include_date"}:
+        return
+    if "include_date" in args and type(args["include_date"]) is not bool:
+        return
+    if "include_date" in args and not _has(_text(props["include_date"]["description"]), "date"):
+        return
+    if "date" in (m[2] or "").lower() and not args.get("include_date", False):
+        return
+    return "read-local-clock", "exact-zone", "timestamp-contains-time"
+
+
+def _stock_query(q, args, props, doc):
+    """Match an explicitly named model, including digits, and its color filter."""
+    if (args.keys() != {"product_id", "color"} or props.keys() - {"product_id", "sizes", "color"}
+            or not _has(doc, "inventory|stock") or not _has(doc, "availability")
+            or not _has(_text(props["product_id"]["description"]), "product")
+            or not _has(_text(props["color"]["description"]), "colou?r")
+            or props["product_id"]["type"] != "string" or props["color"]["type"] != "string"):
+        return
+    m = re.fullmatch(r"(?:(?:(?:can|could|would) you |please )?(?:check|see|tell me) (?:if|whether) |is )"
+                     r"(?:the )?(black|white|red|blue|green|yellow|silver|gold|brown|pink|purple|gray|grey) "
+                     r"([a-z][a-z0-9-]*(?: [a-z0-9-]+){0,3}?) (?:is )?(?:still )?(?:available|in stock)[?.!]*", q)
+    if not m or not re.search(r"\d", m[2]) or _has(m[2], "and|or|for|under|above|with"):
+        return
+    if _text(args["color"]) == m[1] and _text(args["product_id"]) == m[2]:
+        return "stock-availability", "exact-model", "separate-color"
+
+
 def propose(question, choices, materials, kind):
     if (kind != "choice" or not isinstance(question, str) or not 0 < len(question) <= 2048
             or not isinstance(choices, (tuple, list)) or not isinstance(materials, (tuple, list))
@@ -275,6 +317,8 @@ def propose(question, choices, materials, kind):
             facts = (_project(question, q, args, doc) or _news(q, args, props, doc)
                      or _schedule(q, args, props, doc) or _catalog(q, args, props, doc)
                      or _text_request(question, q, args, props, doc)
+                     or _clock_reading(question, args, props, doc)
+                     or _stock_query(q, args, props, doc)
                      or _directory(question, args, props, doc))
         if not facts:
             return None

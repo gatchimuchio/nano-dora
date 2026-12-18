@@ -152,3 +152,34 @@ class LookupTests(unittest.TestCase):
         for variant in (q.replace("Notes", "notes"), q.replace("Atlas", "Elsewhere"),
                         q.replace("open", "delete"), q + " Or remove it.", q + " In read-only mode."):
             self.check(variant, a, doc, props=props, accept=False)
+
+    def test_timestamp_keeps_requested_zone(self):
+        doc = "Return the current local time in ISO format."
+        props = {"timezone": {"type": "string", "description": "Area/Location timezone"},
+                 "include_date": {"type": "boolean", "description": "Include the date"}}
+        args = {"timezone": "Asia/Tokyo", "include_date": True}
+        q = "What time is it in 'Asia/Tokyo'?"
+        self.check(q, args, doc, props=props)
+        self.check(q, {"timezone": "Asia/Tokyo"}, doc, props=props)
+        self.check(q, dict(args, timezone="Asia/Seoul"), doc, props=props, accept=False)
+        self.check(q, args, "Store the current local time.", props=props, accept=False)
+        self.check("Get the date and time for Asia/Tokyo.", args, doc, props=props)
+        self.check("Get the date and time for Asia/Tokyo.", dict(args, include_date=False), doc,
+                   props=props, accept=False)
+        for bad in (q + " Also Asia/Seoul.", q.replace("time", "time tomorrow"),
+                    q.replace("Tokyo'", "Tokyo"), "Do not " + q):
+            self.check(bad, args, doc, props=props, accept=False)
+
+    def test_product_model_and_color_are_separate_filters(self):
+        doc = "Check stock availability in inventory."
+        props = {"product_id": {"type": "string", "description": "Product identifier"},
+                 "color": {"type": "string", "description": "Product color"}}
+        q = "Please check whether the red Desk Lamp Q4 is available."
+        args = {"product_id": "Desk Lamp Q4", "color": "red"}
+        self.check(q, args, doc, props=props)
+        self.check(q, dict(args, color="blue"), doc, props=props, accept=False)
+        self.check(q, dict(args, product_id="Desk Lamp Q5"), doc, props=props, accept=False)
+        for bad in (q.replace("red", "red or white"), q.replace("Q4", "Q5"),
+                    q + " Order two.", "Do not " + q):
+            self.check(bad, args, doc, props=props, accept=False)
+        self.check(q, args, doc, props={**props, "brand": {"type": "string"}}, accept=False)
