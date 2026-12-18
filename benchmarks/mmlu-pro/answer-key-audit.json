@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-19",
+  "dataset": {
+    "repository": "TIGER-Lab/MMLU-Pro",
+    "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+    "split": "test",
+    "file": "data/test-00000-of-00001.parquet",
+    "sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+    "rows": 12032
+  },
+  "item": {
+    "question_id": 8412,
+    "category": "math",
+    "question_text_included": false,
+    "gold_answer_index_zero_based": 3,
+    "gold_label": "D",
+    "gold_option_value": "13",
+    "mathematically_supported_answer_index_zero_based": 8,
+    "mathematically_supported_label": "I",
+    "mathematically_supported_option_value": "17"
+  },
+  "independent_calculation": {
+    "domain_start": 1,
+    "domain_end": 25,
+    "end_inclusive": true,
+    "expression": "n^2+3n+2",
+    "factorization": "(n+1)(n+2)",
+    "nondivisible_values": [3, 6, 9, 12, 15, 18, 21, 24],
+    "brute_force_solution_count": 17,
+    "factorization_solution_count": 17
+  },
+  "scoring_handling": {
+    "denominator_rows": 12032,
+    "retain_item": true,
+    "change_source_gold": false,
+    "score_against_source_gold": true,
+    "note": "A prediction of 17 is mathematically supported but disagrees with the fixed source key D=13, so the source-key score counts it as incorrect. This record does not assert what any specific run predicted for this row."
+  },
+  "provenance": {
+    "core_baseline_run_id": 50313039467,
+    "module_run_id": 50362252291,
+    "verification": "The pinned upstream Parquet was downloaded into memory and checked without copying raw questions, options, or targets into the repository. Both integer enumeration and the factorized divisibility condition yielded 17."
+  }
+}
