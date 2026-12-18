@@ -1,0 +1,934 @@
+Resume and checkpoint MMLU-Pro core-only	Set up job	﻿2026-12-18T14:14:25.8203521Z Current runner version: '2.338.2'
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8224030Z ##[group]Runner Image Provisioner
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8224845Z Hosted Compute Agent
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8225228Z Version: 20261111.635
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8225699Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8226210Z Build Date: 2026-11-11T01:49:01Z
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8226673Z Worker ID: {abe562d7-38d5-4d6d-804d-36b03da2d72d}
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8227207Z Region: westus3
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8227621Z Cloud: Azure
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8228021Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8228856Z ##[group]Operating System
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8229310Z Ubuntu
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8229760Z 24.04.5
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8230084Z LTS
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8230476Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8230845Z ##[group]Runner Image
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8231364Z Image: ubuntu-24.04
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8231784Z Version: 20261129.29.1
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8232427Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8233615Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8234437Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8235253Z ##[group]GITHUB_TOKEN Permissions
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8236590Z Actions: read
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8237050Z Contents: read
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8237440Z Metadata: read
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8237831Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8239295Z Secret source: Actions
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8239927Z Cache mode: write
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8240417Z Prepare workflow directory
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8467843Z Prepare all required actions
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:25.8501916Z Getting action download info
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:26.3091610Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:26.4222546Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:26.5114895Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:27.1324274Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Resume and checkpoint MMLU-Pro core-only	Set up job	2026-12-18T14:14:27.3172777Z Complete job name: Resume and checkpoint MMLU-Pro core-only
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	﻿2026-12-18T14:14:27.3899780Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3900834Z with:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3901482Z   persist-credentials: false
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3902138Z   repository: gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3907570Z   token: ***
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3908079Z   ssh-strict: true
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3908603Z   ssh-user: git
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3909121Z   clean: true
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3909658Z   sparse-checkout-cone-mode: true
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3910287Z   fetch-depth: 1
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3910818Z   fetch-tags: false
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3911460Z   show-progress: true
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3911995Z   lfs: false
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3912494Z   submodules: false
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3913033Z   set-safe-directory: true
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3913643Z   allow-unsafe-pr-checkout: false
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.3914343Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.5982405Z Syncing repository: gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.5984944Z ##[group]Getting Git version info
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.5986180Z Working directory is '/home/runner/work/nano-dora/nano-dora'
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.5987751Z [command]/usr/bin/git version
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6028554Z git version 2.56.1
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6053815Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6063871Z Temporarily overriding HOME='/home/runner/work/_temp/bf76401e-6f47-4b32-9965-f601d9cfe480' before making global git config changes
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6066845Z Adding repository directory to the temporary git global config as a safe directory
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6069192Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6124014Z Deleting the contents of '/home/runner/work/nano-dora/nano-dora'
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6128980Z ##[group]Determining repository object format
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6130947Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6132460Z ##[group]Initializing the repository
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6135609Z [command]/usr/bin/git init /home/runner/work/nano-dora/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6258313Z hint: Using 'master' as the name for the initial branch. This default branch name
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6260509Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6262372Z hint: to use in all of your new repositories, which will suppress this warning,
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6263506Z hint: call:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6264027Z hint:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6264794Z hint: 	git config --global init.defaultBranch <name>
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6265628Z hint:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6266719Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6267888Z hint: 'development'. The just-created branch can be renamed via this command:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6268788Z hint:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6269314Z hint: 	git branch -m <name>
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6269896Z hint:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6270656Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6272808Z Initialized empty Git repository in /home/runner/work/nano-dora/nano-dora/.git/
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6276462Z [command]/usr/bin/git remote add origin https://github.com/gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6395796Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6397982Z ##[group]Disabling automatic garbage collection
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6399666Z [command]/usr/bin/git config --local gc.auto 0
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6438259Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6439855Z ##[group]Setting up auth
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6441143Z Removing SSH command configuration
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6443880Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6490499Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6824511Z Removing HTTP extra header
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6830091Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.6871877Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.7075431Z Removing includeIf entries pointing to credentials config files
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.7081129Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.7126424Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.7345204Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.7396324Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.7442479Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.7487868Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.7534561Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.7576087Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.7577626Z ##[group]Fetching the repository
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:27.7584775Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a62980053879a1c3d133996ab9178e9427edb243:refs/remotes/origin/main
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.7575920Z From https://github.com/gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.7577890Z  * [new ref]         a62980053879a1c3d133996ab9178e9427edb243 -> origin/main
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.7583987Z [command]/usr/bin/git branch --list --remote origin/main
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.7621378Z   origin/main
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.7627292Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.7655575Z a62980053879a1c3d133996ab9178e9427edb243
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.7660544Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.7661831Z ##[group]Determining the checkout info
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.7662972Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.7663987Z [command]/usr/bin/git sparse-checkout disable
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.7716091Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.7751024Z ##[group]Checking out the ref
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.7753336Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8018066Z Switched to a new branch 'main'
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8021619Z branch 'main' set up to track 'origin/main'.
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8028978Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8077258Z [command]/usr/bin/git log -1 --format=%H
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8108011Z a62980053879a1c3d133996ab9178e9427edb243
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8117043Z ##[group]Removing auth
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8117955Z Removing SSH command configuration
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8119639Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8156647Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8352453Z Removing HTTP extra header
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8355521Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8393342Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8584582Z Removing includeIf entries pointing to credentials config files
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8586790Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8626980Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8628147Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8629086Z includeif.gitdir:/github/workspace/.git.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8630150Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8636501Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8665913Z /home/runner/work/_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8676202Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8715814Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8742813Z /home/runner/work/_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8750551Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8796159Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8826626Z /github/runner_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8832998Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8868359Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8896287Z /github/runner_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8904167Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.8942315Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.9134285Z Removing credentials config '/home/runner/work/_temp/git-credentials-5d8e6a70-3a6d-4b90-9d51-c61580eeb920.config'
+Resume and checkpoint MMLU-Pro core-only	Check out the benchmark instructions and helper	2026-12-18T14:14:28.9142469Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	﻿2026-12-18T14:14:28.9399829Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-18T14:14:28.9400765Z with:
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-18T14:14:28.9401328Z   python-version: 3.12.16
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-18T14:14:28.9401883Z   check-latest: false
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-18T14:14:28.9406611Z   token: ***
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-18T14:14:28.9407103Z   update-environment: true
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-18T14:14:28.9407687Z   allow-prereleases: false
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-18T14:14:28.9408250Z   freethreaded: false
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-18T14:14:28.9408762Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-18T14:14:29.0416543Z ##[group]Installed versions
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-18T14:14:29.0443198Z Successfully set up CPython (3.12.16)
+Resume and checkpoint MMLU-Pro core-only	Set up the pinned Python version	2026-12-18T14:14:29.0445089Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	﻿2026-12-18T14:14:29.0655946Z ##[group]Run if [ -f benchmarks/mmlu-pro/results/core_only.json ]; then
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0657919Z ^[[36;1mif [ -f benchmarks/mmlu-pro/results/core_only.json ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0659540Z ^[[36;1m  echo "complete=true" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0660668Z ^[[36;1melse^[[0m
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0661735Z ^[[36;1m  echo "complete=false" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0662508Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0730340Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0731442Z env:
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0732291Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0733675Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0735033Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0736269Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0737502Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0738755Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Stop after the aggregate has reached main	2026-12-18T14:14:29.0739893Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	﻿2026-12-18T14:14:29.0948716Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.0949467Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.0950233Z ^[[36;1mif [ -n "$SEED_REF" ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.0950977Z ^[[36;1m  [[ "$SEED_REF" =~ ^codex/mmlu-core-seed-[0-9a-f]{8}$ ]]^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.0951956Z ^[[36;1m  echo "mode=seed" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.0952619Z ^[[36;1m  exit 0^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.0953109Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.0954060Z ^[[36;1martifacts="$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=mmlu-core-state&per_page=100")"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.0955935Z ^[[36;1mselected="$(jq -c '[.artifacts[] | select(.name == "mmlu-core-state" and .expired == false)] | sort_by(.created_at) | if length == 0 then null else .[-1] end' <<< "$artifacts")"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.0957739Z ^[[36;1m[ "$selected" != "null" ] || { echo "No encrypted checkpoint artifact is available" >&2; exit 1; }^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.0958793Z ^[[36;1mecho "mode=artifact" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.0959750Z ^[[36;1mecho "run_id=$(jq -r '.workflow_run.id' <<< "$selected")" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.0960980Z ^[[36;1mecho "artifact_id=$(jq -r '.id' <<< "$selected")" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.0999997Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.1000568Z env:
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.1001154Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.1002179Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.1003119Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.1003974Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.1004829Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.1005699Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.1010966Z   GH_TOKEN: ***
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.1011520Z   SEED_REF: 
+Resume and checkpoint MMLU-Pro core-only	Select the seed branch or latest encrypted checkpoint	2026-12-18T14:14:29.1011998Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	﻿2026-12-18T14:14:29.5977459Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.5977823Z with:
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.5978001Z   name: mmlu-core-state
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.5978212Z   path: /home/runner/work/_temp/mmlu-core-state
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.5978447Z   repository: gatchimuchio/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.5978651Z   run-id: 50262536695
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.5980360Z   github-token: ***
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.5980549Z   merge-multiple: false
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.5980738Z   skip-decompress: false
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.6000526Z   digest-mismatch: error
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.6000841Z env:
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.6001143Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.6001727Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.6002184Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.6002613Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.6003035Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.6003513Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.6003898Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:29.6979883Z Downloading single artifact
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:30.1014869Z Preparing to download the following artifacts:
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:30.1016013Z - mmlu-core-state (ID: 17231664846, Size: 9817561, Expected Digest: sha256:849a965981aa07d1ca480b1a26144e9429c87d1278bdaba2a5b2645d757d5303)
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:30.1023488Z Downloading artifact '17231664846' from 'gatchimuchio/nano-dora'
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:30.3940460Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/a43659cb-c56a-43d9-8a5a-1fac5ad0be4b/workflow-job-run-bfc22465-40c0-53f4-9382-482cd8f295b3/artifacts/077b80f677a5583e6d65acd99b276dd25473625a46145b131864b644180f06e8.zip
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:30.3941816Z Starting download of artifact to: /home/runner/work/_temp/mmlu-core-state
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:30.6567161Z (node:2291) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:30.6568116Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:31.2988746Z SHA256 digest of downloaded artifact is 849a965981aa07d1ca480b1a26144e9429c87d1278bdaba2a5b2645d757d5303
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:31.2991081Z Artifact download completed successfully.
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:31.2991526Z Total of 1 artifact(s) downloaded
+Resume and checkpoint MMLU-Pro core-only	Download the latest checkpoint artifact	2026-12-18T14:14:31.2991807Z Download artifact has finished successfully
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	﻿2026-12-18T14:14:31.3116128Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3116361Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3116566Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py decrypt-bundle \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3116828Z ^[[36;1m  --input "$RUNNER_TEMP/mmlu-core-state/state.enc" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3117050Z ^[[36;1m  --out-dir "$RUNNER_TEMP/mmlu-core-input"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3151667Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3151840Z env:
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3152172Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3152430Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3152677Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3152898Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3153126Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3153344Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3153827Z   MMLU_CORE_AES_KEY: ***
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:31.3153966Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Decrypt and authenticate the checkpoint bundle	2026-12-18T14:14:32.2239755Z {"state": "PARTIAL_FIXED_PREFIX", "completed": 11619, "target": 12032}
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	﻿2026-12-18T14:14:32.2366554Z ##[group]Run python benchmarks/mmlu-pro/resume_core.py "$RUNNER_TEMP/mmlu-core-input/source.zip" --check-only
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-18T14:14:32.2367019Z ^[[36;1mpython benchmarks/mmlu-pro/resume_core.py "$RUNNER_TEMP/mmlu-core-input/source.zip" --check-only^[[0m
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-18T14:14:32.2402184Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-18T14:14:32.2402335Z env:
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-18T14:14:32.2402496Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-18T14:14:32.2402771Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-18T14:14:32.2403052Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-18T14:14:32.2403266Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-18T14:14:32.2403494Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-18T14:14:32.2403714Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-18T14:14:32.2403900Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Verify the original attached archive	2026-12-18T14:14:32.3171695Z Source rows: 1878 of 12032
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	﻿2026-12-18T14:14:32.3267648Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3267878Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3268088Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py restore-workspace \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3268363Z ^[[36;1m  --source-zip "$RUNNER_TEMP/mmlu-core-input/source.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3268649Z ^[[36;1m  --checkpoint-zip "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3268888Z ^[[36;1m  --work-dir "$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3303852Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3304010Z env:
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3304171Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3304422Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3304664Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3304886Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3305110Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3305369Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:32.3305559Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Restore the latest checkpoint without changing the source ZIP	2026-12-18T14:14:33.7009322Z {"state": "PARTIAL_FIXED_PREFIX", "completed": 11619, "target": 12032}
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	﻿2026-12-18T14:14:33.7117154Z ##[group]Run python benchmarks/mmlu-pro/actions_state.py validate-checkpoint \
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-18T14:14:33.7117529Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py validate-checkpoint \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-18T14:14:33.7117812Z ^[[36;1m  --checkpoint-zip "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-18T14:14:33.7118045Z ^[[36;1m  --github-output "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-18T14:14:33.7152096Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-18T14:14:33.7152245Z env:
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-18T14:14:33.7152404Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-18T14:14:33.7152768Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-18T14:14:33.7153013Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-18T14:14:33.7153237Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-18T14:14:33.7153458Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-18T14:14:33.7153678Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-18T14:14:33.7154032Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Read the current checkpoint status	2026-12-18T14:14:34.1372201Z {"complete": false, "state": "PARTIAL_FIXED_PREFIX", "completed": 11619, "remaining": 413, "verification": "matched"}
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	﻿2026-12-18T14:14:34.1486176Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:34.1486393Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:34.1486550Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:34.1486767Z ^[[36;1mtimeout --signal=TERM 40m bash "$work/core_live/bootstrap.sh"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:34.1486988Z ^[[36;1mtouch "$work/.prepared"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:34.1521990Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:34.1522150Z env:
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:34.1522317Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:34.1522571Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:34.1522815Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:34.1523040Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:34.1523263Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:34.1523501Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:34.1523691Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:36.3776621Z Collecting SudachiPy==0.6.11
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:36.4049459Z   Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (12 kB)
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:36.4242808Z Collecting SudachiDict-core==20260723
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:36.4285373Z   Downloading sudachidict_core-20260723-py3-none-any.whl.metadata (2.7 kB)
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:36.5927083Z Collecting duckdb==2.0.1
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:36.5959082Z   Downloading duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.1 kB)
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:36.6059312Z Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.6 MB)
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:36.6361106Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 61.1 MB/s eta 0:00:00
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:36.6404437Z Downloading sudachidict_core-20260723-py3-none-any.whl (72.3 MB)
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:37.3008274Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.3/72.3 MB 109.6 MB/s eta 0:00:00
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:37.3039324Z Downloading duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (24.9 MB)
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:37.4676983Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.9/24.9 MB 152.6 MB/s eta 0:00:00
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:37.5280544Z Installing collected packages: SudachiPy, SudachiDict-core, duckdb
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:38.5684204Z Successfully installed SudachiDict-core-20260723 SudachiPy-0.6.11 duckdb-2.0.1
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:38.6502687Z 
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:38.6503502Z [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:38.6503999Z [notice] To update, run: pip install --upgrade pip
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:38.7171728Z Cloning into 'nano'...
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:39.8278561Z HEAD is now at 13ba101 Keep research CI read-only after publishing the beta
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:39.8296281Z Cloning into 'mini'...
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:43.1643089Z HEAD is now at fe5822de feat: import locked MINIDORA Engine 0.6.0b1 with provenance and acceptance surface
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:43.9610645Z questions.jsonl 1203af11613173f80609f16cda9bb140482d965aa04829d2fcf654c9d3226772
+Resume and checkpoint MMLU-Pro core-only	Prepare the pinned runtime and data	2026-12-18T14:14:43.9611376Z labels.jsonl 8ae39a4902024575bc8eb249a049915b9f90dedef1c676ebf2c1b652959aebed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	﻿2026-12-18T14:14:43.9856214Z ##[group]Run set -uo pipefail
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9856443Z ^[[36;1mset -uo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9856606Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9856779Z ^[[36;1mset +e^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9856939Z ^[[36;1mtimeout --signal=TERM --kill-after=5m 300m \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9857156Z ^[[36;1m  python benchmarks/mmlu-pro/resume_core.py \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9857366Z ^[[36;1m    "$RUNNER_TEMP/mmlu-core-input/source.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9857558Z ^[[36;1m    --work-dir "$work"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9857710Z ^[[36;1mstatus=$?^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9857859Z ^[[36;1mset -e^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9857997Z ^[[36;1mif [ "$status" -eq 124 ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9858319Z ^[[36;1m  echo "exit_code=0" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9858517Z ^[[36;1m  echo "timeboxed=true" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9858690Z ^[[36;1melse^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9858840Z ^[[36;1m  echo "exit_code=$status" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9859047Z ^[[36;1m  echo "timeboxed=false" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9859234Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9894524Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9894677Z env:
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9894845Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9895097Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9895344Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9895569Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9895789Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9896014Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:43.9896213Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:44.0673090Z Source rows: 1878 of 12032
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:44.1033777Z Run directory: /home/runner/work/_temp/mmlu-pro-core
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:14:45.5575387Z resuming 11619 target 12032 slots 24
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:15:50.1202654Z 1797603350 10266 ok 16 refs | 11620 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:16:32.7587577Z 1797603393 8589 ok 16 refs | 11621 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:16:48.3852270Z 1797603408 8901 ok 16 refs | 11622 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:17:30.7732216Z 1797603451 8743 ok 16 refs | 11623 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:17:35.2812622Z 1797603455 4042 ok 16 refs | 11624 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:17:55.5242387Z 1797603476 9670 ok 16 refs | 11625 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:18:46.1072269Z 1797603526 4416 ok 16 refs | 11626 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:19:39.9742269Z 1797603580 3956 ok 20 refs | 11627 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:20:05.6722207Z 1797603606 9924 ok 16 refs | 11628 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:20:12.6112169Z 1797603613 9199 ok 16 refs | 11629 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:20:28.9192201Z 1797603629 10079 ok 16 refs | 11630 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:20:41.6982311Z 1797603642 7750 ok 16 refs | 11631 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:20:46.1082410Z 1797603646 9692 ok 32 refs | 11632 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:21:09.5472229Z 1797603670 7862 ok 4 refs | 11633 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:21:21.3162258Z 1797603681 10218 ok 16 refs | 11634 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:21:39.0172282Z 1797603699 8514 ok 16 refs | 11635 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:21:39.8012269Z 1797603700 3615 ok 28 refs | 11636 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:22:17.0282175Z 1797603737 10157 ok 13 refs | 11637 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:22:17.8832252Z 1797603738 10261 ok 16 refs | 11638 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:22:18.0974646Z 1797603738 8310 ok 32 refs | 11639 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:22:23.6232214Z 1797603744 3854 ok 0 refs | 11640 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:23:24.8792186Z 1797603805 8819 ok 16 refs | 11641 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:24:19.3542211Z 1797603859 8668 ok 16 refs | 11642 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:24:43.4212339Z 1797603883 9204 ok 16 refs | 11643 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:25:14.5062842Z 1797603915 8156 ok 32 refs | 11644 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:25:15.6014437Z 1797603916 8316 ok 16 refs | 11645 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:25:54.6653228Z 1797603955 9509 ok 16 refs | 11646 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:26:00.8499782Z 1797603961 8445 ok 32 refs | 11647 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:26:20.4022214Z 1797603980 8808 ok 16 refs | 11648 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:27:15.4762267Z 1797604035 7707 ok 16 refs | 11649 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:27:36.3072245Z 1797604056 8424 ok 16 refs | 11650 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:27:36.3962261Z 1797604056 9047 ok 32 refs | 11651 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:28:03.5122449Z 1797604084 10027 ok 32 refs | 11652 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:28:10.2622374Z 1797604090 9580 ok 16 refs | 11653 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:28:16.8092417Z 1797604097 4543 ok 32 refs | 11654 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:28:31.9952209Z 1797604112 8680 ok 3 refs | 11655 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:28:55.8760818Z 1797604136 8547 ok 16 refs | 11656 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:29:05.1162201Z 1797604145 10262 ok 16 refs | 11657 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:29:15.3572480Z 1797604155 4288 ok 32 refs | 11658 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:29:25.4792513Z 1797604165 10244 ok 16 refs | 11659 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:29:42.4884702Z 1797604182 9351 ok 16 refs | 11660 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:29:47.3382263Z 1797604187 7749 ok 16 refs | 11661 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:30:09.8622275Z 1797604210 9905 ok 16 refs | 11662 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:30:10.9552337Z 1797604211 8719 ok 16 refs | 11663 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:30:24.7582891Z 1797604225 8512 ok 32 refs | 11664 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:31:15.9752293Z 1797604276 8902 ok 9 refs | 11665 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:31:45.2564521Z 1797604305 7708 ok 16 refs | 11666 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:32:03.1222323Z 1797604323 9491 ok 15 refs | 11667 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:32:44.8232344Z 1797604365 9871 ok 11 refs | 11668 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:33:41.8050574Z 1797604422 9617 ok 32 refs | 11669 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:34:03.5472548Z 1797604444 4080 ok 32 refs | 11670 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:34:11.0762293Z 1797604451 8315 ok 16 refs | 11671 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:34:11.2741103Z 1797604451 8340 ok 16 refs | 11672 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:35:14.7172237Z 1797604515 8646 ok 9 refs | 11673 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:36:30.4783787Z 1797604590 8967 ok 16 refs | 11674 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:36:35.3472224Z 1797604595 9277 ok 32 refs | 11675 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:36:44.5310954Z 1797604605 8287 ok 16 refs | 11676 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:36:49.0773380Z 1797604609 9027 ok 32 refs | 11677 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:36:50.5052323Z 1797604610 9555 ok 16 refs | 11678 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:37:12.6314836Z 1797604633 9506 ok 24 refs | 11679 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:37:42.2622256Z 1797604662 10153 ok 16 refs | 11680 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:37:45.3723514Z 1797604665 8107 ok 16 refs | 11681 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:37:47.2242241Z 1797604667 10165 ok 16 refs | 11682 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:37:49.6458794Z 1797604670 8338 ok 16 refs | 11683 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:38:15.2842274Z 1797604695 8294 ok 16 refs | 11684 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:39:02.7042265Z 1797604743 9795 ok 16 refs | 11685 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:39:03.8882244Z 1797604744 10125 ok 16 refs | 11686 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:39:16.9292689Z 1797604757 8270 ok 16 refs | 11687 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:39:40.6929835Z 1797604781 9940 ok 16 refs | 11688 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:39:50.9012332Z 1797604791 8975 ok 32 refs | 11689 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:39:51.8562335Z 1797604792 9310 ok 32 refs | 11690 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:39:57.4552431Z 1797604797 7732 ok 12 refs | 11691 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:40:27.5584583Z 1797604828 8592 ok 16 refs | 11692 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:40:27.7091409Z 1797604828 10028 ok 16 refs | 11693 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:40:29.0542363Z 1797604829 9678 ok 16 refs | 11694 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:40:35.3952261Z 1797604835 9222 ok 16 refs | 11695 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:41:11.0382171Z 1797604871 9127 ok 16 refs | 11696 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:41:28.5072244Z 1797604889 10173 ok 16 refs | 11697 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:41:32.8912255Z 1797604893 9802 ok 32 refs | 11698 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:41:53.3932243Z 1797604913 9303 ok 16 refs | 11699 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:42:01.1132193Z 1797604921 8874 ok 16 refs | 11700 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:42:28.1012196Z 1797604948 9081 ok 32 refs | 11701 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:42:38.6290804Z 1797604959 8458 ok 16 refs | 11702 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:42:49.1732197Z 1797604969 8818 ok 32 refs | 11703 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:43:15.9762279Z 1797604996 4009 ok 32 refs | 11704 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:43:49.7232433Z 1797605030 9945 ok 16 refs | 11705 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:44:21.0322381Z 1797605061 8563 ok 32 refs | 11706 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:44:50.2892295Z 1797605090 8572 ok 16 refs | 11707 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:44:59.8948450Z {"as_of_jst": "2026-12-18T23:44:54+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 11706, "target": 12032, "remaining": 326, "prior_off": 839, "core_only": 10867, "with_final_references": 11405, "no_final_references": 301, "core_states": {"COMMIT": 10021, "SUSPEND": 1685}, "scored_prefix": 11473, "overall": {"n": 11473, "answered": 9821, "correct": 974, "incorrect": 8847, "suspended": 1652, "fail": 0, "accuracy_pct": 8.489497, "accuracy_answered_pct": 9.917524, "coverage_pct": 85.600976, "with_final_references": 11174, "no_final_references": 299, "prior_off": 839, "core_only": 10634}, "random_baselines": {"all_questions": {"questions": 11473, "options_histogram": {"3": 21, "4": 598, "5": 51, "6": 90, "7": 154, "8": 308, "9": 782, "10": 9469}, "expected_correct": 1275.9888888888888, "actual_correct": 974, "excess_correct": -301.9888888888889, "expected_accuracy_pct": 11.12166729616394, "actual_accuracy_pct": 8.489497080101106, "expected_accuracy_over_all_pct": 11.12166729616394, "actual_accuracy_over_all_pct": 8.489497080101106}, "same_committed_questions": {"questions": 9821, "options_histogram": {"3": 16, "4": 459, "5": 40, "6": 74, "7": 134, "8": 275, "9": 716, "10": 8107}, "expected_correct": 1084.1900793650793, "actual_correct": 974, "excess_correct": -110.19007936507937, "expected_accuracy_pct": 11.039507986611133, "actual_accuracy_pct": 9.917523673760309, "expected_accuracy_over_all_pct": 9.449926604768407, "actual_accuracy_over_all_pct": 8.489497080101106}}, "live_queries": {"縮退": 404157, "失敗": 190647, "取得": 256, "空": 2}, "provider_status": {"Crossref:失敗": 588603, "EuropePMC:取得": 198964, "EuropePMC:空": 195771, "Wikipedia:en:失敗": 579216, "Crossref:取得": 6340, "Wikipedia:en:取得": 2737, "Wikipedia:en:空": 12650, "EuropePMC:失敗": 200327, "Crossref:空": 119, "Wikipedia:en:縮退": 459}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:46:20.1652374Z 1797605180 9724 ok 16 refs | 11708 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:46:31.0240196Z 1797605191 9484 ok 32 refs | 11709 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:46:59.3362324Z 1797605219 8889 ok 32 refs | 11710 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:47:04.3054152Z 1797605224 9701 ok 16 refs | 11711 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:47:09.5892250Z 1797605230 8242 ok 32 refs | 11712 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:47:13.9850782Z 1797605234 4078 ok 32 refs | 11713 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:47:15.7901529Z 1797605236 9009 ok 16 refs | 11714 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:47:31.0682266Z 1797605251 8202 ok 16 refs | 11715 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:47:47.2956888Z 1797605267 9338 ok 16 refs | 11716 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:48:47.6603997Z 1797605328 10007 ok 16 refs | 11717 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:48:53.8269642Z 1797605334 9133 ok 32 refs | 11718 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:48:57.3942226Z 1797605337 9126 ok 16 refs | 11719 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:49:02.6842236Z 1797605343 8498 ok 16 refs | 11720 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:49:07.4402250Z 1797605347 10342 ok 16 refs | 11721 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:49:14.4272097Z 1797605354 9777 ok 16 refs | 11722 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:49:33.5232173Z 1797605374 8810 ok 16 refs | 11723 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:49:58.9232252Z 1797605399 9055 ok 16 refs | 11724 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:50:07.6862561Z 1797605408 7964 ok 16 refs | 11725 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:50:22.3708911Z 1797605422 10071 ok 32 refs | 11726 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:50:48.3922151Z 1797605448 10008 ok 16 refs | 11727 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:51:00.1732249Z 1797605460 8845 ok 32 refs | 11728 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:51:00.4497666Z 1797605460 10227 ok 20 refs | 11729 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:51:08.2392180Z 1797605468 7930 ok 16 refs | 11730 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:51:12.0382298Z 1797605472 8898 ok 14 refs | 11731 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:51:14.4592210Z 1797605474 9102 ok 32 refs | 11732 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:51:18.7832215Z 1797605479 9114 ok 16 refs | 11733 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:51:34.5242220Z 1797605495 9411 ok 7 refs | 11734 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:51:36.3272206Z 1797605496 8549 ok 32 refs | 11735 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:51:47.1432341Z 1797605507 7943 ok 16 refs | 11736 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:52:15.8712362Z 1797605536 10344 ok 29 refs | 11737 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:52:40.3712234Z 1797605560 8364 ok 32 refs | 11738 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:52:53.3712271Z 1797605573 8969 ok 16 refs | 11739 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:54:04.0682278Z 1797605644 9157 ok 16 refs | 11740 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:54:12.0073148Z 1797605652 8020 ok 16 refs | 11741 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:54:39.4213464Z 1797605679 9851 ok 16 refs | 11742 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:54:57.4062292Z 1797605697 8759 ok 16 refs | 11743 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:55:28.3718976Z 1797605728 9652 ok 16 refs | 11744 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:55:30.2022269Z 1797605730 9779 ok 14 refs | 11745 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:55:58.4753210Z 1797605758 7730 ok 16 refs | 11746 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:56:36.0112264Z 1797605796 10110 ok 16 refs | 11747 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:56:51.9352629Z 1797605812 9078 ok 32 refs | 11748 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:56:57.7302425Z 1797605818 8022 ok 16 refs | 11749 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:57:01.4332336Z 1797605821 7872 ok 32 refs | 11750 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:57:09.8602391Z 1797605830 9797 ok 6 refs | 11751 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:57:44.7112390Z 1797605865 8350 ok 32 refs | 11752 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:58:03.0482329Z 1797605883 9807 ok 16 refs | 11753 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:58:06.5822246Z 1797605887 10045 ok 16 refs | 11754 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:58:07.6132347Z 1797605888 7688 ok 32 refs | 11755 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:58:37.5382172Z 1797605918 9510 ok 16 refs | 11756 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:58:48.8722268Z 1797605929 10032 ok 16 refs | 11757 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:59:05.8932358Z 1797605946 10305 ok 32 refs | 11758 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:59:38.5012221Z 1797605978 8527 ok 16 refs | 11759 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:59:49.3262400Z 1797605989 8715 ok 16 refs | 11760 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T14:59:55.4802366Z 1797605995 8366 ok 32 refs | 11761 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:00:05.7750218Z 1797606006 9614 ok 32 refs | 11762 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:00:55.2071779Z 1797606055 10306 ok 16 refs | 11763 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:00:56.8422208Z 1797606057 8626 ok 16 refs | 11764 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:01:07.2102217Z 1797606067 7944 ok 32 refs | 11765 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:01:10.1922678Z 1797606070 9862 ok 16 refs | 11766 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:01:11.0168068Z 1797606071 8231 ok 32 refs | 11767 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:01:15.0682273Z 1797606075 8538 ok 10 refs | 11768 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:01:20.1522410Z 1797606080 9342 ok 16 refs | 11769 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:01:29.7592211Z 1797606090 9196 ok 16 refs | 11770 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:01:32.5772205Z 1797606093 8655 ok 32 refs | 11771 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:01:52.2252306Z 1797606112 8490 ok 29 refs | 11772 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:01:57.7406165Z 1797606118 10279 ok 32 refs | 11773 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:01:58.7052405Z 1797606119 10183 ok 16 refs | 11774 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:02:13.1712293Z 1797606133 9837 ok 16 refs | 11775 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:02:14.1754117Z 1797606134 7924 ok 26 refs | 11776 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:02:18.9562212Z 1797606139 8251 ok 16 refs | 11777 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:02:53.7188059Z 1797606174 8973 ok 16 refs | 11778 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:02:57.3172407Z 1797606177 7948 ok 16 refs | 11779 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:03:22.0192270Z 1797606202 8786 ok 16 refs | 11780 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:03:41.8822227Z 1797606222 8537 ok 16 refs | 11781 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:03:43.0642175Z 1797606223 8502 ok 16 refs | 11782 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:03:43.6382247Z 1797606224 8120 ok 16 refs | 11783 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:03:47.6712447Z 1797606228 7842 ok 16 refs | 11784 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:03:57.1851230Z 1797606237 9456 ok 20 refs | 11785 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:03:59.8972172Z 1797606240 9735 ok 16 refs | 11786 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:04:04.2600445Z 1797606244 8413 ok 16 refs | 11787 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:04:05.8797026Z 1797606246 9362 ok 16 refs | 11788 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:04:06.5632533Z 1797606247 8189 ok 32 refs | 11789 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:04:14.5034673Z 1797606255 7831 ok 10 refs | 11790 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:05:15.9302463Z 1797606316 8356 ok 16 refs | 11791 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:05:21.2153165Z 1797606321 9508 ok 16 refs | 11792 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:05:30.0142697Z 1797606330 9219 ok 16 refs | 11793 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:05:35.5442520Z 1797606336 10098 ok 12 refs | 11794 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:05:42.4232353Z 1797606342 7874 ok 16 refs | 11795 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:05:53.7574596Z 1797606354 9608 ok 16 refs | 11796 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:06:28.1782524Z 1797606388 9228 ok 16 refs | 11797 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:06:51.5212860Z 1797606412 8473 ok 16 refs | 11798 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:07:00.9462259Z 1797606421 8867 ok 16 refs | 11799 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:07:16.2462178Z 1797606436 9149 ok 16 refs | 11800 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:07:20.0519277Z 1797606440 9991 ok 32 refs | 11801 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:07:21.9402295Z 1797606442 7998 ok 16 refs | 11802 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:07:24.9692417Z 1797606445 8259 ok 16 refs | 11803 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:07:39.5242380Z 1797606460 10115 ok 16 refs | 11804 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:07:46.7152316Z 1797606467 9380 ok 16 refs | 11805 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:07:47.0752389Z 1797606467 9957 ok 16 refs | 11806 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:07:55.9392428Z 1797606476 8015 ok 32 refs | 11807 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:08:30.3562168Z 1797606510 10242 ok 16 refs | 11808 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:08:40.5662211Z 1797606521 9666 ok 16 refs | 11809 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:09:17.3493324Z 1797606557 8215 ok 8 refs | 11810 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:09:40.8752377Z 1797606581 10280 ok 7 refs | 11811 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:09:45.4052259Z 1797606585 8385 ok 16 refs | 11812 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:09:46.8423179Z 1797606587 8320 ok 16 refs | 11813 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:10:14.1472505Z 1797606614 7761 ok 16 refs | 11814 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:10:41.8622277Z 1797606642 9786 ok 16 refs | 11815 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:10:52.0704397Z 1797606652 7729 ok 23 refs | 11816 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:11:22.3152489Z 1797606682 9100 ok 32 refs | 11817 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:11:40.5035116Z 1797606701 9570 ok 16 refs | 11818 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:11:44.0972220Z 1797606704 9973 ok 16 refs | 11819 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:11:48.2605190Z 1797606708 9431 ok 16 refs | 11820 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:12:08.1242226Z 1797606728 10105 ok 32 refs | 11821 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:12:55.0052286Z 1797606775 8282 ok 32 refs | 11822 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:12:55.6152461Z 1797606776 8161 ok 16 refs | 11823 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:13:02.6470403Z 1797606783 10179 ok 16 refs | 11824 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:13:05.7120683Z 1797606786 9859 ok 32 refs | 11825 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:13:21.5655652Z 1797606802 9472 ok 32 refs | 11826 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:13:42.2932247Z 1797606822 8036 ok 16 refs | 11827 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:13:58.7102234Z 1797606839 10061 ok 16 refs | 11828 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:14:03.1932314Z 1797606843 7793 ok 32 refs | 11829 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:14:14.0342282Z 1797606854 9367 ok 4 refs | 11830 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:14:35.4522133Z 1797606875 9012 ok 29 refs | 11831 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:14:43.4132266Z 1797606883 9990 ok 32 refs | 11832 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:14:57.2942209Z 1797606897 9035 ok 14 refs | 11833 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:14:58.9292419Z 1797606899 10002 ok 16 refs | 11834 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:15:00.5692284Z 1797606901 10060 ok 16 refs | 11835 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:15:00.7564198Z 1797606901 8540 ok 16 refs | 11836 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:15:22.0328710Z {"as_of_jst": "2026-12-19T00:15:17+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 11836, "target": 12032, "remaining": 196, "prior_off": 839, "core_only": 10997, "with_final_references": 11535, "no_final_references": 301, "core_states": {"COMMIT": 10134, "SUSPEND": 1702}, "scored_prefix": 11754, "overall": {"n": 11754, "answered": 10057, "correct": 1002, "incorrect": 9055, "suspended": 1697, "fail": 0, "accuracy_pct": 8.524758, "accuracy_answered_pct": 9.96321, "coverage_pct": 85.562362, "with_final_references": 11453, "no_final_references": 301, "prior_off": 839, "core_only": 10915}, "random_baselines": {"all_questions": {"questions": 11754, "options_histogram": {"3": 21, "4": 602, "5": 51, "6": 91, "7": 157, "8": 313, "9": 797, "10": 9722}, "expected_correct": 1305.1757936507936, "actual_correct": 1002, "excess_correct": -303.17579365079365, "expected_accuracy_pct": 11.104098976099998, "actual_accuracy_pct": 8.52475752935171, "expected_accuracy_over_all_pct": 11.104098976099998, "actual_accuracy_over_all_pct": 8.52475752935171}, "same_committed_questions": {"questions": 10057, "options_histogram": {"3": 16, "4": 460, "5": 40, "6": 75, "7": 137, "8": 279, "9": 729, "10": 8321}, "expected_correct": 1108.3797619047618, "actual_correct": 1002, "excess_correct": -106.3797619047619, "expected_accuracy_pct": 11.020978044195704, "actual_accuracy_pct": 9.963209704683305, "expected_accuracy_over_all_pct": 9.429809102473728, "actual_accuracy_over_all_pct": 8.52475752935171}}, "live_queries": {"縮退": 410848, "失敗": 190707, "取得": 257, "空": 2}, "provider_status": {"Crossref:失敗": 595316, "EuropePMC:取得": 203224, "EuropePMC:空": 198203, "Wikipedia:en:失敗": 585851, "Crossref:取得": 6379, "Wikipedia:en:取得": 2757, "Wikipedia:en:空": 12742, "EuropePMC:失敗": 200387, "Crossref:空": 119, "Wikipedia:en:縮退": 464}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:15:22.0969538Z 1797606922 8621 ok 16 refs | 11837 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:15:32.0152217Z 1797606932 7723 ok 16 refs | 11838 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:15:46.4542501Z 1797606946 8069 ok 16 refs | 11839 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:16:14.4732193Z 1797606974 8768 ok 16 refs | 11840 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:16:23.6463422Z 1797606984 9011 ok 32 refs | 11841 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:16:41.6582190Z 1797607002 8080 ok 16 refs | 11842 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:17:14.4972205Z 1797607034 7840 ok 32 refs | 11843 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:17:41.6422366Z 1797607062 9079 ok 16 refs | 11844 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:18:01.7502237Z 1797607082 8049 ok 5 refs | 11845 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:18:12.2562258Z 1797607092 7846 ok 16 refs | 11846 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:18:19.9240249Z 1797607100 8528 ok 16 refs | 11847 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:18:37.3822288Z 1797607117 10164 ok 32 refs | 11848 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:18:37.8022284Z 1797607118 8290 ok 16 refs | 11849 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:19:34.1902168Z 1797607174 10311 ok 16 refs | 11850 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:20:45.2842224Z 1797607245 9883 ok 16 refs | 11851 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:20:55.0302206Z 1797607255 9630 ok 16 refs | 11852 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:22:17.5352302Z 1797607338 8333 ok 16 refs | 11853 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:22:32.9842351Z 1797607353 8482 ok 16 refs | 11854 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:24:09.5512209Z 1797607450 9242 ok 16 refs | 11855 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:24:32.8312278Z 1797607473 9805 ok 16 refs | 11856 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:24:51.3632329Z 1797607491 9089 ok 16 refs | 11857 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:25:15.5132329Z 1797607516 7891 ok 32 refs | 11858 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:25:16.9822227Z 1797607517 8227 ok 32 refs | 11859 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:25:21.2091157Z 1797607521 9386 ok 32 refs | 11860 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:25:24.8942554Z 1797607525 9328 ok 32 refs | 11861 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:25:37.8472319Z 1797607538 9831 ok 16 refs | 11862 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:26:12.3812200Z 1797607572 9808 ok 32 refs | 11863 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:26:24.7662194Z 1797607585 9702 ok 15 refs | 11864 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:26:44.3892401Z 1797607604 7959 ok 16 refs | 11865 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:26:44.7202245Z 1797607605 9787 ok 16 refs | 11866 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:27:43.3912253Z 1797607663 7918 ok 16 refs | 11867 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:28:15.5862237Z 1797607696 9861 ok 32 refs | 11868 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:28:27.1842168Z 1797607707 8635 ok 16 refs | 11869 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:29:14.3052312Z 1797607754 9845 ok 16 refs | 11870 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:29:37.5312307Z 1797607778 10194 ok 16 refs | 11871 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:29:38.0262495Z 1797607778 8606 ok 16 refs | 11872 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:30:06.3252322Z 1797607806 9526 ok 32 refs | 11873 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:30:23.4859625Z 1797607823 8091 ok 16 refs | 11874 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:31:29.8672488Z 1797607890 8730 ok 16 refs | 11875 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:31:30.9352321Z 1797607891 9581 ok 16 refs | 11876 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:31:38.9092167Z 1797607899 9154 ok 16 refs | 11877 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:31:56.4302207Z 1797607916 7954 ok 7 refs | 11878 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:32:46.6942350Z 1797607967 9898 ok 16 refs | 11879 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:32:53.6303148Z 1797607974 8260 ok 16 refs | 11880 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:33:52.6172326Z 1797608033 9358 ok 16 refs | 11881 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:34:18.4143702Z 1797608058 8585 ok 32 refs | 11882 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:34:54.7972361Z 1797608095 9266 ok 13 refs | 11883 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:34:54.9582308Z 1797608095 8942 ok 5 refs | 11884 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:35:04.6902235Z 1797608105 7853 ok 32 refs | 11885 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:35:05.8872144Z 1797608106 8986 ok 16 refs | 11886 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:35:29.5402243Z 1797608130 8766 ok 16 refs | 11887 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:35:29.7124268Z 1797608130 9345 ok 16 refs | 11888 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:35:35.2782299Z 1797608135 10287 ok 32 refs | 11889 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:35:36.4932343Z 1797608136 8031 ok 32 refs | 11890 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:35:42.1862270Z 1797608142 9718 ok 16 refs | 11891 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:36:00.7173013Z 1797608161 7909 ok 32 refs | 11892 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:36:02.4432191Z 1797608162 8078 ok 16 refs | 11893 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:36:03.0142187Z 1797608163 9042 ok 32 refs | 11894 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:36:19.3222190Z 1797608179 10010 ok 16 refs | 11895 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:36:39.5602173Z 1797608200 10202 ok 16 refs | 11896 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:36:40.1163294Z 1797608200 9300 ok 32 refs | 11897 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:38:03.8392344Z 1797608284 8297 ok 16 refs | 11898 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:38:37.7412334Z 1797608318 9694 ok 22 refs | 11899 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:38:42.5145648Z 1797608323 8790 ok 16 refs | 11900 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:38:55.6012380Z 1797608336 8517 ok 16 refs | 11901 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:38:56.2742295Z 1797608336 10111 ok 32 refs | 11902 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:39:08.4912305Z 1797608348 9293 ok 16 refs | 11903 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:39:22.0982337Z 1797608362 8694 ok 16 refs | 11904 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:39:33.3162301Z 1797608373 9259 ok 16 refs | 11905 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:39:54.9772299Z 1797608395 8994 ok 32 refs | 11906 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:39:55.5052253Z 1797608396 9763 ok 16 refs | 11907 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:39:55.9322250Z 1797608396 8691 ok 32 refs | 11908 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:39:58.7782227Z 1797608399 9497 ok 32 refs | 11909 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:39:59.5982186Z 1797608400 9435 ok 32 refs | 11910 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:40:06.8172189Z 1797608407 9753 ok 16 refs | 11911 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:40:22.7612389Z 1797608423 8723 ok 32 refs | 11912 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:40:25.8327774Z 1797608426 8298 ok 16 refs | 11913 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:41:02.3612818Z 1797608462 9487 ok 16 refs | 11914 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:41:09.8832192Z 1797608470 8057 ok 27 refs | 11915 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:41:14.3962268Z 1797608474 8121 ok 16 refs | 11916 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:41:27.3152162Z 1797608487 10328 ok 32 refs | 11917 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:41:33.3652205Z 1797608493 8179 ok 16 refs | 11918 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:41:36.9312420Z 1797608497 8692 ok 32 refs | 11919 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:41:36.9909533Z 1797608497 7767 ok 16 refs | 11920 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:41:52.1282181Z 1797608512 9324 ok 32 refs | 11921 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:42:04.7602289Z 1797608525 8993 ok 16 refs | 11922 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:42:28.4362468Z 1797608548 8048 ok 16 refs | 11923 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:42:41.9762426Z 1797608562 9675 ok 32 refs | 11924 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:42:52.4202324Z 1797608572 10024 ok 16 refs | 11925 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:43:17.2562235Z 1797608597 7864 ok 16 refs | 11926 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:43:24.3202173Z 1797608604 7714 ok 8 refs | 11927 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:43:40.9662199Z 1797608621 10249 ok 6 refs | 11928 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:43:46.8552453Z 1797608627 8559 ok 32 refs | 11929 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:44:24.5422203Z 1797608665 9138 ok 15 refs | 11930 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:44:24.8442169Z 1797608665 8163 ok 16 refs | 11931 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:44:26.3902279Z 1797608666 9780 ok 16 refs | 11932 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:44:26.5322248Z 1797608667 7752 ok 16 refs | 11933 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:44:31.8952349Z 1797608672 9739 ok 32 refs | 11934 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:44:36.1223028Z 1797608676 8148 ok 16 refs | 11935 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:44:43.2772216Z 1797608683 10072 ok 16 refs | 11936 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:45:15.4583508Z 1797608715 9983 ok 9 refs | 11937 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:45:18.5542159Z 1797608719 8162 ok 16 refs | 11938 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:45:22.5442252Z 1797608723 7949 ok 4 refs | 11939 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:45:32.4372208Z 1797608732 10237 ok 32 refs | 11940 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:45:38.7312199Z 1797608739 8461 ok 8 refs | 11941 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:45:40.4738330Z {"as_of_jst": "2026-12-19T00:45:36+09:00", "state": "PARTIAL_FIXED_PREFIX", "completed": 11939, "target": 12032, "remaining": 93, "prior_off": 839, "core_only": 11100, "with_final_references": 11638, "no_final_references": 301, "core_states": {"COMMIT": 10220, "SUSPEND": 1719}, "scored_prefix": 11838, "overall": {"n": 11838, "answered": 10129, "correct": 1014, "incorrect": 9115, "suspended": 1709, "fail": 0, "accuracy_pct": 8.565636, "accuracy_answered_pct": 10.01086, "coverage_pct": 85.56344, "with_final_references": 11537, "no_final_references": 301, "prior_off": 839, "core_only": 10999}, "random_baselines": {"all_questions": {"questions": 11838, "options_histogram": {"3": 21, "4": 603, "5": 52, "6": 93, "7": 158, "8": 315, "9": 799, "10": 9797}, "expected_correct": 1314.0742063492064, "actual_correct": 1014, "excess_correct": -300.07420634920635, "expected_accuracy_pct": 11.100474795989241, "actual_accuracy_pct": 8.565636087176888, "expected_accuracy_over_all_pct": 11.100474795989241, "actual_accuracy_over_all_pct": 8.565636087176888}, "same_committed_questions": {"questions": 10129, "options_histogram": {"3": 16, "4": 460, "5": 40, "6": 77, "7": 138, "8": 280, "9": 730, "10": 8388}, "expected_correct": 1115.7920634920636, "actual_correct": 1014, "excess_correct": -101.79206349206349, "expected_accuracy_pct": 11.015816600770693, "actual_accuracy_pct": 10.010859907197156, "expected_accuracy_over_all_pct": 9.42551160239959, "actual_accuracy_over_all_pct": 8.565636087176888}}, "live_queries": {"縮退": 416109, "失敗": 190762, "取得": 257, "空": 2}, "provider_status": {"Crossref:失敗": 600601, "EuropePMC:取得": 206945, "EuropePMC:空": 199743, "Wikipedia:en:失敗": 591073, "Crossref:取得": 6410, "Wikipedia:en:取得": 2766, "Wikipedia:en:空": 12822, "EuropePMC:失敗": 200442, "Crossref:空": 119, "Wikipedia:en:縮退": 469}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:45:41.8604610Z 1797608742 10000 ok 16 refs | 11942 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:46:01.8872382Z 1797608762 8416 ok 16 refs | 11943 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:46:02.8382088Z 1797608763 9505 ok 31 refs | 11944 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:46:08.3692160Z 1797608768 8226 ok 32 refs | 11945 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:46:25.7232190Z 1797608786 9691 ok 16 refs | 11946 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:46:39.2702683Z 1797608799 10176 ok 16 refs | 11947 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:46:43.1802295Z 1797608803 10034 ok 16 refs | 11948 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:47:10.5382183Z 1797608831 10282 ok 16 refs | 11949 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:47:17.0072193Z 1797608837 8757 ok 16 refs | 11950 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:47:27.5862263Z 1797608848 8470 ok 32 refs | 11951 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:47:34.5905250Z 1797608855 7773 ok 8 refs | 11952 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:47:43.3292231Z 1797608863 9834 ok 16 refs | 11953 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:47:54.3622162Z 1797608874 9689 ok 16 refs | 11954 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:47:58.0882477Z 1797608878 9142 ok 16 refs | 11955 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:48:05.0392300Z 1797608885 9163 ok 32 refs | 11956 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:48:47.5882259Z 1797608928 8727 ok 16 refs | 11957 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:48:51.9200452Z 1797608932 8454 ok 32 refs | 11958 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:49:00.0792303Z 1797608940 8599 ok 26 refs | 11959 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:49:06.6132605Z 1797608947 9053 ok 10 refs | 11960 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:49:22.7552458Z 1797608963 8370 ok 16 refs | 11961 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:49:23.0202411Z 1797608963 7950 ok 16 refs | 11962 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:49:44.0692367Z 1797608984 8593 ok 16 refs | 11963 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:49:47.3876880Z 1797608987 9673 ok 16 refs | 11964 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:50:07.8752373Z 1797609008 8943 ok 32 refs | 11965 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:50:18.4275595Z 1797609018 9623 ok 32 refs | 11966 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:50:34.2614626Z 1797609034 7762 ok 32 refs | 11967 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:50:39.8661043Z 1797609040 9181 ok 16 refs | 11968 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:51:44.1432345Z 1797609104 8331 ok 16 refs | 11969 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:51:56.1642361Z 1797609116 7983 ok 32 refs | 11970 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:52:01.1810697Z 1797609121 8645 ok 32 refs | 11971 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:52:06.2822230Z 1797609126 8396 ok 16 refs | 11972 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:52:16.0853711Z 1797609136 9687 ok 16 refs | 11973 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:52:18.8702545Z 1797609139 9031 ok 14 refs | 11974 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:52:33.7150949Z 1797609154 8806 ok 16 refs | 11975 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:52:48.0942410Z 1797609168 8945 ok 16 refs | 11976 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:53:00.4252333Z 1797609180 8423 ok 32 refs | 11977 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:53:19.7762245Z 1797609200 8672 ok 13 refs | 11978 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:53:23.9802361Z 1797609204 8981 ok 12 refs | 11979 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:53:32.9282396Z 1797609213 8825 ok 16 refs | 11980 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:53:33.8374126Z 1797609214 8879 ok 16 refs | 11981 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:53:45.5266136Z 1797609226 10200 ok 32 refs | 11982 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:53:48.0739276Z 1797609228 8588 ok 5 refs | 11983 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:54:03.2524737Z 1797609243 8518 ok 16 refs | 11984 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:54:13.5386690Z 1797609254 8311 ok 16 refs | 11985 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:54:19.6832857Z 1797609260 8456 ok 16 refs | 11986 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:55:19.0154328Z 1797609319 8442 ok 16 refs | 11987 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:55:19.1112220Z 1797609319 8525 ok 16 refs | 11988 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:55:26.5774190Z 1797609327 7706 ok 16 refs | 11989 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:55:40.5605066Z 1797609341 8337 ok 16 refs | 11990 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:55:44.9072368Z 1797609345 8822 ok 16 refs | 11991 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:55:58.5349104Z 1797609359 7791 ok 16 refs | 11992 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:56:08.9532474Z 1797609369 8018 ok 16 refs | 11993 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:56:26.4432276Z 1797609386 8283 ok 16 refs | 11994 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:57:08.1392237Z 1797609428 8174 ok 16 refs | 11995 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:57:21.9352545Z 1797609442 8304 ok 16 refs | 11996 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:57:27.2612255Z 1797609447 9399 ok 26 refs | 11997 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:57:46.5152407Z 1797609467 8211 ok 16 refs | 11998 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:57:50.7394143Z 1797609471 7868 ok 16 refs | 11999 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:57:55.2452216Z 1797609475 8909 ok 16 refs | 12000 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:58:26.0702252Z 1797609506 9116 ok 32 refs | 12001 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:58:28.6702253Z 1797609509 7914 ok 30 refs | 12002 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:58:50.3412312Z 1797609530 7844 ok 14 refs | 12003 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:58:59.9072232Z 1797609540 8991 ok 16 refs | 12004 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:59:01.9162536Z 1797609542 8629 ok 32 refs | 12005 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:59:03.1522260Z 1797609543 8711 ok 16 refs | 12006 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T15:59:09.0025310Z 1797609549 8561 ok 16 refs | 12007 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:00:04.0062260Z 1797609604 9029 ok 16 refs | 12008 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:00:04.5092266Z 1797609605 8929 ok 32 refs | 12009 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:00:18.0892134Z 1797609618 8279 ok 32 refs | 12010 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:00:23.3542377Z 1797609623 8977 ok 16 refs | 12011 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:00:26.2782493Z 1797609626 9810 ok 32 refs | 12012 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:00:54.5752321Z 1797609655 8005 ok 16 refs | 12013 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:01:07.9842217Z 1797609668 7703 ok 16 refs | 12014 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:01:11.9292125Z 1797609672 7826 ok 11 refs | 12015 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:01:17.3322200Z 1797609677 8359 ok 26 refs | 12016 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:01:18.8302226Z 1797609679 8620 ok 16 refs | 12017 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:01:19.9662404Z 1797609680 7748 ok 16 refs | 12018 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:01:40.0981091Z 1797609700 8173 ok 16 refs | 12019 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:02:00.5012108Z 1797609720 8931 ok 16 refs | 12020 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:02:13.3458261Z 1797609733 7987 ok 16 refs | 12021 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:02:30.4602164Z 1797609750 8034 ok 32 refs | 12022 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:02:56.9872108Z 1797609777 8792 ok 32 refs | 12023 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:03:43.4604768Z 1797609823 7797 ok 32 refs | 12024 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:05:14.9032754Z 1797609915 9309 ok 32 refs | 12025 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:05:32.5620529Z 1797609933 8102 ok 26 refs | 12026 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:07:05.6911853Z 1797610026 8755 ok 32 refs | 12027 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:07:39.3650543Z 1797610059 8059 ok 32 refs | 12028 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:09:14.2472598Z 1797610154 7689 ok 32 refs | 12029 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:09:35.6698543Z 1797610176 8640 ok 32 refs | 12030 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:09:43.9999354Z 1797610184 8237 ok 32 refs | 12031 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:13:39.4405292Z 1797610419 8659 ok 32 refs | 12032 completed
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:13:40.3915467Z end 12032 None
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:13:41.2713620Z {"state": "COMPLETE", "rounds": 1351, "overall": {"n": 12032, "answered": 10300, "correct": 1027, "incorrect": 9273, "suspended": 1732, "fail": 0, "accuracy_pct": 8.535572, "accuracy_answered_pct": 9.970874, "coverage_pct": 85.605053, "with_final_references": 11731, "no_final_references": 301, "prior_off": 839, "core_only": 11193}}
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:13:45.2875739Z {"as_of_jst": "2026-12-19T01:13:44+09:00", "state": "COMPLETE", "completed": 12032, "target": 12032, "remaining": 0, "prior_off": 839, "core_only": 11193, "with_final_references": 11731, "no_final_references": 301, "core_states": {"COMMIT": 10300, "SUSPEND": 1732}, "scored_prefix": 12032, "overall": {"n": 12032, "answered": 10300, "correct": 1027, "incorrect": 9273, "suspended": 1732, "fail": 0, "accuracy_pct": 8.535572, "accuracy_answered_pct": 9.970874, "coverage_pct": 85.605053, "with_final_references": 11731, "no_final_references": 301, "prior_off": 839, "core_only": 11193}, "random_baselines": {"all_questions": {"questions": 12032, "options_histogram": {"3": 21, "4": 606, "5": 52, "6": 93, "7": 158, "8": 320, "9": 801, "10": 9981}, "expected_correct": 1334.0714285714287, "actual_correct": 1027, "excess_correct": -307.07142857142856, "expected_accuracy_pct": 11.087694718844984, "actual_accuracy_pct": 8.535571808510639, "expected_accuracy_over_all_pct": 11.087694718844984, "actual_accuracy_over_all_pct": 8.535571808510639}, "same_committed_questions": {"questions": 10300, "options_histogram": {"3": 16, "4": 462, "5": 40, "6": 77, "7": 138, "8": 285, "9": 731, "10": 8551}, "expected_correct": 1133.3281746031746, "actual_correct": 1027, "excess_correct": -106.3281746031746, "expected_accuracy_pct": 11.00318616119587, "actual_accuracy_pct": 9.970873786407767, "expected_accuracy_over_all_pct": 9.41928336605032, "actual_accuracy_over_all_pct": 8.535571808510639}}, "live_queries": {"縮退": 421172, "失敗": 190869, "取得": 262, "空": 2}, "provider_status": {"Crossref:失敗": 605698, "EuropePMC:取得": 209578, "EuropePMC:空": 202176, "Wikipedia:en:失敗": 596167, "Crossref:取得": 6488, "Wikipedia:en:取得": 2783, "Wikipedia:en:空": 12881, "EuropePMC:失敗": 200551, "Crossref:空": 119, "Wikipedia:en:縮退": 474}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Resume with the checkpoint-controlled adaptive slot target	2026-12-18T16:13:45.5906113Z COMPLETE {"n": 12032, "answered": 10300, "correct": 1027, "incorrect": 9273, "suspended": 1732, "fail": 0, "accuracy_pct": 8.535572, "accuracy_answered_pct": 9.970874, "coverage_pct": 85.605053, "with_final_references": 11731, "no_final_references": 301, "prior_off": 839, "core_only": 11193}
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	﻿2026-12-18T16:13:45.6015897Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6016106Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6016268Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6016504Z ^[[36;1mif [ -f "$work/.prepared" ] && [ -x "$work/.venv/bin/python" ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6016719Z ^[[36;1m  cd "$work"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6016859Z ^[[36;1m  source .venv/bin/activate^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6017014Z ^[[36;1m  source env.sh^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6017228Z ^[[36;1m  export PYTHONPATH="$PWD/core_live:$PWD/datasource/packages:$PYTHONPATH"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6017471Z ^[[36;1m  python core_live/checkpoint.py^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6017633Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6053716Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6054039Z env:
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6054198Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6054448Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6054693Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6054936Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6055158Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6055384Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:45.6055575Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Create a final checkpoint for this runner	2026-12-18T16:13:49.6760405Z {"as_of_jst": "2026-12-19T01:13:48+09:00", "state": "COMPLETE", "completed": 12032, "target": 12032, "remaining": 0, "prior_off": 839, "core_only": 11193, "with_final_references": 11731, "no_final_references": 301, "core_states": {"COMMIT": 10300, "SUSPEND": 1732}, "scored_prefix": 12032, "overall": {"n": 12032, "answered": 10300, "correct": 1027, "incorrect": 9273, "suspended": 1732, "fail": 0, "accuracy_pct": 8.535572, "accuracy_answered_pct": 9.970874, "coverage_pct": 85.605053, "with_final_references": 11731, "no_final_references": 301, "prior_off": 839, "core_only": 11193}, "random_baselines": {"all_questions": {"questions": 12032, "options_histogram": {"3": 21, "4": 606, "5": 52, "6": 93, "7": 158, "8": 320, "9": 801, "10": 9981}, "expected_correct": 1334.0714285714287, "actual_correct": 1027, "excess_correct": -307.07142857142856, "expected_accuracy_pct": 11.087694718844984, "actual_accuracy_pct": 8.535571808510639, "expected_accuracy_over_all_pct": 11.087694718844984, "actual_accuracy_over_all_pct": 8.535571808510639}, "same_committed_questions": {"questions": 10300, "options_histogram": {"3": 16, "4": 462, "5": 40, "6": 77, "7": 138, "8": 285, "9": 731, "10": 8551}, "expected_correct": 1133.3281746031746, "actual_correct": 1027, "excess_correct": -106.3281746031746, "expected_accuracy_pct": 11.00318616119587, "actual_accuracy_pct": 9.970873786407767, "expected_accuracy_over_all_pct": 9.41928336605032, "actual_accuracy_over_all_pct": 8.535571808510639}}, "live_queries": {"縮退": 421172, "失敗": 190869, "取得": 262, "空": 2}, "provider_status": {"Crossref:失敗": 605698, "EuropePMC:取得": 209578, "EuropePMC:空": 202176, "Wikipedia:en:失敗": 596167, "Crossref:取得": 6488, "Wikipedia:en:取得": 2783, "Wikipedia:en:空": 12881, "EuropePMC:失敗": 200551, "Crossref:空": 119, "Wikipedia:en:縮退": 474}, "dispatch_limits": [24, 32, 48, 64]}
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	﻿2026-12-18T16:13:49.7108780Z ##[group]Run work="$RUNNER_TEMP/mmlu-pro-core/$STATE_ARCHIVE_NAME"
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7109098Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core/$STATE_ARCHIVE_NAME"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7109348Z ^[[36;1minitial="$RUNNER_TEMP/mmlu-core-input/checkpoint.zip"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7109557Z ^[[36;1mif [ -s "$work" ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7109725Z ^[[36;1m  echo "path=$work" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7109904Z ^[[36;1melif [ -s "$initial" ]; then^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7110075Z ^[[36;1m  echo "path=$initial" >> "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7110260Z ^[[36;1melse^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7110403Z ^[[36;1m  echo "No checkpoint ZIP is available" >&2^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7110575Z ^[[36;1m  exit 1^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7110693Z ^[[36;1mfi^[[0m
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7146329Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7146480Z env:
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7146641Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7146889Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7147155Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7147373Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7147605Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7147837Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7148053Z   STATE_ARCHIVE_NAME: nano-dora_MMLU-Pro_CORE_LIVE.zip
+Resume and checkpoint MMLU-Pro core-only	Select the most recent checkpoint ZIP	2026-12-18T16:13:49.7148228Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	﻿2026-12-18T16:13:49.7246392Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7246870Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7247126Z ^[[36;1mmkdir -p "$RUNNER_TEMP/mmlu-core-output"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7247490Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py encrypt-bundle \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7247877Z ^[[36;1m  --source-zip "$RUNNER_TEMP/mmlu-core-input/source.zip" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7248218Z ^[[36;1m  --checkpoint-zip "$CHECKPOINT_ZIP" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7248537Z ^[[36;1m  --output "$RUNNER_TEMP/mmlu-core-output/state.enc"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7290289Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7290524Z env:
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7290760Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7291149Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7291693Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7292033Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7292399Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7292750Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7293278Z   MMLU_CORE_AES_KEY: ***
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7293628Z   CHECKPOINT_ZIP: /home/runner/work/_temp/mmlu-pro-core/nano-dora_MMLU-Pro_CORE_LIVE.zip
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:49.7294006Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Encrypt the updated checkpoint bundle	2026-12-18T16:13:50.3217042Z {"encrypted_bytes": 10128357, "sha256": "8615cd88a309496f3009ea015c88172c495ffaf4a9e10dc83c7f28fff2c7aa0e"}
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	﻿2026-12-18T16:13:50.3377865Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3378275Z with:
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3378465Z   name: mmlu-core-state
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3378736Z   path: /home/runner/work/_temp/mmlu-core-output/state.enc
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3379060Z   if-no-files-found: error
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3379286Z   compression-level: 0
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3379490Z   retention-days: 14
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3379689Z   overwrite: false
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3379891Z   include-hidden-files: false
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3380138Z   archive: true
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3380327Z env:
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3380563Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3380958Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3381554Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3381906Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3382267Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3382646Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.3382941Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.4415826Z With the provided path, there will be 1 file uploaded
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.4421083Z Artifact name is valid!
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.4430779Z Root directory input is valid!
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.7948737Z Uploading artifact: mmlu-core-state.zip
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:50.7975312Z Beginning upload of artifact content to blob storage
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:51.6192476Z Uploaded bytes 8388608
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:51.7030243Z Uploaded bytes 10128489
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:51.7657653Z Finished uploading artifact content to blob storage!
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:51.7658278Z SHA256 digest of uploaded artifact is f5196c091fbcd133b843f9b24c4017fd53ce4e1f858c0aeb64316c84e4ebae9c
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:51.7658743Z Finalizing artifact upload
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:52.4906892Z Artifact mmlu-core-state successfully finalized. Artifact ID 17244486946
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:52.4907557Z Artifact mmlu-core-state has been successfully uploaded! Final size is 10128489 bytes. Artifact ID is 17244486946
+Resume and checkpoint MMLU-Pro core-only	Save the encrypted checkpoint for the next run	2026-12-18T16:13:52.4910123Z Artifact download URL: https://github.com/gatchimuchio/nano-dora/actions/runs/50313039467/artifacts/17244486946
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	﻿2026-12-18T16:13:52.5054453Z ##[group]Run set -euo pipefail
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5054673Z ^[[36;1mset -euo pipefail^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5054849Z ^[[36;1mmkdir -p "$RUNNER_TEMP/mmlu-core-report"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5055092Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py export-report \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5055485Z ^[[36;1m  --checkpoint-zip "$CHECKPOINT_ZIP" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5055714Z ^[[36;1m  --output "$RUNNER_TEMP/mmlu-core-report/core_only.json"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5055976Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py validate-checkpoint \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5056213Z ^[[36;1m  --checkpoint-zip "$CHECKPOINT_ZIP" \^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5056400Z ^[[36;1m  --github-output "$GITHUB_OUTPUT"^[[0m
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5095333Z shell: /usr/bin/bash -e {0}
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5095505Z env:
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5095670Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5095956Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5096315Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5096563Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5096790Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5097023Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5097300Z   CHECKPOINT_ZIP: /home/runner/work/_temp/mmlu-pro-core/nano-dora_MMLU-Pro_CORE_LIVE.zip
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.5097540Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:52.9501181Z {"complete": true, "state": "COMPLETE", "completed": 12032, "report_sha256": "ac8372de857da37b852d98ca104bb3332969a94a084be0fcca0506dff0edb793"}
+Resume and checkpoint MMLU-Pro core-only	Export an aggregate-only progress report	2026-12-18T16:13:53.3993343Z {"complete": true, "state": "COMPLETE", "completed": 12032, "remaining": 0, "verification": "matched"}
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	﻿2026-12-18T16:13:53.4115987Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4116263Z with:
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4116401Z   name: mmlu-core-report
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4116589Z   path: /home/runner/work/_temp/mmlu-core-report/core_only.json
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4116804Z   if-no-files-found: error
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4116960Z   retention-days: 14
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4117104Z   compression-level: 6
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4117267Z   overwrite: false
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4117410Z   include-hidden-files: false
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4117564Z   archive: true
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4117692Z env:
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4117864Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4118131Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4118398Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4118639Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4118874Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4119120Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.4119328Z ##[endgroup]
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.5209807Z With the provided path, there will be 1 file uploaded
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.5213999Z Artifact name is valid!
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.5228560Z Root directory input is valid!
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.8426532Z Uploading artifact: mmlu-core-report.zip
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:53.8451839Z Beginning upload of artifact content to blob storage
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:54.0980601Z Uploaded bytes 4979
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:54.1587323Z Finished uploading artifact content to blob storage!
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:54.1587984Z SHA256 digest of uploaded artifact is 53fee91e3aa6859457060438aee44fe246fcec3675e1daf26104ed461ed53474
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:54.1588462Z Finalizing artifact upload
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:54.7284518Z Artifact mmlu-core-report successfully finalized. Artifact ID 17244467014
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:54.7285488Z Artifact mmlu-core-report has been successfully uploaded! Final size is 4979 bytes. Artifact ID is 17244467014
+Resume and checkpoint MMLU-Pro core-only	Publish the aggregate-only progress report	2026-12-18T16:13:54.7288848Z Artifact download URL: https://github.com/gatchimuchio/nano-dora/actions/runs/50313039467/artifacts/17244467014
+Resume and checkpoint MMLU-Pro core-only	Post Set up the pinned Python version	﻿2026-12-18T16:13:54.7576494Z Post job cleanup.
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	﻿2026-12-18T16:13:54.8658345Z Post job cleanup.
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:54.9316238Z [command]/usr/bin/git version
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:54.9384040Z git version 2.56.1
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:54.9413766Z Temporarily overriding HOME='/home/runner/work/_temp/55538518-8c4c-42ae-8754-23ee046b21c7' before making global git config changes
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:54.9414843Z Adding repository directory to the temporary git global config as a safe directory
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:54.9418044Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:54.9455758Z Removing SSH command configuration
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:54.9461768Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:54.9505652Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:54.9813715Z Removing HTTP extra header
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:54.9816724Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:54.9913049Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:55.0137604Z Removing includeIf entries pointing to credentials config files
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:55.0145458Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Resume and checkpoint MMLU-Pro core-only	Post Check out the benchmark instructions and helper	2026-12-18T16:13:55.0190673Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Resume and checkpoint MMLU-Pro core-only	Complete job	﻿2026-12-18T16:13:55.0533232Z Cleaning up orphan processes
