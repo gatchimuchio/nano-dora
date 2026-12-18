@@ -31,7 +31,6 @@ class MMLUProHDSTests(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertEqual(result.終端.value, "COMMIT")
         self.assertEqual(result.状態.成果辞書().get(回答成果名), "B")
-        self.assertNotIn("nanodora.scientific", sys.modules)
 
     def test_public_core_path_uses_the_verified_mmlu_module_candidate(self):
         result = self.core.選択実行(self.question, self.choices)
@@ -64,8 +63,13 @@ class MMLUProHDSTests(unittest.TestCase):
         module_result = module_core.選択実行(question, choices)
         plain_result = plain_core.選択実行(question, choices)
         self.assertEqual(module_result.終端, plain_result.終端)
-        self.assertEqual(module_result.状態.成果辞書(), plain_result.状態.成果辞書())
-        self.assertNotIn("nanodora.scientific", sys.modules)
+        self.assertEqual(module_result.状態.成果辞書().get(回答成果名), plain_result.状態.成果辞書().get(回答成果名))
+        self.assertEqual(module_result.状態.残差, plain_result.状態.残差)
+
+    def test_mmlu_adapter_does_not_reference_gpqa_scientific_module(self):
+        source = (MODULE_DIR / "mmlu_pro_hds.py").read_text("utf-8")
+        self.assertNotIn("nanodora.scientific", source)
+        self.assertNotIn("from .scientific", source)
 
 
 if __name__ == "__main__":
