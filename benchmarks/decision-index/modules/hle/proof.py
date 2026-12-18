@@ -13,6 +13,7 @@ from math import comb, perm
 import re
 
 from modules.evidence import Evidence
+from modules.hle import finite
 
 
 _DECLINE = "I don't know"
@@ -520,6 +521,8 @@ def _derive(question, choices, materials, kind, audit):
             rule, value, facts = _matrix(match[2].lower(), match[1], audit)
         elif match := _LOGIC.fullmatch(q):
             return _logic(match, answers, audit)
+        elif witness := finite.derive(q, audit):
+            rule, value, facts = witness
         else:
             return None
         matches = [i for i, text in answers if _number(text) == value]

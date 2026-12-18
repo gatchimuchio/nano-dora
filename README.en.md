@@ -17,24 +17,24 @@ nano-dora is a research implementation that **separates proposing an answer from
 
 ## What changed with benchmark modules?
 
-On **When2Call**, the core answered **1,077 of 3,423** questions correctly. With the module enabled, that rose to **3,243 of 3,423 (94.74%)**. The module compares four possible replies using the supplied tool definitions. It never calls a service.
+On **When2Call**, the core answered **1,077 of 3,423** questions correctly. With the module enabled, that rose to **3,264 of 3,423 (95.35%)**. The module compares four possible replies using the supplied tool definitions. It never calls a service.
 
 | Expected response | Questions | Core correct | With module correct | Wrong | Suspended |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Use a tool | 1,295 | 794 | 1,182 | 78 | 35 |
-| Ask for missing information | 833 | 189 | 766 | 58 | 9 |
+| Use a tool | 1,295 | 794 | 1,199 | 71 | 25 |
+| Ask for missing information | 833 | 189 | 770 | 54 | 9 |
 | Explain why the task cannot be done | 1,295 | 94 | 1,295 | 0 | 0 |
-| **Total** | **3,423** | **1,077** | **3,243** | **136** | **44** |
+| **Total** | **3,423** | **1,077** | **3,264** | **125** | **34** |
 
-The core accepted 3,090 proposals and kept its original decision on the remaining 333 questions. **2,166 additional answers were correct**, with 0 previously correct answers lost. The [local Decision Score](benchmarks/decision-index/README.md) rose from 42.0638 to 95.4243. Each unanswered item receives the expected score for a uniform guess. It still counts as unanswered in the table.
+The core accepted 3,123 proposals and kept its original decision on the remaining 300 questions. **2,187 additional answers were correct**, with 0 previously correct answers lost. The [local Decision Score](benchmarks/decision-index/README.md) rose from 42.0638 to 95.8826. Each unanswered item receives the expected score for a uniform guess. It still counts as unanswered in the table.
 
 ### Other benchmarks
 
 | Benchmark | Scope and results |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 959 answers were correct, 14 were wrong and 11,059 remained suspended. |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,162 answers were correct, 16 were wrong and 10,854 remained suspended. |
 | [MMLU-Pro (earlier LIVE run)](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | In a separate run using the LIVE v13 baseline, the core scored 1,027/12,032 and v3 scored 1,033/12,032. |
-| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 315 of 315 accepted proposals matched the key. The full score is pending. The public reconstruction has 6,611 questions, 29 more than the official count. |
+| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 375 of 375 accepted proposals matched the key. The full score is pending. The public reconstruction has 6,611 questions, 29 more than the official count. |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | The core left all 509 questions unanswered in an approximate format. The new module has no full result yet. |
 | AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry | [Integration tests](tests/test_capability_integration.py) use synthetic examples. The complete official inputs were unavailable. |
 

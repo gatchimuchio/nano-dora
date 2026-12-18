@@ -403,6 +403,9 @@ def propose(question, choices, materials, kind):
         if not result:
             from .ledger import resolve as ledger_resolve
             result = ledger_resolve(q, rows)
+        if not result:
+            from .reconcile import resolve as reconcile
+            result = reconcile(q, rows)
     except (ValueError, ArithmeticError):
         return None
     if result is None:
@@ -442,13 +445,16 @@ def _summary(q, rows):
             den, num = _amount(reg[1]), _amount(present[1])
             if 0 < den and 0 <= num <= den and abs(100*num-den*_amount(present[2])) <= den*Decimal("0.05"):
                 return _compare("attendance_percent", f"{n},{k},{j}", 100*num, req[1], den*_amount(req[2]), "registrants x percent")
-    if "phone" in q or "callback" in q or "email" in q:
+    # Asking about departmental phone numbers does not require a customer
+    # callback entry. Parse the specific predicate before reading its field.
+    time_query = q == "was the customer's preferred callback time specified as morning hours"
+    preference = re.fullmatch(r"the customer's preferred follow-up method is (email|phone) rather than (phone|email)", q)
+    if time_query or preference:
         n, callback = _one(rows, r"\bconfirmed callback number .{0,50}\(mobile [–-] prefers (call|email) (?:btwn|between) "
                            r"(1[012]|[1-9])[-–](1[012]|[1-9]) (am|pm)(?: [a-z]{2,4})?\)")
-        if re.fullmatch(r"was the customer's preferred callback time specified as morning hours", q):
+        if time_query:
             if int(callback[2]) < int(callback[3]) < 12 and callback[1] == "call":
                 return callback[4] == "am", "contact_period", (f"line={n}", f"period={callback[4]}")
-        preference = re.fullmatch(r"the customer's preferred follow-up method is (email|phone) rather than (phone|email)", q)
         if preference and preference[1] != preference[2]:
             method = "phone" if callback[1] == "call" else "email"
             return method == preference[1], "contact_preference", (f"line={n}", f"method={method}")

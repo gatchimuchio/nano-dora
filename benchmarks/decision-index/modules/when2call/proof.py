@@ -594,7 +594,12 @@ def propose(question, choices, materials, kind) -> Evidence | None:
             from . import query, intent, itinerary, settings, venue, ride, roles
             proposals = [p for plugin in (query, intent, itinerary, settings, venue, ride, roles)
                          if (p := plugin.propose(question, choices, materials, kind)) is not None]
-            return proposals[0] if len({p.index for p in proposals}) == 1 else None
+            if proposals:
+                return proposals[0] if len({p.index for p in proposals}) == 1 else None
+            from . import observations, journey, requirements
+            supplemental = [p for plugin in (observations, journey, requirements)
+                            if (p := plugin.propose(question, choices, materials, kind)) is not None]
+            return supplemental[0] if len({p.index for p in supplemental}) == 1 else None
         index, rule, observations = result
         # Bind the evidence to the exact input without persisting conversations,
         # arguments or credentials. Sorting keeps the binding order-independent.
