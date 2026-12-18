@@ -1,0 +1,93 @@
+# nano-dora のベンチマーク別能力モジュール
+
+基準版は [nano-dora 959af58](https://github.com/gatchimuchio/nano-dora/tree/959af583d7f1516462c29edbe8116cc52beb8686)、判断コアは [MINIDORA-BETA fe5822d](https://github.com/gatchimuchio/MINIDORA-BETA/tree/fe5822de63644bdaea9208a98046f71684dffae2)。Python 3.12.16、SudachiPy 0.6.11、SudachiDict-core 20260723、データ変換時は PyArrow 19.0.1 で検証した。
+
+## 適用の境界
+
+[旧ミニドラの能力Module拡張境界 v1](https://github.com/gatchimuchio/NOTNN-LLM-MINIDORA/blob/9307d7e2b1799750ecef1957d85128fcbe403d02/設計/35_MINIDORA_能力Module拡張境界_v1.md) の第3・6・8節と、[GPQAの処理](../python/nanodora/scientific.py)を参照した。既定の公開API、科学モジュール、固定コアのファイルは変更していない。
+
+1. 計測側で対象領域を指定する。設問番号は入力の取違え防止と採点時の対応付けだけに使う。専門処理に渡すのは問い、元の候補列、必要な資料と設問形式だけである。
+2. 明示された対象・条件を決め、計算、資料照合、反例探索などを行う。候補が一意な場合に規則名と根拠を生成する。正答表や他の設問での採否は参照しない。When2Call は文字列の検査だけを行い、ツールを実行しない。
+3. HDSの意味表現で候補座標・内容・状態を照合する。入力と根拠を結び付け、HDSの提案・検証作用を経て採否を決める。候補順を反転しても同じ内容を選ぶことを確認する。割合の問いは各選択肢を元の条件に逆代入する。照合の一部は規則を再実行するため、共通の解釈誤りが残り得る。
+4. 不発火、根拠破損、候補不一致、未採用の場合は同一入力のコア単体結果を継承する。参照先の影響座標が無い未解共参照だけはGPQAと同じ扱いで未解の記録を残す。座標に結び付いた残差を消さない。
+5. 予測確定後、別プロセスで正解・参照判定を照合する。改善、退行、保留を規則別に記録する。発火した部分の一致率から未発火分の成績は推定しない。
+
+## 適用できる入力
+
+| 領域 | 今回実装した内容 | 主な不成立条件 |
+|---|---|---|
+| MMLU-Pro | 代数、会計・経済、英文と論理式の変換、直接推論・三段論法、単位付きの力学や回路、方程式・比例・割引、命題論理と反例、グラフの経路・被覆と計数、順列・組合せ・有限確率、記述統計・分布、利息・現在価値。既存の割合と方程式の対象を限定 | 複数解、解釈できない単位、問題の途中で与えられた値、条件不足 |
+| When2Call | 時刻と区間、数量と品名の対応、翻訳方向、提示された関数、引数の型・必須条件・日時・数量・方向の対応、出発地の不足、検索・予約・再生の区別、確認依頼・利用不能の応答 | 複数の呼出し候補、値の役割が不明、複数の拒否文、一部の換言 |
+| EvalSafe-O*NET-AA | 仕様書・点検表・帳票の明示条件、文書中の人名、日付、数量、識別番号の照合。記録欄と評価候補の比較、勤務時間・件数・所要時間・期限・仕様範囲の照合 | 単なる語の欠落、異なる単位、重複記録、解釈を要する自由記述。noul・choice・score の3形式を別々に検査 |
+| HLE-MultiChoice | 明示辞退を分離し、復元・非復元抽出、集合分割、変数別上限つき整数解、写像数、固定点数を指定した順列、有理数行列とそのべき乗、命題論理を検算 | 一意な数理解が得られない、未対応の表記。公式の辞退文言は未検証 |
+| AA-Paperclip | 支払額・未払い・釣銭・期日・決済日・割引・手数料、明示された規程と評点による返品判定、文書の記載欄、経験年数の区間などを個別に照合 | レイアウトの解釈不能、額や対象商品が不一致。文書単位の公式一括評価は未実装 |
+| AA-Omniscience-Decision | SI単位と接頭語、面積・体積を含む有理数換算、グレゴリオ暦の曜日・経過日数、時間あたりの単位換算、日付つき資料の多段照合と除外 | 該当知識なし、同義候補の競合。未対応の知識を推測しない |
+| AA-Symmetry | 発話者と発話順を区別し、選択肢を本文中のラベルに対応付け、単一ツールの宣言、直接の算術、言い換え・拒否と否定、ライブ情報要求を単独判定 | 曖昧な言い換え、引用や複数の選択肢列。別形式の解答は使用しない |
+
+英語の限定された構文に対応する開発版。MMLU-Proの ordered subsets は各部分集合の内部を並べ、ordered family of subsets は部分集合どうしを並べる。通常の硬貨・サイコロは独立な一様試行とする。利息の端数は候補全体の最大小数桁へ一度だけ丸める。短期ローンという情報だけから単利を仮定しない。When2Callで必要情報の有無を判定する際には、言い換えと引数の対応に未対応の例が残る。
+
+## 適用時の前提と採点
+
+- 経済・商業計算は設問が指定した条件を優先する。教材の銀行割引計算で実日数と360日基準を使う場合があり、年指定がない場合は平年を仮定する。各規則の適用域と反例は [テスト](../tests/test_mmlu_economics.py) を参照。
+
+- MMLU-Pro の記号鍵が省略された単純な命題では、原文との対応が一意になる場合に頭文字を使う。単一の力は合力、単純なヒーターは抵抗負荷、給水開始時の容器は空という標準的な仮定を使う規則がある。仮定は根拠に記録する。
+- When2Call は提示された機能一覧を全てと仮定する。施設名だけから都市名の不足を断定しない。候補が補った送金元は発話だけでは既定値か判断できないため、追加の不足判定を控える。実サービスへの接続は行わない。
+- EvalSafe は明示された同日内時刻と単一記録を前提とする。公開再構成の母数は 6,611 件。既定の API の上限を超える58件は入力エラーとして残し、候補を切り捨てない。
+- HLE の行列のべき乗は6行6列まで、指数は0から32まで。二乗反復に対し、行列式の乗法性または基底ベクトルごとの逐次積で照合する。Omniscience の暦計算はグレゴリオ暦の明示と1583年以降の日付を要する。
+- 採点の `local_coverage` は入力全体を分母にする。`known_noncorrect` は誤答・辞退・保留・エラーを含む。`unmeasured` はコアの未実行数。全件モードで全件正しい場合にのみ `all_rows_correct` が true になる。部分測定では反例を観測すれば false、残りは null。公式試験の認定には使わない。
+
+## ローカルでの使い方
+
+以下はリポジトリのルートで実行する。端末によっては python を python3.12 に置き換える。公開前の入力、採点用ファイル、行別出力はリポジトリ外に置く。
+
+```bash
+python -m pip install . pyarrow==19.0.1
+python -m unittest discover -s tests -p 'test_mmlu*.py'
+python -m unittest discover -s tests -p 'test_*proof.py'
+python -m unittest discover -s tests -p 'test_capability*.py'
+python -m unittest discover -s tests -p 'test_evalsafe*.py'
+python -m unittest discover -s tests -p 'test_when2call*.py'
+```
+
+### MMLU-Pro
+
+[固定版のtest parquet](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/blob/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet) を作業用ディレクトリへ置く。公開された全行を元の順序で変換する。採点時に原本のSHA-256、件数、問題・候補の順序と正答の整合を照合する。
+
+```bash
+export WORK="$HOME/nano-dora-local"
+python - <<'PY'
+import os, json, pathlib, pyarrow.parquet as pq
+root = pathlib.Path(os.environ["WORK"])
+table = pq.read_table(root/"test.parquet", columns=["question", "options"])
+with (root/"questions-only.jsonl").open("x", encoding="utf-8") as f:
+    for row in table.to_pylist():
+        print(json.dumps(row, ensure_ascii=False), file=f)
+PY
+python benchmarks/mmlu-pro/measure_local_impact.py --input "$WORK/questions-only.jsonl" --out "$WORK/mmlu-run.json" --workers 4
+python benchmarks/mmlu-pro/score_local_impact.py --parquet "$WORK/test.parquet" --predictions "$WORK/mmlu-run.json"
+```
+
+このローカル計測は資料なしで発火分の両経路をその場で実行する。元の暗号化済みコア実行記録を使う[既存の全数ワークフロー](mmlu-pro/README.md)にも追加ファイルを接続した。両経路の数値を混ぜない。
+
+### Decision Index
+
+[公式方法論](https://artificialanalysis.ai/methodology/decision-index) と[既存の変換処理](decision-index/prepare_public.py)を使う。公開原本の配布場所は Hugging Face である。以下の固定版を指定した位置に置く。
+
+- [EvalSafe](https://huggingface.co/datasets/typesafeAI/evalsafe-onet/tree/bda14bdd85be4d93140a842332359f526543b314/data) の cases.parquet と questions.parquet を `$NANO_DORA_DI_ROOT/source/evalsafe-onet/` に置く。
+- [When2Call](https://huggingface.co/datasets/nvidia/When2Call/tree/0582f7749df63a96fdc3070932e83e72396ace53/test) の when2call_test_mcq.jsonl を `$NANO_DORA_DI_ROOT/source/when2call/` に置く。
+
+```bash
+export NANO_DORA_DI_ROOT="$HOME/nano-dora-local/di"
+python benchmarks/decision-index/prepare_public.py
+D=benchmarks/decision-index
+for dataset in when2call-filtered-3423 evalsafe-public-agreement-6611; do
+  input="$NANO_DORA_DI_ROOT/inputs/$dataset.jsonl"
+  result="$NANO_DORA_DI_ROOT/runs/$dataset-impact.jsonl"
+  python "$D/run_capabilities.py" --scope "${dataset%%-*}" --input "$input" --out "$result" --workers 4
+  python "$D/score_capabilities.py" --input "$input" --predictions "$result" --targets "$NANO_DORA_DI_ROOT/targets/$dataset.jsonl"
+done
+```
+
+既定の impact モードでは全問で提案の可否を調べ、発火した全問でOFF・ONを実行する。未実行の行は空欄で保存し、保留とは区別する。全問の両経路と既存採点方式での集計には `--all-rows` を付け、出力先を新しく指定する。EvalSafe の26候補を超える58問は、コア単体での入力エラーを保持する。モジュール側では全候補で単一の根拠を得た場合に限り、提案候補と最大25件の対立候補を組にして全件をHDSで検証する。ひとつでも不採用ならコアの入力エラーを継承する。過去の候補削減モジュールはこの測定に併用しない。
+
+HLEは正規に入手したデータから既存の `prepare_hle.py` と `prepare_hle_core_inputs.py` を通し、`--scope hle` を使う。残る3項目は公表例に合わせたローカルの単問入力用である。公式入出力の完全な再現や採点には、許可された配布物と対応する変換・集計処理が必要になる。各形式の合成入力は [統合試験](../tests/test_capability_integration.py) を参照。追加した規則ごとの根拠は `modules.capability.judge(scope, item)` の `proposal` または MMLU-Pro の `find_proof` から確認できる。

@@ -124,6 +124,9 @@ jobs:
           source env.sh
           export PYTHONPATH="$GITHUB_WORKSPACE/python:$GITHUB_WORKSPACE/benchmarks/mmlu-pro:$PYTHONPATH"
           python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p 'test_mmlu_pro_module.py' -v
+          for suite in algebra economics applied counting discrete graph interest language logic mechanics physics stats targets; do
+            python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p "test_mmlu_${suite}.py" -v
+          done
           python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p 'test_mmlu_pro_hds.py' -v
 
       - name: Prepare question-only inference files
@@ -163,6 +166,18 @@ jobs:
           sudo cp -a "$work/mini/src" "$runtime/mini-src"
           sudo install -d -o root -g root -m 755 "$runtime/module"
           sudo cp "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_pro_module_eval.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_counting.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_algebra.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_economics.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_applied.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_discrete.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_physics.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_graph.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_interest.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_language.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_logic.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_mechanics.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_stats.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_pro_hds.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_pro_proof.py" "$runtime/module/"
           sudo chown -R root:root "$runtime"

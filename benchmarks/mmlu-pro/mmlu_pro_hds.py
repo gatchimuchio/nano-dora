@@ -13,7 +13,7 @@ from minidora.HDS中間表現 import 値状態
 from mmlu_pro_proof import MMLUProof, find_proof, verify_proof
 
 
-MODULE_NAME = "MMLU-Pro structured mathematics"
+MODULE_NAME = "MMLU-Pro structured mathematics, logic and graph theory"
 PROOF_STATE = "nanoDora:mmluPro:proof"
 PROPOSED_STATE = "nanoDora:mmluPro:proposed"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}

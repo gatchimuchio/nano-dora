@@ -3,7 +3,7 @@
 The module receives only the question text and the ordered answer choices.
 It never receives question IDs, categories, labels, explanations, or scoring
 data. It abstains unless a narrowly parsed calculation yields exactly one
-numeric choice.
+choice.
 """
 
 from __future__ import annotations
@@ -17,8 +17,23 @@ from dataclasses import asdict, dataclass
 from fractions import Fraction
 from unicodedata import normalize
 
+from mmlu_counting import infer as infer_counting
+from mmlu_graph import infer as infer_graph
+from mmlu_interest import infer as infer_interest
+from mmlu_applied import infer as infer_applied
+from mmlu_algebra import infer as infer_algebra
+from mmlu_economics import infer as infer_economics
+from mmlu_physics import infer as infer_physics
+from mmlu_discrete import infer as infer_discrete
+from mmlu_logic import infer as infer_logic
+from mmlu_language import infer as infer_language
+from mmlu_mechanics import infer as infer_mechanics
+from mmlu_stats import infer as infer_stats
 
-VERSION = "mmlu-pro-proof-v3"
+
+VERSION = "mmlu-pro-proof-v5-capabilities"
+# NFKC would turn 10² into 102, or silently erase subscripts.
+_UNSUPPORTED_DIGITS = re.compile("[⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉]")
 _MAX_NUMERATOR = 10**12
 _MAX_AST_NODES = 64
 _MAX_POLY_DEGREE = 12
@@ -197,7 +212,7 @@ def _explicit_expression(question: str, choices: tuple[str, ...]) -> MMLUProof |
     for cue in _EXPRESSION_CUE.finditer(text):
         tail = text[cue.end() :].lstrip()
         match = _EXPRESSION_CHARS.match(tail)
-        if match is None:
+        if match is None or tail[match.end():].strip(" ?.!"):
             continue
         expression = match.group(0).strip().rstrip(".,;:")
         if not re.search(r"(?:\*\*|[+\-*/^%×÷])", expression):
@@ -213,30 +228,138 @@ def _explicit_expression(question: str, choices: tuple[str, ...]) -> MMLUProof |
     return _proof_for_value(question, choices, value, "explicit_arithmetic", expression)
 
 
+# Percentage arithmetic is sufficient only after the requested quantity is bound.
+# A count of the remaining group requires an explicit, exhaustive partition.
+_PERCENT_OF = re.compile(r"%\s*of\b", re.I)
+_SCALAR_PERCENT = re.compile(
+    rf"(?:(?:what is|calculate|compute|evaluate|find|how much is)\s+)?"
+    rf"(?P<p>{_NUMBER})\s*%\s*of\s*(?P<n>{_NUMBER})[.?]?"
+)
+_COUNT_PERCENT = re.compile(
+    rf"(?P<p>{_NUMBER})\s*%\s*of\s+(?P<n>{_NUMBER})\s+"
+    r"(?P<group>[a-z]+)\s+are\s+(?P<given>[a-z]+)\.\s+"
+    r"(?:(?:all (?:the )?others|the rest|all remaining (?P=group)) are (?P<rest>[a-z]+)\.\s+)?"
+    r"how many (?:(?P=group) )?are (?P<target>[a-z]+)\?"
+)
+# Do not infer that two distinct adjectives denote disjoint classes.
+_EXCLUSIVE = {frozenset(pair) for pair in (
+    ("running", "stopped"), ("open", "closed"), ("active", "inactive"),
+    ("online", "offline"), ("occupied", "vacant"), ("enabled", "disabled"),
+)}
+
+
+@dataclass(frozen=True)
+class _PercentageTask:
+    rate: Fraction
+    total: Fraction
+    group: str = ""
+    given: str = ""
+    rest: str = ""
+    target: str = ""
+
+    @property
+    def rule(self) -> str:
+        if not self.group:
+            return "percentage_of"
+        return "percentage_count" if self.target == self.given else "percentage_remainder"
+
+    def witness(self) -> str:
+        if not self.group:
+            return f"{self.rate}% of {self.total}"
+        return json.dumps({
+            "group": self.group, "total": str(self.total), "rate_pct": str(self.rate),
+            "given": self.given, "all_others": self.rest or None, "target": self.target,
+            "formula": "N*p/100" if self.target == self.given else "N-N*p/100",
+        }, sort_keys=True, separators=(",", ":"))
+
+
+def _literal(text: str) -> Fraction | None:
+    if len(text) > 48 or not re.fullmatch(_NUMBER, text):
+        return None
+    value = Fraction(text.replace(",", ""))
+    return value if _bounded(value) else None
+
+
+def _percentage_task(question: str) -> _PercentageTask | None:
+    text = _canonical(question).replace("−", "-")
+    m = _SCALAR_PERCENT.fullmatch(text) or _COUNT_PERCENT.fullmatch(text)
+    if not m:
+        return None
+    rate, total = _literal(m["p"]), _literal(m["n"])
+    if rate is None or total is None:
+        return None
+    if m.re is _SCALAR_PERCENT:
+        return _PercentageTask(rate, total)
+    if not 0 <= rate <= 100 or total <= 0 or total.denominator != 1:
+        return None
+    if (total * rate / 100).denominator != 1:
+        return None
+    given, rest, target = m["given"], m["rest"] or "", m["target"]
+    if given in {"not", "unknown", "unspecified", "missing"}:
+        return None
+    if rest and frozenset((given, rest)) not in _EXCLUSIVE:
+        return None
+    if target != given and (not rest or target != rest):
+        return None
+    return _PercentageTask(rate, total, m["group"], given, rest, target)
+
+
+def _percentage_values(task: _PercentageTask, choices: tuple[str, ...]) -> list[Fraction] | None:
+    values = []
+    for choice in choices:
+        text = re.sub(r"^[a-z]\s*[.)]\s*", "", _canonical(choice)).replace("−", "-")
+        if task.group and text.endswith(" " + task.group):
+            text = text.removesuffix(" " + task.group)
+        value = _literal(text)
+        if value is None:
+            return None
+        values.append(value)
+    return values
+
+
 def _percentage_of(question: str, choices: tuple[str, ...]) -> MMLUProof | None:
-    if _NEGATIVE_PROMPT.search(question):
+    task = _percentage_task(question)
+    if task is None:
         return None
-    match = re.search(rf"\b({_NUMBER})\s*%\s*of\s*({_NUMBER})\b", normalize("NFKC", question), re.I)
-    if match is None:
+    part = task.total * task.rate / 100
+    value = task.total - part if task.rule == "percentage_remainder" else part
+    if not _bounded(value):
         return None
-    percent = _eval_numeric_expression(match.group(1))
-    whole = _eval_numeric_expression(match.group(2))
-    if percent is None or whole is None:
+    values = _percentage_values(task, choices)
+    if not values or values.count(value) != 1:
         return None
-    return _proof_for_value(
-        question,
-        choices,
-        percent * whole / 100,
-        "percentage_of",
-        f"{match.group(1)}% of {match.group(2)}",
-    )
+    return MMLUProof(values.index(value), task.rule, task.witness(), str(value),
+                     _json_digest(question), _json_digest(choices))
+
+
+def _verify_percentage(question: str, choices: tuple[str, ...], proof: MMLUProof) -> bool:
+    # Rebind the target, then substitute each option into the original constraint.
+    # This shares the grammar with the proposer and does not call the solver.
+    if (not isinstance(choices, (tuple, list)) or not 2 <= len(choices) <= 26
+            or not all(isinstance(c, str) for c in choices)
+            or type(proof.index) is not int or not 0 <= proof.index < len(choices)
+            or proof.input_sha256 != _json_digest(question)
+            or proof.choices_sha256 != _json_digest(choices)):
+        return False
+    task = _percentage_task(question)
+    if task is None or proof.rule != task.rule or proof.expression != task.witness():
+        return False
+    values = _percentage_values(task, choices)
+    if values is None or str(values[proof.index]) != proof.value:
+        return False
+    hits = []
+    for i, candidate in enumerate(values):
+        observed = task.total - candidate if task.group and task.target == task.rest else candidate
+        if 100 * observed == task.total * task.rate:
+            hits.append(i)
+    return hits == [proof.index]
 
 
 def _word_sum_or_product(question: str, choices: tuple[str, ...]) -> MMLUProof | None:
     if _NEGATIVE_PROMPT.search(question):
         return None
-    match = re.search(
-        rf"\b(?:sum|total|product)\s+of\s+({_NUMBER})\s+(?:and|,)?\s*({_NUMBER})\b",
+    match = re.fullmatch(
+        rf"\s*(?:(?:what is|compute|determine|find|calculate|evaluate)\s+)?(?:the\s+)?(?:sum|total|product)\s+of\s+({_NUMBER})\s+(?:and|,)?\s*({_NUMBER})\s*[?.]?\s*",
         normalize("NFKC", question),
         re.I,
     )
@@ -257,8 +380,8 @@ def _word_sum_or_product(question: str, choices: tuple[str, ...]) -> MMLUProof |
 def _mean_or_median(question: str, choices: tuple[str, ...]) -> MMLUProof | None:
     if _NEGATIVE_PROMPT.search(question):
         return None
-    match = re.search(
-        rf"\b(?P<stat>mean|average|median)\s+of\s+(?P<values>{_NUMBER}(?:\s*(?:,\s*and|,|and)\s*{_NUMBER})+)\b",
+    match = re.fullmatch(
+        rf"\s*(?:(?:what is|compute|determine|find|calculate|evaluate)\s+)?(?:the\s+)?(?P<stat>mean|average|median)\s+of\s+(?P<values>{_NUMBER}(?:\s*(?:,\s*and|,|and)\s*{_NUMBER})+)\s*[?.]?\s*",
         normalize("NFKC", question),
         re.I,
     )
@@ -838,26 +961,22 @@ def _symbolic_simplification(question: str, choices: tuple[str, ...]) -> MMLUPro
 def _linear_equation(question: str, choices: tuple[str, ...]) -> MMLUProof | None:
     if _NEGATIVE_PROMPT.search(question):
         return None
-    normalized = normalize("NFKC", question)
-    solve = re.search(
-        r"\b(?:solve|find|determine)\b|\bwhat\s+is\s+x\b|\bvalue\s+of\s+x\b",
-        normalized,
-        re.IGNORECASE,
+    # An evaluation point x = a in a question asking for another quantity
+    # is not an equation whose solution is the requested answer.
+    prompt = re.fullmatch(
+        r"(?:solve(?:\s+(?:the\s+)?(?:linear\s+)?equation)?(?:\s+for\s+x)?|"
+        r"(?:find|determine|what\s+is)\s+(?:the\s+value\s+of\s+)?x(?:\s+(?:if|when|in))?)"
+        r"\s*[:]?\s*([0-9x+*/^().\-\s]{1,80})=([0-9x+*/^().\-\s]{1,80})"
+        r"(?:\s+for\s+x)?[?]?",
+        normalize("NFKC", question).strip().replace("−", "-").removesuffix("."),
+        re.I,
     )
-    if solve is None:
+    if not prompt:
         return None
-    tail = normalized[solve.end():]
-    equation_pattern = re.compile(r"(?P<left>[0-9xX+*/^().\-\s]{1,80})=(?P<right>[0-9xX+*/^().\-\s]{1,80})")
-    equations = []
-    for match in equation_pattern.finditer(tail):
-        left = _parse_polynomial(match.group("left"))
-        right = _parse_polynomial(match.group("right"))
-        if left is not None and right is not None:
-            equations.append((match.group(0), left, right))
-    unique_equations = {(raw, tuple(sorted(left.items())), tuple(sorted(right.items()))) for raw, left, right in equations}
-    if len(unique_equations) != 1:
+    raw = f"{prompt[1]}={prompt[2]}"
+    left, right = _parse_polynomial(prompt[1]), _parse_polynomial(prompt[2])
+    if left is None or right is None:
         return None
-    raw, left, right = equations[0]
     difference = _poly_add(left, right, -1)
     if difference is None or any(degree > 1 for degree in difference):
         return None
@@ -879,34 +998,69 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
     normalized_choices = tuple(choices)
     if any(not isinstance(choice, str) or not choice.strip() for choice in normalized_choices):
         return None
-    if len(set(normalized_choices)) < 2:
+    if len(set(normalized_choices)) < 2 or len(question) > 20000 or any(len(c) > 4096 for c in choices):
         return None
-    solvers = (
-        _explicit_expression,
-        _percentage_of,
-        _word_sum_or_product,
-        _mean_or_median,
-        _symbolic_derivative,
-        _numeric_derivative_at_point,
-        _symbolic_integral,
-        _symbolic_simplification,
-        _linear_equation,
-    )
-    proofs = [proof for solver in solvers if (proof := solver(question, normalized_choices)) is not None]
-    if not proofs:
+    if any(_UNSUPPORTED_DIGITS.search(text) for text in (question, *normalized_choices)):
         return None
-    # Independent rules that disagree are a reason to abstain.
-    if len({(proof.index, proof.value) for proof in proofs}) != 1:
+    # Domain modules bind the whole task before arithmetic can see subexpressions.
+    derived = []
+    for infer in (infer_logic, infer_graph, infer_counting, infer_stats, infer_interest,
+                  infer_language, infer_mechanics, infer_applied, infer_discrete, infer_physics, infer_economics):
+        match = infer(question, normalized_choices)
+        if match is not None:
+            index, rule, expression, value = match
+            if type(index) is not int or not 0 <= index < len(normalized_choices):
+                return None
+            derived.append(MMLUProof(index, rule, expression, value,
+                                     _json_digest(question), _json_digest(normalized_choices)))
+    if derived:
+        if len({(p.index, p.value) for p in derived}) != 1:
+            return None
+        primary = derived[0]
+    elif _PERCENT_OF.search(_canonical(question)):
+        # A percentage occurring in a larger problem can be intermediate.
+        return _percentage_of(question, normalized_choices)
+    else:
+        solvers = (
+            _explicit_expression, _word_sum_or_product, _mean_or_median,
+            _symbolic_derivative, _numeric_derivative_at_point,
+            _symbolic_integral, _symbolic_simplification, _linear_equation,
+        )
+        proofs = [p for solver in solvers if (p := solver(question, normalized_choices)) is not None]
+        if len({(p.index, p.value) for p in proofs}) > 1:
+            return None
+        primary = proofs[0] if proofs else None
+    # Exact algebra can rediscover an older result using a different
+    # representation (e.g. a coefficient tuple). Preserve the first proof
+    # when both derivations identify the same candidate.
+    alternate = infer_algebra(question, normalized_choices)
+    if alternate is None:
+        return primary
+    index, rule, expression, value = alternate
+    if type(index) is not int or not 0 <= index < len(normalized_choices):
         return None
-    return proofs[0]
+    if primary is not None:
+        return primary if primary.index == index else None
+    return MMLUProof(index, rule, expression, value,
+                     _json_digest(question), _json_digest(normalized_choices))
 
 
 def verify_proof(question: str, choices: tuple[str, ...] | list[str], proof: MMLUProof) -> bool:
     """Recompute the proposal against the exact input and ordered choice tuple."""
-    if not isinstance(proof, MMLUProof) or proof.version != VERSION:
+    if (not isinstance(proof, MMLUProof) or proof.version != VERSION
+            or type(proof.index) is not int or not isinstance(question, str)
+            or not isinstance(choices, (list, tuple))
+            or any(not isinstance(t, str) or _UNSUPPORTED_DIGITS.search(t)
+                   for t in (question, *choices))):
         return False
+    if proof.rule.startswith("percentage_") and _PERCENT_OF.search(_canonical(question)):
+        return _verify_percentage(question, choices, proof)
     recomputed = find_proof(question, choices)
-    return recomputed is not None and asdict(recomputed) == asdict(proof)
+    if recomputed is None or proof != recomputed:
+        return False
+    reverse = find_proof(question, tuple(reversed(choices)))
+    return (reverse is not None and reverse.index == len(choices) - 1 - proof.index
+            and (reverse.rule, reverse.value) == (proof.rule, proof.value))
 
 
 def proof_digest(proof: MMLUProof) -> str:
