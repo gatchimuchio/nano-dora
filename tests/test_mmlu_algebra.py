@@ -102,3 +102,66 @@ class AlgebraTests(unittest.TestCase):
         self.assertIsNone(infer("Simplify 2(x+y).", ("2x+2y", "2y+2x")))
         self.assertIsNone(infer("Find 3 + 1.", ["4", "5"]))
         self.assertIsNone(infer(None, ("4", "5")))
+
+    def test_polynomial_mappings(self):
+        self.expect("If f(x)=3x+1, g(x)=2x, and h(x)=x^2-1, then f(g(h(x)))=",
+                    "6x^2-5", "6x^2+1", "6x-5")
+        self.expect("Let f(x)=4x-1 and g(x)=2x+5. If h(x)=f(g(x)), then what is the inverse of h(x)?",
+                    "(x-19)/8", "(x+19)/8", "(x-9)/8")
+        self.expect("If f(x)=ax^4+3x+1 and f(3)=12, then what is the value of f(-3)?", "-6", "6", "12")
+        self.assertIsNone(infer("If f(x)=ax^3+bx and f(1)=9, then what is the value of f(2)?",
+                                ("18", "36", "72")))
+        self.expect("If f(x)=9 for all real numbers x, what is the value of f(x^2-2)?", "9", "7", "81")
+        self.expect("Which pair of expressions below are equivalent?", "a(2b+1) and a+2ab",
+                    "a+b and ab", "a^2-b^2 and (a-b)^2")
+        self.expect("For p(x)=f(x)g(x), if f(-1)=4, f'(-1)=2, g(-1)=3, and g'(-1)=-5, what is p'(-1)?",
+                    "-14", "14", "26")
+        self.expect("(2+i)^3 =", "2+11i", "2-11i", "8-i")
+        self.expect("(1-i)(1+i) =", "2", "0", "2i")
+
+    def test_quadratic_and_linear_hypotheses(self):
+        for a in range(1, 4):
+            for b in range(-2, 3):
+                q = f"If we express {a}x^2+({b})x+3 in the form a(x-h)^2+k, then what is k?"
+                self.expect(q, str(3-Fraction(b*b, 4*a)), "4", "5")
+        self.expect("If the parabola y_1=x^2+3 and the line y_2=4x+k intersect at only one point, "
+                    "what is the value of k?", "-1", "7", "1")
+        self.expect("The quadratic x^2=3 has two solutions. What is the positive difference between these solutions?",
+                    r"2\sqrt{3}", r"-2\sqrt{3}", "3")
+        self.assertIsNone(infer("The quadratic x^2=-3 has two solutions. What is the positive difference "
+                                "between these solutions?", ("3", "6")))
+        self.expect("In the equation |2x+3| -1 = 4, what is the sum of all possible values of x?", "-3", "3", "5")
+        self.expect("If the ratio of x+2y to x-y is 2 to 1, what is the ratio of x to y?", "4", "1/4", "3")
+        self.expect("The graph of the equation 2x+5y=0 is perpendicular to the graph of the equation "
+                    "ax+2y-1=0. What is the value of a?", "-5", "5", "-2")
+        self.expect("In which set do all of the values make the inequality 2x + 3 > 7 true?",
+                    "{4, 5, 8}", "{2, 3}", "{1, 7, 11}")
+
+    def test_small_field_certificates(self):
+        self.expect("Find all c in Z_2 such that Z_2[x]/(x^2+x+c) is a field.", "1", "0")
+        self.assertIsNone(infer("Find all c in Z_4 such that Z_4[x]/(x^2+x+c) is a field.", ("1", "3")))
+        self.assertIsNone(infer("Find all c in Z_2 such that Z_2[x]/(x^4+x+c) is a field.", ("1", "0")))
+        q = "The polynomial x^2+1 can be factored into linear factors in Z_5[x]. Find this factorization."
+        self.expect(q, "(x-2)(x+2)", "(x-1)(x+1)", "(x^2+1)")
+        self.assertIsNone(infer(q, ("(x-2)(x+2)", "(x+3)(x+2)")))
+        self.expect("Let x and y be positive integers such that x + 2y is divisible by 7. "
+                    "Which of the following must also be divisible by 7?", "2x-3y", "x-y", "x+3y")
+
+    def test_small_sample_spaces(self):
+        self.expect("Suppose that we roll two fair 8-sided dice. What is the probability that the two numbers "
+                    "rolled sum to 9?", "1/8", "1/64", "1/16")
+        self.expect("When three standard dice are tossed, the numbers x,y,z are obtained. "
+                    "Find the probability that xyz = 1.", "1/216", "1/36", "1/6")
+        self.expect("A group of 6 people is split into 3 committees of 2 people. Committees are identical "
+                    "besides of members. In how many ways can this be done?", "15", "90", "30")
+        self.expect("In how many ways can 5 distinct balls be placed into 3 identical boxes if each box "
+                    "must have at least 1 ball?", "25", "15", "75")
+        self.expect("How many numbers are in the list 2, 5, 8, ..., 20, 23?", "8", "9", "10")
+        self.expect("What is the third number in the row of Pascal's triangle that has 7 numbers?", "15", "21")
+        self.expect("What is the least perfect square with 2 different prime factors?", "36", "6", "16")
+        self.expect("Write the ratio of 20 runners to 50 swimmers in simplest form.", "2 over 5",
+                    "20 over 50", "5 over 2")
+        self.expect("Which two numbers both round to 30 when rounded to the nearest ten?",
+                    "25 and 34", "24 and 30", "32 and 35")
+        self.assertIsNone(infer("Write the ratio of 25 meters to 50 centimeters in simplest form.",
+                                ("1/2", "50/1")))

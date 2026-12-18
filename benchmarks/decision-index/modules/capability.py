@@ -44,6 +44,9 @@ def _digest(scope, item):
 
 
 def _plugin(scope):
+    if scope == "combined":
+        from . import combined
+        return combined
     if scope not in SCOPES:
         raise ValueError("Unknown benchmark")
     return import_module(f"modules.{scope}.proof")
@@ -52,7 +55,8 @@ def _plugin(scope):
 def propose(scope, item):
     if set(item) != {"request_id", "question", "kind", "candidates", "materials"}:
         raise ValueError("Expected inference input only")
-    if not item["request_id"].startswith(SCOPES[scope]):
+    if (not isinstance(item["request_id"], str) or not item["request_id"]
+            or (scope != "combined" and not item["request_id"].startswith(SCOPES[scope]))):
         raise ValueError("Benchmark mismatch")
     question, choices, materials, kind = _args(item)
     if not isinstance(question, str) or not question.strip() or not isinstance(kind, str):
@@ -66,7 +70,7 @@ def propose(scope, item):
         raise ValueError("Only declared input material fields are accepted")
     if len({m["識別子"] for m in materials}) != len(materials):
         raise ValueError("Duplicate material identifier")
-    if (len(choices) < 2 or (len(choices) > 26 and scope != "evalsafe")
+    if (len(choices) < 2 or (len(choices) > 26 and scope not in {"evalsafe", "combined"})
             or len(set(choices)) != len(choices)):
         return None
     proof = _plugin(scope).propose(question, choices, materials, kind)
@@ -130,7 +134,10 @@ def admit_wide(item, proposal):
     for a missing global proof. Window letters never leave this adapter.
     """
     n = len(item["candidates"])
-    if n <= 26 or not verify("evalsafe", item, proposal):
+    if (n <= 26 or not isinstance(proposal, Proposal)
+            or proposal.scope not in {"evalsafe", "combined"}
+            or not proposal.evidence.rule.startswith("evalsafe.")
+            or not verify(proposal.scope, item, proposal)):
         return None
     winner = proposal.evidence.index
     others = [i for i in range(n) if i != winner]
@@ -139,7 +146,7 @@ def admit_wide(item, proposal):
     windows = []
     for start in range(0, len(others), 25):
         positions = tuple(sorted([winner, *others[start:start+25]]))
-        reply = _admit_window("evalsafe", item, proposal, positions)
+        reply = _admit_window(proposal.scope, item, proposal, positions)
         if reply is None or reply["状態"] != "COMMIT":
             return None
         choice = reply["採用"]

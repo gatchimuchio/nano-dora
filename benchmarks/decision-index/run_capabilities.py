@@ -26,7 +26,12 @@ def sha(path):
 def source_hash(scope):
     root = Path(__file__).resolve().parent
     files = [Path(__file__), root / "modules/capability.py", root / "modules/evidence.py"]
-    files.extend(sorted((root / "modules" / scope).glob("*.py")))
+    if scope == "combined":
+        files.append(root / "modules/combined.py")
+        for name in sorted(SCOPES):
+            files.extend(sorted((root / "modules" / name).glob("*.py")))
+    else:
+        files.extend(sorted((root / "modules" / scope).glob("*.py")))
     return {str(x.resolve().relative_to(root).as_posix()): sha(x) for x in files}
 
 
@@ -41,12 +46,15 @@ def result(reply):
 
 
 def evaluate(job):
-    scope, row, full = job
+    dataset, row, full, *flags = job
+    if not row["request_id"].startswith(SCOPES[dataset]):
+        raise ValueError("Input file does not match its declared cohort")
+    scope = "combined" if flags and flags[0] else dataset
     output = {"request_id": row["request_id"], "rule": None, "adopted": False,
               "off": None, "on": None, "digest": None}
     p = propose(scope, row)
     if not 2 <= len(row["candidates"]) <= 26:
-        if scope != "evalsafe" or len(row["candidates"]) <= 26:
+        if dataset != "evalsafe" or len(row["candidates"]) <= 26:
             raise ValueError("Unsupported candidate count")
         # Preserve the public API's recorded error. Never silently trim a list.
         bad = {"state": "ERROR", "selected_index": None, "error_type": "入力不正",
@@ -68,10 +76,11 @@ def evaluate(job):
     return dict(output, adopted=pair["adopted"], off=result(pair["off"]), on=result(pair["on"]))
 
 
-def run(scope, path, dest, workers=1, full=False):
+def run(scope, path, dest, workers=1, full=False, combined=False):
     if workers < 1:
         raise ValueError("Expected positive worker count")
-    sources = source_hash(scope)
+    configuration = "combined" if combined else scope
+    sources = source_hash(configuration)
     initial = sha(path)
     ids = set()
     metadata = dest.with_suffix(".manifest.json")
@@ -79,17 +88,18 @@ def run(scope, path, dest, workers=1, full=False):
         raise FileExistsError("Choose a new output path")
     dest.parent.mkdir(parents=True, exist_ok=True)
     with path.open(encoding="utf-8") as f, dest.open("x", encoding="utf-8", newline="\n") as out:
-        jobs = ((scope, json.loads(line), full) for line in f)
+        jobs = ((scope, json.loads(line), full, combined) for line in f)
         with ProcessPoolExecutor(max_workers=workers) as pool:
             for r in pool.map(evaluate, jobs, chunksize=2):
                 if r["request_id"] in ids:
                     raise ValueError("Duplicate input identifier")
                 ids.add(r["request_id"])
                 out.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
-    if not ids or sources != source_hash(scope) or initial != sha(path):
+    if not ids or sources != source_hash(configuration) or initial != sha(path):
         raise ValueError("Empty or changed input / module")
     meta = {"schema": "decision-capability-v1", "scope": scope, "rows": len(ids),
             "mode": "all" if full else "impact", "workers": workers,
+            "configuration": configuration,
             "input_sha256": initial, "source_sha256": sources, "output_sha256": sha(dest)}
     with metadata.open("x", encoding="utf-8") as f:
         json.dump(meta, f, sort_keys=True, indent=2)
@@ -103,5 +113,7 @@ if __name__ == "__main__":
     cli.add_argument("--out", required=True, type=Path)
     cli.add_argument("--workers", type=int, default=1)
     cli.add_argument("--all-rows", action="store_true")
+    cli.add_argument("--combined", action="store_true",
+                     help="Apply all six modules. Scope identifies only the input and scoring contract.")
     args = cli.parse_args()
-    print(json.dumps(run(args.scope, args.input, args.out, args.workers, args.all_rows)))
+    print(json.dumps(run(args.scope, args.input, args.out, args.workers, args.all_rows, args.combined)))

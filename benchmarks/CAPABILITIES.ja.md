@@ -2,6 +2,21 @@
 
 基準版は [nano-dora 959af58](https://github.com/gatchimuchio/nano-dora/tree/959af583d7f1516462c29edbe8116cc52beb8686)、判断コアは [MINIDORA-BETA fe5822d](https://github.com/gatchimuchio/MINIDORA-BETA/tree/fe5822de63644bdaea9208a98046f71684dffae2)。Python 3.12.16、SudachiPy 0.6.11、SudachiDict-core 20260723、データ変換時は PyArrow 19.0.1 で検証した。
 
+## 2026年12月19日の開発測定
+
+**全項目満点は未達。** [機械可読の集計](capability-progress-20261219.json)には全問集計と発火差分を分けて記載した。開発中に確認した固定集合に対する結果である。公式総合点は算出していない。
+
+| 項目 | 測定範囲 | 結果 |
+|---|---|---|
+| When2Call | 3,423件すべてのコア状態・選択と、入力および根拠が一致するHDSの採用履歴を再集計 | コア1,077正答。追加後3,224正答、151誤答、48保留。正答率94.1864%、Decision Score 94.9313 |
+| EvalSafe | 公開再構成6,611件で提案を検査。公式6,582件と29件差 | 147件を採用し147件一致。コア正答からの退行0件。候補数上限によるエラー52件が残り、残る6,412件のコアは今回未実行 |
+| MMLU-Pro | 固定12,032問で提案を検査。参照資料なしで発火分を比較 | 708件を採用し701件一致、7件不一致。11,324件は差分測定でコアを未実行。公開済みのLIVE基準との比較は別実行 |
+| HLE・Paperclip・Omniscience・Symmetry | 合成例と反例による接続確認 | 今回の追加規則の実データ全問成績は未確定 |
+
+When2Call は提案3,058件を採用し、全件で正答表と一致した。未採用365件はコアを継承した。コアで正答していた項目の退行は0件。各行の選択結果を再利用した開発集計であり、全搭載の最終再走は残る。採点後に [ツールの定義と正答候補の値を照合](decision-index/audit_when2call_enums.py) した。ツール呼び出しが正答とされた1,295件のうち14件は、少なくとも一つのスカラー引数が宣言された列挙値に含まれなかった。文字列化、前後空白と大文字小文字の正規化を行い、配列は対象外とした。該当行も採点対象に残した。
+
+6モジュールを同時に読み込んでWhen2CallとEvalSafeの計10,034件を調べたところ、提案の有無、提案規則、候補位置が個別構成と一致した。提案3,205件で候補反転を含む検証を行った。この比較にはHDSの再実行を含めていない。
+
 ## 適用の境界
 
 [旧ミニドラの能力Module拡張境界 v1](https://github.com/gatchimuchio/NOTNN-LLM-MINIDORA/blob/9307d7e2b1799750ecef1957d85128fcbe403d02/設計/35_MINIDORA_能力Module拡張境界_v1.md) の第3・6・8節と、[GPQAの処理](../python/nanodora/scientific.py)を参照した。既定の公開API、科学モジュール、固定コアのファイルは変更していない。
@@ -91,3 +106,25 @@ done
 既定の impact モードでは全問で提案の可否を調べ、発火した全問でOFF・ONを実行する。未実行の行は空欄で保存し、保留とは区別する。全問の両経路と既存採点方式での集計には `--all-rows` を付け、出力先を新しく指定する。EvalSafe の26候補を超える58問は、コア単体での入力エラーを保持する。モジュール側では全候補で単一の根拠を得た場合に限り、提案候補と最大25件の対立候補を組にして全件をHDSで検証する。ひとつでも不採用ならコアの入力エラーを継承する。過去の候補削減モジュールはこの測定に併用しない。
 
 HLEは正規に入手したデータから既存の `prepare_hle.py` と `prepare_hle_core_inputs.py` を通し、`--scope hle` を使う。残る3項目は公表例に合わせたローカルの単問入力用である。公式入出力の完全な再現や採点には、許可された配布物と対応する変換・集計処理が必要になる。各形式の合成入力は [統合試験](../tests/test_capability_integration.py) を参照。追加した規則ごとの根拠は `modules.capability.judge(scope, item)` の `proposal` または MMLU-Pro の `find_proof` から確認できる。
+
+
+### 個別構成・全搭載構成と過去のコア結果の照合
+
+専用規則だけを使う場合は上のコマンドを使う。6項目の規則を同時に使う場合は、別の出力先を指定して `run_capabilities.py` に `--combined` を追加する。入力集合は `--scope` で照合し、各規則には設問IDも集合名も渡さない。複数の規則が異なる候補を提案した場合、提案を棄却する。同一候補を提案した場合も、根拠を一つずつ検証する。全搭載の全件再走では `--combined --all-rows` を併用する。
+
+過去のコア結果を保存した環境では、次の手順で発火差分と突合できる。過去ファイル・入力・採点表をリポ内の記録とハッシュ照合し、今回実行した各行でコアの状態と候補位置が以前と一致した場合にのみ全体を再集計する。通常の全問再走と区別して `historical_replay` に記録する。推論処理は過去のコア結果と採点表を読み込まない。
+
+```bash
+D=benchmarks/decision-index
+for dataset in when2call-filtered-3423 evalsafe-public-agreement-6611 hle-multichoice-v1.1-canonical-decline-509; do
+  input="$NANO_DORA_DI_ROOT/inputs/$dataset.jsonl"
+  output="$NANO_DORA_DI_ROOT/runs/$dataset-combined-impact.jsonl"
+  core="$NANO_DORA_DI_ROOT/runs/core-public-results-corrected.jsonl"
+  if [ "${dataset%%-*}" = hle ]; then
+    core="$NANO_DORA_DI_ROOT/runs/hle-multichoice-v1.1-core-only-509-results.jsonl"
+  fi
+  python "$D/run_capabilities.py" --scope "${dataset%%-*}" --combined --input "$input" --out "$output" --workers 4 &&
+  python "$D/score_frozen_impact.py" --input "$input" --predictions "$output" --core "$core" \
+    --targets "$NANO_DORA_DI_ROOT/targets/$dataset.jsonl"
+done
+```

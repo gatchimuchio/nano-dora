@@ -73,7 +73,7 @@ def _op(p, op, q):
 
 def _poly(expr, env=None, *, times=False):
     s = expr.replace(r"\left", "").replace(r"\right", "").replace("~", " ")
-    s = re.sub(r"\\(?:cdot|times)\b|[•×]", "*", s)
+    s = re.sub(r"\\(?:cdot|times)(?![a-z])|[•×]", "*", s)
     s = re.sub(r"\\div\b|÷|\bover\b", "/", s)
     s = re.sub(r"(?<![\d,])\d{1,3}(?:,\d{3})+(?![\d,])",
                lambda m: m[0].replace(",", ""), s)
@@ -306,6 +306,292 @@ def _integers(q, c):
             d = _number(s).denominator
             return (d & (d-1)) == 0
         return _choose(c, "dyadic", "reduced denominator must be a power of two", True, dyadic)
+
+
+def _compose(p, x):
+    """Compose rational univariate polynomials by Horner's method."""
+    if any(set(k) - {"x"} for k in p):
+        raise ValueError
+    result = {}
+    for i in reversed(range(max(map(len, p), default=0)+1)):
+        result = _op(_op(result, "*", x), "+", _const(p.get("x"*i, 0)))
+    return result
+
+
+def _gaussian(s):
+    p = _poly(s)
+    if any(set(key) - {"i"} for key in p):
+        raise ValueError
+    real, imaginary = F(0), F(0)
+    for k, v in p.items():
+        n = len(k)
+        if n % 2:
+            imaginary += (-1)**(n//2) * v
+        else:
+            real += (-1)**(n//2) * v
+    return real, imaginary
+
+
+def _quadratic(p):
+    if p.keys() - {"", "x", "xx"} or not p.get("xx"):
+        raise ValueError
+    return p["xx"], p.get("x", F(0)), p.get("", F(0))
+
+
+def _squared_positive(s):
+    if m := re.fullmatch(r"(\d*) *\\sqrt\{(\d+)\}", s):
+        v = int(m[1] or 1)**2 * int(m[2])
+        if v:
+            return v
+    v = _number(s)
+    if v > 0:
+        return v*v
+    raise ValueError
+
+
+def _functions(q, c):
+    if m := re.fullmatch(r"(\([0-9i +*/()^-]+) *=", q):
+        if "i" in m[1]:
+            return _choose(c, "gaussian", "reduce powers of the imaginary unit modulo four",
+                           _gaussian(m[1]), _gaussian)
+    if m := re.fullmatch(r"if f\(x\) *= *(.+?), g\(x\) *= *(.+?), and h\(x\) *= *(.+?), "
+                         r"then f\(g\(h\(x\)\)\) *=", q):
+        f, g, h = map(_poly, m.groups())
+        if any(set(k) - {"x"} for k in h):
+            return None
+        result = _compose(f, _compose(g, h))
+        return _choose(c, "composition", "compose from innermost by polynomial substitution", result, _poly)
+    if m := re.fullmatch(r"let f\(x\) *= *(.+?) and g\(x\) *= *(.+?)\. if h\(x\) *= *f\(g\(x\)\), "
+                         r"then what is the inverse of h\(x\)", q):
+        p = _compose(_poly(m[1]), _poly(m[2]))
+        if not p.keys() - {"", "x"} and p.get("x"):
+            inverse = _op(_op(_poly("x"), "-", _const(p.get("", 0))), "/", _const(p["x"]))
+            return _choose(c, "inverse_composition", "compose, subtract intercept, divide by slope", inverse, _poly)
+    if m := re.fullmatch(r"if f\(x\) *= *(.+?) and f\(([-\d.]+)\) *= *([-\d.]+), "
+                         r"then what is the value of f\(([-\d.]+)\)", q):
+        p = _poly(m[1])
+        def substitute(t):
+            out = {}
+            for term, coef in p.items():
+                k = term.replace("x", "")
+                out[k] = out.get(k, 0) + coef*t**term.count("x")
+            return _bound(out)
+        a, b = substitute(F(m[2])), substitute(F(m[4]))
+        if not a.keys() - {""} and _scalar(a) != F(m[3]):
+            return None
+        delta = _scalar(_op(b, "-", a))
+        return _choose(c, "difference", f"parameter-free function increment {delta}", F(m[3])+delta)
+    if m := re.fullmatch(r"if f\(x\) *= *([-\d.]+) for all real numbers x, what is the value of f\((.+)\)", q):
+        if all(not set(k) - {"x"} for k in _poly(m[2])):
+            return _choose(c, "constant", "constant on all real inputs", F(m[1]))
+    if m := re.fullmatch(r"for p\(x\) *= *f\(x\)g\(x\), if f\(([-\d.]+)\) *= *([-\d.]+), "
+                         r"f'\(\1\) *= *([-\d.]+), g\(\1\) *= *([-\d.]+), and g'\(\1\) *= *([-\d.]+), "
+                         r"what is p'\(\1\)", q):
+        f, df, g, dg = map(F, m.groups()[1:])
+        return _choose(c, "product_rule", f"at x={m[1]}: f'g+fg'", df*g + f*dg)
+    if m := re.fullmatch(r"if the parabola y_1 *= *(.+?) and the line y_2 *= *(.+?) "
+                         r"intersect at only one point, what is the value of ([a-z])", q):
+        a, b, d = _quadratic(_poly(m[1]))
+        line = _poly(m[2])
+        k = m[3]
+        if k != "x" and line.get(k) and not line.keys() - {"x", "", k}:
+            shift = d - line.get("", 0) - (b-line.get("x", 0))**2/(4*a)
+            return _choose(c, "tangent", "zero discriminant for parabola minus line", shift/line[k])
+    if m := re.fullmatch(r"the quadratic (.+?)=(.+?) has two solutions\. what is the positive "
+                         r"difference between these solutions", q):
+        a, b, d = _quadratic(_op(_poly(m[1]), "-", _poly(m[2])))
+        disc = b*b - 4*a*d
+        if disc > 0:
+            return _choose(c, "root_separation", f"positive gap squared = discriminant {disc}/({a})^2",
+                           disc/(a*a), _squared_positive)
+    if m := re.fullmatch(r"if we express (.+) in the form a\(x *- *h\)\^2 *\+ *k, then what is ([ahk])", q):
+        a, b, d = _quadratic(_poly(m[1]))
+        v = {"a": a, "h": -b/(2*a), "k": d-b*b/(4*a)}
+        return _choose(c, "vertex", f"complete square {v}", v[m[2]])
+    if m := re.fullmatch(r"when the expression (.+) is written in the form a\(x\+d\)\^2\+e, "
+                         r"where a, d, and e are constants, what is the sum a\+d\+e", q):
+        a, b, d = _quadratic(_poly(m[1]))
+        v = (a, b/(2*a), d-b*b/(4*a))
+        return _choose(c, "square_sum", f"sum of coefficients after completing square {v}", sum(v))
+    if m := re.fullmatch(r"in the equation \|(.+?)\|([ +\d.-]*) *= *([-\d.]+), what is the "
+                         r"(product|sum) of all possible values of x", q):
+        p = _poly(m[1])
+        y = F(m[3]) - (_number(m[2].strip()) if m[2].strip() else 0)
+        if not p.keys() - {"x", ""} and p.get("x") and y >= 0:
+            roots = sorted({(z-p.get("", 0))/p["x"] for z in (y, -y)})
+            value = math.prod(roots) if m[4] == "product" else sum(roots)
+            return _choose(c, "absolute", f"distinct roots of both sign branches {roots}", value)
+    if m := re.fullmatch(r"if the ratio of (.+?) to (.+?) is (\d+) to (\d+), what is the ratio of x to y"
+                         r"(?:\? express your answer as a common fraction)?", q):
+        a, b = _poly(m[1]), _poly(m[2])
+        if not (a.keys() | b.keys()) - {"x", "y"} and int(m[4]):
+            p = _op(_op(a, "*", _const(m[4])), "-", _op(b, "*", _const(m[3])))
+            ratio = -p.get("y", 0)/p["x"]
+            if b.get("x", 0)*ratio + b.get("y", 0):
+                return _choose(c, "ratio_equation", "cross-multiply homogeneous linear forms", ratio)
+    if m := re.fullmatch(r"if x and y are directly proportional and x *= *([-\d.]+) when y *= *([-\d.]+), "
+                         r"what is the value of x when y *= *([-\d.]+)", q):
+        a, b, y = map(F, m.groups())
+        return _choose(c, "proportional", f"fixed x/y={a/b}", a*y/b)
+    if m := re.fullmatch(r"the graph of the equation (.+?) *= *0 is perpendicular to the graph "
+                         r"of the equation (.+?) *= *0\. what is the value of a", q):
+        p, r = map(_poly, m.groups())
+        if p.keys() - {"x", "y", ""} or r.keys() - {"ax", "ay", "x", "y", ""}:
+            return None
+        dx, dy = p.get("x", 0), p.get("y", 0)
+        t = -F(dx*r.get("x", 0) + dy*r.get("y", 0))/(dx*r.get("ax", 0) + dy*r.get("ay", 0))
+        if any(r.get(s, 0)+t*r.get("a"+s, 0) for s in "xy"):
+            return _choose(c, "normals", "perpendicular line normals have zero dot product", t)
+
+
+def _poly_mod(p, prime):
+    if any(set(k) - {"x"} or n.denominator != 1 for k, n in p.items()):
+        raise ValueError
+    return _bound({k: int(n) % prime for k, n in p.items()})
+
+
+def _prime(n):
+    return 2 <= n <= 101 and all(n % k for k in range(2, math.isqrt(n)+1))
+
+
+def _finite(q, c):
+    if m := re.fullmatch(r"find all c in z_(\d+) such that z_\1\[x\]/\((.+)\) is a field", q):
+        prime = int(m[1])
+        if not _prime(prime):
+            return None
+        solutions = []
+        for u in range(prime):
+            p = _poly_mod(_poly(m[2], {"c": F(u)}), prime)
+            if max(map(len, p), default=0) not in (2, 3):
+                return None
+            if all(sum(a*x**len(k) for k, a in p.items()) % prime for x in range(prime)):
+                solutions.append(u)
+        if len(solutions) == 1:
+            return _choose(c, "quotient_field", f"canonical residues 0..{prime-1}; degree 2/3 with no root",
+                           solutions[0])
+    if m := re.fullmatch(r"the polynomial (.+?) can be factored into linear factors in z_(\d+)\[x\]\. "
+                         r"find this factorization", q):
+        prime = int(m[2])
+        if not _prime(prime):
+            return None
+        p = _poly_mod(_poly(m[1]), prime)
+        def factors(s):
+            if not re.fullmatch(r"(?:\([^()]+\) *)+", s):
+                raise ValueError
+            for f in re.findall(r"\(([^()]+)\)", s):
+                a = _poly_mod(_poly(f), prime)
+                if "x" not in a or a.keys() - {"x", ""}:
+                    raise ValueError
+            return _poly_mod(_poly(s), prime)
+        return _choose(c, "factorization", f"multiply linear factors modulo {prime}", p, factors)
+    if m := re.fullmatch(r"let x and y be positive integers such that (.+?) is divisible by (\d+)\. "
+                         r"which of the following must also be divisible by \2", q):
+        d = int(m[2])
+        if not 2 <= d <= 100:
+            return None
+        def integer_form(s):
+            p = _poly(s)
+            if p.keys() - {"x", "y", ""} or any(v.denominator != 1 for v in p.values()):
+                raise ValueError
+            return tuple(int(p.get(k, 0)) for k in ("x", "y", ""))
+        a, b, k = integer_form(m[1])
+        support = [(x, y) for x in range(d) for y in range(d) if (a*x+b*y+k)%d == 0]
+        def implied(s):
+            u, v, r = integer_form(s)
+            return all((u*x+v*y+r)%d == 0 for x, y in support)
+        if support:
+            return _choose(c, "implication", f"test all {len(support)} satisfying residue pairs mod {d}", True, implied)
+
+
+def _enumeration(q, c):
+    if q in ("which pair of expressions below are equivalent",
+             "which pair of expressions is equivalent for any variable value greater than zero"):
+        def same(s):
+            left, right = s.split(" and ")
+            return _poly(left) == _poly(right)
+        return _choose(c, "same_polynomial", "compare every coefficient including mixed terms", True, same)
+    if m := re.fullmatch(r"in which set do all of the values make the inequality (.+?) ([<>]) (.+?) true", q):
+        p = _op(_poly(m[1]), "-", _poly(m[3]))
+        sign = 1 if m[2] == ">" else -1
+        def satisfies(s):
+            if not re.fullmatch(r"\{[-\d., ]+\}", s):
+                raise ValueError
+            return all(sign*_scalar(_compose(p, _const(F(t.strip())))) > 0 for t in s[1:-1].split(","))
+        return _choose(c, "inequality", "check every member by substitution", True, satisfies)
+    if m := re.fullmatch(r"the hypotenuse of a right triangle measures ([\d.]+) ([a-z]+) and one angle is "
+                         r"45\^\{\\circ\}\. what is the number of square \2 in the area of the triangle", q):
+        if F(m[1]) > 0:
+            return _choose(c, "isosceles_right", "equal legs each squared equal half hypotenuse squared",
+                           F(m[1])**2/4)
+    if m := re.fullmatch(r"what is the greatest possible area of a triangular region with one vertex at the "
+                         r"center of a circle of radius ([\d.]+) and the other two vertices on the circle", q):
+        if F(m[1]) > 0:
+            return _choose(c, "radius_area", "area=r² sin(theta)/2 reaches maximum at 90 degrees", F(m[1])**2/2)
+    if m := re.fullmatch(r"what is the (first|second|third|fourth|fifth) number in the row of pascal's "
+                         r"triangle that has (\d+) numbers", q):
+        k = "first second third fourth fifth".split().index(m[1])
+        n = int(m[2])-1
+        if n >= k:
+            return _choose(c, "pascal", f"row size n+1, binomial C({n},{k})", math.comb(n, k))
+    if m := re.fullmatch(r"how many numbers are in the list (-?\d+), (-?\d+), (-?\d+), "
+                         r"(?:\\ldots|\.\.\.), (-?\d+), (-?\d+)", q):
+        a, b, d, x, y = map(int, m.groups())
+        step = b-a
+        if step and step == d-b == y-x and not (y-a)%step and (y-a)//step >= 4:
+            return _choose(c, "progression", f"inclusive arithmetic progression with step {step}", (y-a)//step+1)
+    if m := re.fullmatch(r"suppose that we roll two fair (\d+)-sided dice\. what is the probability "
+                         r"that the two numbers rolled sum to (\d+)", q):
+        n, total = map(int, m.groups())
+        if n >= 2:
+            count = max(0, n-abs(total-n-1))
+            return _choose(c, "dice_sum", f"{count} ordered pairs of {n*n} independent outcomes", F(count, n*n))
+    if m := re.fullmatch(r"when three standard dice are tossed, the numbers ([a-z]),([a-z]),([a-z]) are "
+                         r"obtained\. find the probability that \1\2\3 *= *(\d+)", q):
+        if len(set(m.groups()[:3])) == 3:
+            target = int(m[4])
+            faces = range(1, 7)
+            count = sum(a*b*d == target for a in faces for b in faces for d in faces)
+            return _choose(c, "dice_product", f"{count} of 216 equiprobable ordered triples", F(count, 216))
+    if m := re.fullmatch(r"in how many ways can (\d+) distinct balls be placed into (\d+) identical boxes "
+                         r"if each box must have at least (?:1|one) balls?", q):
+        n, k = map(int, m.groups())
+        if 1 <= k <= n <= 100:
+            counts = [1] + [0]*k
+            for size in range(1, n+1):
+                for j in range(min(k, size), 0, -1):
+                    counts[j] = counts[j-1]+j*counts[j]
+                counts[0] = 0
+            return _choose(c, "partitions", f"Stirling second kind S({n},{k}) by insertion", counts[k])
+    if m := re.fullmatch(r"a group of (\d+) people is split into (\d+) committees of (\d+) people\. "
+                         r"committees are identical besides of members\. in how many ways can this be done", q):
+        n, k, r = map(int, m.groups())
+        if 1 <= n <= 200 and n == k*r:
+            result = math.factorial(n) // (math.factorial(k)*math.factorial(r)**k)
+            return _choose(c, "equal_blocks", f"divide permutations by {k}! and by {r}! per committee", result)
+    if m := re.fullmatch(r"what is the least perfect square with (\d+) different prime factors", q):
+        k = int(m[1])
+        if 1 <= k <= 25:
+            factors = [p for p in range(2, 102) if _prime(p)][:k]
+            return _choose(c, "square", f"square the product of smallest primes {factors}", math.prod(factors)**2)
+    # Counted objects only. A ratio of measurements needs unit reconciliation.
+    objects = (r"(?:runners|walkers|swimmers|cyclists|players|teachers|workers|students|children|"
+               r"adults|pupils|boys|girls|men|women|people|balls|marbles|coins|books)")
+    if m := re.fullmatch(rf"write the ratio of (\d+) {objects} to (\d+) {objects} in simplest form", q):
+        value = F(int(m[1]), int(m[2]))
+        def reduced(s):
+            t = re.fullmatch(r"(\d+)(?:/| over |:)(\d+)", s)
+            if t and math.gcd(int(t[1]), int(t[2])) == 1:
+                return F(int(t[1]), int(t[2]))
+            return None
+        return _choose(c, "simplest", "divide both counts by their gcd", value, reduced)
+    if m := re.fullmatch(r"which two numbers both round to ([\d,]+) when rounded to the nearest "
+                         r"(ten|hundred|thousand)", q):
+        target = _number(m[1])
+        base = {"ten": 10, "hundred": 100, "thousand": 1000}[m[2]]
+        def rounds(s):
+            a, b = s.split(" and ")
+            return all(_number(t) >= 0 and (_number(t) + base//2)//base * base == target for t in (a, b))
+        return _choose(c, "rounding", f"round nonnegative pairs to {base}, half up", True, rounds)
 
 
 def _relations(q, c):
@@ -586,7 +872,7 @@ def infer(question: str, choices: tuple[str, ...]) -> tuple[int, str, str, str] 
         return None
 
     def clean(s):
-        s = s.lower().replace("−", "-").replace("–", "-").replace("$", "")
+        s = s.lower().replace("−", "-").replace("–", "-").replace("—", "-").replace("$", "")
         return " ".join(s.split()).removesuffix(".").removesuffix("?").strip()
 
     try:
@@ -595,12 +881,13 @@ def infer(question: str, choices: tuple[str, ...]) -> tuple[int, str, str, str] 
         q = clean(question)
         if not re.match(r"find |what |which |if |solve |order |use |simplify |compute |calculate |"
                         r"let |identify |the (?:cyclic|element) |using |determine |what's |"
-                        r"in |how many |estimate |when |the mean |[a-z]+ come in |two numbers |(?:subtract|add|divide|multiply)\. ", q):
+                        r"for |the graph |the polynomial |the quadratic |the hypotenuse |the numbers |a group |"
+                        r"write |suppose |\(|in |how many |estimate |when |the mean |[a-z]+ come in |two numbers |(?:subtract|add|divide|multiply)\. ", q):
             return None
         c = tuple(map(clean, choices))
         if not q or any(not s for s in c):
             return None
-        for solve in (_relations, _lists, _integers, _equations, _arithmetic):
+        for solve in (_functions, _finite, _enumeration, _relations, _lists, _integers, _equations, _arithmetic):
             result = solve(q, c)
             if result is not None:
                 return result

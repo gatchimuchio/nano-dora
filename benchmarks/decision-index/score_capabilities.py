@@ -21,6 +21,9 @@ def score(path, predictions, targets):
     if (meta.get("schema") != "decision-capability-v1" or meta["input_sha256"] != sha(path)
             or meta["output_sha256"] != sha(predictions) or meta["mode"] not in ("impact", "all")):
         raise ValueError("Unsealed or mismatched inference files")
+    config = meta.get("configuration", meta["scope"])
+    if config not in (meta["scope"], "combined"):
+        raise ValueError("Configuration is not valid for this scope")
     inputs, output, answers = map(read_jsonl, (path, predictions, targets))
     seen = set()
     totals, rules = Counter(), defaultdict(Counter)
@@ -68,7 +71,7 @@ def score(path, predictions, targets):
                           "on_suspended": int(on["state"] == "SUSPEND")})
     if len(seen) != meta["rows"] or not seen:
         raise ValueError("Incomplete run")
-    report = {"scope": meta["scope"], "mode": meta["mode"], "rows": len(seen),
+    report = {"scope": meta["scope"], "configuration": config, "mode": meta["mode"], "rows": len(seen),
               "targets_sha256": sha(targets), "impact": dict(totals),
               "by_rule": dict(rules), "net_correct": totals["gain"] - totals["regression"]}
     # Keep proposal precision separate from correctness across all input rows.
