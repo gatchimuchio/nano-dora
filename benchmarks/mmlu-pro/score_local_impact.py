@@ -16,11 +16,19 @@ def score(source, predictions):
     if sha256(source.read_bytes()).hexdigest() != PARQUET_SHA256:
         raise ValueError("Wrong source revision")
     data = json.loads(predictions.read_bytes())
-    if len(data["rows"]) != TARGET:
-        raise ValueError("Incomplete measurement")
     original = pq.read_table(source, columns=["question", "options", "answer_index", "answer"]).to_pylist()
+    return summarize(original, data)
+
+
+def summarize(original, data):
+    mode = data.get("mode", "impact")
+    if mode not in {"impact", "all_rows"} or len(original) != TARGET or len(data["rows"]) != TARGET:
+        raise ValueError("Unknown mode or incomplete measurement")
+    full = mode == "all_rows"
     totals = Counter()
     rules = defaultdict(Counter)
+    unchanged = Counter()
+    off_states, on_states = Counter(), Counter()
     for x, row in zip(original, data["rows"], strict=True):
         digest = sha256(json.dumps([x["question"], x["options"]], ensure_ascii=False,
                                     separators=(",", ":")).encode()).hexdigest()
@@ -31,17 +39,31 @@ def score(source, predictions):
                 or x["answer"] != chr(65 + key)):
             raise ValueError("Inconsistent reference")
         r = row["pair"]
+        fields = {"digest", "pair", "baseline"} if full and r is None else {"digest", "pair"}
+        if set(row) != fields:
+            raise ValueError("Missing or conflicting baseline")
+        if r is None and not full:
+            continue
+        prior = row["baseline"] if r is None else r
+        if (not isinstance(prior, dict) or not {"off_state", "off"} <= prior.keys()
+                or (r is None and set(prior) != {"off_state", "off"})
+                or prior["off_state"] not in ("COMMIT", "SUSPEND", "FAIL")
+                or (prior["off"] is not None) != (prior["off_state"] == "COMMIT")
+                or prior["off"] is not None and (type(prior["off"]) is not int
+                                                 or not 0 <= prior["off"] < len(x["options"]))):
+            raise ValueError("Invalid core result")
+        off_states[prior["off_state"]] += 1
         if r is None:
+            unchanged.update(rows=1, correct=int(prior["off"] == key))
+            on_states[prior["off_state"]] += 1
             continue
         if (type(r["adopted"]) is not bool or not r["rule"]
                 or (not r["adopted"] and r["on"] != r["off"])
-                or (r["adopted"] and r["on"] is None)
-                or r["off_state"] not in ("COMMIT", "SUSPEND", "FAIL")
-                or (r["off"] is not None) != (r["off_state"] == "COMMIT")):
+                or (r["adopted"] and r["on"] is None)):
             raise ValueError("Unapproved change or invalid terminal state")
-        for index in (r["off"], r["on"]):
-            if index is not None and (type(index) is not int or not 0 <= index < len(x["options"])):
-                raise ValueError("Invalid choice index")
+        if r["on"] is not None and (type(r["on"]) is not int or not 0 <= r["on"] < len(x["options"])):
+            raise ValueError("Invalid choice index")
+        on_states["COMMIT" if r["adopted"] else prior["off_state"]] += 1
         before, after = r["off"] == key, r["on"] == key
         for c in (totals, rules[r["rule"]]):
             c.update(proposed=1, adopted=int(r["adopted"]), adopted_correct=int(r["adopted"] and after),
@@ -49,16 +71,22 @@ def score(source, predictions):
                      gain=int(after and not before), regression=int(before and not after),
                      off_suspended=int(r["off_state"] == "SUSPEND"),
                      on_suspended=int(not r["adopted"] and r["off_state"] == "SUSPEND"))
-    missing = TARGET - totals["proposed"]
-    correct = totals["on_correct_on_proposed"]
-    misses = totals["proposed"] - correct
+    missing = TARGET - totals["proposed"] - unchanged["rows"]
+    correct = totals["on_correct_on_proposed"] + unchanged["correct"]
+    misses = TARGET - missing - correct
     coverage = {"denominator": TARGET, "unmeasured": missing, "known_correct": correct,
                 "known_noncorrect": misses, "max_possible_correct": correct + missing,
-                "all_rows_correct": False if misses else None,
+                "all_rows_correct": not misses if full else (False if misses else None),
                 "adopted_fraction": totals["adopted"] / TARGET}
-    return {"local_coverage": coverage, "scope": "mmlu-pro", "mode": "impact", "rows": TARGET, "version": data["version"],
+    report = {"local_coverage": coverage, "scope": "mmlu-pro", "mode": mode, "rows": TARGET, "version": data["version"],
             "source_sha256": PARQUET_SHA256, "impact": dict(totals), "by_rule": dict(rules),
             "net_correct": totals["gain"] - totals["regression"]}
+    if full:
+        before = totals["off_correct_on_proposed"] + unchanged["correct"]
+        for side, n, states in (("off", before, off_states), ("on", correct, on_states)):
+            report[side] = {"correct": n, "accuracy": n / TARGET, "state_counts": dict(states),
+                            "wrong_answers": states["COMMIT"] - n, "unanswered": TARGET - states["COMMIT"]}
+    return report
 
 
 if __name__ == "__main__":

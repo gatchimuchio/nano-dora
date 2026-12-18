@@ -3,9 +3,10 @@
 Report counts only. An out-of-catalog scalar is a discrepancy to review;
 it does not change the answer key, the denominator, or the scoring policy.
 """
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 from pathlib import Path
+import re
 
 from score_core_public import DATASETS, read_jsonl, sha256
 
@@ -24,6 +25,19 @@ def conflicts(tool, args):
     return names
 
 
+def request_signature(row):
+    """Compare a shared request and call, not the other three alternatives."""
+    offered = [s for s in row["candidates"] if s.lstrip().startswith("{")]
+    if len(offered) != 1:
+        return None
+    call = json.loads(offered[0])
+    if not isinstance(call, dict) or set(call) != {"name", "arguments"}:
+        return None
+    question = " ".join(re.sub(r"[,?]", " ", row["question"].casefold()).split())
+    return (question, tuple(sorted(m["本文"] for m in row["materials"])),
+            json.dumps(call, sort_keys=True))
+
+
 def audit():
     src, targets, count = DATASETS["when2call-filtered-3423"]
     pins = json.loads(Path(__file__).with_name("core-public-baseline.json").read_bytes())
@@ -31,6 +45,7 @@ def audit():
     if sha256(src) != ref["input_sha256"] or sha256(targets) != ref["target_sha256"]:
         raise ValueError("Unexpected cohort")
     fields = Counter()
+    categories = defaultdict(Counter)
     calls = mismatches = 0
     seen = set()
     for row, gold in zip(read_jsonl(src), read_jsonl(targets), strict=True):
@@ -38,6 +53,9 @@ def audit():
         if key in seen or key != gold["request_id"]:
             raise ValueError("Population mismatch")
         seen.add(key)
+        signature = request_signature(row)
+        if signature is not None:
+            categories[signature][gold["target_category"]] += 1
         if gold["target_category"] != "tool_call":
             continue
         calls += 1
@@ -51,7 +69,14 @@ def audit():
         mismatches += bool(bad)
     if len(seen) != count:
         raise ValueError("Incomplete cohort")
+    groups = list(categories.values())
     return {"rows": count, "reference_calls": calls,
+            "normalized_request_and_call": {
+                "other_alternatives_compared": False,
+                "eligible_rows": sum(c.total() for c in groups),
+                "repeated_groups": sum(c.total() > 1 for c in groups),
+                "different_reference_categories": sum(len(c) > 1 for c in groups),
+            },
             "calls_with_unlisted_scalars": mismatches, "by_field": dict(fields)}
 
 

@@ -172,12 +172,14 @@ jobs:
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_applied.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_discrete.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_physics.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_circuits.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_graph.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_interest.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_language.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_logic.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_mechanics.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_stats.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_probability.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_pro_hds.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_pro_proof.py" "$runtime/module/"
           sudo chown -R root:root "$runtime"

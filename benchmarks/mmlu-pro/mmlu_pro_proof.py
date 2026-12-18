@@ -24,11 +24,13 @@ from mmlu_applied import infer as infer_applied
 from mmlu_algebra import infer as infer_algebra
 from mmlu_economics import infer as infer_economics
 from mmlu_physics import infer as infer_physics
+from mmlu_circuits import infer as infer_circuits
 from mmlu_discrete import infer as infer_discrete
 from mmlu_logic import infer as infer_logic
 from mmlu_language import infer as infer_language
 from mmlu_mechanics import infer as infer_mechanics
 from mmlu_stats import infer as infer_stats
+from mmlu_probability import infer as infer_probability
 
 
 VERSION = "mmlu-pro-proof-v5-capabilities"
@@ -1004,8 +1006,8 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
         return None
     # Domain modules bind the whole task before arithmetic can see subexpressions.
     derived = []
-    for infer in (infer_logic, infer_graph, infer_counting, infer_stats, infer_interest,
-                  infer_language, infer_mechanics, infer_applied, infer_discrete, infer_physics, infer_economics):
+    for infer in (infer_logic, infer_graph, infer_counting, infer_stats, infer_probability, infer_interest,
+                  infer_language, infer_mechanics, infer_applied, infer_discrete, infer_physics, infer_circuits, infer_economics):
         match = infer(question, normalized_choices)
         if match is not None:
             index, rule, expression, value = match

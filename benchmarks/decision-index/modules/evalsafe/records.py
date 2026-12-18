@@ -362,6 +362,11 @@ def _typed(q, rows):
 
 
 def _norm(s):
+    # Preserve SI prefix case before folding the rest of the document.
+    # Unicode U+2126 OHM SIGN and U+03A9 GREEK CAPITAL LETTER OMEGA
+    # are canonically equivalent. Lower-case omega isn't the unit symbol.
+    s = re.sub(r"(?<!\w)M[ΩΩ]\b", "megohms", s)
+    s = re.sub(r"(?<!\w)m[ΩΩ]\b", "milliohms", s)
     return " ".join(s.casefold().replace("’","'").split())
 
 
@@ -392,6 +397,9 @@ def propose(question, choices, materials, kind):
         if not result:
             from .forms import resolve
             result = resolve(q, rows)
+        if not result:
+            from .business import resolve as business_resolve
+            result = business_resolve(q, rows)
     except (ValueError, ArithmeticError):
         return None
     if result is None:
