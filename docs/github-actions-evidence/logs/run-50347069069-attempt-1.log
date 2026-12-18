@@ -1,0 +1,493 @@
+Evaluate the MMLU-Pro-specific module	Set up job	﻿2026-12-18T17:14:35.4339216Z Current runner version: '2.338.2'
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4359253Z ##[group]Runner Image Provisioner
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4359975Z Hosted Compute Agent
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4360349Z Version: 20261111.635
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4360737Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4361272Z Build Date: 2026-11-11T01:49:01Z
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4361697Z Worker ID: {376ebd05-79c9-4488-8ba3-3144be4713a5}
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4362204Z Region: southcentralus
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4362575Z Cloud: Azure
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4362908Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4363787Z ##[group]Operating System
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4364175Z Ubuntu
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4364543Z 24.04.5
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4364889Z LTS
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4365239Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4365669Z ##[group]Runner Image
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4366039Z Image: ubuntu-24.04
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4366418Z Version: 20261129.29.1
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4367069Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4368211Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4368929Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4369712Z ##[group]GITHUB_TOKEN Permissions
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4370971Z Actions: read
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4371421Z Contents: read
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4371776Z Metadata: read
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4372114Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4373581Z Secret source: Actions
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4374150Z Cache mode: write
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4374722Z Prepare workflow directory
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4622380Z Prepare all required actions
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.4654880Z Getting action download info
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:35.8793989Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:36.0421379Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:36.1624470Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:36.5869988Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Evaluate the MMLU-Pro-specific module	Set up job	2026-12-18T17:14:36.7627445Z Complete job name: Evaluate the MMLU-Pro-specific module
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	﻿2026-12-18T17:14:36.8300979Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8301756Z with:
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8302072Z   persist-credentials: false
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8302477Z   repository: gatchimuchio/nano-dora
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8307299Z   token: ***
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8307594Z   ssh-strict: true
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8307904Z   ssh-user: git
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8308206Z   clean: true
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8308529Z   sparse-checkout-cone-mode: true
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8309045Z   fetch-depth: 1
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8309365Z   fetch-tags: false
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8310257Z   show-progress: true
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8310749Z   lfs: false
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8311174Z   submodules: false
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8311510Z   set-safe-directory: true
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8311897Z   allow-unsafe-pr-checkout: false
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:36.8312459Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0307445Z Syncing repository: gatchimuchio/nano-dora
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0310328Z ##[group]Getting Git version info
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0311463Z Working directory is '/home/runner/work/nano-dora/nano-dora'
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0312410Z [command]/usr/bin/git version
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0376810Z git version 2.56.1
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0393728Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0407519Z Temporarily overriding HOME='/home/runner/work/_temp/68c80df2-1732-4732-abe2-2b22a5db477a' before making global git config changes
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0410151Z Adding repository directory to the temporary git global config as a safe directory
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0412278Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0465296Z Deleting the contents of '/home/runner/work/nano-dora/nano-dora'
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0469608Z ##[group]Determining repository object format
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0471204Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0472280Z ##[group]Initializing the repository
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0475651Z [command]/usr/bin/git init /home/runner/work/nano-dora/nano-dora
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0591386Z hint: Using 'master' as the name for the initial branch. This default branch name
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0593233Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0594564Z hint: to use in all of your new repositories, which will suppress this warning,
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0595589Z hint: call:
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0596024Z hint:
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0596660Z hint: 	git config --global init.defaultBranch <name>
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0597491Z hint:
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0598217Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0599709Z hint: 'development'. The just-created branch can be renamed via this command:
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0600744Z hint:
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0601187Z hint: 	git branch -m <name>
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0601734Z hint:
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0602505Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0603967Z Initialized empty Git repository in /home/runner/work/nano-dora/nano-dora/.git/
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0609815Z [command]/usr/bin/git remote add origin https://github.com/gatchimuchio/nano-dora
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0699833Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0700837Z ##[group]Disabling automatic garbage collection
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0746609Z [command]/usr/bin/git config --local gc.auto 0
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0748527Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0749618Z ##[group]Setting up auth
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0750396Z Removing SSH command configuration
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0755764Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.0795101Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1107995Z Removing HTTP extra header
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1114966Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1154980Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1351607Z Removing includeIf entries pointing to credentials config files
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1356411Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1398310Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1601642Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1645643Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1684036Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1721009Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1757467Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1790189Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1790772Z ##[group]Fetching the repository
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.1796214Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6fcb06422c66aef56b1c401d28016cedb89b9d3d:refs/remotes/origin/main
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.9776930Z From https://github.com/gatchimuchio/nano-dora
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.9780092Z  * [new ref]         6fcb06422c66aef56b1c401d28016cedb89b9d3d -> origin/main
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.9786569Z [command]/usr/bin/git branch --list --remote origin/main
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.9826108Z   origin/main
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.9833708Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.9864060Z 6fcb06422c66aef56b1c401d28016cedb89b9d3d
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.9869133Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.9870527Z ##[group]Determining the checkout info
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.9872188Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.9873111Z [command]/usr/bin/git sparse-checkout disable
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.9928053Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.9966944Z ##[group]Checking out the ref
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:37.9968061Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0265317Z Switched to a new branch 'main'
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0270010Z branch 'main' set up to track 'origin/main'.
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0279058Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0329200Z [command]/usr/bin/git log -1 --format=%H
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0361651Z 6fcb06422c66aef56b1c401d28016cedb89b9d3d
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0370667Z ##[group]Removing auth
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0371556Z Removing SSH command configuration
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0372986Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0410346Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0612422Z Removing HTTP extra header
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0615491Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0653705Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0853693Z Removing includeIf entries pointing to credentials config files
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0857096Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0897893Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0899933Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0901443Z includeif.gitdir:/github/workspace/.git.path
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0902460Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0907047Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0938764Z /home/runner/work/_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0947856Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.0989417Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.1019463Z /home/runner/work/_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.1029071Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.1070111Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.1133348Z /github/runner_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.1139910Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.1178094Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.1206947Z /github/runner_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.1214623Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.1255606Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.1451346Z Removing credentials config '/home/runner/work/_temp/git-credentials-ab347b8e-93b5-4f50-ad5d-652a2b639b28.config'
+Evaluate the MMLU-Pro-specific module	Check out the module and benchmark procedure	2026-12-18T17:14:38.1460158Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Set up pinned Python	﻿2026-12-18T17:14:38.1717004Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+Evaluate the MMLU-Pro-specific module	Set up pinned Python	2026-12-18T17:14:38.1717937Z with:
+Evaluate the MMLU-Pro-specific module	Set up pinned Python	2026-12-18T17:14:38.1718448Z   python-version: 3.12.16
+Evaluate the MMLU-Pro-specific module	Set up pinned Python	2026-12-18T17:14:38.1719208Z   check-latest: false
+Evaluate the MMLU-Pro-specific module	Set up pinned Python	2026-12-18T17:14:38.1724160Z   token: ***
+Evaluate the MMLU-Pro-specific module	Set up pinned Python	2026-12-18T17:14:38.1724686Z   update-environment: true
+Evaluate the MMLU-Pro-specific module	Set up pinned Python	2026-12-18T17:14:38.1725285Z   allow-prereleases: false
+Evaluate the MMLU-Pro-specific module	Set up pinned Python	2026-12-18T17:14:38.1725876Z   freethreaded: false
+Evaluate the MMLU-Pro-specific module	Set up pinned Python	2026-12-18T17:14:38.1726423Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Set up pinned Python	2026-12-18T17:14:38.2697203Z ##[group]Installed versions
+Evaluate the MMLU-Pro-specific module	Set up pinned Python	2026-12-18T17:14:38.2725467Z Successfully set up CPython (3.12.16)
+Evaluate the MMLU-Pro-specific module	Set up pinned Python	2026-12-18T17:14:38.2726816Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	﻿2026-12-18T17:14:38.2933418Z ##[group]Run set -euo pipefail
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2934975Z ^[[36;1mset -euo pipefail^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2935973Z ^[[36;1mpython - <<'PY'^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2937023Z ^[[36;1mimport json^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2937906Z ^[[36;1mimport os^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2939118Z ^[[36;1mfrom pathlib import Path^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2940350Z ^[[36;1m^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2941322Z ^[[36;1mrun_id = "50313039467"^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2942674Z ^[[36;1msource_commit = "a62980053879a1c3d133996ab9178e9427edb243"^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2944741Z ^[[36;1mlines = [json.loads(line) for line in Path("docs/github-actions-evidence/runs.jsonl").read_text("utf-8").splitlines() if line.strip()]^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2946718Z ^[[36;1mrun = next((item for item in lines if str(item.get("run_id")) == run_id), None)^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2948754Z ^[[36;1mif not run or run.get("conclusion") != "success" or run.get("source_commit") != source_commit:^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2950843Z ^[[36;1m    raise SystemExit("the pinned core-only Actions run is not recorded as successful")^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2953405Z ^[[36;1mif not run.get("benchmark_progress", {}).get("complete") or run["benchmark_progress"].get("completed") != 12032:^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2955565Z ^[[36;1m    raise SystemExit("the pinned core-only baseline is incomplete")^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2957995Z ^[[36;1mcheckpoint_artifacts = [item for item in run.get("artifacts", []) if item.get("name") == "mmlu-core-state"]^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2959750Z ^[[36;1mif len(checkpoint_artifacts) != 1:^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2961897Z ^[[36;1m    raise SystemExit("the pinned core checkpoint artifact is not uniquely recorded")^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2963686Z ^[[36;1mcheckpoint_artifact = checkpoint_artifacts[0]^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2965548Z ^[[36;1mreport_path = Path("docs/github-actions-evidence/reports/50313039467/core_only.json")^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2967912Z ^[[36;1mreport = json.loads(report_path.read_text("utf-8"))^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2969498Z ^[[36;1mmeasurement = report.get("measurement", {})^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2971132Z ^[[36;1mif (report.get("mode") != "core_only" or measurement.get("complete") is not True^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2973290Z ^[[36;1m        or measurement.get("target") != 12032 or measurement.get("completed") != 12032^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2974880Z ^[[36;1m        or measurement.get("verification", {}).get("outcome") != "matched"):^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2976825Z ^[[36;1m    raise SystemExit("the archived core report failed its completion checks")^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2978823Z ^[[36;1mprint(json.dumps({"baseline_run_id": run_id, "source_commit": source_commit,^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2980960Z ^[[36;1m                  "rows": measurement["completed"], "core_correct": measurement["overall"]["correct"],^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2982326Z ^[[36;1m                  "verification": measurement["verification"]["outcome"]}))^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2984098Z ^[[36;1mwith open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2985910Z ^[[36;1m    output.write(f"run_id={run_id}\nsource_commit={source_commit}\n")^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2988053Z ^[[36;1m    output.write(f"artifact_id={checkpoint_artifact['id']}\nartifact_digest={checkpoint_artifact['digest']}\n")^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.2990055Z ^[[36;1mPY^[[0m
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.3055154Z shell: /usr/bin/bash -e {0}
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.3056176Z env:
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.3057165Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.3058977Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.3060811Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.3062345Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.3063835Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.3065312Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.3066239Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Verify the complete core-only baseline committed to main	2026-12-18T17:14:38.3606530Z {"baseline_run_id": "50313039467", "source_commit": "a62980053879a1c3d133996ab9178e9427edb243", "rows": 12032, "core_correct": 1027, "verification": "matched"}
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	﻿2026-12-18T17:14:38.3714808Z ##[group]Run set -euo pipefail
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3715541Z ^[[36;1mset -euo pipefail^[[0m
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3716573Z ^[[36;1mmetadata="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${BASELINE_RUN_ID}/artifacts?per_page=100")"^[[0m
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3718815Z ^[[36;1mselected="$(jq -c --arg id "$EXPECTED_ARTIFACT_ID" '[.artifacts[] | select((.id|tostring) == $id and .name == "mmlu-core-state" and .expired == false)] | if length == 1 then .[0] else null end' <<< "$metadata")"^[[0m
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3720898Z ^[[36;1m[ "$selected" != "null" ] || { echo "Pinned encrypted core checkpoint artifact is missing or expired" >&2; exit 1; }^[[0m
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3722538Z ^[[36;1m[ "$(jq -r '.digest' <<< "$selected")" = "$EXPECTED_ARTIFACT_DIGEST" ] || { echo "Pinned checkpoint artifact digest changed" >&2; exit 1; }^[[0m
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3723920Z ^[[36;1mecho "artifact_id=$(jq -r '.id' <<< "$selected")" >> "$GITHUB_OUTPUT"^[[0m
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3724990Z ^[[36;1mecho "artifact_digest=$(jq -r '.digest' <<< "$selected")" >> "$GITHUB_OUTPUT"^[[0m
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3726197Z ^[[36;1mecho "artifact_expires_at=$(jq -r '.expires_at' <<< "$selected")" >> "$GITHUB_OUTPUT"^[[0m
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3766820Z shell: /usr/bin/bash -e {0}
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3767484Z env:
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3768090Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3769113Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3770055Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3770913Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3771787Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3772662Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3777856Z   GH_TOKEN: ***
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3778389Z   BASELINE_RUN_ID: 50313039467
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3779057Z   EXPECTED_ARTIFACT_ID: 17244486946
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3780043Z   EXPECTED_ARTIFACT_DIGEST: sha256:f5196c091fbcd133b843f9b24c4017fd53ce4e1f858c0aeb64316c84e4ebae9c
+Evaluate the MMLU-Pro-specific module	Select the retained checkpoint from the pinned core run	2026-12-18T17:14:38.3781193Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	﻿2026-12-18T17:14:38.8782068Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8783034Z with:
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8783505Z   artifact-ids: 17244486946
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8784107Z   path: /home/runner/work/_temp/mmlu-core-state
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8784790Z   repository: gatchimuchio/nano-dora
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8785387Z   run-id: 50313039467
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8790554Z   github-token: ***
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8791063Z   merge-multiple: false
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8791600Z   skip-decompress: false
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8792137Z   digest-mismatch: error
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8792649Z env:
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8793212Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8794108Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8795043Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8795877Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8796699Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8797563Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.8798472Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.9812840Z Downloading artifacts by ID
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:38.9814843Z Fetching artifact list for workflow run 50313039467 in repository gatchimuchio/nano-dora
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:39.3256395Z Found 2 artifact(s)
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:39.3257900Z Preparing to download the following artifacts:
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:39.3259243Z - mmlu-core-state (ID: 17244486946, Size: 10128489, Expected Digest: sha256:f5196c091fbcd133b843f9b24c4017fd53ce4e1f858c0aeb64316c84e4ebae9c)
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:39.3265507Z Downloading artifact '17244486946' from 'gatchimuchio/nano-dora'
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:39.7541519Z Redirecting to blob download url: https://productionresultssa0.blob.core.windows.net/actions-results/3e73cc45-6ada-4395-8879-2437b1d7192d/workflow-job-run-cc714420-b6db-55c6-b468-e8e8b6532060/artifacts/077b80f677a5583e6d65acd99b276dd25473625a46145b131864b644180f06e8.zip
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:39.7543045Z Starting download of artifact to: /home/runner/work/_temp/mmlu-core-state
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:39.9898169Z (node:2185) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:39.9899649Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:40.4584515Z SHA256 digest of downloaded artifact is f5196c091fbcd133b843f9b24c4017fd53ce4e1f858c0aeb64316c84e4ebae9c
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:40.4585403Z Artifact download completed successfully.
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:40.4585709Z Total of 1 artifact(s) downloaded
+Evaluate the MMLU-Pro-specific module	Download the encrypted complete core checkpoint	2026-12-18T17:14:40.4587685Z Download artifact has finished successfully
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	﻿2026-12-18T17:14:40.4785697Z ##[group]Run set -euo pipefail
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4785923Z ^[[36;1mset -euo pipefail^[[0m
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4786158Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py decrypt-bundle \^[[0m
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4786426Z ^[[36;1m  --input "$RUNNER_TEMP/mmlu-core-state/state.enc" \^[[0m
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4786652Z ^[[36;1m  --out-dir "$RUNNER_TEMP/mmlu-core-input"^[[0m
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4786960Z ^[[36;1mpython benchmarks/mmlu-pro/resume_core.py "$RUNNER_TEMP/mmlu-core-input/source.zip" --check-only^[[0m
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4787300Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py validate-checkpoint \^[[0m
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4787654Z ^[[36;1m  --checkpoint-zip "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip" --require-complete^[[0m
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4823954Z shell: /usr/bin/bash -e {0}
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4824124Z env:
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4824287Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4824543Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4824815Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4825169Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4825388Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4825616Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4826069Z   MMLU_CORE_AES_KEY: ***
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:40.4826209Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:41.4449229Z {"state": "COMPLETE", "completed": 12032, "target": 12032}
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:41.5290361Z Source rows: 1878 of 12032
+Evaluate the MMLU-Pro-specific module	Decrypt and authenticate the checkpoint	2026-12-18T17:14:41.9659815Z {"complete": true, "state": "COMPLETE", "completed": 12032, "remaining": 0, "verification": "matched"}
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	﻿2026-12-18T17:14:41.9781314Z ##[group]Run set -euo pipefail
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9781747Z ^[[36;1mset -euo pipefail^[[0m
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9782092Z ^[[36;1mpython benchmarks/mmlu-pro/actions_state.py restore-workspace \^[[0m
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9782556Z ^[[36;1m  --source-zip "$RUNNER_TEMP/mmlu-core-input/source.zip" \^[[0m
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9782993Z ^[[36;1m  --checkpoint-zip "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip" \^[[0m
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9783396Z ^[[36;1m  --work-dir "$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9832242Z shell: /usr/bin/bash -e {0}
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9832505Z env:
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9832757Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9833179Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9833575Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9833937Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9834297Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9834704Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:41.9835006Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Restore the frozen MMLU-Pro run	2026-12-18T17:14:43.4259458Z {"state": "COMPLETE", "completed": 12032, "target": 12032}
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	﻿2026-12-18T17:14:43.4387196Z ##[group]Run set -euo pipefail
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:43.4387414Z ^[[36;1mset -euo pipefail^[[0m
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:43.4387574Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:43.4387814Z ^[[36;1mtimeout --signal=TERM 40m bash "$work/core_live/bootstrap.sh"^[[0m
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:43.4422778Z shell: /usr/bin/bash -e {0}
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:43.4422934Z env:
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:43.4423094Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:43.4423340Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:43.4423579Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:43.4423799Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:43.4424019Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:43.4424238Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:43.4424425Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:45.5866839Z Collecting SudachiPy==0.6.11
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:45.6517444Z   Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (12 kB)
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:45.6806019Z Collecting SudachiDict-core==20260723
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:45.6942069Z   Downloading sudachidict_core-20260723-py3-none-any.whl.metadata (2.7 kB)
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:45.8830938Z Collecting duckdb==2.0.1
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:45.8951236Z   Downloading duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.1 kB)
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:45.9136903Z Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.6 MB)
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:45.9728180Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 45.6 MB/s eta 0:00:00
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:45.9857705Z Downloading sudachidict_core-20260723-py3-none-any.whl (72.3 MB)
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:46.6661865Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.3/72.3 MB 106.2 MB/s eta 0:00:00
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:46.6788847Z Downloading duckdb-2.0.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (24.9 MB)
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:46.8525624Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.9/24.9 MB 143.9 MB/s eta 0:00:00
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:46.9125919Z Installing collected packages: SudachiPy, SudachiDict-core, duckdb
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:47.8249747Z Successfully installed SudachiDict-core-20260723 SudachiPy-0.6.11 duckdb-2.0.1
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:47.9129867Z 
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:47.9159736Z [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:47.9160173Z [notice] To update, run: pip install --upgrade pip
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:47.9837101Z Cloning into 'nano'...
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:48.8737790Z HEAD is now at 13ba101 Keep research CI read-only after publishing the beta
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:48.8753313Z Cloning into 'mini'...
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:52.1066261Z HEAD is now at fe5822de feat: import locked MINIDORA Engine 0.6.0b1 with provenance and acceptance surface
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:53.0053726Z questions.jsonl 1203af11613173f80609f16cda9bb140482d965aa04829d2fcf654c9d3226772
+Evaluate the MMLU-Pro-specific module	Prepare the pinned runtime and benchmark data	2026-12-18T17:14:53.0054354Z labels.jsonl 8ae39a4902024575bc8eb249a049915b9f90dedef1c676ebf2c1b652959aebed
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	﻿2026-12-18T17:14:53.0289229Z ##[group]Run set -euo pipefail
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0289516Z ^[[36;1mset -euo pipefail^[[0m
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0289686Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0289858Z ^[[36;1mcd "$work"^[[0m
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0289997Z ^[[36;1msource .venv/bin/activate^[[0m
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0290151Z ^[[36;1msource env.sh^[[0m
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0290418Z ^[[36;1mexport PYTHONPATH="$GITHUB_WORKSPACE/python:$GITHUB_WORKSPACE/benchmarks/mmlu-pro:$PYTHONPATH"^[[0m
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0290806Z ^[[36;1mpython -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p 'test_mmlu_pro_module.py' -v^[[0m
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0291160Z ^[[36;1mpython -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p 'test_mmlu_pro_hds.py' -v^[[0m
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0326832Z shell: /usr/bin/bash -e {0}
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0326980Z env:
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0327140Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0327400Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0327672Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0327921Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0328148Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0328372Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.0328689Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1076557Z test_ambiguous_equivalent_choices_abstain (test_mmlu_pro_module.MMLUProProofTests.test_ambiguous_equivalent_choices_abstain) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1077237Z test_division_by_zero_and_code_like_input_abstain (test_mmlu_pro_module.MMLUProProofTests.test_division_by_zero_and_code_like_input_abstain) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1082538Z test_explicit_arithmetic_selects_unique_numeric_choice (test_mmlu_pro_module.MMLUProProofTests.test_explicit_arithmetic_selects_unique_numeric_choice) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1084038Z test_explicit_expression_handles_grouping_and_fractional_answers (test_mmlu_pro_module.MMLUProProofTests.test_explicit_expression_handles_grouping_and_fractional_answers) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1087886Z test_mean_and_median (test_mmlu_pro_module.MMLUProProofTests.test_mean_and_median) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1088956Z test_negative_and_unrelated_prompts_abstain (test_mmlu_pro_module.MMLUProProofTests.test_negative_and_unrelated_prompts_abstain) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1090492Z test_non_numeric_choices_and_mixed_units_abstain (test_mmlu_pro_module.MMLUProProofTests.test_non_numeric_choices_and_mixed_units_abstain) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1091941Z test_percentage_of (test_mmlu_pro_module.MMLUProProofTests.test_percentage_of) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1095890Z test_proof_is_bound_to_question_and_ordered_choices (test_mmlu_pro_module.MMLUProProofTests.test_proof_is_bound_to_question_and_ordered_choices) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1098341Z test_word_sum_and_product (test_mmlu_pro_module.MMLUProProofTests.test_word_sum_and_product) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1098835Z 
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1099003Z ----------------------------------------------------------------------
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1099651Z Ran 10 tests in 0.003s
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1099774Z 
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.1109118Z OK
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.7511446Z test_mmlu_adapter_does_not_reference_gpqa_scientific_module (test_mmlu_pro_hds.MMLUProHDSTests.test_mmlu_adapter_does_not_reference_gpqa_scientific_module) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:53.9934404Z test_modified_proof_is_not_committed (test_mmlu_pro_hds.MMLUProHDSTests.test_modified_proof_is_not_committed) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:54.3664102Z test_non_firing_default_path_matches_the_unmodified_hds_core (test_mmlu_pro_hds.MMLUProHDSTests.test_non_firing_default_path_matches_the_unmodified_hds_core) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:54.5229547Z test_public_core_path_uses_the_verified_mmlu_module_candidate (test_mmlu_pro_hds.MMLUProHDSTests.test_public_core_path_uses_the_verified_mmlu_module_candidate) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:54.6604598Z test_unique_mmlu_proof_is_rechecked_and_committed_by_hds (test_mmlu_pro_hds.MMLUProHDSTests.test_unique_mmlu_proof_is_rechecked_and_committed_by_hds) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:54.6736887Z test_unsupported_problem_returns_no_module_result (test_mmlu_pro_hds.MMLUProHDSTests.test_unsupported_problem_returns_no_module_result) ... ok
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:54.6737533Z 
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:54.6737687Z ----------------------------------------------------------------------
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:54.6738021Z Ran 6 tests in 1.080s
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:54.6738143Z 
+Evaluate the MMLU-Pro-specific module	Verify MMLU module rules and HDS admission	2026-12-18T17:14:54.6738223Z OK
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	﻿2026-12-18T17:14:54.7199973Z ##[group]Run set -euo pipefail
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7200215Z ^[[36;1mset -euo pipefail^[[0m
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7200378Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7200571Z ^[[36;1minput="$RUNNER_TEMP/mmlu-pro-module-input"^[[0m
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7200799Z ^[[36;1mpython benchmarks/mmlu-pro/prepare_module_inputs.py \^[[0m
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7201005Z ^[[36;1m  --work-dir "$work" \^[[0m
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7201160Z ^[[36;1m  --input-dir "$input" \^[[0m
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7201410Z ^[[36;1m  --baseline-report docs/github-actions-evidence/reports/50313039467/core_only.json^[[0m
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7201713Z ^[[36;1mprintf 'input_dir=%s\n' "$input" >> "$GITHUB_OUTPUT"^[[0m
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7238010Z shell: /usr/bin/bash -e {0}
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7238178Z env:
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7238346Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7238712Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7238968Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7239240Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7239457Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7239688Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:54.7239877Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Prepare question-only inference files	2026-12-18T17:14:55.2440961Z {"input_rows": 12032, "questions_sha256": "1203af11613173f80609f16cda9bb140482d965aa04829d2fcf654c9d3226772", "order_sha256": "c5b65ef066a84d7e0246132051608cdf111de88f540be27b9f0dd314b2a51a3a", "baseline_rows_sha256": "f37efb46b74f87eb5ab2095877fe126cfce25149f5d14fbf9f24ee7f60c8b7ec", "gold_available_to_inference": false, "labels_sha256_verified_outside_inference": "8ae39a4902024575bc8eb249a049915b9f90dedef1c676ebf2c1b652959aebed", "test_parquet_sha256_verified_outside_inference": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"}
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	﻿2026-12-18T17:14:55.2532382Z ##[group]Run set -euo pipefail
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2532644Z ^[[36;1mset -euo pipefail^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2532804Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2532994Z ^[[36;1mscore="$RUNNER_TEMP/mmlu-pro-score-only"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2533201Z ^[[36;1moutput="$RUNNER_TEMP/mmlu-pro-module-output"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2533400Z ^[[36;1mruntime="/tmp/mmlu-pro-runtime"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2533700Z ^[[36;1msudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-mmlu-infer^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2534014Z ^[[36;1msudo install -d -o root -g root -m 700 "$score"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2534388Z ^[[36;1msudo mv "$work/datasource/labels.jsonl" "$score/labels.jsonl"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2534640Z ^[[36;1msudo mv "$work/datasource/test.parquet" "$score/test.parquet"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2534894Z ^[[36;1msudo chown root:root "$score/labels.jsonl" "$score/test.parquet"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2535149Z ^[[36;1msudo chmod 600 "$score/labels.jsonl" "$score/test.parquet"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2535434Z ^[[36;1msudo install -d -o nano-mmlu-infer -g nogroup -m 700 "$INPUT_DIR" "$output"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2535667Z ^[[36;1mtest ! -e "$runtime"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2535842Z ^[[36;1msudo install -d -o root -g root -m 755 "$runtime"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2536048Z ^[[36;1msudo cp -a "$work/.venv" "$runtime/.venv"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2536259Z ^[[36;1msudo cp -a "$work/nano/python" "$runtime/nano-python"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2549483Z ^[[36;1msudo cp -a "$work/mini/src" "$runtime/mini-src"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2549805Z ^[[36;1msudo chown -R root:root "$runtime"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2550056Z ^[[36;1msudo chmod -R a+rX "$runtime"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2550356Z ^[[36;1msudo chown root:root "$RUNNER_TEMP/mmlu-core-input" "$work"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2550692Z ^[[36;1msudo chmod 700 "$RUNNER_TEMP/mmlu-core-input"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2550983Z ^[[36;1msudo chmod 711 "$work"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2551285Z ^[[36;1msudo chmod 700 "$work/core_live" "$work/datasource"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2551657Z ^[[36;1mif [ -d "$work/results" ]; then sudo chmod 700 "$work/results"; fi^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2552050Z ^[[36;1msudo find "$work" -maxdepth 1 -type f -name '*.zip' -exec chmod 600 {} +^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2552437Z ^[[36;1msudo -u nano-mmlu-infer test ! -r "$score/labels.jsonl"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2552769Z ^[[36;1msudo -u nano-mmlu-infer test ! -r "$score/test.parquet"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2553181Z ^[[36;1msudo -u nano-mmlu-infer test ! -r "$RUNNER_TEMP/mmlu-core-input/checkpoint.zip"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2553569Z ^[[36;1msudo -u nano-mmlu-infer test ! -x "$work/core_live"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2553891Z ^[[36;1msudo -u nano-mmlu-infer test ! -x "$work/datasource"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2554251Z ^[[36;1msudo -u nano-mmlu-infer test -x "$runtime/.venv/bin/python"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2554614Z ^[[36;1msudo -u nano-mmlu-infer test ! -r "$work/.venv/bin/python"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2554921Z ^[[36;1msudo -u nano-mmlu-infer env \^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2555409Z ^[[36;1m  PYTHONPATH="$runtime/nano-python:$runtime/mini-src:$GITHUB_WORKSPACE/python:$GITHUB_WORKSPACE/benchmarks/mmlu-pro" \^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2555930Z ^[[36;1m  LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2556401Z ^[[36;1m  "$runtime/.venv/bin/python" -c 'import minidora, nanodora; print("restricted_runtime_import=PASS")'^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2556872Z ^[[36;1mecho "output_dir=$output" >> "$GITHUB_OUTPUT"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2557171Z ^[[36;1mecho "score_dir=$score" >> "$GITHUB_OUTPUT"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2557501Z ^[[36;1mecho "runtime_dir=$runtime" >> "$GITHUB_OUTPUT"^[[0m
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2592836Z shell: /usr/bin/bash -e {0}
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2592986Z env:
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2593144Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2593388Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2593626Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2593842Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2594222Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2594439Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2594662Z   INPUT_DIR: /home/runner/work/_temp/mmlu-pro-module-input
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:55.2594845Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Isolate score-only data from the inference user	2026-12-18T17:14:56.0613672Z restricted_runtime_import=PASS
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	﻿2026-12-18T17:14:56.0910052Z ##[group]Run set -euo pipefail
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0910395Z ^[[36;1mset -euo pipefail^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0910652Z ^[[36;1mwork="$RUNNER_TEMP/mmlu-pro-core"^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0911116Z ^[[36;1mcd "$work"^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0911631Z ^[[36;1mexport PYTHONPATH="$RUNTIME_DIR/nano-python:$RUNTIME_DIR/mini-src:$GITHUB_WORKSPACE/python:$GITHUB_WORKSPACE/benchmarks/mmlu-pro"^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0912208Z ^[[36;1msudo -u nano-mmlu-infer -- env \^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0912601Z ^[[36;1m  PYTHONPATH="$PYTHONPATH" PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 \^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0913074Z ^[[36;1m  OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0913445Z ^[[36;1m  LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0913914Z ^[[36;1m  "$RUNTIME_DIR/.venv/bin/python" "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_pro_module_eval.py" \^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0914391Z ^[[36;1m    --input-dir "$INPUT_DIR" \^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0914651Z ^[[36;1m    --output-dir "$OUTPUT_DIR" \^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0914961Z ^[[36;1m    --baseline-run-id "$BASELINE_RUN_ID" \^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0915296Z ^[[36;1m    --baseline-source-commit "$BASELINE_SOURCE_COMMIT" \^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0915639Z ^[[36;1m    --source-commit "$GITHUB_SHA"^[[0m
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0964741Z shell: /usr/bin/bash -e {0}
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0964994Z env:
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0965246Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0965658Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0966063Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0966432Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0966791Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0967160Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0967540Z   INPUT_DIR: /home/runner/work/_temp/mmlu-pro-module-input
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0967909Z   OUTPUT_DIR: /home/runner/work/_temp/mmlu-pro-module-output
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0968248Z   RUNTIME_DIR: /tmp/mmlu-pro-runtime
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0968509Z   BASELINE_RUN_ID: 50313039467
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0969046Z   BASELINE_SOURCE_COMMIT: a62980053879a1c3d133996ab9178e9427edb243
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.0969379Z ##[endgroup]
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.1168853Z /tmp/mmlu-pro-runtime/.venv/bin/python: can't open file '/home/runner/work/nano-dora/nano-dora/benchmarks/mmlu-pro/mmlu_pro_module_eval.py': [Errno 13] Permission denied
+Evaluate the MMLU-Pro-specific module	Run MMLU-Pro inference in a restricted account	2026-12-18T17:14:56.1202003Z ##[error]Process completed with exit code 2.
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	﻿2026-12-18T17:14:56.1302877Z Post job cleanup.
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.1916191Z [command]/usr/bin/git version
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.1953022Z git version 2.56.1
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.1982024Z Temporarily overriding HOME='/home/runner/work/_temp/27c06f68-4bde-4b8e-8cf3-c998a017f423' before making global git config changes
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.1982738Z Adding repository directory to the temporary git global config as a safe directory
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.1986059Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.2018334Z Removing SSH command configuration
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.2023314Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.2080618Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.2322765Z Removing HTTP extra header
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.2323328Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.2353881Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.2567032Z Removing includeIf entries pointing to credentials config files
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.2573296Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Evaluate the MMLU-Pro-specific module	Post Check out the module and benchmark procedure	2026-12-18T17:14:56.2617845Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Evaluate the MMLU-Pro-specific module	Complete job	﻿2026-12-18T17:14:56.2950665Z Cleaning up orphan processes
