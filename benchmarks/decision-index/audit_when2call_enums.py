@@ -25,6 +25,26 @@ def conflicts(tool, args):
     return names
 
 
+def argument_keys(tool, args):
+    """Count exact top-level names. A missing name need not mean a failed call."""
+    schema = tool["parameters"]
+    required = schema.get("required", [])
+    declared = schema["properties"]
+    if (not isinstance(required, list) or not all(isinstance(k, str) for k in required)
+            or not isinstance(declared, dict) or not isinstance(args, dict)):
+        raise ValueError("Invalid call or schema")
+    missing = set(required) - args.keys()
+    undeclared = args.keys() - declared.keys()
+    case_only = {k for k in missing if any(k.casefold() == v.casefold() for v in undeclared)}
+    return missing, undeclared, case_only
+
+
+def exact_input(row):
+    """Compare all supplied text, preserving multiplicity but ignoring order."""
+    return (row["question"], tuple(sorted(m["本文"] for m in row["materials"])),
+            tuple(sorted(row["candidates"])))
+
+
 def request_signature(row):
     """Compare a shared request and call, not the other three alternatives."""
     offered = [s for s in row["candidates"] if s.lstrip().startswith("{")]
@@ -46,6 +66,9 @@ def audit():
         raise ValueError("Unexpected cohort")
     fields = Counter()
     categories = defaultdict(Counter)
+    complete_inputs = defaultdict(set)
+    key_checks = Counter(dict(missing_required=0, undeclared=0,
+                              missing_with_case_variant=0, any_name_difference=0))
     calls = mismatches = 0
     seen = set()
     for row, gold in zip(read_jsonl(src), read_jsonl(targets), strict=True):
@@ -53,6 +76,7 @@ def audit():
         if key in seen or key != gold["request_id"]:
             raise ValueError("Population mismatch")
         seen.add(key)
+        complete_inputs[exact_input(row)].add(row["candidates"][gold["target_index"]])
         signature = request_signature(row)
         if signature is not None:
             categories[signature][gold["target_category"]] += 1
@@ -65,12 +89,21 @@ def audit():
         if len(matching) != 1:
             raise ValueError("No unique declared tool")
         bad = conflicts(matching[0], chosen["arguments"])
+        missing, extra, case_only = argument_keys(matching[0], chosen["arguments"])
+        key_checks.update(missing_required=int(bool(missing)), undeclared=int(bool(extra)),
+                          missing_with_case_variant=int(bool(case_only)),
+                          any_name_difference=int(bool(missing or extra)))
         fields.update(bad)
         mismatches += bool(bad)
     if len(seen) != count:
         raise ValueError("Incomplete cohort")
     groups = list(categories.values())
     return {"rows": count, "reference_calls": calls,
+            "reference_call_argument_names": dict(key_checks),
+            "exact_inputs_ignoring_order": {
+                "distinct_groups": len(complete_inputs),
+                "different_reference_texts": sum(len(answers) > 1 for answers in complete_inputs.values())
+            },
             "normalized_request_and_call": {
                 "other_alternatives_compared": False,
                 "eligible_rows": sum(c.total() for c in groups),

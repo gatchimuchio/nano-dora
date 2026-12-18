@@ -660,8 +660,9 @@ def propose(question, choices, materials, kind):
             truth, rule, facts = test
             result = labels.index(str(truth).lower()), rule, facts
         else:
-            from . import records
-            return records.propose(question, choices, materials, kind)
+            from . import records, metrics
+            return (records.propose(question, choices, materials, kind)
+                    or metrics.propose(question, choices, materials, kind))
     elif repeated:
         # A common heading is not a category. Only a reader that evaluates
         # the complete, distinct descriptions may resolve this format.
@@ -687,8 +688,11 @@ def propose(question, choices, materials, kind):
                         if (r := reader.resolve(q, labels, descriptions, body, kind)) is not None]
             if len({r[0] for r in findings}) == 1:
                 result = findings[0]
+            elif findings:
+                return None
         if result is None:
-            return None
+            from . import metrics
+            return metrics.propose(question, choices, materials, kind)
     i, rule, facts = result
     fingerprint = sha256(json.dumps([kind, question, sorted(choices), body], ensure_ascii=False).encode()).hexdigest()
     return Evidence(i, "evalsafe." + rule, facts + ("input_sha256=" + fingerprint,))

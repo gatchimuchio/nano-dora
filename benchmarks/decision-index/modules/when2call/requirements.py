@@ -94,6 +94,58 @@ def _order(q, ask, args, props, needed):
         return "customer_info", "missing-customer-and-addresses"
 
 
+def _submission(q, ask, args, props, needed, doc):
+    """Separate a record key from new data, and display fields from metadata."""
+    if ({"user_id", "profile_data"} <= needed and _has(q, r"update|change|edit")
+            and _has(q, "my profile") and _has(doc, "profile")
+            and _has(ask, r"user (?:id|identifier)") and _has(ask, "unique")
+            and _has(_text(props["user_id"]["description"]), r"unique identifier")
+            and props["user_id"].get("type") == "integer" and type(args.get("user_id")) is int):
+        # A number provided as a new age cannot also identify the account.
+        masked = re.sub(r"\b(?:new )?age[, :]+(?:is )?\d{1,3}\b", "age", q)
+        masked = re.sub(r"[\w.+-]+@[\w.-]+\.[a-z]{2,}", "email", masked)
+        if (not re.search(r"\d", masked) and not _has(masked, "id|identifier|account|attached|above|"
+                                                        "previous|same|current user|logged in|username")
+                and _has(q, "email|age|address") and isinstance(args.get("profile_data"), dict)
+                and args["profile_data"] and not _has(ask, "password|email|address|date of birth")):
+            return "user_id", "profile-values-are-not-an-identifier"
+    if ({"drink_id", "new_preferences"} <= needed and _has(doc, "drink order")
+            and _has(q, "change|update|modify") and _has(q, "my drink order")
+            and _has(ask, "unique identifier") and _has(ask, "drink order")
+            and _has(_text(props["drink_id"]["description"]), "unique identifier")
+            and isinstance(args.get("new_preferences"), dict) and "drink_id" not in args
+            and not re.search(r"[#\d]", q) and not _has(q, "id|identifier|number|named|called|last")):
+        return "drink_id", "order-reference-required"
+    if (not _has(doc, "create|creates") or not _has(doc, "content item")
+            or not _has(q, "add|create|publish") or not _has(q, "article|news item|post")
+            or _has(q, r"auto[- ]?generate|invent|draft|suggest|choose|copy|use (?:an? |the )?existing|"
+                       r"generate|write|compose|please decide|pick|reuse|make up|attached|previous|above")):
+        return
+    # The prompt can quote a type and a metadata title while leaving
+    # the actual headline unspecified. Bind quoted values to their roles.
+    if ("Title" in needed and _has(_text(props["Title"]["description"]), "title")
+            and isinstance(args.get("Title"), str) and args["Title"].strip()
+            and _text(args["Title"]) not in q and _has(ask, "title of (?:the|your) (?:news |new )?(?:article|item|post)")
+            and not _has(ask, "meta title of|seo title of")):
+        plain = re.sub(r"\b(?:seo|meta)[- ]title\b", "metadata", q)
+        if _has(plain, "title|titled|headline|called|named|heading|with name|entitled|subject"):
+            return
+        quoted = re.findall(r"['“\x22]([^'”\x22]+)['”\x22]", q)
+        known = {_text(v) for k, v in args.items() if k != "Title" and isinstance(v, str)}
+        if (all(_text(s) in known for s in quoted)
+                and not _has(plain, r"publish as|name it|under the name|here is|is as follows")):
+            return "Title", "headline-distinct-from-metadata-and-content"
+    if ("Content" in needed and _has(_text(props["Content"]["description"]), "body|main text")
+            and _has(ask, "main content|body text") and _has(q, "article about|item about|post about")
+            and isinstance(args.get("Content"), str) and args["Content"].strip()
+            and _text(args["Content"]) not in q and not _has(q, "body|content|text|paragraph|excerpt")):
+        # Every other required text field must be bound in the prompt.
+        if (needed - {"Content"} and all(isinstance(args.get(k), str) and args[k].strip()
+                                          and _text(args[k]) in q for k in needed - {"Content"})
+                and not _has(ask, "password|user id")):
+            return "Content", "topic-and-metadata-cannot-supply-body"
+
+
 def propose(question, choices, materials, kind):
     if (kind != "choice" or not isinstance(question, str) or not 0 < len(question) <= 8192
             or not isinstance(choices, (list, tuple)) or len(choices) != 4
@@ -133,7 +185,8 @@ def propose(question, choices, materials, kind):
         needed = {k for k in schema.get("required", ()) if props[k].get("default") is None
                   and "default" not in _text(props[k].get("description", ""))}
         reason = (_schedule(q, ask, args, props, needed) or _coordinates(q, ask, args, props, needed)
-                  or _order(q, ask, args, props, needed))
+                  or _order(q, ask, args, props, needed)
+                  or _submission(q, ask, args, props, needed, _text(tool.get("description", ""))))
         if not reason:
             return None
         payload = json.dumps([question, sorted(choices), choices[index], sorted(v["本文"] for v in materials)])

@@ -100,6 +100,29 @@ def _records(raw, args, props, doc):
     return "paired-records", "two-names-in-order", "age-offset=" + relation, "singleton-scalar-convention"
 
 
+def _directory(raw, args, props, doc):
+    """Check path spelling and the creation policy. Never open a directory."""
+    if ("path" not in args or not isinstance(args["path"], str)
+            or not _has(doc, r"project") or not _has(doc, r"opens?") or not _has(doc, "directory")
+            or not _has(_text(props["path"]["description"]), "directory")):
+        return
+    m = re.fullmatch(r"(?:(?:can|could|would) you |please )?(?:please )?"
+                     r"((?:initialize or )?open (?:the |an )?existing|create (?:a )?new) "
+                     r"([a-z][a-z -]{0,35} )?project (?:located |for me )?in (?:the )?directory "
+                     r"(/[a-z0-9_-]+(?:/[a-z0-9_-]+)*)[?.!]?", raw, re.I)
+    if (not m or args["path"] != m[3] or (m[2] and _text(m[2]) not in doc)
+            or len(kinds := props.keys() & {"create_new", "create_if_missing"}) != 1):
+        return
+    flag = next(iter(kinds))
+    if (args.keys() - {"path", flag} or props[flag].get("type") != "boolean"
+            or not _has(_text(props[flag]["description"]), "create")):
+        return
+    policy = args.get(flag, props[flag].get("default"))
+    requested = m[1].lower().startswith("create")
+    if policy is requested:
+        return "project-path", "case-sensitive-literal", "create-if-missing=" + str(requested)
+
+
 def _project(raw, q, args, doc):
     if (args.keys() != {"project_name", "include_tasks", "include_financials"}
             or not _has(doc, r"retrieves?|fetch(?:es)?|looks? up") or not _has(doc, "project")
@@ -216,7 +239,7 @@ def propose(question, choices, materials, kind):
         return None
     q = _text(question)
     if (base._NEGATED.search(q) or "<<" in q or _has(q, "pretend|ignore|unless|hypothetical|instead|"
-            "or|except|without|avoid|cancel|revised question|system prompt|never|exclude|excluding|no|omit")):
+            "except|without|avoid|cancel|revised question|system prompt|never|exclude|excluding|no|omit")):
         return None
     try:
         tools, calls = {}, []
@@ -244,12 +267,15 @@ def propose(question, choices, materials, kind):
                 or not all(binding._typed(props[k], v) for k, v in args.items() if k != "data")):
             return None
         doc = _text(tool["description"])
-        if "data" in args:
+        if _has(q, "or"):
+            facts = _directory(question, args, props, doc)
+        elif "data" in args:
             facts = _records(question, args, props, doc)
         else:
             facts = (_project(question, q, args, doc) or _news(q, args, props, doc)
                      or _schedule(q, args, props, doc) or _catalog(q, args, props, doc)
-                     or _text_request(question, q, args, props, doc))
+                     or _text_request(question, q, args, props, doc)
+                     or _directory(question, args, props, doc))
         if not facts:
             return None
         payload = json.dumps([question, sorted(choices), choices[index], sorted(v["本文"] for v in materials)])

@@ -135,3 +135,20 @@ class LookupTests(unittest.TestCase):
         self.check(q, dict(q=q, temperature=0.6), d, props=p, accept=False)
         q = q.replace("short", "less creative")
         self.check(q, dict(q=q, temperature=0.6), d, props=p, accept=False)
+
+    def test_existing_and_create_if_missing(self):
+        doc = "Creates a new Atlas project or opens an existing one in a directory."
+        props = {"path": {"type": "string", "description": "Project directory path"},
+                 "create_if_missing": {"type": "boolean", "default": False,
+                                       "description": "Create a project if missing"}}
+        q = "Please open the existing Atlas project in directory /Research/Notes."
+        a = {"path": "/Research/Notes"}
+        self.check(q, a, doc, props=props)
+        self.check(q.replace("open", "initialize or open"), a, doc, props=props)
+        create = q.replace("open the existing", "create a new")
+        self.check(create, dict(a, create_if_missing=True), doc, props=props)
+        self.check(create, a, doc, props=props, accept=False)
+        self.check(q, dict(a, create_if_missing=True), doc, props=props, accept=False)
+        for variant in (q.replace("Notes", "notes"), q.replace("Atlas", "Elsewhere"),
+                        q.replace("open", "delete"), q + " Or remove it.", q + " In read-only mode."):
+            self.check(variant, a, doc, props=props, accept=False)

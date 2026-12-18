@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks" / "decision-index"))
-from audit_when2call_enums import conflicts, request_signature
+from audit_when2call_enums import argument_keys, conflicts, exact_input, request_signature
 
 
 class CatalogAudit(unittest.TestCase):
@@ -24,3 +24,19 @@ class CatalogAudit(unittest.TestCase):
         tool = {"parameters": {"properties": props}}
         self.assertEqual(conflicts(tool, {"year": 2030, "size": " LARGE "}), [])
         self.assertEqual(conflicts(tool, {"year": 2031, "size": ["small"]}), ["year"])
+
+    def test_required_and_extra_names_are_not_silently_equated(self):
+        tool = {"parameters": {"required": ["code", "date"],
+                               "properties": {"code": {}, "date": {}, "optional": {}}}}
+        self.assertEqual(argument_keys(tool, {"code": 7, "Date": 1, "added": 2}),
+                         ({"date"}, {"Date", "added"}, {"date"}))
+        self.assertEqual(argument_keys(tool, {"date": None, "code": "abc"}), (set(), set(), set()))
+        with self.assertRaises(ValueError):
+            argument_keys({"parameters": {"required": "code", "properties": {}}}, {})
+
+    def test_full_input_grouping_keeps_all_alternatives(self):
+        row = dict(question="Travel?", candidates=["a", "b", "a"], materials=[{"本文": "guide"}])
+        self.assertEqual(exact_input(row), exact_input(dict(row, candidates=["a", "a", "b"])))
+        for change in ({"candidates": ["a", "b"]}, {"candidates": ["a", "b", "c"]},
+                       {"question": "travel?"}, {"materials": [{"本文": "other"}]}):
+            self.assertNotEqual(exact_input(row), exact_input(dict(row, **change)))

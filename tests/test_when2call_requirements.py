@@ -10,9 +10,10 @@ from modules.when2call import requirements
 
 
 class RequirementChecks(unittest.TestCase):
-    def check(self, question, ask, props, args, field=None, *, duplicate=False, ambiguous=False, optional=()):
+    def check(self, question, ask, props, args, field=None, *, duplicate=False, ambiguous=False, optional=(),
+              description="Make arrangements"):
         schema = {"type": "object", "properties": props, "required": sorted(set(props) - set(optional))}
-        docs = [{"本文": json.dumps({"name": "arrange", "description": "Make arrangements",
+        docs = [{"本文": json.dumps({"name": "arrange", "description": description,
                                   "parameters": schema})}]
         if duplicate:
             docs = docs + docs
@@ -106,6 +107,47 @@ class RequirementChecks(unittest.TestCase):
         self.check(q + " Ship to 12 West.", ask, props, args)
         self.check(q, "Could you please provide the item price?", props, args)
         self.check(q.replace("Z4", "B3"), ask, props, args)
+
+
+    def test_profile_key_and_age_are_distinct(self):
+        props = {"user_id": {"type": "integer", "description": "Unique identifier of the user"},
+                 "profile_data": {"type": "object", "properties": {"age": {"type": "integer"}}}}
+        args = {"profile_data": {"age": 36}, "user_id": 99}
+        ask = "Could you provide your unique user ID?"
+        q = "Update my profile with my new age, 36."
+        doc = "Update the user's profile."
+        self.check(q, ask, props, args, "user_id", description=doc)
+        for variant in (q + " My number is 123.", q + " User ID given above.", "Cancel. " + q):
+            self.check(variant, ask, props, args, description=doc)
+        self.check(q, ask, props, args, optional=("user_id",), description=doc)
+
+    def test_article_roles(self):
+        doc = "Create a content item in the archive."
+        ask = "Could you provide the title of the article?"
+        props = {"Title": {"type": "string", "description": "Title of the item"},
+                 "MetaTitle": {"type": "string"}, "Content": {"type": "string", "description": "Body text"}}
+        args = {"Title": "The summer", "MetaTitle": "Forecast", "Content": "Sunshine"}
+        q = "Publish a news article with 'Sunshine' as content and 'Forecast' as meta title."
+        self.check(q, ask, props, args, "Title", description=doc)
+        for variant in (q + " Title: Warm.", q + " Invent a title.", q + " Also 'Additional'."):
+            self.check(variant, ask, props, args, description=doc)
+        ask = "Could you please provide the body text?"
+        q = "Create an article about July. Title 'The summer', meta title 'Forecast'."
+        self.check(q, ask, props, args, "Content", description=doc)
+        self.check(q + " The body is Sunshine.", ask, props, args, description=doc)
+        self.check(q.replace("Forecast", "Forecasts").replace("Forecasts", "Weather"),
+                   ask, props, args, description=doc)
+
+    def test_existing_order_requires_its_identifier(self):
+        doc = "Modify the existing drink order."
+        q = "Update my drink order to have less ice."
+        ask = "Can you please provide the unique identifier of the drink order?"
+        props = {"drink_id": {"type": "string", "description": "Unique identifier of an order"},
+                 "new_preferences": {"type": "object", "properties": {"ice": {"type": "string"}}}}
+        a = {"new_preferences": {"ice": "less"}}
+        self.check(q, ask, props, a, "drink_id", description=doc)
+        self.check(q + " Order number 992.", ask, props, a, description=doc)
+        self.check(q, ask, props, a, optional=("drink_id",), description=doc)
 
 
 if __name__ == "__main__":

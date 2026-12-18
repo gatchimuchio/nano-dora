@@ -49,3 +49,21 @@ class CapabilityProgress(unittest.TestCase):
                 self.assertIn("| " + " | ".join(f"{v:,}" for v in values) + " |", text)
             self.assertIn(f'{row["on"]["accuracy"]:.2%}', doc)
             self.assertIn(f'{row["on"]["decision_score"]:.4f}', doc)
+
+    def test_other_scores_in_both_languages(self):
+        m = self.data["mmlu_pro"]
+        e = self.data["evalsafe"]
+        rows = {
+            "[MMLU-Pro]": (m["rows"], m["on"]["correct"], m["on"]["wrong_answers"],
+                            m["on"]["unanswered"], f'{m["on"]["accuracy"]:.2%}'),
+            "[EvalSafe-O*NET-AA]": (e["rows"], e["impact"]["adopted"], e["impact"]["adopted_correct"],
+                                   e["unresolved_candidate_limit_errors"], e["local_coverage"]["unmeasured"]),
+        }
+        for doc in self.docs:
+            for label, expected in rows.items():
+                lines = [s for s in doc.splitlines() if s.startswith("| " + label + "(")]
+                self.assertEqual(len(lines), 1)
+                tokens = re.findall(r"(?<![0-9.,])\d[0-9,]*(?:\.\d+%)?", lines[0].split("|", 2)[2])
+                tokens = {v.rstrip(",") for v in tokens}
+                for value in expected:
+                    self.assertIn(value if isinstance(value, str) else f"{value:,}", tokens)

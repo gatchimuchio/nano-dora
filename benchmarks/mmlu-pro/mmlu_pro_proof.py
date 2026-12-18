@@ -31,6 +31,8 @@ from mmlu_commerce import infer as infer_commerce
 from mmlu_numeric import infer as infer_numeric
 from mmlu_markets import infer as infer_markets
 from mmlu_geometry import infer as infer_geometry
+from mmlu_inference import infer as infer_sampling
+from mmlu_series import infer as infer_series
 from mmlu_discrete import infer as infer_discrete
 from mmlu_logic import infer as infer_logic
 from mmlu_language import infer as infer_language
@@ -1041,7 +1043,8 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
     derived = []
     for infer in (infer_logic, infer_graph, infer_counting, infer_stats, infer_probability, infer_interest,
                   infer_language, infer_mechanics, infer_applied, infer_discrete, infer_physics, infer_circuits,
-                  infer_economics, infer_thermal, infer_optics, infer_commerce, infer_numeric, infer_markets, infer_geometry):
+                  infer_economics, infer_thermal, infer_optics, infer_commerce, infer_numeric, infer_markets, infer_geometry,
+                  infer_series, infer_sampling):
         match = infer(question, normalized_choices)
         if match is not None:
             index, rule, expression, value = match
