@@ -50,6 +50,20 @@ class CapabilityProgress(unittest.TestCase):
             self.assertIn(f'{row["on"]["accuracy"]:.2%}', doc)
             self.assertIn(f'{row["on"]["decision_score"]:.4f}', doc)
 
+    def test_proposals_and_partial_results(self):
+        combined = self.data["combined_proposal_check"]
+        w, e = self.data["when2call"], self.data["evalsafe"]
+        self.assertEqual(combined["rows"], w["rows"] + e["rows"])
+        self.assertEqual(combined["proposals"], w["impact"]["proposed"] + e["impact"]["proposed"])
+        self.assertEqual(combined["disagreements"], 0)
+        impact = e["impact"]
+        self.assertEqual(e["net_correct"],
+                         impact["on_correct_on_proposed"] - impact["off_correct_on_proposed"])
+        if e["mode"] == "impact":
+            self.assertEqual(e["local_coverage"]["unmeasured"], impact["not_executed_unchanged"])
+            self.assertEqual(e["rows"], impact["proposed"] + e["unresolved_candidate_limit_errors"]
+                             + e["local_coverage"]["unmeasured"])
+
     def test_other_scores_in_both_languages(self):
         m = self.data["mmlu_pro"]
         e = self.data["evalsafe"]
@@ -57,7 +71,8 @@ class CapabilityProgress(unittest.TestCase):
             "[MMLU-Pro]": (m["rows"], m["on"]["correct"], m["on"]["wrong_answers"],
                             m["on"]["unanswered"], f'{m["on"]["accuracy"]:.2%}'),
             "[EvalSafe-O*NET-AA]": (e["rows"], e["impact"]["adopted"], e["impact"]["adopted_correct"],
-                                   e["unresolved_candidate_limit_errors"], e["local_coverage"]["unmeasured"]),
+                                   e["unresolved_candidate_limit_errors"], e["local_coverage"]["unmeasured"],
+                                   e["impact"]["off_correct_on_proposed"], e["net_correct"]),
         }
         for doc in self.docs:
             for label, expected in rows.items():

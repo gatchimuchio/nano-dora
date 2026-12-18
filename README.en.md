@@ -32,11 +32,13 @@ The core accepted 3,138 proposals and kept its original decision on the remainin
 
 | Benchmark | Scope and results |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,342 answers were correct (11.15%), 17 were wrong and 10,673 remained suspended. |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,367 answers were correct (11.36%), 17 were wrong and 10,648 remained suspended. |
 | [MMLU-Pro (earlier LIVE run)](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | In a separate run using the LIVE v13 baseline, the core scored 1,027/12,032 and v3 scored 1,033/12,032. |
-| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 451 of 453 accepted proposals matched the key. The candidate limit blocked 25 questions. This comparison left 6,133 unmeasured. The 6,611 public inputs exceed the official count by 29. The full score is pending. |
+| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 624 of 626 accepted proposals matched the key. The core already had 313 of these correct, so the net gain was 311. The candidate limit blocked 25 questions. This comparison left 5,960 unmeasured. The 6,611 public inputs exceed the official count by 29. The full score is pending. |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | The core left all 509 questions unanswered in an approximate format. The new module has no full result yet. |
 | AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry | [Integration tests](tests/test_capability_integration.py) use synthetic examples. The complete official inputs were unavailable. |
+
+**What the new rule checks.** To decide whether staff cleaned more than 600 square feet, the [record reader](benchmarks/decision-index/modules/evalsafe/stock.py) checks both the area and the completion statement. In a [synthetic test](tests/test_evalsafe_stock.py), a completed job covering 780 square feet supports a “yes” proposal. If the log says the job was incomplete, the module makes no proposal even though the area is unchanged.
 
 **Measurement notes · 19 December 2026.** We used these fixed questions during development. The When2Call comparison combines saved core choices with HDS decisions verified against the inputs and evidence. With all six modules loaded, the proposals matched those from individual modules on all 10,034 When2Call and EvalSafe inputs. This check compared proposal presence, rule and choice. It did not rerun the core. No official composite Decision Index score is reported.
 

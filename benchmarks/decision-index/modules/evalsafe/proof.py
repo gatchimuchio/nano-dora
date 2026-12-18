@@ -614,6 +614,29 @@ def _bound_amount(q, body):
         f"line={n}",f"field={k}",f"unit={unit}",f"value={actual}",f"{relation}={bound}")
 
 
+def _record_fields(question, choices, materials, kind, labels, descriptions, body):
+    """Retain established proofs. New document readers must agree on the answer."""
+    from . import metrics, stock, budgets, construction, curriculum, service_log
+
+    prior = metrics.propose(question, choices, materials, kind)
+    if prior is not None:
+        return prior
+    results = [p for reader in (budgets, construction, curriculum, service_log)
+               if (p := reader.propose(question, choices, materials, kind)) is not None]
+    value = stock.resolve(_plain(question), labels, descriptions, body, kind)
+    if value is not None:
+        results.append(_seal(question, choices, body, kind, value))
+    if len({proof.index for proof in results}) == 1:
+        return results[0]
+    return None
+
+
+def _seal(question, choices, body, kind, result):
+    i, rule, facts = result
+    witness = json.dumps([kind, question, sorted(choices), body], ensure_ascii=False)
+    return Evidence(i, "evalsafe." + rule, facts + ("input_sha256=" + sha256(witness.encode()).hexdigest(),))
+
+
 def propose(question, choices, materials, kind):
     if not isinstance(choices, (tuple, list)) or not isinstance(materials, (tuple, list)):
         return None
@@ -660,9 +683,9 @@ def propose(question, choices, materials, kind):
             truth, rule, facts = test
             result = labels.index(str(truth).lower()), rule, facts
         else:
-            from . import records, metrics
+            from . import records
             return (records.propose(question, choices, materials, kind)
-                    or metrics.propose(question, choices, materials, kind))
+                    or _record_fields(question, choices, materials, kind, labels, descriptions, body))
     elif repeated:
         # A common heading is not a category. Only a reader that evaluates
         # the complete, distinct descriptions may resolve this format.
@@ -691,11 +714,8 @@ def propose(question, choices, materials, kind):
             elif findings:
                 return None
         if result is None:
-            from . import metrics
-            return metrics.propose(question, choices, materials, kind)
-    i, rule, facts = result
-    fingerprint = sha256(json.dumps([kind, question, sorted(choices), body], ensure_ascii=False).encode()).hexdigest()
-    return Evidence(i, "evalsafe." + rule, facts + ("input_sha256=" + fingerprint,))
+            return _record_fields(question, choices, materials, kind, labels, descriptions, body)
+    return _seal(question, choices, body, kind, result)
 
 
 def verify(question, choices, materials, kind, proof):

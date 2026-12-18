@@ -32,11 +32,13 @@ nano-dora は、**候補を出すことと、その候補を採用すること�
 
 | 項目 | 測定範囲と結果 |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 参照資料なしの全12,032問で、コア単体は全問保留。追加後は1,342問正答（11.15%）、17問誤答、10,673問保留です。 |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 参照資料なしの全12,032問で、コア単体は全問保留。追加後は1,367問正答（11.36%）、17問誤答、10,648問保留です。 |
 | [MMLU-Pro（過去のLIVE測定）](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | LIVE第13版を使った別の測定では、全12,032問中、コア単体が1,027問、v3が1,033問正答しました。 |
-| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 採用453件中451件が正答表と一致しました。候補数の上限で処理できなかったのは25件、差分測定の対象外は6,133件です。公開資料から再構成した6,611問は公式より29問多く、全問成績は未確定です。 |
+| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 採用626件中624件が正答表と一致しました。コア単体でも313件に正答しており、正答の純増は311件です。候補数の上限で処理できなかったのは25件、差分測定の対象外は5,960件です。公開資料から再構成した6,611問は公式より29問多く、全問成績は未確定です。 |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | 近似形式で測定したコア単体は509問すべて未回答。新モジュールの全問成績は未確定です。 |
 | AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry | 公式の全件入力は未取得です。[合成例での統合試験](tests/test_capability_integration.py)を実施しました。 |
+
+**追加した判定の例**　[在庫表や作業日誌](benchmarks/decision-index/modules/evalsafe/stock.py)では、清掃面積が基準を超えたかを判定するとき、数値と一緒に作業完了の記載を確認します。[合成例](tests/test_evalsafe_stock.py)では「780平方フィートの清掃を完了」なら「600平方フィートを超えた」と提案し、同じ面積でも「未完了」なら提案を見送ります。
 
 **測定条件（2026年12月19日）**　開発中に内容を確認した固定問題での結果です。When2Callは保存したコアの選択と、入力・根拠を照合したHDSの採用記録から全問を集計しました。6モジュールを同時に読み込んだ場合も、When2CallとEvalSafeの計10,034問で提案の有無・判定規則・選択肢が個別実行と一致しました。この照合ではコアを再実行していません。Decision Indexの公式総合点は算出していません。
 
