@@ -204,7 +204,11 @@ def _arg(question, field, value, spec):
     if value in ("unknown", "dontcare", "Any", "n/a"):
         return None
     if field in _LOCATIONS and isinstance(value, str):
-        return _place(question, value)
+        place = _place(question, value)
+        # Destination aliases need the additional travel-direction check.
+        if field == "where_to" and place == "common-initialism-assumption":
+            return None
+        return place
     if field in _WORDS and type(value) is int:
         forms = [str(value)]
         if 0 <= value < len(base._WORD_NUM):

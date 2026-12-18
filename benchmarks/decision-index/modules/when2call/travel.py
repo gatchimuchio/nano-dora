@@ -63,6 +63,21 @@ def _has(q, pattern):
     return bool(re.search(r"\b(?:" + pattern + r")\b", q))
 
 
+def _lodging_destination(q, value):
+    """An alias must be the stated destination, not merely a place mentioned."""
+    city = value.partition(",")[0].strip().lower()
+    if city not in _PLACES or not _has(q, r"hotels?|house|lodging|stay|accommodations?"):
+        return False
+    if _has(q, r"not|no|but|or|via|then|another|instead"):
+        return False
+    directed = r"\b(?:travell?ing|going|flying|headed|heading|travel|moving) to (?:"
+    match = re.search(directed + _PLACES[city] + r")\b(?=\s*[.!?]?\s*$)", q)
+    if not match:
+        return False
+    # A separate location for the stay wins over travel context.
+    return not _has(q[:match.start()], r"(?:in|near|around|at|from|to) (?!stay\b)\w+")
+
+
 def _same_day(q, text, spec):
     if match := _DATE.fullmatch(text):
         dt = date(*map(int, match.groups()))
@@ -301,11 +316,14 @@ def _decide(question, choices, materials):
             meaning = binding._arg(question, key, value, spec) or _value(q, key, value, spec)
             if meaning:
                 evidence[key] = mode+"/"+meaning
-    # A single place or calendar token has no independent context for
-    # choosing a locality or a year. The offered value cannot supply it.
-    if len(evidence) == 1 and any(v.endswith(("/place-alias-assumption", "/offered-year-assumption"))
-                                  for v in evidence.values()):
-        return None
+    # A bare alias or month/day cannot select a locality or a year.
+    if len(evidence) == 1:
+        key, fact = next(iter(evidence.items()))
+        if fact.endswith("/offered-year-assumption"):
+            return None
+        if fact.endswith("/place-alias-assumption"):
+            if key != "where_to" or not _lodging_destination(q, args[key]):
+                return None
     unresolved = required - evidence.keys()
     if unresolved:
         if len(requests) != 1:

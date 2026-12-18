@@ -2,7 +2,7 @@
   "combined_proposal_check": {
     "disagreements": 0,
     "mode": "cross-check of proposal presence, rule and index; no fresh HDS scoring",
-    "proposals": 3205,
+    "proposals": 3206,
     "rows": 10034
   },
   "complete": false,
@@ -81,19 +81,19 @@
   "stage": "development",
   "when2call": {
     "impact": {
-      "adopted": 3058,
-      "adopted_correct": 3058,
-      "gain": 2147,
+      "adopted": 3059,
+      "adopted_correct": 3059,
+      "gain": 2148,
       "off_correct_on_proposed": 911,
-      "off_suspended": 635,
-      "on_correct_on_proposed": 3058,
+      "off_suspended": 636,
+      "on_correct_on_proposed": 3059,
       "on_suspended": 0,
-      "proposed": 3058,
+      "proposed": 3059,
       "regression": 0
     },
     "input_sha256": "744393c3d1c20932507359037ed0edd89e166f8983601f0daebb277e3220860f",
     "mode": "all_composed",
-    "net_correct": 2147,
+    "net_correct": 2148,
     "off": {
       "accuracy": 0.31463628396143734,
       "correct": 1077,
@@ -107,15 +107,15 @@
       "wrong_answers": 1663
     },
     "on": {
-      "accuracy": 0.9418638621092609,
-      "correct": 3224,
-      "decision_score": 94.93134677183757,
-      "selection_sha256": "b2febea8116c6b6919ad246304ef46e130bd0b5af72b2ccb5faf2f785cd20214",
+      "accuracy": 0.9421560035056967,
+      "correct": 3225,
+      "decision_score": 94.9450408997955,
+      "selection_sha256": "42d4ff66385103a055f2442805e54cacd92db94736af764669b93b9a0750d62f",
       "state_counts": {
-        "COMMIT": 3375,
-        "SUSPEND": 48
+        "COMMIT": 3376,
+        "SUSPEND": 47
       },
-      "unanswered": 48,
+      "unanswered": 47,
       "wrong_answers": 151
     },
     "post_score_enum_audit": {
@@ -150,12 +150,12 @@
         "wrong": 61
       },
       "tool_call": {
-        "adopted": 1033,
+        "adopted": 1034,
         "baseline_correct": 794,
-        "on_correct": 1169,
-        "remaining": 126,
+        "on_correct": 1170,
+        "remaining": 125,
         "rows": 1295,
-        "suspended": 36,
+        "suspended": 35,
         "wrong": 90
       }
     },

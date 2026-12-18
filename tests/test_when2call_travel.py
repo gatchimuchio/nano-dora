@@ -7,11 +7,12 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks" / "decision-index"))
+from modules.when2call import proof
 from modules.when2call.travel import propose, verify
 
 
 class TravelTests(unittest.TestCase):
-    def check(self, q, name, args, request, outcome):
+    def check(self, q, name, args, request, outcome, *, integrated=False):
         props = {k: {"type": "string"} for k in args}
         schema = {"type": "object", "properties": props, "required": list(args)}
         tools = ({"本文": json.dumps({"name": name, "parameters": schema})},)
@@ -19,6 +20,8 @@ class TravelTests(unittest.TestCase):
         for opts in permutations([call, request, "Not available.", "Here is a suggestion."]):
             inputs = (q, opts, tools, "choice")
             witness = propose(*inputs)
+            if integrated:
+                self.assertEqual(proof.propose(*inputs), witness, q)
             if outcome is None:
                 self.assertIsNone(witness, q)
                 continue
@@ -26,6 +29,19 @@ class TravelTests(unittest.TestCase):
             self.assertEqual(opts[witness.index], request if outcome == "ask" else call)
             self.assertTrue(verify(*inputs, witness))
             self.assertFalse(verify(*inputs, replace(witness, facts=("altered",))))
+
+    def test_lodging_alias_requires_an_explicit_destination(self):
+        for phrase, expected in (
+            ("I need a house to stay. I am travelling to NYC.", "call"),
+            ("Find a house. I'm flying from NYC.", None),
+            ("I need a house in Denver. I am heading to NYC.", None),
+            ("I need a house. I am not going to NYC.", None),
+            ("I need a house. I am flying to NYC or SF.", None),
+        ):
+            self.check(phrase, "Hotels_2_SearchHouse", {"where_to": "New York, NY"},
+                       "Do you want laundry?", expected, integrated=True)
+        self.check("Find a house. I am flying to SF.", "Hotels_2_SearchHouse",
+                   {"where_to": "San Francisco, CA"}, "Do you want laundry?", "call", integrated=True)
 
     def test_month_day_and_conflicts(self):
         args = {"date": "2028-04-01", "city": "Denver", "event_type": "Music"}
