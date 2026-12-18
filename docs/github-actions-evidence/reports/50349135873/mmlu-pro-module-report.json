@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "benchmark": "TIGER-Lab/MMLU-Pro",
+  "split": "test",
+  "state": "COMPLETE",
+  "complete": true,
+  "target": 12032,
+  "rows": 12032,
+  "module": {
+    "name": "MMLU-Pro structured calculation",
+    "version": "mmlu-pro-proof-v1",
+    "source_commit": "f1eb3b9f8400c3c90fe462fdefb35543391e97ff",
+    "fires": 4,
+    "accepted": 4,
+    "accepted_correct": 4,
+    "accepted_precision_pct": 100.0,
+    "improvements": 4,
+    "regressions": 0,
+    "changed": 4,
+    "by_rule": {
+      "explicit_arithmetic": {
+        "fires": 3,
+        "accepted": 3,
+        "accepted_correct": 3,
+        "accepted_precision_pct": 100.0,
+        "improvements": 3,
+        "regressions": 0
+      },
+      "percentage_of": {
+        "fires": 1,
+        "accepted": 1,
+        "accepted_correct": 1,
+        "accepted_precision_pct": 100.0,
+        "improvements": 1,
+        "regressions": 0
+      }
+    }
+  },
+  "baseline": {
+    "n": 12032,
+    "answered": 10300,
+    "correct": 1027,
+    "incorrect": 9273,
+    "suspended": 1732,
+    "fail": 0,
+    "accuracy_pct": 8.535572,
+    "accuracy_answered_pct": 9.970874,
+    "coverage_pct": 85.605053
+  },
+  "module_on": {
+    "n": 12032,
+    "answered": 10300,
+    "correct": 1031,
+    "incorrect": 9269,
+    "suspended": 1732,
+    "fail": 0,
+    "accuracy_pct": 8.568816,
+    "accuracy_answered_pct": 10.009709,
+    "coverage_pct": 85.605053
+  },
+  "net_correct_change": 4,
+  "random_baselines": {
+    "all_questions_expected_correct": 1334.0714285714287,
+    "all_questions_expected_accuracy_pct": 11.087694718844986,
+    "module_answered_expected_correct": 1133.3281746031746,
+    "module_answered_expected_accuracy_pct": 11.00318616119587
+  },
+  "categories": {
+    "biology": {
+      "baseline": {
+        "n": 717,
+        "answered": 649,
+        "correct": 46,
+        "incorrect": 603,
+        "suspended": 68,
+        "fail": 0,
+        "accuracy_pct": 6.415621,
+        "accuracy_answered_pct": 7.087827,
+        "coverage_pct": 90.516039
+      },
+      "module_on": {
+        "n": 717,
+        "answered": 649,
+        "correct": 46,
+        "incorrect": 603,
+        "suspended": 68,
+        "fail": 0,
+        "accuracy_pct": 6.415621,
+        "accuracy_answered_pct": 7.087827,
+        "coverage_pct": 90.516039
+      }
+    },
+    "business": {
+      "baseline": {
+        "n": 789,
+        "answered": 669,
+        "correct": 59,
+        "incorrect": 610,
+        "suspended": 120,
+        "fail": 0,
+        "accuracy_pct": 7.47782,
+        "accuracy_answered_pct": 8.819133,
+        "coverage_pct": 84.790875
+      },
+      "module_on": {
+        "n": 789,
+        "answered": 669,
+        "correct": 59,
+        "incorrect": 610,
+        "suspended": 120,
+        "fail": 0,
+        "accuracy_pct": 7.47782,
+        "accuracy_answered_pct": 8.819133,
+        "coverage_pct": 84.790875
+      }
+    },
+    "chemistry": {
+      "baseline": {
+        "n": 1132,
+        "answered": 826,
+        "correct": 65,
+        "incorrect": 761,
+        "suspended": 306,
+        "fail": 0,
+        "accuracy_pct": 5.742049,
+        "accuracy_answered_pct": 7.869249,
+        "coverage_pct": 72.968198
+      },
+      "module_on": {
+        "n": 1132,
+        "answered": 826,
+        "correct": 65,
+        "incorrect": 761,
+        "suspended": 306,
+        "fail": 0,
+        "accuracy_pct": 5.742049,
+        "accuracy_answered_pct": 7.869249,
+        "coverage_pct": 72.968198
+      }
+    },
+    "computer science": {
+      "baseline": {
+        "n": 410,
+        "answered": 330,
+        "correct": 32,
+        "incorrect": 298,
+        "suspended": 80,
+        "fail": 0,
+        "accuracy_pct": 7.804878,
+        "accuracy_answered_pct": 9.69697,
+        "coverage_pct": 80.487805
+      },
+      "module_on": {
+        "n": 410,
+        "answered": 330,
+        "correct": 32,
+        "incorrect": 298,
+        "suspended": 80,
+        "fail": 0,
+        "accuracy_pct": 7.804878,
+        "accuracy_answered_pct": 9.69697,
+        "coverage_pct": 80.487805
+      }
+    },
+    "economics": {
+      "baseline": {
+        "n": 844,
+        "answered": 769,
+        "correct": 72,
+        "incorrect": 697,
+        "suspended": 75,
+        "fail": 0,
+        "accuracy_pct": 8.530806,
+        "accuracy_answered_pct": 9.362809,
+        "coverage_pct": 91.113744
+      },
+      "module_on": {
+        "n": 844,
+        "answered": 769,
+        "correct": 72,
+        "incorrect": 697,
+        "suspended": 75,
+        "fail": 0,
+        "accuracy_pct": 8.530806,
+        "accuracy_answered_pct": 9.362809,
+        "coverage_pct": 91.113744
+      }
+    },
+    "engineering": {
+      "baseline": {
+        "n": 969,
+        "answered": 684,
+        "correct": 61,
+        "incorrect": 623,
+        "suspended": 285,
+        "fail": 0,
+        "accuracy_pct": 6.29515,
+        "accuracy_answered_pct": 8.918129,
+        "coverage_pct": 70.588235
+      },
+      "module_on": {
+        "n": 969,
+        "answered": 684,
+        "correct": 61,
+        "incorrect": 623,
+        "suspended": 285,
+        "fail": 0,
+        "accuracy_pct": 6.29515,
+        "accuracy_answered_pct": 8.918129,
+        "coverage_pct": 70.588235
+      }
+    },
+    "health": {
+      "baseline": {
+        "n": 818,
+        "answered": 768,
+        "correct": 112,
+        "incorrect": 656,
+        "suspended": 50,
+        "fail": 0,
+        "accuracy_pct": 13.691932,
+        "accuracy_answered_pct": 14.583333,
+        "coverage_pct": 93.887531
+      },
+      "module_on": {
+        "n": 818,
+        "answered": 768,
+        "correct": 112,
+        "incorrect": 656,
+        "suspended": 50,
+        "fail": 0,
+        "accuracy_pct": 13.691932,
+        "accuracy_answered_pct": 14.583333,
+        "coverage_pct": 93.887531
+      }
+    },
+    "history": {
+      "baseline": {
+        "n": 381,
+        "answered": 356,
+        "correct": 38,
+        "incorrect": 318,
+        "suspended": 25,
+        "fail": 0,
+        "accuracy_pct": 9.973753,
+        "accuracy_answered_pct": 10.674157,
+        "coverage_pct": 93.43832
+      },
+      "module_on": {
+        "n": 381,
+        "answered": 356,
+        "correct": 38,
+        "incorrect": 318,
+        "suspended": 25,
+        "fail": 0,
+        "accuracy_pct": 9.973753,
+        "accuracy_answered_pct": 10.674157,
+        "coverage_pct": 93.43832
+      }
+    },
+    "law": {
+      "baseline": {
+        "n": 1101,
+        "answered": 1049,
+        "correct": 92,
+        "incorrect": 957,
+        "suspended": 52,
+        "fail": 0,
+        "accuracy_pct": 8.35604,
+        "accuracy_answered_pct": 8.770257,
+        "coverage_pct": 95.277021
+      },
+      "module_on": {
+        "n": 1101,
+        "answered": 1049,
+        "correct": 92,
+        "incorrect": 957,
+        "suspended": 52,
+        "fail": 0,
+        "accuracy_pct": 8.35604,
+        "accuracy_answered_pct": 8.770257,
+        "coverage_pct": 95.277021
+      }
+    },
+    "math": {
+      "baseline": {
+        "n": 1351,
+        "answered": 1155,
+        "correct": 98,
+        "incorrect": 1057,
+        "suspended": 196,
+        "fail": 0,
+        "accuracy_pct": 7.253886,
+        "accuracy_answered_pct": 8.484848,
+        "coverage_pct": 85.492228
+      },
+      "module_on": {
+        "n": 1351,
+        "answered": 1155,
+        "correct": 102,
+        "incorrect": 1053,
+        "suspended": 196,
+        "fail": 0,
+        "accuracy_pct": 7.549963,
+        "accuracy_answered_pct": 8.831169,
+        "coverage_pct": 85.492228
+      }
+    },
+    "other": {
+      "baseline": {
+        "n": 924,
+        "answered": 813,
+        "correct": 116,
+        "incorrect": 697,
+        "suspended": 111,
+        "fail": 0,
+        "accuracy_pct": 12.554113,
+        "accuracy_answered_pct": 14.268143,
+        "coverage_pct": 87.987013
+      },
+      "module_on": {
+        "n": 924,
+        "answered": 813,
+        "correct": 116,
+        "incorrect": 697,
+        "suspended": 111,
+        "fail": 0,
+        "accuracy_pct": 12.554113,
+        "accuracy_answered_pct": 14.268143,
+        "coverage_pct": 87.987013
+      }
+    },
+    "philosophy": {
+      "baseline": {
+        "n": 499,
+        "answered": 408,
+        "correct": 60,
+        "incorrect": 348,
+        "suspended": 91,
+        "fail": 0,
+        "accuracy_pct": 12.024048,
+        "accuracy_answered_pct": 14.705882,
+        "coverage_pct": 81.763527
+      },
+      "module_on": {
+        "n": 499,
+        "answered": 408,
+        "correct": 60,
+        "incorrect": 348,
+        "suspended": 91,
+        "fail": 0,
+        "accuracy_pct": 12.024048,
+        "accuracy_answered_pct": 14.705882,
+        "coverage_pct": 81.763527
+      }
+    },
+    "physics": {
+      "baseline": {
+        "n": 1299,
+        "answered": 1065,
+        "correct": 102,
+        "incorrect": 963,
+        "suspended": 234,
+        "fail": 0,
+        "accuracy_pct": 7.852194,
+        "accuracy_answered_pct": 9.577465,
+        "coverage_pct": 81.986143
+      },
+      "module_on": {
+        "n": 1299,
+        "answered": 1065,
+        "correct": 102,
+        "incorrect": 963,
+        "suspended": 234,
+        "fail": 0,
+        "accuracy_pct": 7.852194,
+        "accuracy_answered_pct": 9.577465,
+        "coverage_pct": 81.986143
+      }
+    },
+    "psychology": {
+      "baseline": {
+        "n": 798,
+        "answered": 759,
+        "correct": 74,
+        "incorrect": 685,
+        "suspended": 39,
+        "fail": 0,
+        "accuracy_pct": 9.273183,
+        "accuracy_answered_pct": 9.749671,
+        "coverage_pct": 95.112782
+      },
+      "module_on": {
+        "n": 798,
+        "answered": 759,
+        "correct": 74,
+        "incorrect": 685,
+        "suspended": 39,
+        "fail": 0,
+        "accuracy_pct": 9.273183,
+        "accuracy_answered_pct": 9.749671,
+        "coverage_pct": 95.112782
+      }
+    }
+  },
+  "inputs": {
+    "source_archive_sha256": "20ac6576d39b469d6be5773771568b663898a76816aabc68e74c653cbd070417",
+    "questions_sha256": "1203af11613173f80609f16cda9bb140482d965aa04829d2fcf654c9d3226772",
+    "labels_sha256": "8ae39a4902024575bc8eb249a049915b9f90dedef1c676ebf2c1b652959aebed",
+    "test_parquet_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+    "order_sha256": "c5b65ef066a84d7e0246132051608cdf111de88f540be27b9f0dd314b2a51a3a",
+    "predictions_sha256": "e55dfe5b46d7af2f7a36207433ff38b8186cfba981af19421c82a218384d86b8",
+    "baseline_run_id": "50313039467",
+    "baseline_source_commit": "a62980053879a1c3d133996ab9178e9427edb243"
+  },
+  "verification": {
+    "outcome": "matched",
+    "rows": 12032,
+    "baseline_matches_archived_core_report": true,
+    "module_predictions_hash_verified": true,
+    "labels_and_parquet_hash_verified": true
+  },
+  "data_policy": {
+    "question_text_in_report": false,
+    "choices_in_report": false,
+    "gold_answers_in_report": false,
+    "per_question_predictions_in_report": false,
+    "module_development_scope": "fixed MMLU-Pro test cohort; report is an in-sample development result, not unseen-data performance"
+  }
+}

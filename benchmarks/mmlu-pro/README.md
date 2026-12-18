@@ -25,6 +25,20 @@
 
 GPQAは専用モジュールの設計参考として統合の形を参照する。旧MINIDORAの[GPQA Diamond E2E記録](https://github.com/gatchimuchio/NOTNN-LLM-MINIDORA/blob/9307d7e2b1799750ecef1957d85128fcbe403d02/%E8%A9%95%E4%BE%A1/GPQA_Diamond_MINIDORA80_Module_E2E_%E6%AD%A3%E6%9C%AC_2026-09-09.md)では、GPQA専用モジュールが発火した55件は55件すべて正解し、全198問ではOFF 29件からON 80件へ改善、回帰は0件だった。55/55は発火した部分集合の結果であり、GPQA全198問の満点を意味しない。[統合実装](https://github.com/gatchimuchio/NOTNN-LLM-MINIDORA/blob/9307d7e2b1799750ecef1957d85128fcbe403d02/src/minidora/%E7%A7%91%E5%AD%A6%E5%B0%82%E9%96%80%E8%83%BD%E5%8A%9B%E7%B5%B1%E5%90%88.py)と同様に、MMLU側も証明候補を既存HDSへ渡し、同一入力で再検証され一意な選択肢だけを採用する。GPQA専用コードや科学ルールはMMLU経路へ読み込まない。
 
+### 初版の全件A/B結果
+
+[GitHub Actions run #3](https://github.com/gatchimuchio/nano-dora/actions/runs/50349135873)で12,032件を完走した。基準の全件予測と同一条件で照合し、検証結果は一致した。
+
+| 指標 | コア単体 | MMLU-Proモジュール接続 |
+| --- | ---: | ---: |
+| 正解数 | 1,027 | 1,031 |
+| 全問正答率 | 8.535572% | 8.568816% |
+| モジュール発火・採用 | — | 4 / 4 |
+| 発火時正答 | — | 4 / 4 |
+| 改善・回帰 | — | 4・0 |
+
+初版は発火率が4/12,032件と低く、スコア差は+4件（+0.033244ポイント）にとどまる。発火時の精度は保てたが、MMLU-Pro全体への効果として十分とは扱わない。全run log、集計JSON、暗号化された行別予測とartifact hashは[`docs/github-actions-evidence`](../../docs/github-actions-evidence/)に保存する。次の開発では、同じ非特権・正解データ隔離・HDS再検証の境界を保ち、MMLU-Pro固有の適用範囲を広げる。
+
 - `mmlu_pro_proof.py` はMMLU-Pro専用の計算規則と証明を定義する。
 - `mmlu_pro_hds.py` は候補の再検証・採用をHDS経路へ接続する。
 - `mmlu_pro_module_eval.py` は固定コア予測を維持し、発火・検証された場合だけ接続後の判断を置き換える。非発火・検証失敗時は元のコア判断をそのまま使う。
