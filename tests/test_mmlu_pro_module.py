@@ -58,6 +58,35 @@ class MMLUProProofTests(unittest.TestCase):
         self.assertEqual((proof.rule, proof.index), ("polynomial_derivative", 1))
         self.assertIsNone(find_proof("What is f'(x)?", choices))
 
+    def test_numeric_derivative_at_a_point(self):
+        question = "Find the derivative of f(x) = x^2 + 3x at x=2."
+        choices = ("7.0", "6.0", "8.0")
+        proof = find_proof(question, choices)
+        self.assertIsNotNone(proof)
+        self.assertEqual((proof.rule, proof.index, proof.value), ("numeric_derivative_at_point", 0, "7"))
+        self.assertTrue(verify_proof(question, choices, proof))
+
+    def test_numeric_derivative_parses_tex_and_matches_rounded_choice(self):
+        question = r"Find the derivative of z = \arctan(e^{1+(1+x)^2}) at x=0."
+        choices = ("0.26", "0.27", "0.28")
+        proof = find_proof(question, choices)
+        self.assertIsNotNone(proof)
+        self.assertEqual((proof.rule, proof.index), ("numeric_derivative_at_point", 1))
+        self.assertAlmostEqual(float(proof.value), 0.2658, places=3)
+
+    def test_numeric_derivative_abstains_on_ambiguous_or_unsupported_choices(self):
+        question = "Find the derivative of f(x) = x^2 at x=2."
+        self.assertIsNone(find_proof(question, ("4", "4.0", "5")))
+        self.assertIsNone(find_proof(question, ("four", "five", "six")))
+        self.assertIsNone(find_proof("Find the derivative of f(x) = sin(x).", ("2", "x", "x^2")))
+        self.assertIsNone(find_proof("Which is NOT the derivative of f(x) = x^2 at x=2?", ("4", "3", "5")))
+
+    def test_numeric_derivative_abstains_when_point_is_not_differentiable(self):
+        question = "Find the derivative of f(x) = sqrt(x) at x=0."
+        self.assertIsNone(find_proof(question, ("0", "1", "undefined")))
+        zero_to_zero = "Find the derivative of f(x) = 0^x at x=0."
+        self.assertIsNone(find_proof(zero_to_zero, ("0", "1", "undefined")))
+
     def test_polynomial_antiderivative_allows_constant_of_integration(self):
         question = "Integrate x^2 + 2x with respect to x."
         choices = ("x^3/3 + x^2 + C", "x^2 + 2x + C", "x^3 + x^2 + C")

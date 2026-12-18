@@ -18,7 +18,7 @@ from fractions import Fraction
 from unicodedata import normalize
 
 
-VERSION = "mmlu-pro-proof-v2"
+VERSION = "mmlu-pro-proof-v3"
 _MAX_NUMERATOR = 10**12
 _MAX_AST_NODES = 64
 _MAX_POLY_DEGREE = 12
@@ -383,6 +383,307 @@ def _parse_polynomial(expression: str) -> dict[int, Fraction] | None:
     return _polynomial_from_ast(tree.body)
 
 
+def _read_brace_group(text: str, start: int) -> tuple[str, int] | None:
+    if start >= len(text) or text[start] != "{":
+        return None
+    depth = 1
+    index = start + 1
+    while index < len(text):
+        if text[index] == "{":
+            depth += 1
+        elif text[index] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start + 1:index], index + 1
+        index += 1
+    return None
+
+
+def _rewrite_tex_math(expression: str) -> str | None:
+    text = normalize("NFKC", expression).replace("−", "-").replace("×", "*").replace("·", "*").replace("÷", "/")
+    text = text.replace(r"\(", "").replace(r"\)", "").replace("$", "")
+    text = re.sub(r"\\(?:left|right)\b", "", text)
+    text = text.replace(r"\!", "")
+    commands = {
+        r"\arctan": "atan", r"\arcsin": "asin", r"\arccos": "acos",
+        r"\sin": "sin", r"\cos": "cos", r"\tan": "tan",
+        r"\exp": "exp", r"\ln": "log", r"\log": "log",
+        r"\pi": "pi", r"\cdot": "*", r"\times": "*", r"\div": "/",
+    }
+    result: list[str] = []
+    index = 0
+    while index < len(text):
+        if text.startswith(r"\dfrac", index) or text.startswith(r"\frac", index):
+            index += 6 if text.startswith(r"\dfrac", index) else 5
+            while index < len(text) and text[index].isspace():
+                index += 1
+            numerator = _read_brace_group(text, index)
+            if numerator is None:
+                return None
+            index = numerator[1]
+            while index < len(text) and text[index].isspace():
+                index += 1
+            denominator = _read_brace_group(text, index)
+            if denominator is None:
+                return None
+            top = _rewrite_tex_math(numerator[0])
+            bottom = _rewrite_tex_math(denominator[0])
+            if top is None or bottom is None:
+                return None
+            result.append(f"(({top})/({bottom}))")
+            index = denominator[1]
+            continue
+        if text.startswith(r"\sqrt", index):
+            index += len(r"\sqrt")
+            while index < len(text) and text[index].isspace():
+                index += 1
+            group = _read_brace_group(text, index)
+            if group is None:
+                return None
+            radicand = _rewrite_tex_math(group[0])
+            if radicand is None:
+                return None
+            result.append(f"sqrt({radicand})")
+            index = group[1]
+            continue
+        if text.startswith(r"\mathrm", index):
+            index += len(r"\mathrm")
+            while index < len(text) and text[index].isspace():
+                index += 1
+            group = _read_brace_group(text, index)
+            if group is None:
+                return None
+            inner = _rewrite_tex_math(group[0])
+            if inner is None:
+                return None
+            result.append(inner)
+            index = group[1]
+            continue
+        if text[index] == "\\":
+            command = next((name for name in sorted(commands, key=len, reverse=True) if text.startswith(name, index)), None)
+            if command is None:
+                return None
+            result.append(commands[command])
+            index += len(command)
+            continue
+        if text[index] == "^":
+            index += 1
+            if index < len(text) and text[index] == "{":
+                group = _read_brace_group(text, index)
+                if group is None:
+                    return None
+                exponent = _rewrite_tex_math(group[0])
+                if exponent is None:
+                    return None
+                result.append(f"**({exponent})")
+                index = group[1]
+            else:
+                result.append("**")
+            continue
+        if text[index] == "_":
+            return None
+        result.append(text[index])
+        index += 1
+
+    rewritten = "".join(result)
+    function_call = r"(?:exp|sin|cos|tan|atan|asin|acos|sqrt|log)\s*\("
+    rewritten = re.sub(r"(?<=[0-9])\s*(?=x\b)", "*", rewritten, flags=re.IGNORECASE)
+    rewritten = re.sub(r"(?<=[0-9])\s*(?=\()", "*", rewritten)
+    rewritten = re.sub(r"(?<=[0-9])\s*(?=e\s*\*\*)", "*", rewritten)
+    rewritten = re.sub(rf"(?<=[0-9])\s*(?={function_call})", "*", rewritten, flags=re.IGNORECASE)
+    rewritten = re.sub(rf"(?<=[x)])\s*(?=(?:x\b|e\b|\(|{function_call}))", "*", rewritten, flags=re.IGNORECASE)
+    return rewritten.strip()
+
+
+def _dual_expression(node: ast.AST, x_value: float) -> tuple[float, float] | None:
+    try:
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            value = float(node.value)
+            return (value, 0.0) if math.isfinite(value) and abs(value) <= _MAX_NUMERATOR else None
+        if isinstance(node, ast.Name):
+            if node.id == "x":
+                return x_value, 1.0
+            if node.id == "e":
+                return math.e, 0.0
+            if node.id == "pi":
+                return math.pi, 0.0
+            return None
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+            value = _dual_expression(node.operand, x_value)
+            if value is None:
+                return None
+            sign = 1.0 if isinstance(node.op, ast.UAdd) else -1.0
+            return sign * value[0], sign * value[1]
+        if isinstance(node, ast.BinOp):
+            left = _dual_expression(node.left, x_value)
+            right = _dual_expression(node.right, x_value)
+            if left is None or right is None:
+                return None
+            a, da = left
+            b, db = right
+            if isinstance(node.op, ast.Add):
+                value = a + b, da + db
+            elif isinstance(node.op, ast.Sub):
+                value = a - b, da - db
+            elif isinstance(node.op, ast.Mult):
+                value = a * b, da * b + a * db
+            elif isinstance(node.op, ast.Div):
+                if b == 0:
+                    return None
+                value = a / b, (da * b - a * db) / (b * b)
+            elif isinstance(node.op, ast.Pow):
+                if a == 0 and db == 0 and b > 0 and b.is_integer():
+                    powered = a**int(b)
+                    derivative = 0.0 if b == 0 or b > 1 else da if b == 1 else 0.0
+                    value = powered, derivative
+                elif a < 0 and db == 0 and b.is_integer():
+                    powered = a**int(b)
+                    value = powered, b * (a ** (b - 1)) * da
+                elif a > 0:
+                    powered = a**b
+                    value = powered, powered * (db * math.log(a) + b * da / a)
+                else:
+                    return None
+            else:
+                return None
+            return value if all(math.isfinite(item) and abs(item) <= _MAX_NUMERATOR for item in value) else None
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and not node.keywords and len(node.args) == 1:
+            argument = _dual_expression(node.args[0], x_value)
+            if argument is None:
+                return None
+            x, dx = argument
+            if node.func.id == "exp":
+                result = math.exp(x)
+                value = result, result * dx
+            elif node.func.id == "sin":
+                value = math.sin(x), math.cos(x) * dx
+            elif node.func.id == "cos":
+                value = math.cos(x), -math.sin(x) * dx
+            elif node.func.id == "tan":
+                result = math.tan(x)
+                value = result, (1.0 + result * result) * dx
+            elif node.func.id == "atan":
+                value = math.atan(x), dx / (1.0 + x * x)
+            elif node.func.id == "asin":
+                if abs(x) >= 1:
+                    return None
+                value = math.asin(x), dx / math.sqrt(1.0 - x * x)
+            elif node.func.id == "acos":
+                if abs(x) >= 1:
+                    return None
+                value = math.acos(x), -dx / math.sqrt(1.0 - x * x)
+            elif node.func.id == "sqrt":
+                if x <= 0:
+                    return None
+                result = math.sqrt(x)
+                value = result, dx / (2.0 * result)
+            elif node.func.id == "log":
+                if x <= 0:
+                    return None
+                value = math.log(x), dx / x
+            else:
+                return None
+            return value if all(math.isfinite(item) and abs(item) <= _MAX_NUMERATOR for item in value) else None
+    except (ArithmeticError, OverflowError, ValueError):
+        return None
+    return None
+
+
+def _top_level_formula(text: str) -> str:
+    depth = {"(": 0, "{": 0, "[": 0}
+    closing = {")": "(", "}": "{", "]": "["}
+    clause = re.compile(r"\s*(?:what(?:'s|\s+is)|find|compute|evaluate|determine|calculate|where|at|such\s+that)\b", re.IGNORECASE)
+    for index, character in enumerate(text):
+        if character in depth:
+            depth[character] += 1
+        elif character in closing:
+            depth[closing[character]] = max(0, depth[closing[character]] - 1)
+        elif not any(depth.values()):
+            if character in ";?\n":
+                return text[:index]
+            if character == "," and re.match(r"\s*\d{3}(?:\D|$)", text[index + 1:]) is None:
+                return text[:index]
+            if character == "." and re.match(r"\d", text[index + 1:index + 2]) is None:
+                if re.match(r"\s+[A-Za-z]", text[index + 1:]):
+                    return text[:index]
+            if clause.match(text[index:]):
+                return text[:index]
+    return text
+
+
+def _numeric_derivative_at_point(question: str, choices: tuple[str, ...]) -> MMLUProof | None:
+    if _NEGATIVE_PROMPT.search(question) or not re.search(
+        r"\b(?:derivative|differentiate|differentiation)\b|\\frac\s*\{\s*\\partial|\bd\s*/\s*d\s*x\b",
+        question,
+        re.IGNORECASE,
+    ):
+        return None
+    normalized = normalize("NFKC", question)
+    assignments = list(re.finditer(r"\b(?P<name>[A-WY-Za-wy-z])\s*(?:\(\s*x\s*\))?\s*=", normalized))
+    if len(assignments) != 1:
+        return None
+    point_matches = list(re.finditer(r"\bat\s*\$?\s*x\s*=\s*(?P<point>[+\-]?\d+(?:,\d{3})*(?:\.\d+)?)", normalized, re.IGNORECASE))
+    if len(point_matches) != 1:
+        return None
+    point = _eval_numeric_expression(point_matches[0].group("point"))
+    if point is None:
+        return None
+    raw_formula = _top_level_formula(normalized[assignments[0].end():]).strip().strip(" .:$\t\r\n")
+    formula = _rewrite_tex_math(raw_formula)
+    if formula is None or not formula or len(formula) > 180:
+        return None
+    try:
+        tree = ast.parse(formula, mode="eval")
+    except (SyntaxError, ValueError):
+        return None
+    if sum(1 for _ in ast.walk(tree)) > _MAX_AST_NODES:
+        return None
+    derivative = _dual_expression(tree.body, float(point))
+    if derivative is None:
+        return None
+    value = derivative[1]
+
+    candidates: list[tuple[float, float, str]] = []
+    units: set[str] = set()
+    decimal_choice = re.compile(rf"^\s*(?P<number>{_NUMBER})\s*(?P<unit>.*?)\s*$")
+    for choice in choices:
+        text = normalize("NFKC", choice).strip()
+        text = re.sub(r"^[A-Z]\s*[.)]\s*", "", text, flags=re.IGNORECASE)
+        match = decimal_choice.fullmatch(text)
+        if match is None:
+            return None
+        number_text = match.group("number")
+        parsed = _eval_numeric_expression(number_text)
+        if parsed is None:
+            return None
+        number_plain = number_text.replace(",", "")
+        places = len(number_plain.partition(".")[2]) if "." in number_plain else 0
+        tolerance = 0.5 * 10.0 ** (-places)
+        unit = " ".join(match.group("unit").casefold().split())
+        units.add(unit)
+        candidates.append((float(parsed), tolerance, unit))
+    if len(units) != 1:
+        return None
+    hits = []
+    for index, (candidate, tolerance, _unit) in enumerate(candidates):
+        rounding_margin = 8.0 * max(math.ulp(value), math.ulp(candidate))
+        if rounding_margin >= tolerance:
+            continue
+        if abs(value - candidate) <= tolerance - rounding_margin:
+            hits.append(index)
+    if len(hits) != 1:
+        return None
+    proof = MMLUProof(
+        index=hits[0],
+        rule="numeric_derivative_at_point",
+        expression=f"d/dx ({formula}) at x={point}",
+        value=format(value, ".15g"),
+        input_sha256=_json_digest(question),
+        choices_sha256=_json_digest(choices),
+    )
+    return proof
+
+
 def _format_fraction(value: Fraction) -> str:
     return str(value.numerator) if value.denominator == 1 else f"{value.numerator}/{value.denominator}"
 
@@ -586,6 +887,7 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
         _word_sum_or_product,
         _mean_or_median,
         _symbolic_derivative,
+        _numeric_derivative_at_point,
         _symbolic_integral,
         _symbolic_simplification,
         _linear_equation,

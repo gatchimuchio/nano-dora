@@ -18,7 +18,7 @@ BASELINE_RUN_ID = "50313039467"
 BASELINE_SOURCE_COMMIT = "a62980053879a1c3d133996ab9178e9427edb243"
 ORDER_SHA256 = "c5b65ef066a84d7e0246132051608cdf111de88f540be27b9f0dd314b2a51a3a"
 MODULE_NAME = "MMLU-Pro structured mathematics"
-MODULE_VERSION = "mmlu-pro-proof-v2"
+MODULE_VERSION = "mmlu-pro-proof-v3"
 ROW_FIELDS = {
     "id", "n", "input_sha256", "off_status", "off_choice", "on_status", "on_choice",
     "module_fired", "module_accepted", "module_name", "module_rule", "module_proof_sha256",

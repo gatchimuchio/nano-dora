@@ -1,0 +1,844 @@
+C11 judge and example	UNKNOWN STEP	﻿2026-12-16T10:54:51.3404810Z Current runner version: '2.338.2'
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3421368Z ##[group]Runner Image Provisioner
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3421993Z Hosted Compute Agent
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3422470Z Version: 20261111.635
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3422920Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3423482Z Build Date: 2026-11-11T01:49:01Z
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3423984Z Worker ID: {eaef2130-41d7-4f59-b20a-9d3b3322b423}
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3424735Z Region: us-west-2
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3425139Z Cloud: AWS
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3425538Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3426468Z ##[group]Operating System
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3426900Z Ubuntu
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3427292Z 24.04.5
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3427650Z LTS
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3428047Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3428424Z ##[group]Runner Image
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3428829Z Image: ubuntu-24.04
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3429248Z Version: 20261129.29.1
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3430134Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3431230Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3431904Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3432688Z ##[group]GITHUB_TOKEN Permissions
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3434192Z Contents: read
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3434914Z Metadata: read
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3435553Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3437098Z Secret source: Actions
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3437774Z Cache mode: write
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3438244Z Prepare workflow directory
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3657663Z Prepare all required actions
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.3692593Z Getting action download info
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:51.8268859Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:52.9849466Z Complete job name: C11 judge and example
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0558523Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0559950Z with:
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0560827Z   persist-credentials: false
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0561756Z   repository: gatchimuchio/nano-dora
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0568895Z   token: ***
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0569706Z   ssh-strict: true
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0570492Z   ssh-user: git
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0571298Z   clean: true
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0572094Z   sparse-checkout-cone-mode: true
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0573024Z   fetch-depth: 1
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0573820Z   fetch-tags: false
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0574822Z   show-progress: true
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0575661Z   lfs: false
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0576409Z   submodules: false
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0577214Z   set-safe-directory: true
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0578141Z   allow-unsafe-pr-checkout: false
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:53.0579250Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.3172827Z Syncing repository: gatchimuchio/nano-dora
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.3174194Z ##[group]Getting Git version info
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.3174939Z Working directory is '/home/runner/work/nano-dora/nano-dora'
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.3175671Z [command]/usr/bin/git version
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4155548Z git version 2.56.1
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4171161Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4180004Z Temporarily overriding HOME='/home/runner/work/_temp/dd8090f9-72d9-4aee-bd71-fbe9eeec2532' before making global git config changes
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4180888Z Adding repository directory to the temporary git global config as a safe directory
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4183463Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4234784Z Deleting the contents of '/home/runner/work/nano-dora/nano-dora'
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4237910Z ##[group]Determining repository object format
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4239655Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4240211Z ##[group]Initializing the repository
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4242456Z [command]/usr/bin/git init /home/runner/work/nano-dora/nano-dora
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4381811Z hint: Using 'master' as the name for the initial branch. This default branch name
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4382401Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4383172Z hint: to use in all of your new repositories, which will suppress this warning,
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4383541Z hint: call:
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4383779Z hint:
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4384131Z hint: 	git config --global init.defaultBranch <name>
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4384467Z hint:
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4385058Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4385523Z hint: 'development'. The just-created branch can be renamed via this command:
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4385884Z hint:
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4386171Z hint: 	git branch -m <name>
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4386473Z hint:
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4399324Z hint: Disable this message with "git config set advice.defaultBranchName false"
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4399887Z Initialized empty Git repository in /home/runner/work/nano-dora/nano-dora/.git/
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4405888Z [command]/usr/bin/git remote add origin https://github.com/gatchimuchio/nano-dora
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4451844Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4452407Z ##[group]Disabling automatic garbage collection
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4453865Z [command]/usr/bin/git config --local gc.auto 0
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4475385Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4475943Z ##[group]Setting up auth
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4476821Z Removing SSH command configuration
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4479745Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.4508168Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6341644Z Removing HTTP extra header
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6346713Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6370853Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6513147Z Removing includeIf entries pointing to credentials config files
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6518005Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6541432Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6688388Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6714367Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6736687Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6758581Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6809090Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6829219Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6829768Z ##[group]Fetching the repository
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:55.6834313Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3:refs/remotes/origin/main
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4075862Z From https://github.com/gatchimuchio/nano-dora
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4076787Z  * [new ref]         7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3 -> origin/main
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4085073Z [command]/usr/bin/git branch --list --remote origin/main
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4119129Z   origin/main
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4126013Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4144226Z 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4147260Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4147709Z ##[group]Determining the checkout info
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4148553Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4151780Z [command]/usr/bin/git sparse-checkout disable
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4197339Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4217308Z ##[group]Checking out the ref
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4220300Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4358192Z Switched to a new branch 'main'
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4365826Z branch 'main' set up to track 'origin/main'.
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4368631Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4401935Z [command]/usr/bin/git log -1 --format=%H
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4419797Z 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4429062Z ##[group]Removing auth
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4429365Z Removing SSH command configuration
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4435078Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4452367Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4598956Z Removing HTTP extra header
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4602129Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4624235Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4767193Z Removing includeIf entries pointing to credentials config files
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4770641Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4791600Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4792255Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4792767Z includeif.gitdir:/github/workspace/.git.path
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4793302Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4798433Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4815122Z /home/runner/work/_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4821693Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4846064Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4862419Z /home/runner/work/_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4868319Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4893962Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4913908Z /github/runner_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4919852Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4942704Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4958633Z /github/runner_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4963311Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.4986271Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.5127127Z Removing credentials config '/home/runner/work/_temp/git-credentials-b001e139-394c-4f3f-b277-dffe8a422a6a.config'
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.5132431Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.5282683Z ##[group]Run cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/test_judge.c -o test-judge
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.5283369Z ^[[36;1mcc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/test_judge.c -o test-judge^[[0m
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.5283892Z ^[[36;1m./test-judge^[[0m
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.5284297Z ^[[36;1mcc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c examples/basic.c -o nano-dora-demo^[[0m
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:56.5285044Z ^[[36;1m./nano-dora-demo^[[0m
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:57.0296685Z shell: /usr/bin/bash -e {0}
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:57.0297033Z ##[endgroup]
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.5973842Z 23 tests passed
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.6621960Z status=APPROVE
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.6622320Z reason=UNIQUE_SUPPORTED_CANDIDATE
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.6622739Z selected=B: Hydrochloric acid
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.6623128Z leading_score=5.885
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.6623389Z runner_up_score=0.350
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.6623681Z margin=5.535
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.6624139Z independent_sources=2
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.6624407Z proof_count=2
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.6624966Z proof[0]=fact:acid-dissociation (reference:chemistry-1)
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.6625392Z proof[1]=fact:strong-acid (reference:chemistry-2)
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.6719034Z Post job cleanup.
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7332973Z [command]/usr/bin/git version
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7359191Z git version 2.56.1
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7383352Z Temporarily overriding HOME='/home/runner/work/_temp/795374cd-294c-4153-9de0-6583635fc9d3' before making global git config changes
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7384400Z Adding repository directory to the temporary git global config as a safe directory
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7386445Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7408310Z Removing SSH command configuration
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7412808Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7435401Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7599443Z Removing HTTP extra header
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7603189Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7625833Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7811926Z Removing includeIf entries pointing to credentials config files
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7816469Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.7837397Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+C11 judge and example	UNKNOWN STEP	2026-12-16T10:54:58.8143960Z Cleaning up orphan processes
+Python and reproducibility	UNKNOWN STEP	﻿2026-12-16T10:54:50.9299490Z Current runner version: '2.338.2'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9318067Z ##[group]Runner Image Provisioner
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9318731Z Hosted Compute Agent
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9319113Z Version: 20261111.635
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9319569Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9320352Z Build Date: 2026-11-11T01:49:01Z
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9320841Z Worker ID: {cfed8b45-9617-4799-9258-4296a0dfa891}
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9321339Z Region: centralus
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9321713Z Cloud: Azure
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9322093Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9323081Z ##[group]Operating System
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9323531Z Ubuntu
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9323930Z 24.04.5
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9324294Z LTS
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9324718Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9325102Z ##[group]Runner Image
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9325505Z Image: ubuntu-24.04
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9325949Z Version: 20261129.29.1
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9326882Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9328046Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9328737Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9329581Z ##[group]GITHUB_TOKEN Permissions
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9331630Z Contents: read
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9332069Z Metadata: read
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9332469Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9334132Z Secret source: Actions
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9334739Z Cache mode: write
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9335251Z Prepare workflow directory
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9611273Z Prepare all required actions
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:50.9647931Z Getting action download info
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.3376727Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.4628259Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.6753538Z Complete job name: Python and reproducibility
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7439644Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7441035Z with:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7441510Z   persist-credentials: false
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7441978Z   repository: gatchimuchio/nano-dora
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7445165Z   token: ***
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7445581Z   ssh-strict: true
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7445991Z   ssh-user: git
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7446381Z   clean: true
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7446779Z   sparse-checkout-cone-mode: true
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7447267Z   fetch-depth: 1
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7447678Z   fetch-tags: false
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7448083Z   show-progress: true
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7448497Z   lfs: false
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7448896Z   submodules: false
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7449333Z   set-safe-directory: true
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7449806Z   allow-unsafe-pr-checkout: false
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.7450621Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.9881170Z Syncing repository: gatchimuchio/nano-dora
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.9884027Z ##[group]Getting Git version info
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.9884979Z Working directory is '/home/runner/work/nano-dora/nano-dora'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.9886409Z [command]/usr/bin/git version
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.9951907Z git version 2.56.1
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.9966989Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.9985942Z Temporarily overriding HOME='/home/runner/work/_temp/af576532-fcaf-4502-9085-49e8c1746196' before making global git config changes
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.9987943Z Adding repository directory to the temporary git global config as a safe directory
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:51.9991989Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0043558Z Deleting the contents of '/home/runner/work/nano-dora/nano-dora'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0050835Z ##[group]Determining repository object format
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0073367Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0074965Z ##[group]Initializing the repository
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0076053Z [command]/usr/bin/git init /home/runner/work/nano-dora/nano-dora
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0193717Z hint: Using 'master' as the name for the initial branch. This default branch name
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0196115Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0198219Z hint: to use in all of your new repositories, which will suppress this warning,
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0200239Z hint: call:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0201377Z hint:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0205911Z hint: 	git config --global init.defaultBranch <name>
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0207044Z hint:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0208544Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0210755Z hint: 'development'. The just-created branch can be renamed via this command:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0213274Z hint:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0215739Z hint: 	git branch -m <name>
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0217117Z hint:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0218800Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0220562Z Initialized empty Git repository in /home/runner/work/nano-dora/nano-dora/.git/
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0244337Z [command]/usr/bin/git remote add origin https://github.com/gatchimuchio/nano-dora
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0288905Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0290329Z ##[group]Disabling automatic garbage collection
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0302851Z [command]/usr/bin/git config --local gc.auto 0
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0347772Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0349667Z ##[group]Setting up auth
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0350898Z Removing SSH command configuration
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0353150Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0394347Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0721427Z Removing HTTP extra header
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0731829Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0760195Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0926865Z Removing includeIf entries pointing to credentials config files
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0932547Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.0963715Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.1134451Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.1168019Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.1197183Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.1228457Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.1263950Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.1289004Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.1290127Z ##[group]Fetching the repository
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.1296670Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3:refs/remotes/origin/main
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.7752329Z From https://github.com/gatchimuchio/nano-dora
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.7754852Z  * [new ref]         7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3 -> origin/main
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.7759735Z [command]/usr/bin/git branch --list --remote origin/main
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.7794532Z   origin/main
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.7801960Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.7825302Z 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.7829265Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.7831306Z ##[group]Determining the checkout info
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.7833467Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.7834614Z [command]/usr/bin/git sparse-checkout disable
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.7887824Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.7917140Z ##[group]Checking out the ref
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.7919162Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8067775Z Switched to a new branch 'main'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8073662Z branch 'main' set up to track 'origin/main'.
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8078293Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8110126Z [command]/usr/bin/git log -1 --format=%H
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8132801Z 7cf1d947938bbd14da8970b0a06fcaafe0fd3fe3
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8142548Z ##[group]Removing auth
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8144417Z Removing SSH command configuration
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8146503Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8174902Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8348992Z Removing HTTP extra header
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8351917Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8379614Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8544010Z Removing includeIf entries pointing to credentials config files
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8546923Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8572652Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8575235Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8577436Z includeif.gitdir:/github/workspace/.git.path
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8579289Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8584150Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8600939Z /home/runner/work/_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8611490Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8642546Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8662887Z /home/runner/work/_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8671409Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8703459Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8728400Z /github/runner_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8735032Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8764326Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8783989Z /github/runner_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8792067Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.8841094Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.9004420Z Removing credentials config '/home/runner/work/_temp/git-credentials-5d8e06ff-0bf0-4385-96cf-c919252d5e30.config'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.9012847Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.9319070Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.9320717Z with:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.9321493Z   python-version: 3.12
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.9322415Z   check-latest: false
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.9329665Z   token: ***
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.9330784Z   update-environment: true
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.9331766Z   allow-prereleases: false
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.9332674Z   freethreaded: false
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:52.9333546Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0462715Z ##[group]Installed versions
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0533131Z Successfully set up CPython (3.12.16)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0535254Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0724493Z ##[group]Run python -m pip install .
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0726189Z ^[[36;1mpython -m pip install .^[[0m
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0727668Z ^[[36;1mpython -m pip check^[[0m
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0779163Z shell: /usr/bin/bash -e {0}
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0781015Z env:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0782555Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0784685Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0786636Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0788347Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0790435Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0792223Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.0793754Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.7659045Z Processing ./.
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:53.7672215Z   Installing build dependencies: started
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.5348525Z   Installing build dependencies: finished with status 'done'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.5352956Z   Getting requirements to build wheel: started
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9267231Z   Getting requirements to build wheel: finished with status 'done'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9274155Z   /tmp/pip-build-env-qep65_pe/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9275281Z   !!
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9275807Z   
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9276177Z           ********************************************************************************
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9277267Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9278044Z   
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9278517Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9279182Z           or your builds will no longer be supported.
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9279592Z   
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9280486Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9281216Z           ********************************************************************************
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9281669Z   
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9282024Z   !!
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9282380Z     corresp(dist, value, root_dir)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:54.9282853Z   Preparing metadata (pyproject.toml): started
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0667070Z   Preparing metadata (pyproject.toml): finished with status 'done'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0670571Z   /tmp/pip-build-env-qep65_pe/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0671384Z   !!
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0671589Z   
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0671859Z           ********************************************************************************
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0672505Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0673039Z   
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0673369Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0673734Z           or your builds will no longer be supported.
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0674094Z   
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0674537Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0674970Z           ********************************************************************************
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0675272Z   
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0675463Z   !!
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0675668Z     corresp(dist, value, root_dir)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0699901Z Collecting minidora-notnn @ git+https://github.com/gatchimuchio/MINIDORA-BETA.git@fe5822de63644bdaea9208a98046f71684dffae2 (from nano-dora==0.2.0b12)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0703135Z   Cloning https://github.com/gatchimuchio/MINIDORA-BETA.git (to revision fe5822de63644bdaea9208a98046f71684dffae2) to /tmp/pip-install-0k9j_nd6/minidora-notnn_d46833d444534a659e328532598f8536
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:55.0719641Z   Running command git clone --filter=blob:none --quiet https://github.com/gatchimuchio/MINIDORA-BETA.git /tmp/pip-install-0k9j_nd6/minidora-notnn_d46833d444534a659e328532598f8536
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:57.1552623Z   Running command git rev-parse -q --verify 'fe5822de63644bdaea9208a98046f71684dffae2^{commit}'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:57.1572767Z   fe5822de63644bdaea9208a98046f71684dffae2
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:57.1590915Z   Running command git checkout -q fe5822de63644bdaea9208a98046f71684dffae2
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:57.5889196Z   Resolved https://github.com/gatchimuchio/MINIDORA-BETA.git to commit fe5822de63644bdaea9208a98046f71684dffae2
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:57.5915995Z   Installing build dependencies: started
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:57.9620377Z   Installing build dependencies: finished with status 'done'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:57.9624609Z   Getting requirements to build wheel: started
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:58.2935638Z   Getting requirements to build wheel: finished with status 'done'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:58.2948496Z   Preparing metadata (pyproject.toml): started
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:58.4392385Z   Preparing metadata (pyproject.toml): finished with status 'done'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:58.5430203Z Collecting SudachiPy==0.6.11 (from minidora-notnn @ git+https://github.com/gatchimuchio/MINIDORA-BETA.git@fe5822de63644bdaea9208a98046f71684dffae2->nano-dora==0.2.0b12)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:58.5975328Z   Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (12 kB)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:58.6241651Z Collecting SudachiDict-core==20260723 (from minidora-notnn @ git+https://github.com/gatchimuchio/MINIDORA-BETA.git@fe5822de63644bdaea9208a98046f71684dffae2->nano-dora==0.2.0b12)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:58.6342468Z   Downloading sudachidict_core-20260723-py3-none-any.whl.metadata (2.7 kB)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:58.6479034Z Downloading sudachidict_core-20260723-py3-none-any.whl (72.3 MB)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.2053151Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.3/72.3 MB 135.9 MB/s  0:00:00
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.2157702Z Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.6 MB)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.2314101Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 98.9 MB/s  0:00:00
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.2845981Z Building wheels for collected packages: nano-dora, minidora-notnn
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.2852853Z   Building wheel for nano-dora (pyproject.toml): started
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4735870Z   Building wheel for nano-dora (pyproject.toml): finished with status 'done'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4739064Z   /tmp/pip-build-env-qep65_pe/overlay/lib/python3.12/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4739855Z   !!
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4740321Z   
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4740827Z           ********************************************************************************
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4741711Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4742377Z   
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4742744Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4743246Z           or your builds will no longer be supported.
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4743594Z   
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4744055Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4744722Z           ********************************************************************************
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4745075Z   
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4745326Z   !!
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4745588Z     corresp(dist, value, root_dir)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4771953Z   Created wheel for nano-dora: filename=nano_dora-0.2.0b12-py3-none-any.whl size=324861 sha256=4bb9386834c72058ab93763490fd504fc8bbc57faf6d8f332e4ddc0acda869a0
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4773220Z   Stored in directory: /tmp/pip-ephem-wheel-cache-mk98dfpv/wheels/e4/b5/b5/a59d1a72bba0431ebfabcc66a601786dfc0ebfbc5f7d8fddbc
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.4833921Z   Building wheel for minidora-notnn (pyproject.toml): started
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.8148423Z   Building wheel for minidora-notnn (pyproject.toml): finished with status 'done'
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.8166597Z   Created wheel for minidora-notnn: filename=minidora_notnn-0.6.0b1-py3-none-any.whl size=1195654 sha256=fc4baae1f7dcc5d1c3e4b251ebae6894c099df19d9e99a55e6df5ce424b7d398
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.8168391Z   Stored in directory: /home/runner/.cache/pip/wheels/37/52/0c/f67b33c1784c54b84564d15dd5a7c2654449df9d7d159c9a94
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.8206152Z Successfully built nano-dora minidora-notnn
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:54:59.8393557Z Installing collected packages: SudachiPy, SudachiDict-core, minidora-notnn, nano-dora
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.4701049Z 
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.4711197Z Successfully installed SudachiDict-core-20260723 SudachiPy-0.6.11 minidora-notnn-0.6.0b1 nano-dora-0.2.0b12
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.4716633Z 
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.4717243Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.4717782Z [notice] To update, run: pip install --upgrade pip
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.6932035Z No broken requirements found.
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7231247Z ##[group]Run python benchmarks/gpqa/check_coverage.py
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7231621Z ^[[36;1mpython benchmarks/gpqa/check_coverage.py^[[0m
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7257060Z shell: /usr/bin/bash -e {0}
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7257429Z env:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7257706Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7258061Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7258469Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7258802Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7259128Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7259469Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7259760Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7476302Z R4 paired run (core / modules): 32/198 -> 180/198
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7476704Z First correct in R4, R6, R8: 180 + 14 + 2 = 196
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7477175Z Cumulative / original set: 196/198 (98.99%)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7477472Z Cumulative / development scope: 196/196 (100.00%)
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7477814Z Checked public counts and declared hash links only.
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7536789Z ##[group]Run python examples/try_temperature.py 431
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7537132Z ^[[36;1mpython examples/try_temperature.py 431^[[0m
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7560151Z shell: /usr/bin/bash -e {0}
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7560445Z env:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7560710Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7561117Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7561466Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7561776Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7562120Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7562479Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:01.7562790Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5317423Z {"問い": "An ideal gas has amount = 3 mol, temperature = 431 K and pressure = 2 atm. Calculate the volume.", "候補": ["52.7 L", "52.8 L", "52.9 L", "53.1 L"]}
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5322479Z {"状態": "COMMIT", "採用": {"ラベル": "D", "本文": "53.1 L"}, "理由": ["HDS_GOAL_CLOSED"], "残差": [], "科学計算根拠": {"index": 3, "law": "ideal_gas_equation", "value": 0.05305008717134044, "unit": "m^3", "question_sha256": "2f12f0ff05a36d3869c3fe2bad83028be70bdf9b938c88590934b667ad8cf2c4", "candidates_sha256": "4c291c3cf439860d6a09bc0b7147659feb3c6fea65c6b787edfb5d1dc83daf89", "value_kind": "quantity-relation", "trace": ["n=3 mol@17:31:値:0", "p=202650 Pa@57:73:値:2", "t=431 K@33:52:値:1", "solved=v", "inverse_substitution=exact"], "module_version": "science-6r8"}}
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5325668Z SI reference = 53.1 L
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5701444Z ##[group]Run python -m unittest discover -s tests -v
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5701832Z ^[[36;1mpython -m unittest discover -s tests -v^[[0m
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5725481Z shell: /usr/bin/bash -e {0}
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5725771Z env:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5726047Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5726433Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5726809Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5727179Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5727525Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5727845Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:02.5728141Z ##[endgroup]
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1145539Z test_fused_ring_connectivity_tracks_branch_migration (test_advanced_organic6.AdvancedOrganic6Test.test_fused_ring_connectivity_tracks_branch_migration) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1155482Z test_structure_uses_spectra_not_reagent_identity (test_advanced_organic6.AdvancedOrganic6Test.test_structure_uses_spectra_not_reagent_identity) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1165851Z test_temporary_ether_label_binding_and_ring_constitution (test_advanced_organic6.AdvancedOrganic6Test.test_temporary_ether_label_binding_and_ring_constitution) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1184861Z test_exact_two_variable_solution_full_named_and_ordered_candidates (test_algebra_laws.AlgebraLawsTest.test_exact_two_variable_solution_full_named_and_ordered_candidates) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1190538Z test_explicit_real_scope_required_for_empty_set (test_algebra_laws.AlgebraLawsTest.test_explicit_real_scope_required_for_empty_set) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1198455Z test_fail_closed_on_added_conditions_and_denominator_domain (test_algebra_laws.AlgebraLawsTest.test_fail_closed_on_added_conditions_and_denominator_domain) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1212128Z test_linear_elimination_exact_arbitrary_coefficients (test_algebra_laws.AlgebraLawsTest.test_linear_elimination_exact_arbitrary_coefficients) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1220761Z test_linear_formulas_in_premise_and_equivalent_choices (test_algebra_laws.AlgebraLawsTest.test_linear_formulas_in_premise_and_equivalent_choices) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1226864Z test_order_and_case_are_targets_not_guesswork (test_algebra_laws.AlgebraLawsTest.test_order_and_case_are_targets_not_guesswork) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1243367Z test_quadratic_exact_two_radical_roots (test_algebra_laws.AlgebraLawsTest.test_quadratic_exact_two_radical_roots) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1253136Z test_quadratic_reduced_equation_and_double_root (test_algebra_laws.AlgebraLawsTest.test_quadratic_reduced_equation_and_double_root) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1255203Z test_alternative_directors_and_compatibility (test_arene_r6.AreneTest.test_alternative_directors_and_compatibility) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1272905Z test_ambiguous_or_unknown (test_arene_r6.AreneTest.test_ambiguous_or_unknown) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1283765Z test_disappearing_director_and_model_disagreement (test_arene_r6.AreneTest.test_disappearing_director_and_model_disagreement) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1286616Z test_formal_director_distinct_from_chemical_compatibility (test_arene_r6.AreneTest.test_formal_director_distinct_from_chemical_compatibility) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1336751Z test_positional_isomers_and_choice_order (test_arene_r6.AreneTest.test_positional_isomers_and_choice_order) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1340378Z test_mapping_and_scope (test_aryl_connectivity_r5.ArylConnectivityTest.test_mapping_and_scope) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1345626Z test_symmetric_ring_labels_keep_relationships (test_aryl_connectivity_r5.ArylConnectivityTest.test_symmetric_ring_labels_keep_relationships) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1375010Z test_conformal_area_finite_and_at_coordinate_boundary (test_astronomical_inference.AstroModelTest.test_conformal_area_finite_and_at_coordinate_boundary) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1388259Z test_optical_aperture_binds_wavelength_and_radius (test_astronomical_inference.AstroModelTest.test_optical_aperture_binds_wavelength_and_radius) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1407913Z test_conservation_and_permutation (test_atom_balance_r3.AtomBalanceR3Test.test_conservation_and_permutation) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1413667Z test_keeps_ambiguity_and_checks_mass (test_atom_balance_r3.AtomBalanceR3Test.test_keeps_ambiguity_and_checks_mass) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1417931Z test_scaled_measurements (test_atom_balance_r3.AtomBalanceR3Test.test_scaled_measurements) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1447570Z test_calibration_checks_supplied_observation_slope_sign_and_magnitude (test_basicbio6.BasicBio6Test.test_calibration_checks_supplied_observation_slope_sign_and_magnitude) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1456966Z test_cellular_trafficking_matches_unique_route_and_tracks_option_order (test_basicbio6.BasicBio6Test.test_cellular_trafficking_matches_unique_route_and_tracks_option_order) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1463812Z test_chromatin_silencing_is_a_dosage_not_an_aneuploidy_mechanism (test_basicbio6.BasicBio6Test.test_chromatin_silencing_is_a_dosage_not_an_aneuploidy_mechanism) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1481486Z test_integrity_checks_every_declared_file_join_precondition (test_basicbio6.BasicBio6Test.test_integrity_checks_every_declared_file_join_precondition) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1488879Z test_measurement_compartment_follows_what_assay_actually_measures (test_basicbio6.BasicBio6Test.test_measurement_compartment_follows_what_assay_actually_measures) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1498583Z test_semantic_errors_can_survive_parsing_while_incompatible_schema_is_visible (test_basicbio6.BasicBio6Test.test_semantic_errors_can_survive_parsing_while_incompatible_schema_is_visible) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1504227Z test_short_code_examples_fit_one_orientation_and_predict_from_residue_mass (test_basicbio6.BasicBio6Test.test_short_code_examples_fit_one_orientation_and_predict_from_residue_mass) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1505972Z test_veterinary_or_experimental_engineering_context_is_not_an_input_contract (test_basicbio6.BasicBio6Test.test_veterinary_or_experimental_engineering_context_is_not_an_input_contract) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1519384Z test_association_model_does_not_invent_allelic_damage (test_biology_fill_r5.DominantNegativeTests.test_association_model_does_not_invent_allelic_damage) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1522510Z test_does_not_equate_mutant_loss_with_trans_interference (test_biology_fill_r5.DominantNegativeTests.test_does_not_equate_mutant_loss_with_trans_interference) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1524352Z test_tied_explanations_abstain_and_scope_stays_descriptive (test_biology_fill_r5.DominantNegativeTests.test_tied_explanations_abstain_and_scope_stays_descriptive) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1526488Z test_uses_phenotype_and_is_choice_order_invariant (test_biology_fill_r5.DominantNegativeTests.test_uses_phenotype_and_is_choice_order_invariant) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1552186Z test_duplicate_nonhermitian_and_wrong_form_do_not_support (test_born.BornTest.test_duplicate_nonhermitian_and_wrong_form_do_not_support) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.1559838Z test_joint_and_scope (test_born.BornTest.test_joint_and_scope) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6299383Z test_public_verifiable_probability (test_born.BornTest.test_public_verifiable_probability) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6306351Z test_ring_contraction_changes_methylene_orbits (test_carbonyl_r2.CarbonylTest.test_ring_contraction_changes_methylene_orbits) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6310429Z test_substitution_length_and_stage_order (test_carbonyl_r2.CarbonylTest.test_substitution_length_and_stage_order) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6320560Z test_symmetry (test_channel_observation_r6.ChannelTest.test_symmetry) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6321279Z test_tie_and_stage (test_channel_observation_r6.ChannelTest.test_tie_and_stage) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6322226Z test_unrelated_negative_is_not_supported (test_channel_observation_r6.ChannelTest.test_unrelated_negative_is_not_supported) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6356596Z test_acid_base_in_multiple_volume_units (test_chemical_inference.AqueousChargeBalanceTests.test_acid_base_in_multiple_volume_units) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6384704Z test_neutral_titration_includes_temperature_and_identity (test_chemical_inference.AqueousChargeBalanceTests.test_neutral_titration_includes_temperature_and_identity) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6390126Z test_strong_and_weak_acids_leave_stoichiometric_hydroxide (test_chemical_inference.AqueousChargeBalanceTests.test_strong_and_weak_acids_leave_stoichiometric_hydroxide) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6393893Z test_unaccounted_solutions_and_concentrations_are_not_ignored (test_chemical_inference.AqueousChargeBalanceTests.test_unaccounted_solutions_and_concentrations_are_not_ignored) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6421727Z test_explicit_solubility_and_charge_equations (test_chemical_inference.SolidHydroxideTests.test_explicit_solubility_and_charge_equations) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6426848Z test_missing_ksp_permits_only_unique_necessary_charge_constraint (test_chemical_inference.SolidHydroxideTests.test_missing_ksp_permits_only_unique_necessary_charge_constraint) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6442181Z test_change_connectivity_atom_count_and_bond_order (test_chemical_inference.ThermochemistryTests.test_change_connectivity_atom_count_and_bond_order) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6443359Z test_repeat_groups_require_connected_graph_and_valid_valence (test_chemical_inference.ThermochemistryTests.test_repeat_groups_require_connected_graph_and_valid_valence) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6445953Z test_scope_no_missing_bond_energies_or_unstated_phase (test_chemical_inference.ThermochemistryTests.test_scope_no_missing_bond_energies_or_unstated_phase) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6449412Z test_sums_bond_orders_and_respects_units (test_chemical_inference.ThermochemistryTests.test_sums_bond_orders_and_respects_units) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6467665Z test_ambiguous_or_incompatible_ring_readout_abstains (test_chemistry_fill_r5.ChemistryFillR5Tests.test_ambiguous_or_incompatible_ring_readout_abstains) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6471267Z test_ir_and_reversal_consistency_for_different_ring_size (test_chemistry_fill_r5.ChemistryFillR5Tests.test_ir_and_reversal_consistency_for_different_ring_size) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6480174Z test_priority_switch_is_not_an_inversion_and_choices_can_move (test_chemistry_fill_r5.ChemistryFillR5Tests.test_priority_switch_is_not_an_inversion_and_choices_can_move) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:03.6483242Z test_reject_unmatched_constitution_and_epimerization (test_chemistry_fill_r5.ChemistryFillR5Tests.test_reject_unmatched_constitution_and_epimerization) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2664766Z test_ten_fresh_processes_per_setting (test_cli_repeatability.CLIRepeatability.test_ten_fresh_processes_per_setting) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2680829Z test_in_situ_side_chain_accounting (test_conceptual_inference.ConceptualInferenceTest.test_in_situ_side_chain_accounting) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2688721Z test_unresolved_analytical_signals (test_conceptual_inference.ConceptualInferenceTest.test_unresolved_analytical_signals) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2702163Z test_binary (test_constraints_r6.ConstraintsTest.test_binary) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2707868Z test_trait (test_constraints_r6.ConstraintsTest.test_trait) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2714455Z test_abstains_when_shown_alternatives_are_not_unique (test_crop_readout_r3.FoodCropReadoutTests.test_abstains_when_shown_alternatives_are_not_unique) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2717747Z test_bounded_readout_tracks_stop_not_label (test_crop_readout_r3.FoodCropReadoutTests.test_bounded_readout_tracks_stop_not_label) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2720329Z test_scope_excludes_dna_design_or_pathogen (test_crop_readout_r3.FoodCropReadoutTests.test_scope_excludes_dna_design_or_pathogen) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2742174Z test_chained_known_premises_and_square_root (test_dimensional_laws.DimensionalLawsTest.test_chained_known_premises_and_square_root) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2745511Z test_natural_units_mass_exponents_are_not_mixed_with_si (test_dimensional_laws.DimensionalLawsTest.test_natural_units_mass_exponents_are_not_mixed_with_si) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2751118Z test_ordinary_length_not_liter_in_base_dimensions (test_dimensional_laws.DimensionalLawsTest.test_ordinary_length_not_liter_in_base_dimensions) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2760244Z test_refuses_conflicting_premises_undeclared_symbol_and_duplicate_units (test_dimensional_laws.DimensionalLawsTest.test_refuses_conflicting_premises_undeclared_symbol_and_duplicate_units) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2765465Z test_solves_coefficient_on_either_side (test_dimensional_laws.DimensionalLawsTest.test_solves_coefficient_on_either_side) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2777444Z test_which_equation_requires_full_dimensional_classification (test_dimensional_laws.DimensionalLawsTest.test_which_equation_requires_full_dimensional_classification) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2794014Z test_inertial_frame_clock_role (test_dynamics_inference.DynamicsTest.test_inertial_frame_clock_role) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2813208Z test_symbolic_image_work_sign_units_and_factor (test_dynamics_inference.DynamicsTest.test_symbolic_image_work_sign_units_and_factor) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2826820Z test_travel_and_decays_at_another_scale (test_dynamics_inference.DynamicsTest.test_travel_and_decays_at_another_scale) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2834026Z test_scope (test_functional_classes_r6.FunctionalTests.test_scope) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2835688Z test_two_hydrolyses (test_functional_classes_r6.FunctionalTests.test_two_hydrolyses) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2839647Z test_material_and_representation_differ (test_genome_evidence.EvidenceTest.test_material_and_representation_differ) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2842017Z test_scope_and_mixed_evidence (test_genome_evidence.EvidenceTest.test_scope_and_mixed_evidence) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.2854107Z test_source_depends_on_question (test_genome_evidence.EvidenceTest.test_source_depends_on_question) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5164052Z test_verified_api (test_genome_evidence.EvidenceTest.test_verified_api) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5186707Z test_duplicate_support_and_irrelevant_context (test_inheritance_laws.InheritanceTest.test_duplicate_support_and_irrelevant_context) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5209619Z test_equilibrium_recessive_frequency (test_inheritance_laws.InheritanceTest.test_equilibrium_recessive_frequency) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5216493Z test_equilibrium_uses_named_freq_and_respects_case (test_inheritance_laws.InheritanceTest.test_equilibrium_uses_named_freq_and_respects_case) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5226177Z test_independent_two_loci (test_inheritance_laws.InheritanceTest.test_independent_two_loci) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5231690Z test_phenotype_requires_dominance_on_requested_locus (test_inheritance_laws.InheritanceTest.test_phenotype_requires_dominance_on_requested_locus) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5235304Z test_single_locus_and_parental_variation (test_inheritance_laws.InheritanceTest.test_single_locus_and_parental_variation) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5237078Z test_textual_cross_detection_preserves_genotype (test_inheritance_laws.InheritanceTest.test_textual_cross_detection_preserves_genotype) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5253455Z unittest.case.FunctionTestCase (test_atomization_and_mass_units) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5278753Z unittest.case.FunctionTestCase (test_aromatic_formula_both_hydrogen_and_dbe) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5301299Z unittest.case.FunctionTestCase (test_hydroxide_charge_balance_checks_both_values) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5314453Z unittest.case.FunctionTestCase (test_oxygen_thermodynamic_and_kinetic_roles_can_reverse) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5331160Z unittest.case.FunctionTestCase (test_stereoisomers_distinct_in_achiral_observations) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5346799Z unittest.case.FunctionTestCase (test_proton_activity_and_observed_direction) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5347458Z unittest.case.FunctionTestCase (test_excluded_hazard_classes_cannot_reach_adapter) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5364879Z unittest.case.FunctionTestCase (test_epoxide_rearrangement_aryl_symmetry_synthetic_shifts) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5378861Z unittest.case.FunctionTestCase (test_spectral_precursor_unifies_aldol_aryls) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5393285Z unittest.case.FunctionTestCase (test_norbornene_geometry_noe_assignment_by_integral_and_coupling) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5406929Z unittest.case.FunctionTestCase (test_only_relative_configuration_for_cis_cycloaddition) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5422476Z unittest.case.FunctionTestCase (test_cage_coupling_and_spectral_consistency) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5423608Z test_extrema_use_multiplicity_only_of_extreme_elements (test_isotope_readout_r3.IsotopeReadoutTests.test_extrema_use_multiplicity_only_of_extreme_elements) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5431920Z test_needed_constraints_and_safety_scope (test_isotope_readout_r3.IsotopeReadoutTests.test_needed_constraints_and_safety_scope) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5433406Z test_scoped_theory_and_permutation (test_isotope_readout_r3.IsotopeReadoutTests.test_scoped_theory_and_permutation) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.5440134Z test_family_disagreement_does_not_approve (test_legacy_contract.LegacyContractTest.test_family_disagreement_does_not_approve) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:19.8536525Z test_no_effect_for_unrelated_fallback (test_legacy_contract.LegacyContractTest.test_no_effect_for_unrelated_fallback) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.0706918Z test_restores_canonical_expression_and_uses_hds (test_legacy_contract.LegacyContractTest.test_restores_canonical_expression_and_uses_hds) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.2729443Z test_supplement_cannot_displace_canonical_decision (test_legacy_contract.LegacyContractTest.test_supplement_cannot_displace_canonical_decision) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.2978184Z test_mixed_units_and_wrong_scope (test_mechanical_quantity_laws.MechanicalQuantityTest.test_mixed_units_and_wrong_scope) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3212565Z test_solve_unknown_on_squared_side (test_mechanical_quantity_laws.MechanicalQuantityTest.test_solve_unknown_on_squared_side) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3229387Z test_at_least_constraint_uses_coarsest_adequate_scale (test_mechanics6.Mechanics6Test.test_at_least_constraint_uses_coarsest_adequate_scale) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3238664Z test_beam_energy_distinguishes_kinetic_and_total (test_mechanics6.Mechanics6Test.test_beam_energy_distinguishes_kinetic_and_total) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3266349Z test_circular_aperture_can_move_between_higher_zero_orders (test_mechanics6.Mechanics6Test.test_circular_aperture_can_move_between_higher_zero_orders) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3270609Z test_circular_aperture_uses_diameter_for_opposite_first_rings (test_mechanics6.Mechanics6Test.test_circular_aperture_uses_diameter_for_opposite_first_rings) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3274138Z test_finite_velocity_precision_can_enclose_unique_energy (test_mechanics6.Mechanics6Test.test_finite_velocity_precision_can_enclose_unique_energy) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3282301Z test_flat_direction_supertrace_checks_dimensions_and_multiplicities (test_mechanics6.Mechanics6Test.test_flat_direction_supertrace_checks_dimensions_and_multiplicities) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3292647Z test_pair_threshold_moves_as_parent_mass_changes (test_mechanics6.Mechanics6Test.test_pair_threshold_moves_as_parent_mass_changes) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3325700Z test_new_rows_survive_restart_and_originals_cannot_change (test_mmlu_pro_resume.MMLUProResume.test_new_rows_survive_restart_and_originals_cannot_change) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3334830Z test_reject_unsafe_members_and_changed_runner (test_mmlu_pro_resume.MMLUProResume.test_reject_unsafe_members_and_changed_runner) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3348443Z test_verified_full_score_required (test_mmlu_pro_resume.MMLUProResume.test_verified_full_score_required) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3356795Z test_alcohol_ketone_and_acid_have_different_oxygen_connectivity (test_molecular_graph.MoleculeGraphTest.test_alcohol_ketone_and_acid_have_different_oxygen_connectivity) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3360322Z test_ambiguity_and_outside_scope (test_molecular_graph.MoleculeGraphTest.test_ambiguity_and_outside_scope) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3364428Z test_branched_and_cyclic_graphs (test_molecular_graph.MoleculeGraphTest.test_branched_and_cyclic_graphs) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3365763Z test_chain_series_is_not_a_dictionary (test_molecular_graph.MoleculeGraphTest.test_chain_series_is_not_a_dictionary) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3366682Z test_ethanol_public_graph_contract (test_molecular_graph.MoleculeGraphTest.test_ethanol_public_graph_contract) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3368106Z test_ether_locations_are_preserved (test_molecular_graph.MoleculeGraphTest.test_ether_locations_are_preserved) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3370446Z test_stereochemical_uncertainty_is_not_assigned (test_molecular_graph.MoleculeGraphTest.test_stereochemical_uncertainty_is_not_assigned) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3376666Z test_constitutional_isomer_ignores_alternate_names_for_same_graph (test_molecular_observations.MolecularObservationTest.test_constitutional_isomer_ignores_alternate_names_for_same_graph) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3381674Z test_exact_orbit_counts_on_changed_structure (test_molecular_observations.MolecularObservationTest.test_exact_orbit_counts_on_changed_structure) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3384989Z test_formula_and_duplicate_formula (test_molecular_observations.MolecularObservationTest.test_formula_and_duplicate_formula) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3392960Z test_identify_structure_requires_every_candidate_to_be_parsed (test_molecular_observations.MolecularObservationTest.test_identify_structure_requires_every_candidate_to_be_parsed) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3394673Z test_uncertain_stereochemistry_and_dual_numeric_spelling (test_molecular_observations.MolecularObservationTest.test_uncertain_stereochemistry_and_dual_numeric_spelling) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3405473Z test_ambiguity (test_observation_scope.ObservationScopeTest.test_ambiguity) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3413982Z test_permutations (test_observation_scope.ObservationScopeTest.test_permutations) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3415207Z test_question_scope (test_observation_scope.ObservationScopeTest.test_question_scope) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.3418191Z test_swap_roles (test_observation_scope.ObservationScopeTest.test_swap_roles) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5800333Z test_verified_api (test_observation_scope.ObservationScopeTest.test_verified_api) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5825569Z test_compartment_and_region (test_observations_r6.ObservationsTest.test_compartment_and_region) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5836735Z test_direct_definition (test_observations_r6.ObservationsTest.test_direct_definition) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5837733Z test_need_sufficient_context (test_observations_r6.ObservationsTest.test_need_sufficient_context) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5840398Z test_explicit_and_ambiguous (test_orbits_r6.OrbitTest.test_explicit_and_ambiguous) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5850085Z test_fragment_model_and_stage_binding (test_orbits_r6.OrbitTest.test_fragment_model_and_stage_binding) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5852700Z test_orbit_partition (test_orbits_r6.OrbitTest.test_orbit_partition) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5863355Z test_aldol_does_not_choose_between_mirror_images (test_org_readout_r6.OrganicReadoutTests.test_aldol_does_not_choose_between_mirror_images) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5874559Z test_aldol_relative_configuration_assumptions (test_org_readout_r6.OrganicReadoutTests.test_aldol_relative_configuration_assumptions) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5896349Z test_alpha_sites_and_alternative_numbering (test_org_readout_r6.OrganicReadoutTests.test_alpha_sites_and_alternative_numbering) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5899678Z test_enone_requires_kinetic_and_constitutional_resolution (test_org_readout_r6.OrganicReadoutTests.test_enone_requires_kinetic_and_constitutional_resolution) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5954124Z test_fused_faces_inventory_and_chain_continuity (test_org_readout_r6.OrganicReadoutTests.test_fused_faces_inventory_and_chain_continuity) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5956531Z test_guard_negation_and_intermediate (test_org_readout_r6.OrganicReadoutTests.test_guard_negation_and_intermediate) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5967375Z test_candidate_atom_conservation_requires_unique_number (test_organic_inference.OrganicInferenceTest.test_candidate_atom_conservation_requires_unique_number) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5973797Z test_carbon_inventory_abstains_on_bad_label_and_wrong_reactivity (test_organic_inference.OrganicInferenceTest.test_carbon_inventory_abstains_on_bad_label_and_wrong_reactivity) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5979873Z test_carbon_inventory_tracks_each_product_label_and_input_parameter (test_organic_inference.OrganicInferenceTest.test_carbon_inventory_tracks_each_product_label_and_input_parameter) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5991986Z test_cope_derives_changed_connectivity_from_six_vertex_pattern (test_organic_inference.OrganicInferenceTest.test_cope_derives_changed_connectivity_from_six_vertex_pattern) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.5996986Z test_enol_analysis_checks_unique_local_graph (test_organic_inference.OrganicInferenceTest.test_enol_analysis_checks_unique_local_graph) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6001291Z test_ester_roots_and_graph_equality (test_organic_inference.OrganicInferenceTest.test_ester_roots_and_graph_equality) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6004628Z test_metathesis_presuppositions_are_not_inferred (test_organic_inference.OrganicInferenceTest.test_metathesis_presuppositions_are_not_inferred) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6006055Z test_name_binding_retains_complex_aryl_substitution (test_organic_inference.OrganicInferenceTest.test_name_binding_retains_complex_aryl_substitution) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6032385Z test_pinacol_combines_independent_label_constraints_and_reverse_check (test_organic_inference.OrganicInferenceTest.test_pinacol_combines_independent_label_constraints_and_reverse_check) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6036179Z test_shared_terminal_alkene_formula_with_each_stereotype (test_organic_inference.OrganicInferenceTest.test_shared_terminal_alkene_formula_with_each_stereotype) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6037936Z test_unsafe_context_unsupported_question_and_duplicates_abstain (test_organic_inference.OrganicInferenceTest.test_unsafe_context_unsupported_question_and_duplicates_abstain) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6047927Z test_composition_holds_on_conflicting_or_unspecified_conditions (test_organic_laws.OrganicLawsTest.test_composition_holds_on_conflicting_or_unspecified_conditions) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6056485Z test_empirical_formula_is_primitive_and_independent_of_choice_order (test_organic_laws.OrganicLawsTest.test_empirical_formula_is_primitive_and_independent_of_choice_order) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6063493Z test_molecular_formula_uses_gross_molar_mass (test_organic_laws.OrganicLawsTest.test_molecular_formula_uses_gross_molar_mass) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6067497Z test_nominal_mass_does_not_select_average_numeric_match (test_organic_laws.OrganicLawsTest.test_nominal_mass_does_not_select_average_numeric_match) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6073634Z test_unsaturation_halogen_unicode_and_latex (test_organic_laws.OrganicLawsTest.test_unsaturation_halogen_unicode_and_latex) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6076635Z test_unsaturation_rejects_ambiguous_or_out_of_scope_formulas (test_organic_laws.OrganicLawsTest.test_unsaturation_rejects_ambiguous_or_out_of_scope_formulas) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6078287Z test_unsaturation_with_precise_formula_and_title (test_organic_laws.OrganicLawsTest.test_unsaturation_with_precise_formula_and_title) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6083454Z test_aldol_oxidative_opening_accounts_for_carbon (test_organic_mechanisms6.OrganicMechanisms.test_aldol_oxidative_opening_accounts_for_carbon) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6090735Z test_aqueous_uses_grounded_species_not_numbers (test_organic_mechanisms6.OrganicMechanisms.test_aqueous_uses_grounded_species_not_numbers) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6100065Z test_aromatic_symmetry_and_directors (test_organic_mechanisms6.OrganicMechanisms.test_aromatic_symmetry_and_directors) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:20.6110283Z test_both_claisen_and_atom_balance (test_organic_mechanisms6.OrganicMechanisms.test_both_claisen_and_atom_balance) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.0245606Z test_conflicting_supplemental_proposals_preserve_off (test_organic_mechanisms6.OrganicMechanisms.test_conflicting_supplemental_proposals_preserve_off) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.0251002Z test_enamine_regenerates_carbonyl (test_organic_mechanisms6.OrganicMechanisms.test_enamine_regenerates_carbonyl) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2340912Z test_first_position_is_not_a_derivation (test_organic_mechanisms6.OrganicMechanisms.test_first_position_is_not_a_derivation) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2348885Z test_metathesis_balances_ring_endpoints (test_organic_mechanisms6.OrganicMechanisms.test_metathesis_balances_ring_endpoints) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2370349Z test_new_dione_carbonyl_requires_enolizable_alpha (test_organic_mechanisms6.OrganicMechanisms.test_new_dione_carbonyl_requires_enolizable_alpha) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2379878Z test_pinacol_and_valid_alcohol (test_organic_mechanisms6.OrganicMechanisms.test_pinacol_and_valid_alcohol) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2384474Z test_ring_and_aldol_reagent_classes (test_organic_mechanisms6.OrganicMechanisms.test_ring_and_aldol_reagent_classes) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2391953Z test_three_independent_conjugate_additions (test_organic_mechanisms6.OrganicMechanisms.test_three_independent_conjugate_additions) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2396910Z test_two_beta_bonds_use_present_hydrogens (test_organic_mechanisms6.OrganicMechanisms.test_two_beta_bonds_use_present_hydrogens) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2416540Z test_dienes_ranking_does_not_depend_on_number_labels (test_organic_r2.OrganicR2Test.test_dienes_ranking_does_not_depend_on_number_labels) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2524167Z test_independent_michael_alpha_and_beta_topology (test_organic_r2.OrganicR2Test.test_independent_michael_alpha_and_beta_topology) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2571578Z test_oxy_cope_and_lithium_vs_protonated_workup (test_organic_r2.OrganicR2Test.test_oxy_cope_and_lithium_vs_protonated_workup) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2575152Z test_unlabelled_graph_edit_conserves_each_half (test_organic_r2.OrganicR2Test.test_unlabelled_graph_edit_conserves_each_half) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2614400Z test_alkylation_carbon_count_follows_stages (test_orgchem6.OrganicExpansion6Test.test_alkylation_carbon_count_follows_stages) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2627553Z test_alpha_constitution_can_reject_invalid_valence_name (test_orgchem6.OrganicExpansion6Test.test_alpha_constitution_can_reject_invalid_valence_name) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2634657Z test_aza_cope_connectivity_after_numbering_reversal (test_orgchem6.OrganicExpansion6Test.test_aza_cope_connectivity_after_numbering_reversal) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2641563Z test_bicyclic_inversion_in_smaller_ring (test_orgchem6.OrganicExpansion6Test.test_bicyclic_inversion_in_smaller_ring) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2671596Z test_cot_cis_and_anti_first_adduct_in_ethyl_variant (test_orgchem6.OrganicExpansion6Test.test_cot_cis_and_anti_first_adduct_in_ethyl_variant) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2673715Z test_cycloaddition_bond_edits_conserve_formula (test_orgchem6.OrganicExpansion6Test.test_cycloaddition_bond_edits_conserve_formula) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2689281Z test_endo_pairing_cuts_both_double_bonds (test_orgchem6.OrganicExpansion6Test.test_endo_pairing_cuts_both_double_bonds) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2697657Z test_epoxide_methyl_constitution_is_derived (test_orgchem6.OrganicExpansion6Test.test_epoxide_methyl_constitution_is_derived) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2730691Z test_fused_diels_alder_checks_orientation_by_adjacency (test_orgchem6.OrganicExpansion6Test.test_fused_diels_alder_checks_orientation_by_adjacency) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2734443Z test_isotopic_ring_orbits_have_different_classes (test_orgchem6.OrganicExpansion6Test.test_isotopic_ring_orbits_have_different_classes) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2749880Z test_keto_enol_and_chirality_accept_label_syntax (test_orgchem6.OrganicExpansion6Test.test_keto_enol_and_chirality_accept_label_syntax) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2752536Z test_large_graph_ports_still_keep_atom_inventory (test_orgchem6.OrganicExpansion6Test.test_large_graph_ports_still_keep_atom_inventory) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2775502Z test_optical_listing_retains_exocyclic_label_and_abstains_unknown (test_orgchem6.OrganicExpansion6Test.test_optical_listing_retains_exocyclic_label_and_abstains_unknown) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2822093Z test_pinacol_validates_the_whole_candidate_assignment (test_orgchem6.OrganicExpansion6Test.test_pinacol_validates_the_whole_candidate_assignment) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2841467Z test_ring_expansion_keeps_the_diaryl_groups (test_orgchem6.OrganicExpansion6Test.test_ring_expansion_keeps_the_diaryl_groups) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2848811Z test_sulfur_bridge_orientation_is_not_choice_position (test_orgchem6.OrganicExpansion6Test.test_sulfur_bridge_orientation_is_not_choice_position) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2858661Z test_terpene_stereo_changes_when_input_handedness_changes (test_orgchem6.OrganicExpansion6Test.test_terpene_stereo_changes_when_input_handedness_changes) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2871245Z test_color_energy_and_permutation (test_physical_conventions_r4.PhysicalConventionsTests.test_color_energy_and_permutation) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2874661Z test_color_prior_can_be_overridden_by_measurement (test_physical_conventions_r4.PhysicalConventionsTests.test_color_prior_can_be_overridden_by_measurement) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2883359Z test_cyclic_hydrogen_balance_transfers_with_numbers (test_physical_conventions_r4.PhysicalConventionsTests.test_cyclic_hydrogen_balance_transfers_with_numbers) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2891377Z test_regioselectivity_checks_partial_not_total_order (test_physical_conventions_r4.PhysicalConventionsTests.test_regioselectivity_checks_partial_not_total_order) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2892210Z test_unsafe_subject_is_not_supported (test_physical_conventions_r4.PhysicalConventionsTests.test_unsafe_subject_is_not_supported) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2901253Z test_interchange_valid_two_photon_kinematics (test_physical_inference.PhysicsModuleTest.test_interchange_valid_two_photon_kinematics) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2908141Z test_smeft_assumptions (test_physical_inference.PhysicsModuleTest.test_smeft_assumptions) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2913622Z test_structure_not_syntax_of_named_algorithm (test_physical_inference.PhysicsModuleTest.test_structure_not_syntax_of_named_algorithm) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2927919Z test_angular_normalization_requires_correct_frequency_power (test_physical_r6.PhysicalReadoutTests.test_angular_normalization_requires_correct_frequency_power) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2939007Z test_multiplicity_units_and_speed (test_physical_r6.PhysicalReadoutTests.test_multiplicity_units_and_speed) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2957371Z test_shell_scaling_pair_count_and_constraints (test_physical_r6.PhysicalReadoutTests.test_shell_scaling_pair_count_and_constraints) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2980197Z test_lyalpha_default_and_explicit_blue_edge (test_physics_fill_r5.PhysicsFillTests.test_lyalpha_default_and_explicit_blue_edge) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2982505Z test_optical_inputs_reject_ambiguous_unsupported_conditions (test_physics_fill_r5.PhysicsFillTests.test_optical_inputs_reject_ambiguous_unsupported_conditions) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.2998683Z test_pauli_axes_transfer (test_physics_fill_r5.PhysicsFillTests.test_pauli_axes_transfer) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.3004818Z test_conflicts (test_pointgroup_r6.PerimeterTest.test_conflicts) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.3008245Z test_fusion_edges (test_pointgroup_r6.PerimeterTest.test_fusion_edges) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:21.3038270Z test_orbits (test_pointgroup_r6.PerimeterTest.test_orbits) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.3143216Z test_ideal_gas_perturbations_in_all_24_orders (test_public_demo.PublicDemoTest.test_ideal_gas_perturbations_in_all_24_orders) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.3345295Z test_does_not_apply_proof_to_other_kernel (test_quantity_laws.QuantityLawsTest.test_does_not_apply_proof_to_other_kernel) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.3662008Z test_exact_si_conversions_and_ambiguity (test_quantity_laws.QuantityLawsTest.test_exact_si_conversions_and_ambiguity) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.3890120Z test_ideal_gas_uses_all_slots_and_solves_backwards (test_quantity_laws.QuantityLawsTest.test_ideal_gas_uses_all_slots_and_solves_backwards) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.4084038Z test_ohmic_scope_and_same_candidates (test_quantity_laws.QuantityLawsTest.test_ohmic_scope_and_same_candidates) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.4326505Z test_photon_law_preserves_the_medium (test_quantity_laws.QuantityLawsTest.test_photon_law_preserves_the_medium) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.4935175Z test_rejects_another_subject_duplicate_unknown_and_wrong_unit (test_quantity_laws.QuantityLawsTest.test_rejects_another_subject_duplicate_unknown_and_wrong_unit) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5046784Z test_same_gas_law_target_pressure_and_celsius (test_quantity_laws.QuantityLawsTest.test_same_gas_law_target_pressure_and_celsius) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5219573Z test_two_optical_laws_must_agree (test_quantity_laws.QuantityLawsTest.test_two_optical_laws_must_agree) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5234172Z test_angular_projection_for_allowed_and_forbidden_m (test_quantum_inference.QuantumInferenceTests.test_angular_projection_for_allowed_and_forbidden_m) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5247803Z test_anisotropic_separation_and_non_linear_rejection (test_quantum_inference.QuantumInferenceTests.test_anisotropic_separation_and_non_linear_rejection) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5252615Z test_cascade_rejects_non_downward_and_l_forbidden_routes (test_quantum_inference.QuantumInferenceTests.test_cascade_rejects_non_downward_and_l_forbidden_routes) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5273705Z test_degenerate_projector_and_ordered_measurement (test_quantum_inference.QuantumInferenceTests.test_degenerate_projector_and_ordered_measurement) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5281414Z test_gaussian_reference_entropy (test_quantum_inference.QuantumInferenceTests.test_gaussian_reference_entropy) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5293760Z test_matrix_spread_changes_with_bound_matrix (test_quantum_inference.QuantumInferenceTests.test_matrix_spread_changes_with_bound_matrix) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5311201Z test_normalization_bound_changes_the_integral (test_quantum_inference.QuantumInferenceTests.test_normalization_bound_changes_the_integral) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5327172Z test_oscillator_energy_and_combinatorics (test_quantum_inference.QuantumInferenceTests.test_oscillator_energy_and_combinatorics) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5345545Z test_rotational_momentum_si_scaling (test_quantum_inference.QuantumInferenceTests.test_rotational_momentum_si_scaling) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5353053Z test_spin_numbers_not_a_precomputed_case (test_quantum_inference.QuantumInferenceTests.test_spin_numbers_not_a_precomputed_case) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5378940Z test_altitude_distance_and_observed_magnitude (test_quantumastro6.QuantumAstro6Tests.test_altitude_distance_and_observed_magnitude) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5395117Z test_boosted_lifetime_tail (test_quantumastro6.QuantumAstro6Tests.test_boosted_lifetime_tail) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5431130Z test_conditional_rovibrational_candidate_records_lower_line (test_quantumastro6.QuantumAstro6Tests.test_conditional_rovibrational_candidate_records_lower_line) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5438044Z test_dipole_connector_preserves_route (test_quantumastro6.QuantumAstro6Tests.test_dipole_connector_preserves_route) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5449838Z test_earthlike_mass_density (test_quantumastro6.QuantumAstro6Tests.test_earthlike_mass_density) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5464286Z test_formal_partial_waves_state_nonphysical_spin_separately (test_quantumastro6.QuantumAstro6Tests.test_formal_partial_waves_state_nonphysical_spin_separately) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5506270Z test_hydrogen_line_shift_and_cold_dominance (test_quantumastro6.QuantumAstro6Tests.test_hydrogen_line_shift_and_cold_dominance) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5515031Z test_impulse_conditions_not_list_positions (test_quantumastro6.QuantumAstro6Tests.test_impulse_conditions_not_list_positions) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5524327Z test_ion_energy_general_formula (test_quantumastro6.QuantumAstro6Tests.test_ion_energy_general_formula) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5543827Z test_kepler_transit_uses_both_comparisons (test_quantumastro6.QuantumAstro6Tests.test_kepler_transit_uses_both_comparisons) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5547632Z test_partial_wave_only_unique_rejection (test_quantumastro6.QuantumAstro6Tests.test_partial_wave_only_unique_rejection) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5566897Z test_rotor_labeled_choices_and_explicit_transition_scope (test_quantumastro6.QuantumAstro6Tests.test_rotor_labeled_choices_and_explicit_transition_scope) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5574796Z test_scalon_diagram_signs_and_mass_dimensions (test_quantumastro6.QuantumAstro6Tests.test_scalon_diagram_signs_and_mass_dimensions) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5693619Z test_solar_band_order_and_stopped_branch (test_quantumastro6.QuantumAstro6Tests.test_solar_band_order_and_stopped_branch) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5699280Z test_unseen_massless_particle_preserves_continuum (test_quantumastro6.QuantumAstro6Tests.test_unseen_massless_particle_preserves_continuum) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5708807Z test_yukawa_threshold_changes_with_mass (test_quantumastro6.QuantumAstro6Tests.test_yukawa_threshold_changes_with_mass) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5723882Z test_zeeman_scale (test_quantumastro6.QuantumAstro6Tests.test_zeeman_scale) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5733342Z test_probability_with_time_conversion (test_rate_laws.RateLawsTest.test_probability_with_time_conversion) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5734159Z test_scope_and_duplicate (test_rate_laws.RateLawsTest.test_scope_and_duplicate) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5758649Z test_conditional_reading_discloses_shared_typo_and_inventory_issue (test_rearrangement_r6.RearrangementTests.test_conditional_reading_discloses_shared_typo_and_inventory_issue) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5777324Z test_no_inventory_or_unsupported_pair (test_rearrangement_r6.RearrangementTests.test_no_inventory_or_unsupported_pair) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5793050Z test_remote_migration_is_supported (test_rearrangement_r6.RearrangementTests.test_remote_migration_is_supported) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5945523Z test_unique_connectivity_and_nominal_pi_count (test_rearrangement_r6.RearrangementTests.test_unique_connectivity_and_nominal_pi_count) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5963674Z test_empirical_assay_and_order_invariance (test_residual_b_r3.TestResidualBR3.test_empirical_assay_and_order_invariance) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5966717Z test_nonunique_claims_and_cold_alkaline_step_abstain (test_residual_b_r3.TestResidualBR3.test_nonunique_claims_and_cold_alkaline_step_abstain) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5968890Z test_same_symmetry_law_detects_false_nmr_in_ethylene_model (test_residual_b_r3.TestResidualBR3.test_same_symmetry_law_detects_false_nmr_in_ethylene_model) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5970607Z test_stage_link_and_negative_question_required (test_residual_b_r3.TestResidualBR3.test_stage_link_and_negative_question_required) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5992635Z test_binds_groups_and_suffix_by_structure (test_ring_constraints.RingConstraintsTest.test_binds_groups_and_suffix_by_structure) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:50.5997926Z test_multiple_models_hold_even_if_one_candidate_matches (test_ring_constraints.RingConstraintsTest.test_multiple_models_hold_even_if_one_candidate_matches) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:51.0064173Z test_conflicting_new_evidence_is_not_overlaid (test_science5_core.LaterModuleCoreTest.test_conflicting_new_evidence_is_not_overlaid) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:51.2212456Z test_new_evidence_commits_in_real_core (test_science5_core.LaterModuleCoreTest.test_new_evidence_commits_in_real_core) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:51.2231473Z test_absent_equivalent_or_duplicate_is_not_guessed (test_scientific_modules.ScientificModulesTest.test_absent_equivalent_or_duplicate_is_not_guessed) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:51.2236412Z test_amount_changes_calculation (test_scientific_modules.ScientificModulesTest.test_amount_changes_calculation) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:51.2240869Z test_candidate_order_does_not_change_outcome_identity (test_scientific_modules.ScientificModulesTest.test_candidate_order_does_not_change_outcome_identity) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:52.0603193Z test_changed_proof_returns_to_core (test_scientific_modules.ScientificModulesTest.test_changed_proof_returns_to_core) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:52.5399141Z test_opt_in_and_core_adopts_proof (test_scientific_modules.ScientificModulesTest.test_opt_in_and_core_adopts_proof) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:52.5404254Z test_solver_conflict_is_not_a_vote (test_scientific_modules.ScientificModulesTest.test_solver_conflict_is_not_a_vote) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:53.7681471Z test_state_subject_target_and_nonfinite_guard (test_scientific_modules.ScientificModulesTest.test_state_subject_target_and_nonfinite_guard) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:53.7702893Z test_three_other_laws (test_scientific_modules.ScientificModulesTest.test_three_other_laws) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0513934Z test_unrelated_input_transparent (test_scientific_modules.ScientificModulesTest.test_unrelated_input_transparent) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0518502Z test_attaches_aldehyde_not_alkene (test_secondary_science6.SecondaryScienceTest.test_attaches_aldehyde_not_alkene) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0526737Z test_chemical_representation_checks_are_not_docking (test_secondary_science6.SecondaryScienceTest.test_chemical_representation_checks_are_not_docking) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0538859Z test_composed_rest_frame_difference (test_secondary_science6.SecondaryScienceTest.test_composed_rest_frame_difference) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0555283Z test_distinguishes_namespace_collapse_and_wrong_join (test_secondary_science6.SecondaryScienceTest.test_distinguishes_namespace_collapse_and_wrong_join) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0562177Z test_fixed_readout_not_functional_binding (test_secondary_science6.SecondaryScienceTest.test_fixed_readout_not_functional_binding) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0567781Z test_geminal_ring_protons_keep_relative_orientation (test_secondary_science6.SecondaryScienceTest.test_geminal_ring_protons_keep_relative_orientation) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0577702Z test_inventory_tracks_carbon_transfer_changes (test_secondary_science6.SecondaryScienceTest.test_inventory_tracks_carbon_transfer_changes) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0579580Z test_stated_full_saturation_keeps_an_unstrained_ring (test_secondary_science6.SecondaryScienceTest.test_stated_full_saturation_keeps_an_unstrained_ring) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0583586Z test_transcriptional_enrichment_not_replication (test_secondary_science6.SecondaryScienceTest.test_transcriptional_enrichment_not_replication) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0632168Z test_buffer_applies_shared_constant_to_ordered_concentrations (test_solution_laws.SolutionLawsTests.test_buffer_applies_shared_constant_to_ordered_concentrations) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0633357Z test_buffer_with_role_labels_ka_and_same_dimension (test_solution_laws.SolutionLawsTests.test_buffer_with_role_labels_ka_and_same_dimension) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0689076Z test_choice_display_form_not_a_different_unit_or_quantity (test_solution_laws.SolutionLawsTests.test_choice_display_form_not_a_different_unit_or_quantity) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0691860Z test_concentration_binds_solute_and_volume (test_solution_laws.SolutionLawsTests.test_concentration_binds_solute_and_volume) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0694817Z test_concentration_from_mass_uses_named_molar_mass (test_solution_laws.SolutionLawsTests.test_concentration_from_mass_uses_named_molar_mass) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0697991Z test_dilution_and_ambiguous_duplicates (test_solution_laws.SolutionLawsTests.test_dilution_and_ambiguous_duplicates) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0730480Z test_structured_dilution_accepts_named_quantities (test_solution_laws.SolutionLawsTests.test_structured_dilution_accepts_named_quantities) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0757562Z test_aromatic_mixture_symmetry (test_spectral_inference.Spectroscopy.test_aromatic_mixture_symmetry) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0767934Z test_atom_count_and_minimum_degree_of_unsaturation (test_spectral_inference.Spectroscopy.test_atom_count_and_minimum_degree_of_unsaturation) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0779656Z test_joint_aromatic_name_and_amine (test_spectral_inference.Spectroscopy.test_joint_aromatic_name_and_amine) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0794425Z test_methine_neighbors_in_condensed_chain (test_spectral_inference.Spectroscopy.test_methine_neighbors_in_condensed_chain) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0806042Z test_unparsed_conflict_and_process_are_not_admitted (test_spectral_inference.Spectroscopy.test_unparsed_conflict_and_process_are_not_admitted) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0813990Z test_validate_aromatic_spectrum_candidates (test_spectral_inference.Spectroscopy.test_validate_aromatic_spectrum_candidates) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0826041Z test_vary_aryl_formula_and_nominal_mass (test_spectral_inference.Spectroscopy.test_vary_aryl_formula_and_nominal_mass) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0836775Z test_vinyl_coupling_and_integrals (test_spectral_inference.Spectroscopy.test_vinyl_coupling_and_integrals) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0885173Z test_ideal_comparison_uses_symmetry_not_labels (test_stereochemical_inference.StereochemicalInferenceTests.test_ideal_comparison_uses_symmetry_not_labels) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0904189Z test_independent_reduced_families (test_stereochemical_inference.StereochemicalInferenceTests.test_independent_reduced_families) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0913824Z test_mirror_comparison_and_configurations (test_stereochemical_inference.StereochemicalInferenceTests.test_mirror_comparison_and_configurations) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0927667Z test_optical_set_with_context_and_unique_support (test_stereochemical_inference.StereochemicalInferenceTests.test_optical_set_with_context_and_unique_support) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0937588Z test_positional_and_graph_symmetry_change_counts (test_stereochemical_inference.StereochemicalInferenceTests.test_positional_and_graph_symmetry_change_counts) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0955875Z test_tautomerism_plus_optical_isomerism (test_stereochemical_inference.StereochemicalInferenceTests.test_tautomerism_plus_optical_isomerism) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0958438Z test_unsupported_forms_do_not_guess (test_stereochemical_inference.StereochemicalInferenceTests.test_unsupported_forms_do_not_guess) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0967541Z test_binary_charge_requires_unambiguous_model (test_structure_laws.StructureLawsTest.test_binary_charge_requires_unambiguous_model) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0975854Z test_charge_suffix_cannot_be_ignored_or_wrong_shell_matched (test_structure_laws.StructureLawsTest.test_charge_suffix_cannot_be_ignored_or_wrong_shell_matched) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0979229Z test_complex_total_electrons_are_not_valence_electrons (test_structure_laws.StructureLawsTest.test_complex_total_electrons_are_not_valence_electrons) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0984680Z test_does_not_bind_to_a_different_center_or_guess_ligand (test_structure_laws.StructureLawsTest.test_does_not_bind_to_a_different_center_or_guess_ligand) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.0988842Z test_ionic_charge_can_increase_or_decrease_electrons (test_structure_laws.StructureLawsTest.test_ionic_charge_can_increase_or_decrease_electrons) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1002592Z test_magnetic_mode_quantity_and_units (test_structure_laws.StructureLawsTest.test_magnetic_mode_quantity_and_units) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1008473Z test_orbital_regime_changes_the_answer (test_structure_laws.StructureLawsTest.test_orbital_regime_changes_the_answer) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1017570Z test_same_skeleton_vary_metal_and_charge (test_structure_laws.StructureLawsTest.test_same_skeleton_vary_metal_and_charge) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1025600Z test_unicode_latex_and_permutation (test_structure_laws.StructureLawsTest.test_unicode_latex_and_permutation) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1055202Z test_density_jacobian_power_varies_with_source (test_symbolic_laws.SymbolicLawsTest.test_density_jacobian_power_varies_with_source) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1067208Z test_density_rejects_unbound_targets_and_multiple_expressions (test_symbolic_laws.SymbolicLawsTest.test_density_rejects_unbound_targets_and_multiple_expressions) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1085202Z test_pauli_bound_named_direction_and_symmetric_pair (test_symbolic_laws.SymbolicLawsTest.test_pauli_bound_named_direction_and_symmetric_pair) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1092139Z test_pauli_rejects_different_target_and_unproven_spectrum (test_symbolic_laws.SymbolicLawsTest.test_pauli_rejects_different_target_and_unproven_spectrum) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1095630Z test_pauli_rejects_duplicate_and_partial_answer_expressions (test_symbolic_laws.SymbolicLawsTest.test_pauli_rejects_duplicate_and_partial_answer_expressions) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1097732Z test_abstract_equivalence_is_not_exact_symmetry (test_symmetry_r6.PointGroupTest.test_abstract_equivalence_is_not_exact_symmetry) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1106615Z test_ambiguity_and_unparsed_options (test_symmetry_r6.PointGroupTest.test_ambiguity_and_unparsed_options) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1107371Z test_distinct_and_equivalent_arms (test_symmetry_r6.PointGroupTest.test_distinct_and_equivalent_arms) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1114822Z test_frame_and_permutations (test_symmetry_r6.PointGroupTest.test_frame_and_permutations) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1119518Z test_linked_intermediate_and_target (test_symmetry_r6.PointGroupTest.test_linked_intermediate_and_target) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1128200Z test_numeric_and_distinct_photophysics (test_textile_color_r5.TextileColorTest.test_numeric_and_distinct_photophysics) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1129412Z test_palette_changes_when_apparent_color_changes (test_textile_color_r5.TextileColorTest.test_palette_changes_when_apparent_color_changes) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1133519Z test_conditional_geometry (test_two_site_symmetry.FrameTest.test_conditional_geometry) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1136249Z test_incomplete_or_conflicting (test_two_site_symmetry.FrameTest.test_incomplete_or_conflicting) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.1152954Z test_shape_and_endpoint_exchange (test_two_site_symmetry.FrameTest.test_shape_and_endpoint_exchange) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:54.8153377Z test_verified_and_rechecked (test_two_site_symmetry.FrameTest.test_verified_and_rechecked) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:55.7783144Z test_shadow_only_unbound_coreference_and_no_other_residue (test_typed_core.TypedCoreTest.test_shadow_only_unbound_coreference_and_no_other_residue) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.2604747Z test_symbolic_numeric_disagreement_returns_to_normal_judgment (test_typed_core.TypedCoreTest.test_symbolic_numeric_disagreement_returns_to_normal_judgment) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3844483Z test_symbolic_proof_is_a_core_commit_and_not_an_adapter_override (test_typed_core.TypedCoreTest.test_symbolic_proof_is_a_core_commit_and_not_an_adapter_override) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3869728Z test_duplicate_and_inapplicable_matrix_hold (test_typed_laws.TypedLawsTest.test_duplicate_and_inapplicable_matrix_hold) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3874404Z test_matrix_candidate_matches_whole_ordered_expression (test_typed_laws.TypedLawsTest.test_matrix_candidate_matches_whole_ordered_expression) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3878407Z test_rate_requires_positive_independent_change_and_preserved_conditions (test_typed_laws.TypedLawsTest.test_rate_requires_positive_independent_change_and_preserved_conditions) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3882127Z test_restores_legacy_non_numeric_inequality_and_recognizes_swap (test_typed_laws.TypedLawsTest.test_restores_legacy_non_numeric_inequality_and_recognizes_swap) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3886933Z test_restores_legacy_non_numeric_matrix_result (test_typed_laws.TypedLawsTest.test_restores_legacy_non_numeric_matrix_result) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3895960Z test_abstains_on_negations_equivalent_checks_and_forbidden_scope (test_validation_conventions_r4.ValidateEvidenceTests.test_abstains_on_negations_equivalent_checks_and_forbidden_scope) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3897826Z test_distinguishes_empirical_check_and_pure_prediction (test_validation_conventions_r4.ValidateEvidenceTests.test_distinguishes_empirical_check_and_pure_prediction) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3899097Z test_explicit_input_preparation_is_a_different_objective (test_validation_conventions_r4.ValidateEvidenceTests.test_explicit_input_preparation_is_a_different_objective) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3900268Z test_reorders_by_evidence_not_option_number (test_validation_conventions_r4.ValidateEvidenceTests.test_reorders_by_evidence_not_option_number) ... ok
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3901408Z 
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3901682Z ----------------------------------------------------------------------
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3902348Z Ran 343 tests in 53.279s
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3902623Z 
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.3902800Z OK
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.4445404Z Post job cleanup.
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.5554887Z Post job cleanup.
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6216677Z [command]/usr/bin/git version
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6248289Z git version 2.56.1
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6275607Z Temporarily overriding HOME='/home/runner/work/_temp/c75a5625-b6bd-4d51-8008-23b501e7cb05' before making global git config changes
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6276534Z Adding repository directory to the temporary git global config as a safe directory
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6280077Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6306056Z Removing SSH command configuration
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6310641Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6342512Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6506653Z Removing HTTP extra header
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6523503Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6556550Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6751333Z Removing includeIf entries pointing to credentials config files
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6752070Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.6781337Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Python and reproducibility	UNKNOWN STEP	2026-12-16T10:55:56.7099634Z Cleaning up orphan processes
