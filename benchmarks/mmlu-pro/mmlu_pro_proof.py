@@ -18,9 +18,11 @@ from fractions import Fraction
 from unicodedata import normalize
 
 
-VERSION = "mmlu-pro-proof-v1"
+VERSION = "mmlu-pro-proof-v2"
 _MAX_NUMERATOR = 10**12
 _MAX_AST_NODES = 64
+_MAX_POLY_DEGREE = 12
+_MAX_POLY_TERMS = 64
 _NEGATIVE_PROMPT = re.compile(
     r"\b(?:not|except|unless|false|incorrect|least likely|all but|"
     r"does not|isn't|aren't|cannot|can't)\b",
@@ -147,6 +149,7 @@ def _candidate_values(choices: tuple[str, ...]) -> list[tuple[Fraction, str]] | 
     for choice in choices:
         text = normalize("NFKC", choice).strip()
         text = re.sub(r"^[A-Z]\s*[.)]\s*", "", text, flags=re.IGNORECASE)
+        text = re.sub(r"^\s*x\s*=\s*", "", text, flags=re.IGNORECASE)
         match = _NUMERIC_CHOICE.fullmatch(text.replace(",", ""))
         if match is None:
             return None
@@ -278,6 +281,294 @@ def _mean_or_median(question: str, choices: tuple[str, ...]) -> MMLUProof | None
     return _proof_for_value(question, choices, value, rule, f"{stat} of {', '.join(raw_values)}")
 
 
+def _poly_add(left: dict[int, Fraction], right: dict[int, Fraction], scale: int = 1) -> dict[int, Fraction] | None:
+    result = left.copy()
+    for degree, coefficient in right.items():
+        value = result.get(degree, Fraction(0)) + scale * coefficient
+        if not _bounded(value):
+            return None
+        if value:
+            result[degree] = value
+        else:
+            result.pop(degree, None)
+    return result if len(result) <= _MAX_POLY_TERMS else None
+
+
+def _poly_multiply(left: dict[int, Fraction], right: dict[int, Fraction]) -> dict[int, Fraction] | None:
+    result: dict[int, Fraction] = {}
+    for left_degree, left_coefficient in left.items():
+        for right_degree, right_coefficient in right.items():
+            degree = left_degree + right_degree
+            if degree > _MAX_POLY_DEGREE:
+                return None
+            value = result.get(degree, Fraction(0)) + left_coefficient * right_coefficient
+            if not _bounded(value):
+                return None
+            if value:
+                result[degree] = value
+            else:
+                result.pop(degree, None)
+    return result if len(result) <= _MAX_POLY_TERMS else None
+
+
+def _polynomial_from_ast(node: ast.AST) -> dict[int, Fraction] | None:
+    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+        try:
+            value = Fraction(str(node.value))
+        except (ValueError, ZeroDivisionError):
+            return None
+        return {0: value} if _bounded(value) else None
+    if isinstance(node, ast.Name):
+        return {1: Fraction(1)} if node.id == "x" else None
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        value = _polynomial_from_ast(node.operand)
+        if value is None:
+            return None
+        return value if isinstance(node.op, ast.UAdd) else {degree: -coefficient for degree, coefficient in value.items()}
+    if not isinstance(node, ast.BinOp):
+        return None
+    left = _polynomial_from_ast(node.left)
+    right = _polynomial_from_ast(node.right)
+    if left is None or right is None:
+        return None
+    if isinstance(node.op, ast.Add):
+        return _poly_add(left, right)
+    if isinstance(node.op, ast.Sub):
+        return _poly_add(left, right, -1)
+    if isinstance(node.op, ast.Mult):
+        return _poly_multiply(left, right)
+    if isinstance(node.op, ast.Div):
+        divisor = right.get(0)
+        if divisor is None or len(right) != 1 or divisor == 0:
+            return None
+        result = {degree: coefficient / divisor for degree, coefficient in left.items()}
+        return result if all(_bounded(value) for value in result.values()) else None
+    if isinstance(node.op, ast.Pow):
+        if (not isinstance(node.right, ast.Constant) or type(node.right.value) is not int
+                or not 0 <= node.right.value <= 8):
+            return None
+        result = {0: Fraction(1)}
+        for _ in range(node.right.value):
+            multiplied = _poly_multiply(result, left)
+            if multiplied is None:
+                return None
+            result = multiplied
+        return result
+    return None
+
+
+def _parse_polynomial(expression: str) -> dict[int, Fraction] | None:
+    if not isinstance(expression, str) or not expression.strip() or len(expression) > 180:
+        return None
+    text = normalize("NFKC", expression)
+    text = text.replace("−", "-").replace("×", "*").replace("·", "*").replace("÷", "/")
+    text = re.sub(r"\\(?:left|right)\b", "", text)
+    text = re.sub(r"\\(?:cdot|times)\b", "*", text)
+    text = re.sub(r"\\div\b", "/", text)
+    text = re.sub(r"\\(?:d?frac)\s*\{\s*(-?\d+)\s*\}\s*\{\s*(-?\d+)\s*\}", r"(\1/\2)", text)
+    text = text.replace(r"\(", "").replace(r"\)", "").replace("$", "")
+    text = re.sub(r"\bx([2-9])(?=\W|$)", r"x**\1", text, flags=re.IGNORECASE)
+    text = re.sub(r"(?<=[0-9])\s*(?=x\b)", "*", text, flags=re.IGNORECASE)
+    text = re.sub(r"(?<=x)\s*(?=\()", "*", text, flags=re.IGNORECASE)
+    text = re.sub(r"(?<=\))\s*(?=[x(])", "*", text, flags=re.IGNORECASE)
+    text = text.replace("X", "x").replace("^", "**").strip()
+    if not re.fullmatch(r"[0-9x+*/^().\-\s]+", text):
+        return None
+    try:
+        tree = ast.parse(text, mode="eval")
+    except (SyntaxError, ValueError):
+        return None
+    if sum(1 for _ in ast.walk(tree)) > _MAX_AST_NODES:
+        return None
+    return _polynomial_from_ast(tree.body)
+
+
+def _format_fraction(value: Fraction) -> str:
+    return str(value.numerator) if value.denominator == 1 else f"{value.numerator}/{value.denominator}"
+
+
+def _format_polynomial(value: dict[int, Fraction]) -> str:
+    terms = []
+    for degree in sorted(value, reverse=True):
+        coefficient = value[degree]
+        if not coefficient:
+            continue
+        magnitude = abs(coefficient)
+        if degree == 0:
+            body = _format_fraction(magnitude)
+        else:
+            variable = "x" if degree == 1 else f"x**{degree}"
+            body = variable if magnitude == 1 else f"{_format_fraction(magnitude)}*{variable}"
+        sign = "-" if coefficient < 0 else "+"
+        terms.append((sign, body))
+    if not terms:
+        return "0"
+    sign, first = terms[0]
+    result = ("-" if sign == "-" else "") + first
+    for sign, body in terms[1:]:
+        result += f" {sign} {body}"
+    return result
+
+
+def _trim_math_tail(text: str) -> str:
+    text = re.split(
+        r"\b(?:with\s+respect\s+to|where|such\s+that|at\s+x\s*=|for\s+x\b|and\s+evaluate)\b",
+        text,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )[0]
+    text = re.sub(r"^\s*(?:f|g|h)\s*\(\s*x\s*\)\s*=\s*", "", text, flags=re.IGNORECASE)
+    return text.strip().strip(" \t\r\n,;:.$")
+
+
+def _question_polynomial(question: str, operation: str) -> dict[int, Fraction] | None:
+    normalized = normalize("NFKC", question)
+    cues = {
+        "derivative": r"\b(?:differentiate|derivative\s+of|derivative\s+for)\b|\b(?:f|g|h)\s*['′]\s*\(\s*x",
+        "integral": r"\b(?:integrate|integral\s+of|antiderivative\s+of)\b",
+        "simplify": r"\b(?:simplify|expand|factor)\b",
+    }
+    cue = re.search(cues[operation], normalized, re.IGNORECASE)
+    if cue is None:
+        return None
+
+    assignment_pattern = re.compile(
+        r"\b(?:f|g|h)\s*\(\s*x\s*\)\s*=\s*(?P<expression>[^?;\n]+)", re.IGNORECASE
+    )
+    assignment_before = assignment_pattern.search(normalized[:cue.start()])
+    if assignment_before is not None:
+        raw = re.split(
+            r"(?<=[0-9x)])\.\s+|;\s+|,\s*(?=(?:and|then|what|find|compute|determine|the\s+derivative)\b)",
+            assignment_before.group("expression"),
+            maxsplit=1,
+            flags=re.IGNORECASE,
+        )[0]
+        return _parse_polynomial(_trim_math_tail(raw))
+
+    assignment = re.search(r"\b(?:f|g|h)\s*\(\s*x\s*\)\s*=\s*", normalized[cue.start():], re.IGNORECASE)
+    if assignment is not None:
+        raw = normalized[cue.start() + assignment.end():]
+    else:
+        raw = normalized[cue.end():]
+        raw = re.sub(r"^\s+(?:the\s+)?(?:function|expression)\s+", "", raw, flags=re.IGNORECASE)
+    expression = _trim_math_tail(raw)
+    return _parse_polynomial(expression)
+
+
+def _polynomial_choices(choices: tuple[str, ...], ignore_constant: bool = False) -> list[dict[int, Fraction]] | None:
+    parsed = []
+    for choice in choices:
+        text = normalize("NFKC", choice).strip()
+        text = re.sub(r"^[A-Z]\s*[.)]\s*", "", text, flags=re.IGNORECASE)
+        text = re.sub(r"^\s*(?:(?:f|g|h)\s*\(\s*x\s*\)|dy\s*/\s*dx)\s*=\s*", "", text, flags=re.IGNORECASE)
+        text = re.sub(r"\s*[+-]\s*(?:C|constant)\s*$", "", text, flags=re.IGNORECASE)
+        value = _parse_polynomial(text)
+        if value is None:
+            return None
+        if ignore_constant:
+            value.pop(0, None)
+        parsed.append(value)
+    return parsed
+
+
+def _proof_for_polynomial(
+    question: str,
+    choices: tuple[str, ...],
+    expected: dict[int, Fraction],
+    rule: str,
+    expression: str,
+    *,
+    ignore_constant: bool = False,
+) -> MMLUProof | None:
+    candidates = _polynomial_choices(choices, ignore_constant=ignore_constant)
+    if candidates is None:
+        return None
+    target = expected.copy()
+    if ignore_constant:
+        target.pop(0, None)
+    hits = [index for index, candidate in enumerate(candidates) if candidate == target]
+    if len(hits) != 1:
+        return None
+    return MMLUProof(
+        index=hits[0],
+        rule=rule,
+        expression=expression,
+        value=_format_polynomial(expected),
+        input_sha256=_json_digest(question),
+        choices_sha256=_json_digest(choices),
+    )
+
+
+def _symbolic_derivative(question: str, choices: tuple[str, ...]) -> MMLUProof | None:
+    if _NEGATIVE_PROMPT.search(question):
+        return None
+    source = _question_polynomial(question, "derivative")
+    if source is None:
+        return None
+    result = {degree - 1: coefficient * degree for degree, coefficient in source.items() if degree > 0}
+    if not all(_bounded(value) for value in result.values()):
+        return None
+    return _proof_for_polynomial(question, choices, result, "polynomial_derivative", _format_polynomial(source))
+
+
+def _symbolic_integral(question: str, choices: tuple[str, ...]) -> MMLUProof | None:
+    if _NEGATIVE_PROMPT.search(question) or re.search(r"\bdefinite\b|\bfrom\b.+\bto\b", question, re.IGNORECASE):
+        return None
+    source = _question_polynomial(question, "integral")
+    if source is None:
+        return None
+    result = {degree + 1: coefficient / (degree + 1) for degree, coefficient in source.items()}
+    if not all(degree <= _MAX_POLY_DEGREE and _bounded(value) for degree, value in result.items()):
+        return None
+    return _proof_for_polynomial(
+        question, choices, result, "polynomial_antiderivative", _format_polynomial(source), ignore_constant=True
+    )
+
+
+def _symbolic_simplification(question: str, choices: tuple[str, ...]) -> MMLUProof | None:
+    if _NEGATIVE_PROMPT.search(question):
+        return None
+    source = _question_polynomial(question, "simplify")
+    if source is None:
+        return None
+    return _proof_for_polynomial(question, choices, source, "polynomial_simplification", _format_polynomial(source))
+
+
+def _linear_equation(question: str, choices: tuple[str, ...]) -> MMLUProof | None:
+    if _NEGATIVE_PROMPT.search(question):
+        return None
+    normalized = normalize("NFKC", question)
+    solve = re.search(
+        r"\b(?:solve|find|determine)\b|\bwhat\s+is\s+x\b|\bvalue\s+of\s+x\b",
+        normalized,
+        re.IGNORECASE,
+    )
+    if solve is None:
+        return None
+    tail = normalized[solve.end():]
+    equation_pattern = re.compile(r"(?P<left>[0-9xX+*/^().\-\s]{1,80})=(?P<right>[0-9xX+*/^().\-\s]{1,80})")
+    equations = []
+    for match in equation_pattern.finditer(tail):
+        left = _parse_polynomial(match.group("left"))
+        right = _parse_polynomial(match.group("right"))
+        if left is not None and right is not None:
+            equations.append((match.group(0), left, right))
+    unique_equations = {(raw, tuple(sorted(left.items())), tuple(sorted(right.items()))) for raw, left, right in equations}
+    if len(unique_equations) != 1:
+        return None
+    raw, left, right = equations[0]
+    difference = _poly_add(left, right, -1)
+    if difference is None or any(degree > 1 for degree in difference):
+        return None
+    coefficient = difference.get(1, Fraction(0))
+    if coefficient == 0:
+        return None
+    value = -difference.get(0, Fraction(0)) / coefficient
+    if not _bounded(value):
+        return None
+    return _proof_for_value(question, choices, value, "linear_equation", raw.replace(" ", ""))
+
+
 def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof | None:
     """Return a sealed proof only when one calculation uniquely matches a choice."""
     if not isinstance(question, str) or not question.strip():
@@ -289,7 +580,16 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
         return None
     if len(set(normalized_choices)) < 2:
         return None
-    solvers = (_explicit_expression, _percentage_of, _word_sum_or_product, _mean_or_median)
+    solvers = (
+        _explicit_expression,
+        _percentage_of,
+        _word_sum_or_product,
+        _mean_or_median,
+        _symbolic_derivative,
+        _symbolic_integral,
+        _symbolic_simplification,
+        _linear_equation,
+    )
     proofs = [proof for solver in solvers if (proof := solver(question, normalized_choices)) is not None]
     if not proofs:
         return None

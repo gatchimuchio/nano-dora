@@ -44,7 +44,7 @@ def main() -> None:
     from minidora.HDS選択継承循環 import 回答成果名
     from nanodora import 公開HDSコンパイラ
     from mmlu_pro_hds import MODULE_NAME, MMLUProCore
-    from mmlu_pro_proof import VERSION, proof_digest
+    from mmlu_pro_proof import VERSION, find_proof, proof_digest
     if "nanodora.scientific" in sys.modules:
         raise RuntimeError("GPQA scientific module must remain absent in MMLU-Pro evaluation")
 
@@ -109,23 +109,23 @@ def main() -> None:
                 elif off_choice is not None:
                     raise ValueError("noncommitted core result contains a choice")
 
-                compiler = 公開HDSコンパイラ()
-                kernel = compiler.問題コンパイル束(question, choices)
-                core = MMLUProCore(HDSコンパイラ=compiler, 最大作用回数=40)
-                proof = core.module_action(kernel, question, choices)
+                proposal = find_proof(question, choices)
                 module_result = None
                 on_status, on_choice = off_status, off_choice
                 module_accepted = False
-                if proof is not None:
+                if proposal is not None:
                     fired += 1
+                    compiler = 公開HDSコンパイラ()
+                    kernel = compiler.問題コンパイル束(question, choices)
+                    core = MMLUProCore(HDSコンパイラ=compiler, 最大作用回数=40)
                     module_result = core.module_only(
                         question, choices, カーネル正本=kernel, 初期参照=()
                     )
                     if module_result is not None and module_result.終端.value == "COMMIT":
                         candidate = module_result.状態.成果辞書().get(回答成果名)
-                        expected = ascii_uppercase[proof.index]
+                        expected = ascii_uppercase[proposal.index]
                         if candidate != expected:
-                            raise ValueError("HDS accepted a choice different from the verified proof")
+                            raise ValueError("HDS accepted a choice different from the verified proposal")
                         on_status, on_choice = "COMMIT", candidate
                         module_accepted = True
                         accepted += 1
@@ -138,11 +138,11 @@ def main() -> None:
                     "off_choice": off_choice,
                     "on_status": on_status,
                     "on_choice": on_choice,
-                    "module_fired": proof is not None,
+                    "module_fired": proposal is not None,
                     "module_accepted": module_accepted,
-                    "module_name": MODULE_NAME if proof is not None else None,
-                    "module_rule": proof.rule if proof is not None else None,
-                    "module_proof_sha256": proof_digest(proof) if proof is not None else None,
+                    "module_name": MODULE_NAME if proposal is not None else None,
+                    "module_rule": proposal.rule if proposal is not None else None,
+                    "module_proof_sha256": proof_digest(proposal) if proposal is not None else None,
                 }
                 output.write(encoded(row) + b"\n")
                 if position % 1000 == 0 or position == TARGET:

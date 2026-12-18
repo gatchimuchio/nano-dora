@@ -37,6 +37,17 @@ class MMLUProHDSTests(unittest.TestCase):
         self.assertEqual(result.終端.value, "COMMIT")
         self.assertEqual(result.状態.成果辞書().get(回答成果名), "B")
 
+    def test_symbolic_math_candidate_is_rechecked_by_hds(self):
+        question = "Find the derivative of f(x) = x^3 + 2x^2 - 4x + 1 with respect to x."
+        choices = ("3x^2 + 4x - 4", "3x^2 + 2x - 4", "x^3 + 4x - 4")
+        compiler = 公開HDSコンパイラ()
+        kernel = compiler.問題コンパイル束(question, choices)
+        core = MMLUProCore(HDSコンパイラ=compiler, 最大作用回数=40)
+        result = core.module_only(question, choices, カーネル正本=kernel)
+        self.assertIsNotNone(result)
+        self.assertEqual(result.終端.value, "COMMIT")
+        self.assertEqual(result.状態.成果辞書().get(回答成果名), "A")
+
     def test_modified_proof_is_not_committed(self):
         proof = find_proof(self.question, self.choices)
         self.assertIsNotNone(proof)

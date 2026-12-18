@@ -42,6 +42,52 @@ class MMLUProProofTests(unittest.TestCase):
         self.assertEqual((mean_proof.index, mean_proof.value), (1, "4"))
         self.assertEqual((median_proof.index, median_proof.value), (1, "11/2"))
 
+    def test_polynomial_derivative_is_compared_exactly(self):
+        question = "Find the derivative of f(x) = x^3 + 2x^2 - 4x + 1 with respect to x."
+        choices = ("3x^2 + 4x - 4", "3x^2 + 2x - 4", "x^3 + 4x - 4")
+        proof = find_proof(question, choices)
+        self.assertIsNotNone(proof)
+        self.assertEqual((proof.rule, proof.index, proof.value), ("polynomial_derivative", 0, "3*x**2 + 4*x - 4"))
+        self.assertTrue(verify_proof(question, choices, proof))
+
+    def test_derivative_notation_uses_the_assigned_function(self):
+        question = "Given f(x) = x^3 + 2x^2 - 4x + 1, what is f'(x)?"
+        choices = ("x^3 + 2x^2 - 4x + 1", "3x^2 + 4x - 4", "3x^2 + 2x - 4")
+        proof = find_proof(question, choices)
+        self.assertIsNotNone(proof)
+        self.assertEqual((proof.rule, proof.index), ("polynomial_derivative", 1))
+        self.assertIsNone(find_proof("What is f'(x)?", choices))
+
+    def test_polynomial_antiderivative_allows_constant_of_integration(self):
+        question = "Integrate x^2 + 2x with respect to x."
+        choices = ("x^3/3 + x^2 + C", "x^2 + 2x + C", "x^3 + x^2 + C")
+        proof = find_proof(question, choices)
+        self.assertIsNotNone(proof)
+        self.assertEqual((proof.rule, proof.index), ("polynomial_antiderivative", 0))
+
+    def test_polynomial_simplification_handles_parentheses_and_fractional_coefficients(self):
+        question = r"Simplify (1/2)(x + 1)^2 - (1/2)x^2."
+        choices = ("x + 1/2", "x^2 + 1/2", "x - 1/2")
+        proof = find_proof(question, choices)
+        self.assertIsNotNone(proof)
+        self.assertEqual((proof.rule, proof.index), ("polynomial_simplification", 0))
+
+    def test_linear_equation_requires_one_unique_solution(self):
+        proof = find_proof("Solve for x: 3x + 4 = 19.", ("4", "x = 5", "6"))
+        self.assertIsNotNone(proof)
+        self.assertEqual((proof.rule, proof.index, proof.value), ("linear_equation", 1, "5"))
+        prompt_variant = find_proof("What is x if 2x + 1 = 7?", ("2", "x = 3", "4"))
+        self.assertIsNotNone(prompt_variant)
+        self.assertEqual((prompt_variant.rule, prompt_variant.index, prompt_variant.value), ("linear_equation", 1, "3"))
+        self.assertIsNone(find_proof("Solve for x: x^2 = 9.", ("-3", "3", "both")))
+        self.assertIsNone(find_proof("Solve for x: 2x + 1 = 7 and x = 3.", ("2", "3", "4")))
+
+    def test_symbolic_rules_abstain_on_ambiguous_or_unsupported_forms(self):
+        self.assertIsNone(find_proof("Find the derivative of x^2 + y.", ("2x", "2x + y", "x^2")))
+        self.assertIsNone(find_proof("Find the derivative of 1/x.", ("-1/x^2", "1/x^2", "x")))
+        self.assertIsNone(find_proof("Integrate x^2 from 0 to 1.", ("1/3", "1/2", "1")))
+        self.assertIsNone(find_proof("Simplify (x + 1)^2 - x^2.", ("2x+1", "1+2x", "2x-1")))
+
     def test_ambiguous_equivalent_choices_abstain(self):
         self.assertIsNone(find_proof("What is 1 / 2?", ("1/2", "0.5", "1")))
 
