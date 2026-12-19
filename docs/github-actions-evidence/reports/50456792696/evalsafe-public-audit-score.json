@@ -1,0 +1,166 @@
+{
+  "checks": {
+    "impact": true,
+    "local_coverage": true,
+    "net_correct": true,
+    "off": false,
+    "on": false,
+    "rows": true,
+    "targets_sha256": true
+  },
+  "off": {
+    "accuracy": 0.3252500451453326,
+    "accuracy_answered": 0.4224332153202446,
+    "answer_rate": 0.9399485705642112,
+    "answered": 6214,
+    "by_kind": {
+      "choice": {
+        "accuracy_all": 0.18896713615023475,
+        "accuracy_answered": 0.20747422680412372,
+        "answer_rate": 0.9107981220657277,
+        "answered": 776,
+        "correct": 161,
+        "decision_score": 23.389808932018955,
+        "decline_rate": 0,
+        "declined": 0,
+        "n": 852,
+        "random_single_pick_accuracy": 0.1459360201258899,
+        "random_single_pick_decision_score": 14.59360201258899,
+        "unanswered": 76,
+        "uniform_probability_decision_score": 51.36337563576588,
+        "wrong_answers": 615
+      },
+      "noul": {
+        "accuracy_all": 0.5023746701846966,
+        "accuracy_answered": 0.5449341728677733,
+        "answer_rate": 0.9218997361477572,
+        "answered": 3494,
+        "correct": 1904,
+        "decision_score": 55.11873350923483,
+        "decline_rate": 0,
+        "declined": 0,
+        "n": 3790,
+        "random_single_pick_accuracy": 0.5,
+        "random_single_pick_decision_score": 50,
+        "unanswered": 296,
+        "uniform_probability_decision_score": 62.5,
+        "wrong_answers": 1590
+      },
+      "score": {
+        "accuracy_all": 0.2844083291010665,
+        "accuracy_answered": 0.2880658436213992,
+        "answer_rate": 0.9873031995937024,
+        "answered": 1944,
+        "correct": 560,
+        "decision_score": 29.113728062750408,
+        "decline_rate": 0,
+        "declined": 0,
+        "n": 1969,
+        "random_single_pick_accuracy": 0.24032503809039907,
+        "random_single_pick_decision_score": 24.03250380903991,
+        "unanswered": 25,
+        "uniform_probability_decision_score": 52.928474691044606,
+        "wrong_answers": 1384
+      }
+    },
+    "correct": 2625,
+    "dataset": "evalsafe-public-agreement-6611",
+    "decision_score": 43.28438175247855,
+    "decline_rate": 0,
+    "declined": 0,
+    "error_type_counts": {
+      "入力不正": 58
+    },
+    "n": 6611,
+    "official_n": 6582,
+    "population_matches_official_count": false,
+    "random_single_pick_accuracy": 0.37702881396872695,
+    "random_single_pick_decision_score": 37.70288139687269,
+    "state_counts": {
+      "COMMIT": 6214,
+      "ERROR": 58,
+      "SUSPEND": 339
+    },
+    "unanswered": 397,
+    "uniform_probability_decision_score": 58.214001317249945,
+    "wrong_answers": 3589
+  },
+  "on": {
+    "accuracy": 0.3682531492857875,
+    "accuracy_answered": 0.465979381443299,
+    "answer_rate": 0.9537135077900469,
+    "answered": 6305,
+    "by_kind": {
+      "choice": {
+        "accuracy_all": 0.24413145539906103,
+        "accuracy_answered": 0.2564734895191122,
+        "answer_rate": 0.9518779342723005,
+        "answered": 811,
+        "correct": 208,
+        "decision_score": 26.849529696946217,
+        "decline_rate": 0,
+        "declined": 0,
+        "n": 852,
+        "random_single_pick_accuracy": 0.1459360201258899,
+        "random_single_pick_decision_score": 14.59360201258899,
+        "unanswered": 41,
+        "uniform_probability_decision_score": 51.36337563576588,
+        "wrong_answers": 603
+      },
+      "noul": {
+        "accuracy_all": 0.5686015831134564,
+        "accuracy_answered": 0.6070422535211267,
+        "answer_rate": 0.9366754617414248,
+        "answered": 3550,
+        "correct": 2155,
+        "decision_score": 60.817941952506594,
+        "decline_rate": 0,
+        "declined": 0,
+        "n": 3790,
+        "random_single_pick_accuracy": 0.5,
+        "random_single_pick_decision_score": 50,
+        "unanswered": 240,
+        "uniform_probability_decision_score": 62.5,
+        "wrong_answers": 1395
+      },
+      "score": {
+        "accuracy_all": 0.2920264093448451,
+        "accuracy_answered": 0.2957818930041152,
+        "answer_rate": 0.9873031995937024,
+        "answered": 1944,
+        "correct": 575,
+        "decision_score": 29.875536087128264,
+        "decline_rate": 0,
+        "declined": 0,
+        "n": 1969,
+        "random_single_pick_accuracy": 0.24032503809039907,
+        "random_single_pick_decision_score": 24.03250380903991,
+        "unanswered": 25,
+        "uniform_probability_decision_score": 52.928474691044606,
+        "wrong_answers": 1369
+      }
+    },
+    "correct": 2938,
+    "dataset": "evalsafe-public-agreement-6611",
+    "decision_score": 47.22443349831398,
+    "decline_rate": 0,
+    "declined": 0,
+    "error_type_counts": {
+      "入力不正": 25
+    },
+    "n": 6611,
+    "official_n": 6582,
+    "population_matches_official_count": false,
+    "random_single_pick_accuracy": 0.37702881396872695,
+    "random_single_pick_decision_score": 37.70288139687269,
+    "state_counts": {
+      "COMMIT": 6305,
+      "ERROR": 25,
+      "SUSPEND": 281
+    },
+    "unanswered": 306,
+    "uniform_probability_decision_score": 58.214001317249945,
+    "wrong_answers": 3367
+  },
+  "output_sha256": "37d89347c9172743c48c2b508a0f2c4ac9b7598a7a6cd39b5c0e5aa479599905"
+}

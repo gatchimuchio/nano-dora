@@ -45,7 +45,7 @@
           "answered": 776,
           "correct": 161,
           "decision_score": 23.389808932018955,
-          "decline_rate": 0.0,
+          "decline_rate": 0,
           "declined": 0,
           "n": 852,
           "random_single_pick_accuracy": 0.1459360201258899,
@@ -61,11 +61,11 @@
           "answered": 3494,
           "correct": 1904,
           "decision_score": 55.11873350923483,
-          "decline_rate": 0.0,
+          "decline_rate": 0,
           "declined": 0,
           "n": 3790,
           "random_single_pick_accuracy": 0.5,
-          "random_single_pick_decision_score": 50.0,
+          "random_single_pick_decision_score": 50,
           "unanswered": 296,
           "uniform_probability_decision_score": 62.5,
           "wrong_answers": 1590
@@ -77,7 +77,7 @@
           "answered": 1944,
           "correct": 560,
           "decision_score": 29.113728062750408,
-          "decline_rate": 0.0,
+          "decline_rate": 0,
           "declined": 0,
           "n": 1969,
           "random_single_pick_accuracy": 0.24032503809039907,
@@ -109,7 +109,7 @@
           "answered": 811,
           "correct": 208,
           "decision_score": 26.849529696946217,
-          "decline_rate": 0.0,
+          "decline_rate": 0,
           "declined": 0,
           "n": 852,
           "random_single_pick_accuracy": 0.1459360201258899,
@@ -125,11 +125,11 @@
           "answered": 3549,
           "correct": 2153,
           "decision_score": 60.781662269129285,
-          "decline_rate": 0.0,
+          "decline_rate": 0,
           "declined": 0,
           "n": 3790,
           "random_single_pick_accuracy": 0.5,
-          "random_single_pick_decision_score": 50.0,
+          "random_single_pick_decision_score": 50,
           "unanswered": 241,
           "uniform_probability_decision_score": 62.5,
           "wrong_answers": 1396
@@ -141,7 +141,7 @@
           "answered": 1944,
           "correct": 575,
           "decision_score": 29.875536087128264,
-          "decline_rate": 0.0,
+          "decline_rate": 0,
           "declined": 0,
           "n": 1969,
           "random_single_pick_accuracy": 0.24032503809039907,
@@ -316,7 +316,7 @@
           "answered": 776,
           "correct": 161,
           "decision_score": 23.389808932018955,
-          "decline_rate": 0.0,
+          "decline_rate": 0,
           "declined": 0,
           "n": 852,
           "random_single_pick_accuracy": 0.1459360201258899,
@@ -332,11 +332,11 @@
           "answered": 3494,
           "correct": 1904,
           "decision_score": 55.11873350923483,
-          "decline_rate": 0.0,
+          "decline_rate": 0,
           "declined": 0,
           "n": 3790,
           "random_single_pick_accuracy": 0.5,
-          "random_single_pick_decision_score": 50.0,
+          "random_single_pick_decision_score": 50,
           "unanswered": 296,
           "uniform_probability_decision_score": 62.5,
           "wrong_answers": 1590
@@ -348,7 +348,7 @@
           "answered": 1944,
           "correct": 560,
           "decision_score": 29.113728062750408,
-          "decline_rate": 0.0,
+          "decline_rate": 0,
           "declined": 0,
           "n": 1969,
           "random_single_pick_accuracy": 0.24032503809039907,
@@ -380,7 +380,7 @@
           "answered": 811,
           "correct": 208,
           "decision_score": 26.849529696946217,
-          "decline_rate": 0.0,
+          "decline_rate": 0,
           "declined": 0,
           "n": 852,
           "random_single_pick_accuracy": 0.1459360201258899,
@@ -396,11 +396,11 @@
           "answered": 3550,
           "correct": 2155,
           "decision_score": 60.817941952506594,
-          "decline_rate": 0.0,
+          "decline_rate": 0,
           "declined": 0,
           "n": 3790,
           "random_single_pick_accuracy": 0.5,
-          "random_single_pick_decision_score": 50.0,
+          "random_single_pick_decision_score": 50,
           "unanswered": 240,
           "uniform_probability_decision_score": 62.5,
           "wrong_answers": 1395
@@ -412,7 +412,7 @@
           "answered": 1944,
           "correct": 575,
           "decision_score": 29.875536087128264,
-          "decline_rate": 0.0,
+          "decline_rate": 0,
           "declined": 0,
           "n": 1969,
           "random_single_pick_accuracy": 0.24032503809039907,
@@ -505,7 +505,15 @@
       "run_capabilities.py": "dc76a79c892bfdfb18eb43a8aa99753d0acb4047db331c31aa646db1ca257db5"
     },
     "targets_sha256": "b5e406fc4822f32f0e4b4105954bf2c10ff76a590a26566aabe6ef3f2b6a0ad6",
-    "unresolved_candidate_limit_errors": 25
+    "unresolved_candidate_limit_errors": 25,
+    "full_remeasurement": {
+      "run_id": 50456792696,
+      "output_sha256": "37d89347c9172743c48c2b508a0f2c4ac9b7598a7a6cd39b5c0e5aa479599905",
+      "conclusion": "score counts and format-balanced accuracy match; comparison failed because row accuracy field compared to format-balanced accuracy and extra fields",
+      "off_format_balanced_accuracy": 0.3252500451453326,
+      "on_format_balanced_accuracy": 0.3682531492857875,
+      "official_population_matches": false
+    }
   },
   "gpqa_changed": false,
   "missing_full_runs": [
@@ -516,38 +524,38 @@
   ],
   "mmlu_pro": {
     "added_by_domain": {
-      "decay": {
-        "adopted": 10,
-        "adopted_correct": 10
+      "information": {
+        "adopted": 7,
+        "adopted_correct": 7
       }
     },
-    "baseline": "Local without reference materials. Every prior decision reproduced by proof digest; new proposals received paired HDS evaluation and choice-order reversal checks. Unchanged core baseline reused from previous full run. All 12,032 rows scored. Separate from LIVE v13.",
+    "baseline": "Full paired HDS execution on all 12,032 fixed questions without reference material; previous 1,760 proof digests exact; 7 new correct, no new wrong.",
     "impact": {
-      "adopted": 1760,
-      "adopted_correct": 1739,
-      "gain": 1739,
+      "adopted": 1767,
+      "adopted_correct": 1746,
+      "gain": 1746,
       "off_correct_on_proposed": 0,
-      "off_suspended": 1760,
-      "on_correct_on_proposed": 1739,
+      "off_suspended": 1767,
+      "on_correct_on_proposed": 1746,
       "on_suspended": 0,
-      "proposed": 1760,
+      "proposed": 1767,
       "regression": 0
     },
-    "impact_output_sha256": "a048ff73049438cb8a7d458dc6f2079671ee7410e0fd91fe22d3868d334ba92a",
+    "impact_output_sha256": "4ca0501d9ebd3e8241804fce795e367a15e86e11fb0e0e79d29e7f480b919200",
     "local_coverage": {
-      "adopted_fraction": 0.14627659574468085,
+      "adopted_fraction": 0.14685837765957446,
       "all_rows_correct": false,
       "denominator": 12032,
-      "known_correct": 1739,
-      "known_noncorrect": 10293,
-      "max_possible_correct": 1739,
+      "known_correct": 1746,
+      "known_noncorrect": 10286,
+      "max_possible_correct": 1746,
       "unmeasured": 0
     },
     "local_input_sha256": "ea816b252d4ebddc824c2cda22346a54fa17dcc84fc2de5b58a06fec1c57c431",
     "mode": "all_rows",
-    "net_correct": 1739,
+    "net_correct": 1746,
     "off": {
-      "accuracy": 0.0,
+      "accuracy": 0,
       "correct": 0,
       "state_counts": {
         "SUSPEND": 12032
@@ -556,20 +564,22 @@
       "wrong_answers": 0
     },
     "on": {
-      "accuracy": 0.14453125,
-      "correct": 1739,
+      "accuracy": 0.1451130319148936,
+      "correct": 1746,
       "state_counts": {
-        "COMMIT": 1760,
-        "SUSPEND": 10272
+        "COMMIT": 1767,
+        "SUSPEND": 10265
       },
-      "unanswered": 10272,
+      "unanswered": 10265,
       "wrong_answers": 21
     },
-    "output_sha256": "3d3c926c8cf2ab7773a1e6cad0c250c63942376e5bd424cdfcfec422ddf86e0c",
-    "previous_commit": "23abf60eedb342ac394f382add7f360e38969b68",
+    "output_sha256": "e3c2f8e44b2ff7d5afd3901ec754af27961f7138e38df8f62881e06c92128aff",
+    "previous_commit": "90f12944a5c15570f4cac28b51f685caa3dc3478",
     "rows": 12032,
     "source_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
-    "version": "mmlu-pro-proof-v5-capabilities"
+    "version": "mmlu-pro-proof-v5-capabilities",
+    "full_run_commit": "c67a707dcb43ff8ba4bdb6e3e7753c3e9fd296c2",
+    "full_run_id": 50457526886
   },
   "official_score": null,
   "source_revision": "MINIDORA-BETA fe5822de63644bdaea9208a98046f71684dffae2",

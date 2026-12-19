@@ -1,0 +1,84 @@
+{
+  "impact_output_sha256": "4ca0501d9ebd3e8241804fce795e367a15e86e11fb0e0e79d29e7f480b919200",
+  "report": {
+    "impact": {
+      "adopted": 1767,
+      "adopted_correct": 1746,
+      "gain": 1746,
+      "off_correct_on_proposed": 0,
+      "off_suspended": 1767,
+      "on_correct_on_proposed": 1746,
+      "on_suspended": 0,
+      "proposed": 1767,
+      "regression": 0
+    },
+    "local_coverage": {
+      "adopted_fraction": 0.14685837765957446,
+      "all_rows_correct": false,
+      "denominator": 12032,
+      "known_correct": 1746,
+      "known_noncorrect": 10286,
+      "max_possible_correct": 1746,
+      "unmeasured": 0
+    },
+    "mode": "all_rows",
+    "net_correct": 1746,
+    "off": {
+      "accuracy": 0,
+      "correct": 0,
+      "state_counts": {
+        "SUSPEND": 12032
+      },
+      "unanswered": 12032,
+      "wrong_answers": 0
+    },
+    "on": {
+      "accuracy": 0.1451130319148936,
+      "correct": 1746,
+      "state_counts": {
+        "COMMIT": 1767,
+        "SUSPEND": 10265
+      },
+      "unanswered": 10265,
+      "wrong_answers": 21
+    },
+    "rows": 12032,
+    "source_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+    "version": "mmlu-pro-proof-v5-capabilities"
+  },
+  "checks": {
+    "checks": {
+      "adoption_gain_matches_correct_gain": true,
+      "full_count": true,
+      "mode": true,
+      "new_rules_precise": true,
+      "no_core_regression": true,
+      "no_new_wrong": true,
+      "off": true,
+      "rows": true,
+      "source_sha256": true,
+      "strict_improvement": true,
+      "version": true
+    },
+    "off": {
+      "accuracy": 0,
+      "correct": 0,
+      "state_counts": {
+        "SUSPEND": 12032
+      },
+      "unanswered": 12032,
+      "wrong_answers": 0
+    },
+    "on": {
+      "accuracy": 0.1451130319148936,
+      "correct": 1746,
+      "state_counts": {
+        "COMMIT": 1767,
+        "SUSPEND": 10265
+      },
+      "unanswered": 10265,
+      "wrong_answers": 21
+    },
+    "predictions_sha256": "e3c2f8e44b2ff7d5afd3901ec754af27961f7138e38df8f62881e06c92128aff"
+  }
+}
