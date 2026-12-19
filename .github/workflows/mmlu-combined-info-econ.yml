@@ -113,7 +113,7 @@ jobs:
               assert p is not None and verify_proof(q,c,p)
               return compare((q,c,p))
           if __name__=="__main__":
-              all_rows=list(map(json.loads,Path("/tmp/mmlu-audit-questions.jsonl").read_text().splitlines()))
+              all_rows=list(map(json.loads,Path("/tmp/mmlu-audit-questions.jsonl").open(encoding="utf-8")))
               selected=json.loads(Path("/tmp/combined-delta.json").read_text())
               with ProcessPoolExecutor(max_workers=4) as pool:
                   results=list(pool.map(check,(all_rows[i] for i in selected)))
