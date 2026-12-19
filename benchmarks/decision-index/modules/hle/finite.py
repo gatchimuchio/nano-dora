@@ -459,8 +459,68 @@ def _congruence(m, audit):
         "one complete residue system")
 
 
+# Count linear extensions of a finite partial order.
+_POSET = re.compile(
+    r"Let P be a partially ordered set on (.+?) with (?:strict )?relations (.+?)\. "
+    r"(?:How many|Find the number of) linear extensions (?:does P have|of P are there|of P)[?.]?",
+    _FLAGS)
+
+def _poset(m,audit):
+    names=re.split(r",? and |, ",m[1].strip("{}"))
+    if not 1<=len(names)<=15 or len(set(names))!=len(names) or any(not re.fullmatch("[a-zA-Z]",n) for n in names):
+        raise ValueError("unsupported set")
+    edges=[]
+    for s in re.split(r",? and |, ",m[2]):
+        relation=re.fullmatch(r"([a-zA-Z])\s*<\s*([a-zA-Z])",s)
+        if not relation or not set(relation.groups())<=set(names) or relation[1]==relation[2]:
+            raise ValueError("invalid relation")
+        edges.append(relation.groups())
+    if len(edges)!=len(set(edges)):
+        raise ValueError("duplicate relations")
+    n=len(names)
+    index={v:i for i,v in enumerate(names)}
+    prereq=[0]*n
+    for a,b in edges:
+        prereq[index[b]]|=1<<index[a]
+    # Transitive closure also detects cycles before counting.
+    if audit:
+        for k in range(n):
+            for i in range(n):
+                if prereq[i]&(1<<k):
+                    prereq[i]|=prereq[k]
+    else:
+        for _ in range(n):
+            for a,b in edges:
+                prereq[index[b]]|=prereq[index[a]]
+    if any(v&(1<<i) for i,v in enumerate(prereq)):
+        raise ValueError("cycle is not a partial order")
+    whole=(1<<n)-1
+    if audit:
+        # Remove maximal elements from the remaining set; independent of
+        # the forward recurrence that adds minimal eligible elements.
+        succ=[sum(1<<j for j,p in enumerate(prereq) if p&(1<<i)) for i in range(n)]
+        ways=[0]*(whole+1);ways[0]=1
+        for subset in range(1,whole+1):
+            ways[subset]=sum(ways[subset^(1<<i)] for i in range(n)
+                             if subset&(1<<i) and not succ[i]&subset)
+        value=ways[whole]
+    else:
+        ways=[0]*(whole+1);ways[0]=1
+        for subset in range(whole+1):
+            for i,p in enumerate(prereq):
+                b=1<<i
+                if not subset&b and p&subset==p:
+                    ways[subset|b]+=ways[subset]
+        value=ways[whole]
+    return "hle.linear_extensions",value,(
+        f"elements={','.join(names)}",f"relations={tuple(sorted(edges))}",
+        "complete finite partial order; topological linearizations")
+
+
 def derive(question, audit=False):
     """Return the rule, exact value and replayable evidence, or defer."""
+    if match := _POSET.fullmatch(question):
+        return _poset(match, audit)
     if match := _WALKS.fullmatch(question):
         return _walks(match, audit)
     if match := _CONGRUENCE.fullmatch(question):
