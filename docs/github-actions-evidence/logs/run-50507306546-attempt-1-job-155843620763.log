@@ -1,0 +1,180 @@
+﻿2026-12-19T15:51:17.4442538Z Current runner version: '2.338.2'
+2026-12-19T15:51:17.4476689Z ##[group]Runner Image Provisioner
+2026-12-19T15:51:17.4477964Z Hosted Compute Agent
+2026-12-19T15:51:17.4478783Z Version: 20261111.635
+2026-12-19T15:51:17.4479892Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-19T15:51:17.4480959Z Build Date: 2026-11-11T01:49:01Z
+2026-12-19T15:51:17.4481958Z Worker ID: {0ed22bbc-65ec-40d6-a76e-e9eda640a3d9}
+2026-12-19T15:51:17.4483022Z Region: centralus
+2026-12-19T15:51:17.4483832Z Cloud: Azure
+2026-12-19T15:51:17.4484545Z ##[endgroup]
+2026-12-19T15:51:17.4486441Z ##[group]Operating System
+2026-12-19T15:51:17.4487315Z Ubuntu
+2026-12-19T15:51:17.4488039Z 24.04.5
+2026-12-19T15:51:17.4488784Z LTS
+2026-12-19T15:51:17.4489731Z ##[endgroup]
+2026-12-19T15:51:17.4490541Z ##[group]Runner Image
+2026-12-19T15:51:17.4491365Z Image: ubuntu-24.04
+2026-12-19T15:51:17.4492114Z Version: 20261129.29.1
+2026-12-19T15:51:17.4493881Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-19T15:51:17.4496018Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-19T15:51:17.4497215Z ##[endgroup]
+2026-12-19T15:51:17.4498403Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T15:51:17.4500938Z Contents: read
+2026-12-19T15:51:17.4501854Z Metadata: read
+2026-12-19T15:51:17.4502391Z ##[endgroup]
+2026-12-19T15:51:17.4504380Z Secret source: Actions
+2026-12-19T15:51:17.4505354Z Cache mode: write
+2026-12-19T15:51:17.4506255Z Prepare workflow directory
+2026-12-19T15:51:17.4826832Z Prepare all required actions
+2026-12-19T15:51:17.4894990Z Getting action download info
+2026-12-19T15:51:17.8301696Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-19T15:51:18.0730200Z Complete job name: C11 judge and example
+2026-12-19T15:51:18.1445266Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-19T15:51:18.1446296Z with:
+2026-12-19T15:51:18.1446835Z   persist-credentials: false
+2026-12-19T15:51:18.1447412Z   repository: gatchimuchio/nano-dora
+2026-12-19T15:51:18.1451565Z   token: ***
+2026-12-19T15:51:18.1452088Z   ssh-strict: true
+2026-12-19T15:51:18.1452586Z   ssh-user: git
+2026-12-19T15:51:18.1453072Z   clean: true
+2026-12-19T15:51:18.1453570Z   sparse-checkout-cone-mode: true
+2026-12-19T15:51:18.1454147Z   fetch-depth: 1
+2026-12-19T15:51:18.1454643Z   fetch-tags: false
+2026-12-19T15:51:18.1455112Z   show-progress: true
+2026-12-19T15:51:18.1455664Z   lfs: false
+2026-12-19T15:51:18.1456120Z   submodules: false
+2026-12-19T15:51:18.1456630Z   set-safe-directory: true
+2026-12-19T15:51:18.1457202Z   allow-unsafe-pr-checkout: false
+2026-12-19T15:51:18.1457970Z ##[endgroup]
+2026-12-19T15:51:18.4109732Z Syncing repository: gatchimuchio/nano-dora
+2026-12-19T15:51:18.4113208Z ##[group]Getting Git version info
+2026-12-19T15:51:18.4114799Z Working directory is '/home/runner/work/nano-dora/nano-dora'
+2026-12-19T15:51:18.4116961Z [command]/usr/bin/git version
+2026-12-19T15:51:18.4217009Z git version 2.56.1
+2026-12-19T15:51:18.4236821Z ##[endgroup]
+2026-12-19T15:51:18.4252035Z Temporarily overriding HOME='/home/runner/work/_temp/b7b29684-990b-4bfe-8f8e-180e81f41ac6' before making global git config changes
+2026-12-19T15:51:18.4254541Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T15:51:18.4257011Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+2026-12-19T15:51:18.4303509Z Deleting the contents of '/home/runner/work/nano-dora/nano-dora'
+2026-12-19T15:51:18.4310151Z ##[group]Determining repository object format
+2026-12-19T15:51:18.4312905Z ##[endgroup]
+2026-12-19T15:51:18.4313974Z ##[group]Initializing the repository
+2026-12-19T15:51:18.4318176Z [command]/usr/bin/git init /home/runner/work/nano-dora/nano-dora
+2026-12-19T15:51:18.4437924Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T15:51:18.4440296Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T15:51:18.4442021Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T15:51:18.4443501Z hint: call:
+2026-12-19T15:51:18.4444294Z hint:
+2026-12-19T15:51:18.4444952Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T15:51:18.4445728Z hint:
+2026-12-19T15:51:18.4446440Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T15:51:18.4447788Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T15:51:18.4448761Z hint:
+2026-12-19T15:51:18.4449745Z hint: 	git branch -m <name>
+2026-12-19T15:51:18.4450686Z hint:
+2026-12-19T15:51:18.4451862Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T15:51:18.4453543Z Initialized empty Git repository in /home/runner/work/nano-dora/nano-dora/.git/
+2026-12-19T15:51:18.4456459Z [command]/usr/bin/git remote add origin https://github.com/gatchimuchio/nano-dora
+2026-12-19T15:51:18.4532170Z ##[endgroup]
+2026-12-19T15:51:18.4534129Z ##[group]Disabling automatic garbage collection
+2026-12-19T15:51:18.4535902Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-19T15:51:18.4586306Z ##[endgroup]
+2026-12-19T15:51:18.4587725Z ##[group]Setting up auth
+2026-12-19T15:51:18.4589147Z Removing SSH command configuration
+2026-12-19T15:51:18.4592922Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T15:51:18.4639193Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T15:51:18.5101004Z Removing HTTP extra header
+2026-12-19T15:51:18.5103662Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T15:51:18.5145890Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T15:51:18.5316483Z Removing includeIf entries pointing to credentials config files
+2026-12-19T15:51:18.5321948Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T15:51:18.5351851Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T15:51:18.5534052Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T15:51:18.5569405Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config
+2026-12-19T15:51:18.5602315Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config
+2026-12-19T15:51:18.5636016Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config
+2026-12-19T15:51:18.5674675Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config
+2026-12-19T15:51:18.5702308Z ##[endgroup]
+2026-12-19T15:51:18.5703872Z ##[group]Fetching the repository
+2026-12-19T15:51:18.5711025Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d0ed0f9f1e48e53a45209fa90e1393a0a5b4506b:refs/remotes/origin/main
+2026-12-19T15:51:20.1062653Z From https://github.com/gatchimuchio/nano-dora
+2026-12-19T15:51:20.1064686Z  * [new ref]         d0ed0f9f1e48e53a45209fa90e1393a0a5b4506b -> origin/main
+2026-12-19T15:51:20.1073271Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-19T15:51:20.1106010Z   origin/main
+2026-12-19T15:51:20.1112916Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-19T15:51:20.1135266Z d0ed0f9f1e48e53a45209fa90e1393a0a5b4506b
+2026-12-19T15:51:20.1139481Z ##[endgroup]
+2026-12-19T15:51:20.1140878Z ##[group]Determining the checkout info
+2026-12-19T15:51:20.1142218Z ##[endgroup]
+2026-12-19T15:51:20.1145492Z [command]/usr/bin/git sparse-checkout disable
+2026-12-19T15:51:20.1201066Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T15:51:20.1227944Z ##[group]Checking out the ref
+2026-12-19T15:51:20.1231957Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-19T15:51:20.1946632Z Switched to a new branch 'main'
+2026-12-19T15:51:20.1950796Z branch 'main' set up to track 'origin/main'.
+2026-12-19T15:51:20.1958528Z ##[endgroup]
+2026-12-19T15:51:20.1999047Z [command]/usr/bin/git log -1 --format=%H
+2026-12-19T15:51:20.2021897Z d0ed0f9f1e48e53a45209fa90e1393a0a5b4506b
+2026-12-19T15:51:20.2032475Z ##[group]Removing auth
+2026-12-19T15:51:20.2033311Z Removing SSH command configuration
+2026-12-19T15:51:20.2036159Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T15:51:20.2066275Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T15:51:20.2249048Z Removing HTTP extra header
+2026-12-19T15:51:20.2253753Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T15:51:20.2284604Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T15:51:20.2458427Z Removing includeIf entries pointing to credentials config files
+2026-12-19T15:51:20.2462279Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T15:51:20.2490416Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+2026-12-19T15:51:20.2491881Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+2026-12-19T15:51:20.2493027Z includeif.gitdir:/github/workspace/.git.path
+2026-12-19T15:51:20.2494221Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-19T15:51:20.2500481Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+2026-12-19T15:51:20.2521988Z /home/runner/work/_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config
+2026-12-19T15:51:20.2531501Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config
+2026-12-19T15:51:20.2564439Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+2026-12-19T15:51:20.2586322Z /home/runner/work/_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config
+2026-12-19T15:51:20.2595486Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config
+2026-12-19T15:51:20.2633078Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-19T15:51:20.2660136Z /github/runner_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config
+2026-12-19T15:51:20.2668686Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config
+2026-12-19T15:51:20.2700494Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-19T15:51:20.2720389Z /github/runner_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config
+2026-12-19T15:51:20.2727265Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config
+2026-12-19T15:51:20.2757364Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T15:51:20.2931143Z Removing credentials config '/home/runner/work/_temp/git-credentials-0e31b62e-c238-4347-8f7d-2868aba21bb7.config'
+2026-12-19T15:51:20.2940341Z ##[endgroup]
+2026-12-19T15:51:20.3135962Z ##[group]Run cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/test_judge.c -o test-judge
+2026-12-19T15:51:20.3137027Z [36;1mcc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/test_judge.c -o test-judge[0m
+2026-12-19T15:51:20.3137709Z [36;1m./test-judge[0m
+2026-12-19T15:51:20.3138490Z [36;1mcc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c examples/basic.c -o nano-dora-demo[0m
+2026-12-19T15:51:20.3139532Z [36;1m./nano-dora-demo[0m
+2026-12-19T15:51:20.3170322Z shell: /usr/bin/bash -e {0}
+2026-12-19T15:51:20.3170929Z ##[endgroup]
+2026-12-19T15:51:20.5584116Z 23 tests passed
+2026-12-19T15:51:20.6391909Z status=APPROVE
+2026-12-19T15:51:20.6393444Z reason=UNIQUE_SUPPORTED_CANDIDATE
+2026-12-19T15:51:20.6394009Z selected=B: Hydrochloric acid
+2026-12-19T15:51:20.6394459Z leading_score=5.885
+2026-12-19T15:51:20.6394938Z runner_up_score=0.350
+2026-12-19T15:51:20.6395405Z margin=5.535
+2026-12-19T15:51:20.6396103Z independent_sources=2
+2026-12-19T15:51:20.6396537Z proof_count=2
+2026-12-19T15:51:20.6397059Z proof[0]=fact:acid-dissociation (reference:chemistry-1)
+2026-12-19T15:51:20.6397736Z proof[1]=fact:strong-acid (reference:chemistry-2)
+2026-12-19T15:51:20.6523496Z Post job cleanup.
+2026-12-19T15:51:20.7352563Z [command]/usr/bin/git version
+2026-12-19T15:51:20.7388261Z git version 2.56.1
+2026-12-19T15:51:20.7420699Z Temporarily overriding HOME='/home/runner/work/_temp/e82bdc5f-2552-4725-bb3b-978d3e970d30' before making global git config changes
+2026-12-19T15:51:20.7422335Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T15:51:20.7426918Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+2026-12-19T15:51:20.7454213Z Removing SSH command configuration
+2026-12-19T15:51:20.7461446Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T15:51:20.7492605Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T15:51:20.7687170Z Removing HTTP extra header
+2026-12-19T15:51:20.7695223Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T15:51:20.7736795Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T15:51:20.7945257Z Removing includeIf entries pointing to credentials config files
+2026-12-19T15:51:20.7952350Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T15:51:20.7990161Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T15:51:20.8372038Z Cleaning up orphan processes
