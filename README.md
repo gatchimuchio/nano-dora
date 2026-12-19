@@ -352,3 +352,5 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/tes
 - [GitHub Actions の実行記録と証拠の保存規則](docs/GITHUB_ACTIONS_EVIDENCE.md)
 
 **Paperclipの追加能力（合成試験）**　明細数量×単価・小計・税・割引・送料・合計を整数セントで照合する能力を追加しました。HDS接続と矛盾拒否、公開10,034件の提案完全一致を[CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50467701134)で確認。公式Paperclip全問は未取得・未採点です。
+
+**Omniscienceの追加能力（合成試験）**　絶対温度と温度差を区別し、摂氏・華氏・ケルビン間の変換を検証する能力を追加しました。[CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50470050259)でPython 1,275試験および公開10,034件の提案完全一致を確認。公式Omniscience全問は未取得・未採点です。

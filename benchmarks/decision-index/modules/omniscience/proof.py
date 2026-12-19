@@ -182,6 +182,64 @@ def _rate(q):
                    frozenset({str(value)}))
 
 
+
+# Temperature readings require affine conversion, unlike a temperature
+# interval which needs only a scale factor.
+_TEMP_UNIT = r"(?:°C|°F|K|celsius|fahrenheit|kelvin|degrees? Celsius|degrees? Fahrenheit)"
+_TEMP = re.compile(r"(?:convert|what is|express) (" + _NUMERIC + r")\s*(" + _TEMP_UNIT +
+                   r") (?:in|into|to) (" + _TEMP_UNIT + r")[?.]?", re.I)
+_TEMP_DELTA = re.compile(r"(?:convert|what is|express) (?:a )?temperature (?:difference|interval|change) of (" +
+                         _NUMERIC + r")\s*(" + _TEMP_UNIT + r") (?:in|into|to) (" + _TEMP_UNIT + r")[?.]?", re.I)
+_TEMP_OPTION = re.compile(r"(" + _NUMERIC + r")\s*(" + _TEMP_UNIT + r")?", re.I)
+
+def _temperature_unit(value):
+    value = value.lower().removeprefix("degrees ").removeprefix("degree ")
+    return {"°c":"C","celsius":"C","°f":"F","fahrenheit":"F","k":"K","kelvin":"K"}.get(value)
+
+def _kelvin_reading(value, unit, delta):
+    if unit == "F":
+        return (value - (0 if delta else 32))*Fraction(5,9) + (0 if delta else Fraction(27315,100))
+    if unit == "C":
+        return value + (0 if delta else Fraction(27315,100))
+    return value
+
+def _from_kelvin(value, unit, delta):
+    if unit == "K":
+        return value
+    if not delta:
+        value -= Fraction(27315,100)
+    return value if unit == "C" else value*Fraction(9,5) + (0 if delta else 32)
+
+def _temperature(q):
+    m = _TEMP_DELTA.fullmatch(q)
+    delta = m is not None
+    m = m or _TEMP.fullmatch(q)
+    if not m:
+        return None
+    value, source, output = m.groups()
+    src, dst = _temperature_unit(source), _temperature_unit(output)
+    if not src or not dst:
+        return None
+    x = Fraction(value)
+    k = _kelvin_reading(x, src, delta)
+    if not delta and k < 0:
+        return None
+    expected = _from_kelvin(k, dst, delta)
+    return _Target("temperature.interval" if delta else "temperature.reading",
+                   (str(x), src, dst, str(k)), frozenset({str(expected)}))
+
+def _temperature_candidate(target, option, *, reverse=False):
+    m = _TEMP_OPTION.fullmatch(option)
+    if not m:
+        return False
+    x, source, dest, k = target.relation
+    if m[2] and _temperature_unit(m[2]) != dest:
+        return False
+    value = Fraction(m[1])
+    if reverse:
+        return _kelvin_reading(value, dest, target.rule == "temperature.interval") == Fraction(k)
+    return str(value) in target.admissible
+
 def _calendar(q):
     # Restrict to an explicit calendar, with no locale, timezone or reform assumptions.
     weekday = re.fullmatch(r"(?:in the gregorian calendar, )?what day of the week "
@@ -215,6 +273,8 @@ def _ordinal(text):
 
 
 def _check_value(target, candidate):
+    if target.rule.startswith("temperature."):
+        return _temperature_candidate(target, candidate, reverse=True)
     if target.rule == "units.rate":
         m = _RATE_OPTION.fullmatch(candidate)
         amount, source, unit, *_ = target.relation
@@ -428,7 +488,7 @@ def _bind(question, choices, materials, kind, *, audit=False):
     if len(set(options)) != 5 or sum(bool(_DECLINE.fullmatch(s)) for s in options) != 1:
         return None
     q = _text(question)
-    target = _record(q, materials, audit=audit) if materials else (_si(q) or _conversion(q) or _rate(q) or _calendar(q))
+    target = _record(q, materials, audit=audit) if materials else (_si(q) or _temperature(q) or _conversion(q) or _rate(q) or _calendar(q))
     if target is None:
         return None
     if target.rule.startswith("record.") and len({s.casefold() for s in options}) != len(options):
@@ -442,6 +502,8 @@ def _bind(question, choices, materials, kind, *, audit=False):
 def _supports(target: _Target, candidate: str) -> bool:
     if _DECLINE.fullmatch(candidate):
         return False
+    if target.rule.startswith("temperature."):
+        return _temperature_candidate(target, candidate)
     if target.rule == "units.rate":
         m = _RATE_OPTION.fullmatch(candidate)
         return bool(m and (not m[2] or _rate_scale(m[2]) == _rate_scale(target.relation[2]))
@@ -493,6 +555,7 @@ def verify(question, choices, materials, kind, proof) -> bool:
     target, options, facts = bound
     if proof.rule != target.rule or proof.facts != facts:
         return False
-    numeric = {"si.convert", "units.rate", "calendar.elapsed", "calendar.weekday"}
+    numeric = {"si.convert", "units.rate", "calendar.elapsed", "calendar.weekday",
+               "temperature.interval", "temperature.reading"}
     check = _check_value if target.rule in numeric else _supports
     return all(check(target, value) == (i == proof.index) for i, value in enumerate(options))

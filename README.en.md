@@ -352,3 +352,5 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/tes
 - [GitHub Actions run records and evidence retention](docs/GITHUB_ACTIONS_EVIDENCE.en.md)
 
 **Paperclip extension (synthetic tests):** Reconcile line quantities × unit prices, subtotal, tax, discount, shipping and total using integer cents. [CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50467701134) verifies HDS admission, inconsistent-document rejection and unchanged proposals across all 10,034 public rows. Official Paperclip cohort remains unavailable and unscored.
+
+**Omniscience extension (synthetic tests):** Distinguish absolute temperatures from temperature differences and verify Celsius, Fahrenheit and Kelvin conversions. [CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50470050259) passed 1,275 Python tests and confirmed unchanged proposals over all 10,034 public rows. The official Omniscience cohort remains unavailable and unscored.
