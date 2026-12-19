@@ -1,0 +1,21 @@
+{
+  "by_rule": {
+    "phase_raoult_binary": {
+      "adopted": 2,
+      "correct": 2,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 2,
+      "wrong": 0
+    }
+  },
+  "scope": "new HDS decisions only; all 12032 prior proof digests compared",
+  "totals": {
+    "adopted": 2,
+    "correct": 2,
+    "off_answered": 0,
+    "off_correct": 0,
+    "proposed": 2,
+    "wrong": 0
+  }
+}

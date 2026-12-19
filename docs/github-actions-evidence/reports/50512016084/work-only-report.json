@@ -1,0 +1,37 @@
+{
+  "by_rule": {
+    "work_cable": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "work_dot_product": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "work_lift": {
+      "adopted": 2,
+      "correct": 2,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 2,
+      "wrong": 0
+    }
+  },
+  "scope": "new HDS decisions only; all 12032 prior proof digests compared",
+  "totals": {
+    "adopted": 4,
+    "correct": 4,
+    "off_answered": 0,
+    "off_correct": 0,
+    "proposed": 4,
+    "wrong": 0
+  }
+}

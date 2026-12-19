@@ -1,0 +1,45 @@
+{
+  "by_rule": {
+    "calorimetry_molar": {
+      "adopted": 1,
+      "correct": 0,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 1
+    },
+    "work_cable": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "work_dot_product": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "work_lift": {
+      "adopted": 2,
+      "correct": 2,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 2,
+      "wrong": 0
+    }
+  },
+  "scope": "new HDS decisions only; all 12032 prior proof digests compared",
+  "totals": {
+    "adopted": 5,
+    "correct": 4,
+    "off_answered": 0,
+    "off_correct": 0,
+    "proposed": 5,
+    "wrong": 1
+  }
+}

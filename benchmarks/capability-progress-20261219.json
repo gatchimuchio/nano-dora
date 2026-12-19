@@ -715,8 +715,23 @@
       "local_new_proofs": 1,
       "local_key_agreement": 0,
       "adopted": false,
-      "reason": "Mismatch with distributed key; no key-specific override or exclusion"
-    }
+      "reason": "Mismatch with distributed key; no key-specific override or exclusion",
+      "ci_confirmed": true
+    },
+    "independent_component_audits": [
+      {
+        "run_id": 50512016084,
+        "correct": 4,
+        "wrong": 0,
+        "prior_proofs_exact": 1777
+      },
+      {
+        "run_id": 50512225429,
+        "correct": 2,
+        "wrong": 0,
+        "prior_proofs_exact": 1777
+      }
+    ]
   },
   "official_score": null,
   "source_revision": "MINIDORA-BETA fe5822de63644bdaea9208a98046f71684dffae2",
