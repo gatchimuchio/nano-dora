@@ -591,33 +591,37 @@
       "monochromatic": {
         "adopted": 1,
         "adopted_correct": 1
+      },
+      "quantum_spin": {
+        "adopted": 4,
+        "adopted_correct": 4
       }
     },
-    "baseline": "Local full comparison of all 12,032 proofs, 1,783 prior proofs exact, four new HDS decisions all correct. Independent combined CI pending.",
+    "baseline": "Local full comparison of all 12,032 proofs, 1,787 prior proofs exact, four new HDS decisions all correct. Independent quantum CI pending.",
     "impact": {
-      "adopted": 1787,
-      "adopted_correct": 1766,
-      "gain": 1766,
+      "adopted": 1791,
+      "adopted_correct": 1770,
+      "gain": 1770,
       "off_correct_on_proposed": 0,
-      "off_suspended": 1787,
-      "on_correct_on_proposed": 1766,
+      "off_suspended": 1791,
+      "on_correct_on_proposed": 1770,
       "on_suspended": 0,
-      "proposed": 1787,
+      "proposed": 1791,
       "regression": 0
     },
     "impact_output_sha256": null,
     "local_coverage": {
-      "adopted_fraction": 0.14852061170212766,
+      "adopted_fraction": 0.1488530585106383,
       "all_rows_correct": false,
       "denominator": 12032,
-      "known_correct": 1766,
-      "known_noncorrect": 10266,
-      "max_possible_correct": 1766,
+      "known_correct": 1770,
+      "known_noncorrect": 10262,
+      "max_possible_correct": 1770,
       "unmeasured": 0
     },
     "local_input_sha256": "ea816b252d4ebddc824c2cda22346a54fa17dcc84fc2de5b58a06fec1c57c431",
     "mode": "all_rows",
-    "net_correct": 1766,
+    "net_correct": 1770,
     "off": {
       "accuracy": 0,
       "correct": 0,
@@ -628,17 +632,17 @@
       "wrong_answers": 0
     },
     "on": {
-      "accuracy": 0.1467752659574468,
-      "correct": 1766,
+      "accuracy": 0.14710771276595744,
+      "correct": 1770,
       "state_counts": {
-        "COMMIT": 1787,
-        "SUSPEND": 10245
+        "COMMIT": 1791,
+        "SUSPEND": 10241
       },
-      "unanswered": 10245,
+      "unanswered": 10241,
       "wrong_answers": 21
     },
     "output_sha256": null,
-    "previous_commit": "1f25808ca9f318d81ab85b9b857221dadf8e2064",
+    "previous_commit": "b1832414b9726443cf384917122a5ebaa21bc8da",
     "rows": 12032,
     "source_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
     "version": "mmlu-pro-proof-v5-capabilities",
@@ -695,22 +699,20 @@
       "adopted": false
     },
     "local_delta_evidence": {
-      "baseline_proof_sha256": "47ec5a8cf813109e51e7afc7e51078e2297be5f7bd0d245f021217df7327aac1",
-      "current_proof_sha256": "515d0016413247ce3ce73caa774bbb72a270c1820e41d2cd1ff80ff3e8832ad1",
-      "delta_results_sha256": "7bc5a359a872410b73b2a296ea08e00bcc7ea6778aa5b9619cbb9f92fd247ba2",
-      "prior_proofs_exact": 1783,
+      "baseline_proof_sha256": "515d0016413247ce3ce73caa774bbb72a270c1820e41d2cd1ff80ff3e8832ad1",
+      "current_proof_sha256": "38a2de6c4deed059251eefe6e69be26e5f92dc7a12a906c961102b0d4a3d32e3",
+      "delta_results_sha256": "3f4cfbeabd4a18ac2cd038834d069111ced0bd604f4f167450498f215f2fffb5",
+      "prior_proofs_exact": 1787,
       "new_proofs": 4,
       "correct": 4,
       "wrong": 0,
-      "unit_tests_passed": 1290,
-      "additional_graph_test_passed": true,
       "by_rule": {
-        "laplace_euler_four": 1,
-        "laplace_log_ratio": 1,
-        "laplace_exponential_power": 1,
-        "monochromatic_min": 1
+        "quantum_spin_projection": 1,
+        "quantum_spin_magnitude": 2,
+        "quantum_mass_invariant": 1
       },
-      "note": "Local full proof comparison and delta HDS score; 1,290-test run plus separately verified graph test. Independent CI pending."
+      "note": "Local all-row proof comparison and separate paired HDS delta score; independent CI pending.",
+      "unit_tests_passed": 1293
     },
     "reproduction_pending": {
       "run_id": 50511310001,
@@ -761,9 +763,34 @@
       }
     ],
     "delta_ci_pending": {
-      "run_id": 50514862562,
-      "source_commit": "e54cb2055330d837d8b5fca8645bc423f9a9fa03",
-      "scope": "combined Laplace and graph"
+      "run_id": 50515783809,
+      "source_commit": "f3f78c26f8d1c501ce993efc0a12364a07dba8ac",
+      "scope": "spin angular momentum and invariant mass"
+    },
+    "prior_pending_delta": {
+      "local_delta_evidence": {
+        "baseline_proof_sha256": "47ec5a8cf813109e51e7afc7e51078e2297be5f7bd0d245f021217df7327aac1",
+        "current_proof_sha256": "515d0016413247ce3ce73caa774bbb72a270c1820e41d2cd1ff80ff3e8832ad1",
+        "delta_results_sha256": "7bc5a359a872410b73b2a296ea08e00bcc7ea6778aa5b9619cbb9f92fd247ba2",
+        "prior_proofs_exact": 1783,
+        "new_proofs": 4,
+        "correct": 4,
+        "wrong": 0,
+        "unit_tests_passed": 1290,
+        "additional_graph_test_passed": true,
+        "by_rule": {
+          "laplace_euler_four": 1,
+          "laplace_log_ratio": 1,
+          "laplace_exponential_power": 1,
+          "monochromatic_min": 1
+        },
+        "note": "Local full proof comparison and delta HDS score; 1,290-test run plus separately verified graph test. Independent CI pending."
+      },
+      "delta_ci_pending": {
+        "run_id": 50514862562,
+        "source_commit": "e54cb2055330d837d8b5fca8645bc423f9a9fa03",
+        "scope": "combined Laplace and graph"
+      }
     }
   },
   "official_score": null,
