@@ -63,6 +63,7 @@ from mmlu_language import infer as infer_language
 from mmlu_mechanics import infer as infer_mechanics
 from mmlu_stats import infer as infer_stats
 from mmlu_probability import infer as infer_probability
+from mmlu_mendelian import infer as infer_mendelian
 
 
 VERSION = "mmlu-pro-proof-v5-capabilities"
@@ -1070,7 +1071,7 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
                   infer_economics, infer_thermal, infer_optics, infer_commerce, infer_numeric, infer_markets, infer_geometry,
                   infer_series, infer_sampling, infer_linear,
                   infer_accounting, infer_atoms, infer_design, infer_discourse, infer_electrical, infer_motion,
-                  infer_thermofluid, infer_waves, infer_finance, infer_emfield, infer_computing, infer_number_theory, infer_ode, infer_solution, infer_laplace, infer_electronics, infer_radix, infer_random_variables, infer_polynomial_roots, infer_molecular, infer_decay, infer_information, infer_microeconomics):
+                  infer_thermofluid, infer_waves, infer_finance, infer_emfield, infer_computing, infer_number_theory, infer_ode, infer_solution, infer_laplace, infer_electronics, infer_radix, infer_random_variables, infer_polynomial_roots, infer_molecular, infer_decay, infer_information, infer_microeconomics, infer_mendelian):
         match = infer(question, normalized_choices)
         if match is not None:
             index, rule, expression, value = match
