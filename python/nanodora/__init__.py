@@ -5,11 +5,12 @@ from string import ascii_uppercase
 
 from minidora.HDS構文化器_v1 import 公開HDSコンパイラ
 from minidora.HDS選択継承循環 import 入力残差影成果名, 回答成果名, 現行結果成果名, 参照成果名
+from .module_contract import 命題観測, 判断能力
 from .support import 支援設定, 観測セッション, 文書参照供給器, 公開参照供給器, Web検索供給器
 from minidora.HDS駆動コア import HDS駆動コア
 from minidora.参照 import 参照記録
 
-__all__ = ["入力不正", "判断", "支援設定", "文書参照供給器", "公開参照供給器", "Web検索供給器"]
+__all__ = ["入力不正", "判断", "支援設定", "文書参照供給器", "公開参照供給器", "Web検索供給器", "命題観測", "判断能力"]
 
 
 class 入力不正(ValueError):
@@ -65,6 +66,8 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
         raise 入力不正("科学モジュールは真偽値")
     構文化器 = 公開HDSコンパイラ()
     セッション = None
+    登録作用 = None
+    作業記憶 = None
     if 支援 is not None:
         if not isinstance(支援, 支援設定):
             raise 入力不正("支援には支援設定が必要")
@@ -85,6 +88,9 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
                     formula_query=getattr(構文化器,"formula_query",None),
                     formula_request=getattr(構文化器,"formula_request",None),
                     hypotheses=仮説群 if all(仮説群) else ()) if 支援.参照供給器 is not None else None
+        from .reasoning_memory import 推論作業記憶
+        作業記憶 = セッション.memory if セッション is not None else 推論作業記憶()
+        作業記憶.observe(参照群)
         演算 = (支援.演算器 if 支援.演算器 is not None else 計算実行器()) if 支援.計算 else None
         from .relationship_support import 外部関係作用, 事実結合作用, 提供資料共同作用, 提供資料関係作用, 専門数量作用, 関係採用証明
         from minidora.模型 import 候補共同参照作用, 参照関係寄与作用
@@ -146,11 +152,23 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
             if 計画 is not None:
                 演算 = 観測演算器(演算)
                 能力群.append(数量等価作用(演算, 計画, 問い, 束.数量計算契約))
+        if 支援.登録能力 and not 宣言適用 and not 参照群:
+            from .module_contract import 能力観測作用, 能力整合作用
+            登録作用 = 能力観測作用(問い, 候補群, 支援.登録能力, 作業記憶)
+            # No benchmark identity participates in the condition.
+            # Closed inventories/supplied document questions stay isolated.
+            if 登録作用.observations() or 登録作用.conflict:
+                # Neither native lexical score nor legacy auxiliary
+                # reasoning may override a checked module observation.
+                能力群 = [a for a in 能力群 if not isinstance(a, (候補共同参照作用, 提供資料共同作用, 参照関係寄与作用, 提供資料関係作用))]
+                能力群 = [能力整合作用((*能力群,登録作用),登録作用)]
+            else:
+                登録作用 = None
         模型 = type(標準)(標準.関係群, 形成済み関係群=標準.形成済み関係群, 能力作用群=tuple(能力群))
         実行 = コア.選択実行(
             問い, 候補群, 初期参照=参照群, 参照供給器=セッション,
             計算実行器_=演算, 模型核=模型, カーネル正本=束,
-            既存能力継承=not (宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 論理作用.applicable or 式適用 or 意味適用),
+            既存能力継承=not (登録作用 is not None or 宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 論理作用.applicable or 式適用 or 意味適用),
             最大回復回数=支援.最大回復回数,
             拡張採用証明=関係採用証明 if セッション is not None else None,
         )
@@ -192,7 +210,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
             "能力根拠": 支援根拠,
             "検索実行回数": セッション.calls if セッション is not None else 0,
             "検索状態": dict(セッション.events) if セッション is not None else {},
-            "推論作業記憶": セッション.memory.snapshot() if セッション is not None else {},
+            "推論作業記憶": 作業記憶.snapshot() if 作業記憶 is not None else {},
             "参照": [{"識別子": r.識別子, "由来": r.由来, "供給器": r.供給器}
                     for r in 成果.get(参照成果名, ())],
         }

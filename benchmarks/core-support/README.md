@@ -139,3 +139,35 @@ A source-clause memory uses a bounded grammar and the original MINIDORA language
 命題記憶は明示的な条件関係の論理積・論理和を処理し、多段の証明に利用する。
 どちらも各判断に閉じ、候補や正答を演算の入力にしない。一般自然言語理解の
 完成を意味しない。
+
+
+### Composable calculation capability / 登録演算能力
+
+The installed Python API accepts a tuple of trusted, stateless adapters via
+`支援設定(登録能力=(module,))`. Each declares a name/version and returns
+`命題観測` (a candidate proposition with a non-empty derivation trace).
+The adapter receives only question and candidates. It cannot use the
+contract to set a terminal or modify the HDS core. Python code is trusted,
+not sandboxed. Conflicting observations abstain instead of voting.
+Supplied-document and closed-tool tasks are excluded from this calculation
+adapter; their evidence boundary is unchanged. Existing specialist readers
+are reused through `specialist_module.py`, with exact input/reversal proof
+verification. Their historical specialized admission routes remain intact;
+the common-model route has separate measurements and is not guaranteed to
+reproduce historical resolutions of compiler residuals.
+
+The full-cohort runner installs this adapter explicitly with
+`--specialist-calculations` regardless of benchmark identity. Its manifest
+records the capability configuration. The isolated worker receives only
+the existing audited calculation source and the question inputs.
+
+登録能力は信頼済み・無状態の演算アダプターに限定し、名前・版・根拠付き命題の
+契約で接続する。旧専用の採用経路は保存するが、新経路の成績とは混同しない。
+作業記憶は設問ごとに独立し、同一モジュールの観測を再利用する。
+競合を投票で解消せず、閉鎖された資料・ツールの評価境界は保持する。
+
+Prior semantic grammar diagnostic (source commit `815a7fa`): 81 of
+12,032 question-only inputs satisfied the finite grammar; all 81 suspended
+on the pinned independent five-book corpus (12 fetches, recovery 2).
+This is a selected capability diagnostic, not the official cohort score.
+No correct answer was established by that diagnostic.

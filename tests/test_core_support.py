@@ -490,6 +490,61 @@ class CoreSupport(unittest.TestCase):
         self.assertIsNone(result["採用"])
         self.assertEqual(result["支援観測"]["推論作業記憶"]["semantic_clauses"],0)
 
+    def test_registered_specialist_reconnects_existing_calculation(self):
+        import sys
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[1]/"benchmarks"
+        sys.path.insert(0,str(root/"mmlu-pro"))
+        sys.path.insert(0,str(root/"core-support"))
+        from specialist_module import SpecialistCalculations
+        cfg=支援設定(文書参照供給器(()),登録能力=(SpecialistCalculations(),))
+        q={"問い":"Find the derivative of f(x) = x^3 + 2x^2 - 4x + 1 with respect to x.",
+           "候補":["3x^2 + 4x - 4","3x^2 + 2x - 4","x^3 + 4x - 4"]}
+        r=判断(q,支援=cfg)
+        self.assertEqual(r["採用"]["本文"],q["候補"][0])
+        self.assertEqual(r["支援観測"]["推論作業記憶"]["module_evaluations"],1)
+        self.assertEqual(r["支援観測"]["検索実行回数"],0)
+        self.assertTrue(any("polynomial_derivative" in t for x in r["支援観測"]["能力根拠"] for t in x["根拠"]))
+        q["候補"].reverse()
+        self.assertEqual(判断(q,支援=cfg)["採用"]["ラベル"],"C")
+        unresolved=判断({"問い":"What does Module A regulate?","候補":["pressure","flow"]},支援=cfg)
+        self.assertIsNone(unresolved["採用"])
+        self.assertEqual(unresolved["支援観測"]["推論作業記憶"]["module_observations"],0)
+
+    def test_registered_modules_disagree_without_voting(self):
+        from nanodora import 命題観測
+        class Calculation:
+            版="1"
+            def __init__(self,name,text):
+                self.名前=name
+                self.text=text
+            def 観測(self,q,c):
+                return (命題観測(self.text,("synthetic observation",)),)
+        a=Calculation("test-a","8")
+        b=Calculation("test-b","7")
+        req={"問い":"What is 3 + 5?","候補":["7","8"]}
+        cfg=支援設定(登録能力=(a,b))
+        self.assertIsNone(判断(req,支援=cfg)["採用"])
+        with self.assertRaises(ValueError):
+            支援設定(登録能力=(a,a))
+        with self.assertRaises(ValueError):
+            支援設定(登録能力=(a,),計算=False)
+        class Outside(Calculation):
+            def 観測(self,q,c):
+                return (命題観測("unlisted",("synthetic",)),)
+        with self.assertRaises(ValueError):
+            判断(req,支援=支援設定(登録能力=(Outside("outside",""),)))
+
+    def test_nonapplicable_module_keeps_web_and_memory(self):
+        class NoCalculation:
+            名前="empty"
+            版="1"
+            def 観測(self,q,c):
+                return ()
+        r=判断(self.request,支援=支援設定(文書参照供給器([self.record]),登録能力=(NoCalculation(),),最大回復回数=1))
+        self.assertEqual(r["採用"]["本文"],"Mars")
+        self.assertEqual(r["支援観測"]["推論作業記憶"]["module_evaluations"],1)
+
     def test_semantic_memory_scope_and_contradiction(self):
         from nanodora.semantic_memory import parse_text,parse_clause
         self.assertFalse(parse_text("f","If the motor is active, the pump is running."))

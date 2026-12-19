@@ -20,6 +20,7 @@ class 推論作業記憶:
         self.records = {}
         self.facts = {}
         self._semantic = {}
+        self._modules = {}
         self.revision = 0
         self._graphs = {}
         self._proofs = {}
@@ -98,6 +99,18 @@ class 推論作業記憶:
             self.metrics["semantic_reuse"]+=1
         return self._semantic[key]
 
+    def module_observations(self,key,observe):
+        from .module_contract import 命題観測
+        if key not in self._modules:
+            values=observe()
+            if not isinstance(values,tuple) or any(not isinstance(v,命題観測) for v in values):
+                raise TypeError("invalid module observation contract")
+            self._modules[key]=values
+            self.metrics["module_evaluations"]+=1
+        else:
+            self.metrics["module_reuse"]+=1
+        return self._modules[key]
+
     def snapshot(self):
         return {"sources":len(self.records), "facts":sum(map(len,self.facts.values())),
-                "revision":self.revision, "semantic_clauses":sum(map(len,self._semantic.values())), **dict(self.metrics)}
+                "revision":self.revision, "semantic_clauses":sum(map(len,self._semantic.values())), "module_observations":sum(map(len,self._modules.values())), **dict(self.metrics)}

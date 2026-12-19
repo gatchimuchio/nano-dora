@@ -25,7 +25,7 @@ def read_rows(path):
         yield from (json.loads(line) for line in file if line.strip())
 
 
-def initialize(mode, corpus, budget, recovery):
+def initialize(mode, corpus, budget, recovery, specialist=False):
     global CONFIG
     provider = None
     if mode == "corpus":
@@ -34,7 +34,11 @@ def initialize(mode, corpus, budget, recovery):
         ) for r in read_rows(corpus))
     elif mode == "live":
         provider = 公開参照供給器()
-    CONFIG = 支援設定(provider, 外部通信=mode == "live",
+    modules=()
+    if specialist:
+        from specialist_module import SpecialistCalculations
+        modules=(SpecialistCalculations(),)
+    CONFIG = 支援設定(provider, 外部通信=mode == "live", 登録能力=modules,
                     最大検索回数=budget, 最大回復回数=recovery)
 
 
@@ -64,6 +68,7 @@ def main():
     p.add_argument("--cohort", choices=tuple(PROFILES), required=True)
     p.add_argument("--open-web-diagnostic", action="store_true")
     p.add_argument("--corpus", type=Path)
+    p.add_argument("--specialist-calculations", action="store_true", help="Explicitly install the verified calculation adapter")
     p.add_argument("--budget", type=int, default=12)
     p.add_argument("--recovery", type=int, default=2)
     p.add_argument("--workers", type=int, default=4)
@@ -89,7 +94,7 @@ def main():
     started = time.monotonic()
     with a.output.open("x", encoding="utf-8", buffering=1) as out, ProcessPoolExecutor(
         max_workers=a.workers, initializer=initialize,
-        initargs=(a.mode, a.corpus, a.budget, a.recovery),
+        initargs=(a.mode, a.corpus, a.budget, a.recovery, a.specialist_calculations),
     ) as pool:
         for (i, identifier, _), result in zip(jobs, pool.map(run, (x[2] for x in jobs), chunksize=1)):
             counters[result["status"]] += 1
@@ -101,7 +106,7 @@ def main():
                 "input_sha256": hashlib.sha256(a.input.read_bytes()).hexdigest(),
                 "corpus_sha256": hashlib.sha256(a.corpus.read_bytes()).hexdigest() if a.corpus else None,
                 "predictions_sha256": hashlib.sha256(a.output.read_bytes()).hexdigest(),
-                "budget": a.budget, "recovery": a.recovery,
+                "budget": a.budget, "recovery": a.recovery, "specialist_calculations":a.specialist_calculations,
                 "seconds": time.monotonic() - started}
     a.output.with_suffix(a.output.suffix + ".manifest.json").write_text(json.dumps(metadata, indent=2))
     print(json.dumps(metadata), flush=True)

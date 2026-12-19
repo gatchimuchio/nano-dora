@@ -123,8 +123,20 @@ class 支援設定:
     一検索上限: int = 4
     最大回復回数: int = 3
     演算器: object = None
+    登録能力: tuple = ()
 
     def __post_init__(self):
+        if not isinstance(self.登録能力,tuple):
+            raise TypeError("登録能力は不変tuple")
+        names=[]
+        for module in self.登録能力:
+            if not all(isinstance(getattr(module,k,None),str) and getattr(module,k).strip() for k in ("名前","版")) or not callable(getattr(module,"観測",None)):
+                raise TypeError("登録能力の観測契約が不正")
+            names.append(module.名前)
+        if len(set(names))!=len(names):
+            raise ValueError("登録能力名の重複")
+        if self.登録能力 and not self.計算:
+            raise ValueError("登録演算能力には計算許可が必要")
         if type(self.外部通信) is not bool or type(self.計算) is not bool:
             raise ValueError("通信・計算は真偽値")
         for value, max_value in ((self.最大検索回数, 256), (self.一検索上限, 16), (self.最大回復回数, 6)):
