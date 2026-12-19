@@ -689,7 +689,8 @@ def propose(question, choices, materials, kind):
             if prior is not None:
                 return prior
             from . import authentication
-            result = authentication.resolve(q, body)
+            from . import milestones
+            result = authentication.resolve(q, body) or milestones.resolve(q, body)
             if result is None:
                 return None
             truth, rule, facts = result
