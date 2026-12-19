@@ -599,7 +599,10 @@ def propose(question, choices, materials, kind) -> Evidence | None:
             from . import observations, journey, requirements, lookup, schema_roles
             supplemental = [p for plugin in (observations, journey, requirements, lookup, schema_roles)
                             if (p := plugin.propose(question, choices, materials, kind)) is not None]
-            return supplemental[0] if len({p.index for p in supplemental}) == 1 else None
+            if supplemental:
+                return supplemental[0] if len({p.index for p in supplemental}) == 1 else None
+            from . import structured_argument
+            return structured_argument.propose(question, choices, materials, kind)
         index, rule, observations = result
         # Bind the evidence to the exact input without persisting conversations,
         # arguments or credentials. Sorting keeps the binding order-independent.
