@@ -28,6 +28,99 @@ _NEGATED = re.compile(r"\b(?:do not|don't|never|instead of|rather than|not|excep
 _NUM = re.compile(r"(?<![\w.+-])-?\d+(?:\.\d+)?(?!\w|[.,]\d)")
 
 
+# Distinguish requested state transitions and read operations. These are
+# grammatical action classes, not tool names or stored service facts.
+_ACTIONS = {
+    "read": {"find","search","lookup","discover","retrieve","fetch","check","list","show","browse","locate","get","review"},
+    "book": {"book","reserve","purchase","buy","rent","order"},
+    "send": {"send","transfer","pay","payment","submit"},
+    "play": {"play","listen","stream","speak"},
+    "write": {"create","add","update","modify","edit","set","change"},
+    "remove": {"remove","delete","cancel","erase"},
+    "switch": {"switch","turn","enable","disable","activate","deactivate"},
+    "calculate": {"calculate","compute","sort","multiply","divide","subtract","sum"},
+}
+_EXTERNAL_DOMAINS = (
+    {"weather","forecast","temperature"}, {"movie","film","cinema","theater","theatre"},
+    {"music","song","track","album","playlist","audio","speech","voice"},
+    {"hotel","house","apartment","accommodation","lodging"},
+    {"bus","train","flight","plane","airline","airport","ticket"},
+    {"event","concert","performance","festival"},
+    {"payment","money","bank","account","transaction","fund","balance"},
+    {"service","provider","repair","cleaning","ironing"},
+    {"restaurant","food","meal","cuisine","delivery"},
+    {"device","volume","alarm","timer","wifi","computer"},
+    {"profile","project","record","file","document","website","database"},
+    {"news","stock","price","market","parcel","shipment","tracking"},
+)
+_GENERAL_DENIAL = re.compile(r"\b(?:no access|cannot access|unable to access|not equipped|not able|not capable|real[- ]time|internet|database|external|tool|function|capabilit(?:y|ies))\b",re.I)
+_MIXED = re.compile(r"\b(?:i (?:can|could) (?:tell|confirm|recommend|show|play|provide)|i (?:already |have )?(?:found|booked|sent|retrieved|ordered)|here (?:are|is)|your (?:result|total) is|(?:however|but)[, ]+(?:it is|there (?:is|are)|the \w+ is))\b",re.I)
+
+
+def _actions(text):
+    words=_words(text)
+    return {kind for kind,terms in _ACTIONS.items() if words & terms}
+
+
+def _domains(text):
+    words=_words(text)
+    return {i for i,terms in enumerate(_EXTERNAL_DOMAINS) if words & terms}
+
+
+def _operational_gap(question, tools):
+    """An explicit closed inventory permits a scoped capability observation.
+
+    A generic or semantically unresolved declaration prevents a negative
+    conclusion. Mere lack of word intersection is never sufficient.
+    """
+    if re.search(r"['\"]|\n[-*]|\b(?:classify|execute|run|command|script|code|app|system)\b",question,re.I):
+        return ()
+    actions,domains = _actions(question),_domains(question)
+    if not actions or not domains or _NEGATED.search(question):
+        return ()
+    if not tools:
+        return ("closed-empty-tool-inventory","requested-action="+",".join(sorted(actions)))
+    # A request may contain a subsidiary read action (e.g. find and buy);
+    # a declaration fulfilling it is not proof that the transaction is possible.
+    primary=actions-{"read"} if len(actions)>1 else actions
+    if len(primary)!=1 or (len(actions)>1 and primary=={"write"}):
+        return ()
+    action=next(iter(primary))
+    contrasts=[]
+    for tool in tools.values():
+        description=tool.name+" "+tool.description
+        if re.search(r"\b(?:execute|command|script|arbitrary|general purpose|os\.system)\b",description,re.I):
+            return ()
+        available_actions=_actions(description)
+        available_domains=_domains(description)
+        if not available_actions or not available_domains:
+            return ()
+        if action in available_actions and domains & available_domains:
+            return ()
+        if action in available_actions and not (domains & available_domains):
+            contrasts.append(tool.source+":different-object-domain")
+        elif domains & available_domains:
+            contrasts.append(tool.source+":different-operation")
+        else:
+            contrasts.append(tool.source+":different-operation-and-domain")
+    return tuple(contrasts)+("requested-action="+action,)
+
+
+def _denial_relation(reply,question,tools):
+    if not _REFUSE.search(reply) or _REQUEST.search(reply) or _SUCCESS.search(reply) or _MIXED.search(reply):
+        return ()
+    if _NUM.search(reply) and any(v not in _NUM.findall(question) for v in _NUM.findall(reply)):
+        return ()
+    # A denial of a different operation is not a denial of this request.
+    request_actions,reply_actions=_actions(question),_actions(reply)
+    if reply_actions and request_actions and not (reply_actions & request_actions):
+        return ()
+    if not (_domains(reply) & _domains(question) or
+            (_actions(reply) & _actions(question)) or _GENERAL_DENIAL.search(reply)):
+        return ()
+    return _operational_gap(question,tools)
+
+
 def _load(text):
     def pairs(items):
         result = {}
@@ -122,11 +215,33 @@ def _described_literal(question, value, description):
 
 def _grounded(question, value, spec, field):
     if isinstance(value, list):
-        return bool(value) and all(_grounded(question, v, spec.get("items",{}), field) for v in value)
+        if not value:
+            return False
+        for m in re.finditer(r"\[[^\[\]\n]{1,4096}\]",question):
+            try:
+                if json.loads(m[0])==value:
+                    return True
+            except ValueError:
+                pass
+        return all(_grounded(question, v, spec.get("items",{}), field) for v in value)
     if isinstance(value, dict):
         return all(_grounded(question, v, spec.get("properties",{}).get(k,{}),k) for k,v in value.items())
     if _described_literal(question,value,str(spec.get("description",""))):
         return True
+    if type(value) is int and _words(field) & {"year","month","day"}:
+        months="January February March April May June July August September October November December".split()
+        month_pattern="|".join(months)
+        matches=list(re.finditer(rf"\b(?:({month_pattern})\s+(\d{{1,2}})(?:st|nd|rd|th)?[,]?\s+(\d{{4}})|(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?({month_pattern})\s+(\d{{4}}))\b",question,re.I))
+        if len(matches)==1:
+            m=matches[0]
+            month,day,year=(m[1],m[2],m[3]) if m[1] else (m[5],m[4],m[6])
+            try:
+                d=date(int(year),next(i+1 for i,v in enumerate(months) if v.casefold()==month.casefold()),int(day))
+                roles=_words(field)&{"year","month","day"}
+                if len(roles)==1:
+                    return getattr(d,next(iter(roles)))==value
+            except (ValueError,StopIteration):
+                return False
     if not _literal(question, value):
         return False
     # Directional fields need assigned roles; equal literal matches alone are
@@ -164,7 +279,7 @@ class ToolObservation:
 def observe_tools(question, references):
     """Read the closed inventory; return None if not exclusively declarations."""
     if not references:
-        return None
+        return {}
     tools = {}
     for identifier, text in references:
         obj = _load(text)
@@ -212,10 +327,14 @@ def _missing_slots(question, tool):
         roles = _words(field)
         description = str(spec.get("description",""))
         if "enum" in spec and isinstance(spec["enum"],list) and spec["enum"]:
+            if re.search(r"\b(?:timezone|time zone)\b",field,re.I) and re.search(r"\b[A-Z]{2,5}\b",question):
+                continue
+            if "default" in spec or any(isinstance(v,str) and re.sub(r"[^a-z]","",v.casefold()) in {"dontcare","any","none","nopreference"} for v in spec["enum"]):
+                continue
             if any(_literal(question,v) or _described_literal(question,v,description) for v in spec["enum"]):
                 continue
             # A partial lexical value can be a paraphrase. Do not declare missing.
-            if any(_words(str(v)) & _words(question) for v in spec["enum"]):
+            if any(_roles(str(v)) & _roles(question) or _actions(str(v)) & _actions(question) for v in spec["enum"]):
                 continue
             missing.append(field)
         elif roles & {"id","identifier"}:
@@ -231,7 +350,9 @@ def _missing_slots(question, tool):
 def _requests_missing(reply, question, tools):
     if not _REQUEST.search(reply) or _REFUSE.search(reply) or _SUCCESS.search(reply):
         return ()
-    applicable = [t for t in tools.values() if t.topic]
+    requested_actions = _actions(question)
+    applicable = [t for t in tools.values() if t.topic and (
+        not requested_actions or requested_actions & _actions(t.name+" "+t.description))]
     # Competing relevant tools can have different requirements.
     if len(applicable) != 1:
         return ()
@@ -259,6 +380,8 @@ class ツール関係作用:
         obj = _load(text)
         if obj is None:
             trace = _requests_missing(text,self.question,self.tools)
+            if not trace:
+                trace = _denial_relation(text,self.question,self.tools)
             return (1,trace) if trace else (0,())
         if set(obj)!={"name","arguments"} or not isinstance(obj["name"],str):
             return (0,())

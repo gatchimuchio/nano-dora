@@ -8,6 +8,7 @@ independently; the existing MINIDORA model and HDS decide the terminal.
 import ast
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
+import math
 import re
 
 from minidora.コア.値 import 署名
@@ -114,8 +115,13 @@ class 数量等価作用:
                 value = _number(self.executor.observed[ref.識別子])
                 expected_id = "compute:" + 署名((self.plan.計算IR.名称, self.plan.計算IR.版,
                                                 self.plan.初期状態, self.executor.observed[ref.識別子]))
-                if value == expected and ref.識別子 == expected_id:
-                    trusted.append((ref.識別子, value))
+                # Compare the actual floating ABI result to the correctly
+                # rounded exact rational. No relative tolerances permit a
+                # different computed value. Choice equivalence remains exact.
+                raw = self.executor.observed[ref.識別子]
+                rounded = type(raw) is float and math.isfinite(raw) and raw == float(expected)
+                if (value == expected or rounded) and ref.識別子 == expected_id:
+                    trusted.append((ref.識別子, expected))
         if len(trusted) != 1 or sum(candidate == trusted[0][1] for _, candidate in parsed) != 1:
             return {}
         identifier, value = trusted[0]

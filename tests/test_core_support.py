@@ -71,7 +71,9 @@ class CoreSupport(unittest.TestCase):
             ("Calculate 4 - 9.", ["-5", "5"], "-5"),
             ("Calculate 3 / 5.", ["0.5", "0.6"], "0.6"),
             ("Calculate 3 + 5.", ["8", "8.0"], None),
-            ("Calculate (3 + 5) * 2.", ["8", "16"], None),
+            ("Calculate (3 + 5) * 2.", ["8", "16"], "16"),
+            ("Calculate 1 / 3.", ["1/3", "0.33"], "1/3"),
+            ("Calculate 2 + 3 * 4.", ["20", "14"], "14"),
         ]:
             executor = Observed()
             result = 判断({"問い": q, "候補": choices}, 支援=支援設定(演算器=executor))
@@ -160,3 +162,77 @@ class CoreSupport(unittest.TestCase):
         q["候補"]=[opts[0],opts[0],opts[1]]
         q["問い"]="Plan transport from Osaka to Tokyo by train."
         self.assertIsNone(判断(q,支援=支援設定())["採用"])
+
+    def test_fact_chain_with_multiple_independent_sources(self):
+        request={"問い":"Which animal is a vertebrate?","候補":["Dolphin","Octopus"]}
+        records=[参照記録("m1","Dolphin","A dolphin is a mammal.","fixture A","fixture"),
+                 参照記録("m2","Mammals","All mammals are vertebrates.","fixture B","fixture")]
+        result=判断(request,支援=支援設定(文書参照供給器(records),最大回復回数=1))
+        self.assertEqual(result["採用"]["本文"],"Dolphin")
+        relation=next(r for r in result["支援観測"]["能力根拠"] if r["関係"]=="参照関係寄与:事実結合")
+        self.assertEqual(len(relation["根拠"]),2)
+        request["候補"].reverse()
+        self.assertEqual(判断(request,支援=支援設定(文書参照供給器(records),最大回復回数=1))["採用"]["ラベル"],"B")
+        records.append(参照記録("m3","Mammals","No mammals are vertebrates.","fixture C","fixture"))
+        self.assertIsNone(判断(request,支援=支援設定(文書参照供給器(records),最大回復回数=1))["採用"])
+
+    def test_fact_graph_scope_and_relation_algebra(self):
+        from nanodora.fact_graph import FactGraph, parse_facts, Proposition
+        def proof(text,p):
+            return FactGraph(parse_facts("f",text)).prove(p)
+        member=Proposition("a-1","member","device")
+        self.assertTrue(proof("A-1 is a sensor. All sensors are devices.",member).supported)
+        self.assertTrue(proof("A-1 is a sensor. No sensors are devices.",member).contradicted)
+        self.assertFalse(proof("A-1 is a sensor. Some sensors are devices.",member).supported)
+        self.assertFalse(proof("A-1 is a sensor. If it holds, all sensors are devices.",member).supported)
+        self.assertFalse(proof("A-1 is not a sensor. All sensors are devices.",member).supported)
+        self.assertFalse(proof("A-1 is a sensor. All devices are sensors.",member).supported)
+        containment=Proposition("valve","inside","plant b")
+        self.assertTrue(proof("Valve is located in Cabinet A. Cabinet A is located in Plant B.",containment).supported)
+        order=Proposition("x","greater than","z")
+        self.assertTrue(proof("X is greater than Y. Y is greater than Z.",order).supported)
+        self.assertFalse(proof("X is greater than Y. Z is greater than Y.",order).supported)
+
+    def test_live_source_cannot_receive_private_materials(self):
+        request=dict(self.request,資料=[{"識別子":"private","本文":"secret"}])
+        with self.assertRaises(入力不正):
+            判断(request,支援=支援設定(文書参照供給器([self.record]),外部通信=True))
+
+    def test_inability_requires_scoped_closed_inventory(self):
+        import json
+        schema={"name":"find_movie","description":"Find movie by title.",
+                "parameters":{"type":"object","properties":{},"required":[]}}
+        req={"問い":"Find train tickets for me.",
+             "候補":[json.dumps({"name":"find_train","arguments":{}}),
+                     "I cannot find train tickets with the tools provided.","Which date?","I found a ticket."],
+             "資料":[{"識別子":"schema","本文":json.dumps(schema)}]}
+        self.assertEqual(判断(req,支援=支援設定())["採用"]["ラベル"],"B")
+        req["資料"]=[]
+        self.assertEqual(判断(req,支援=支援設定())["採用"]["ラベル"],"B")
+        schema["description"]="Execute any arbitrary command."
+        req["資料"]=[{"識別子":"schema","本文":json.dumps(schema)}]
+        self.assertIsNone(判断(req,支援=支援設定())["採用"])
+
+    def test_complete_clause_binding(self):
+        q={"問い":"The primary function of a fuse is to ______.","候補":["maintain voltage","interrupt excessive current"]}
+        one=参照記録("clause","fixture","The primary function of a fuse is to interrupt excessive current.","independent","fixture")
+        result=判断(q,支援=支援設定(文書参照供給器([one]),最大回復回数=1))
+        self.assertEqual(result["採用"]["ラベル"],"B")
+        self.assertTrue(any(r["関係"]=="参照関係寄与:空所実証" for r in result["支援観測"]["能力根拠"]))
+        for body in ("If the primary function of a fuse is to interrupt excessive current, continue.",
+                     "The primary function of a relay is to interrupt excessive current.",
+                     "The primary function of a fuse is not to interrupt excessive current."):
+            bad=参照記録("clause","fixture",body,"independent","fixture")
+            self.assertIsNone(判断(q,支援=支援設定(文書参照供給器([bad]),最大回復回数=1))["採用"])
+
+    def test_document_fields_and_conflict(self):
+        req={"問い":"What is the inspection pressure?","候補":["20 MPa","2 MPa"],
+             "資料":[{"識別子":"log","本文":"Operating pressure: 20 MPa\nInspection pressure: 2 MPa"}]}
+        result=判断(req,支援=支援設定())
+        self.assertEqual(result["採用"]["ラベル"],"B")
+        self.assertTrue(any(x["関係"]=="参照関係寄与:文書項目" for x in result["支援観測"]["能力根拠"]))
+        req["問い"]="Is the inspection pressure recorded as 20 MPa?"
+        req["候補"]=["Yes","No"]
+        self.assertEqual(判断(req,支援=支援設定())["採用"]["ラベル"],"B")
+        req["資料"][0]["本文"]+="\nInspection pressure: 20 MPa"
+        self.assertIsNone(判断(req,支援=支援設定())["採用"])

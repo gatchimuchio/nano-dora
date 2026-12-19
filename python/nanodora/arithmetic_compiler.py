@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Lossless lowering for explicitly delimited closed arithmetic expressions.
+
+This is a compiler capability, not an answer-producing solver.  It emits the
+existing MINIDORA calculation ABI. The HDS core schedules and executes it.
+"""
+import ast
+from dataclasses import replace
+
+from minidora.HDS構文化器_v1 import 公開HDSコンパイラ
+from minidora.計算中間表現 import 計算命令, 計算作用, 計算値
+from .quantity_support import _NUMBER, _EXPRESSION, _number, _exact_expression
+
+
+def arithmetic_instructions(question):
+    match = _EXPRESSION.fullmatch(question)
+    if match is None:
+        return None
+    expression=match[1].strip().replace("×","*").replace("÷","/")
+    if len(expression)>160:
+        return None
+    try:
+        tree=ast.parse(expression,mode="eval")
+        if sum(1 for _ in ast.walk(tree))>48:
+            return None
+        commands=[]
+        def emit(op, operands, source):
+            key="expr:"+str(len(commands)+1)
+            commands.append(計算命令(key,op.value,op,tuple(operands),出力住所=key,
+                                      根拠=("expression:"+source,)))
+            return 計算値.状態値(key)
+        def lower(node):
+            if isinstance(node,ast.Constant) and type(node.value) in {int,float}:
+                literal=ast.get_source_segment(expression,node)
+                if literal is None or not _NUMBER.fullmatch(literal):
+                    raise ValueError("unlicensed numerical literal")
+                exact=_number(literal)
+                if exact is None or max(exact.numerator.bit_length(),exact.denominator.bit_length())>128:
+                    raise ValueError("literal boundary")
+                value=int(exact) if exact.denominator==1 else float(exact)
+                return 計算値.即値(value)
+            if isinstance(node,ast.UnaryOp) and type(node.op) in {ast.UAdd,ast.USub}:
+                v=lower(node.operand)
+                return v if isinstance(node.op,ast.UAdd) else emit(計算作用.減算,(計算値.即値(0),v),ast.get_source_segment(expression,node))
+            if isinstance(node,ast.BinOp):
+                ops={ast.Add:計算作用.加算,ast.Sub:計算作用.減算,ast.Mult:計算作用.乗算,ast.Div:計算作用.除算}
+                if type(node.op) in ops:
+                    return emit(ops[type(node.op)],(lower(node.left),lower(node.right)),ast.get_source_segment(expression,node))
+            raise ValueError("unsupported arithmetic syntax")
+        value=lower(tree.body)
+        # Exact verifier bounds the expression and rejects zero division.
+        if _exact_expression(question) is None:
+            return None
+        commands.append(計算命令("expr:result","結果",計算作用.設定,(value,),出力住所="結果",根拠=("complete expression",)))
+        return tuple(commands)
+    except (SyntaxError,ValueError,ArithmeticError,OverflowError):
+        return None
+
+
+class 能力HDSコンパイラ(公開HDSコンパイラ):
+    def 計算降下(self,bundle):
+        plan=super().計算降下(bundle)
+        # No lowering from candidates, or incomplete quantity contracts.
+        if bundle.数量計算契約.状態!="実行可能":
+            return plan
+        commands=arithmetic_instructions(bundle.意味IR.原文)
+        if commands is None:
+            return plan
+        ir=replace(plan.計算IR,名称="算術",命令列=commands,出力住所="結果",
+                   境界=(*plan.計算IR.境界,"closed-expression-grammar"),
+                   検証=("expression structure preserved","independent rational verification"))
+        return replace(plan,計算IR=ir,初期状態={},種別="算術",参照必須=False)

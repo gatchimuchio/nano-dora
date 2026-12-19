@@ -25,7 +25,11 @@ computation supply observations, not selected candidates. Retrieved passages
 are checked for explicit relational support, scope, polarity and conflicts.
 Physical quantities are computed without candidates; declared tool schemas
 provide operation, type, required-slot and value-binding relations. The core
-retains the decision and stopping authority. See the
+retains the decision and stopping authority. Additional operators compose
+source-bound class, containment and comparison relations, bind complete
+cloze propositions and document fields, and preserve parentheses in arithmetic
+IR lowering. The CLI exposes `--capabilities`, `--corpus` and
+`--live-reference` as explicit modes. See the
 [common capability route](benchmarks/core-support/README.md).
 
 The results below are historical benchmark-specific proof-route measurements,

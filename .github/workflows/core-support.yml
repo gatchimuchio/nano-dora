@@ -8,12 +8,22 @@ on:
       - 'python/nanodora/quantity_support.py'
       - 'python/nanodora/quantity_laws.py'
       - 'python/nanodora/relationship_support.py'
+      - 'python/nanodora/fact_graph.py'
+      - 'python/nanodora/arithmetic_compiler.py'
+      - 'python/nanodora/document_support.py'
+      - 'python/nanodora/clause_support.py'
+      - 'python/nanodora/__main__.py'
       - 'python/nanodora/tool_support.py'
       - 'tests/test_core_support.py'
       - 'python/nanodora/__init__.py'
       - 'benchmarks/core-support/**'
       - '.github/workflows/core-support.yml'
   workflow_dispatch:
+    inputs:
+      live_smoke:
+        description: 'Allow a bounded public reference smoke test (not benchmark scoring)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,6 +33,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  live-reference-smoke:
+    if: github.event_name == 'workflow_dispatch' && inputs.live_smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install .
+          python - <<'PY'
+          import json
+          from nanodora import 判断, 支援設定, 公開参照供給器
+          q={"問い":"Which planet has the moons Phobos and Deimos?","候補":["Mars","Venus"]}
+          result=判断(q,支援=支援設定(公開参照供給器(timeout=4),外部通信=True,最大検索回数=2,一検索上限=2,最大回復回数=1))
+          print(json.dumps(result,ensure_ascii=False))
+          # This tests the real transport, not whether current public content
+          # happens to fit the finite evidence grammar.
+          assert result["支援観測"]["検索実行回数"]>0
+          assert result["支援観測"]["参照"], "no live reference acquired"
+          PY
   measure:
     runs-on: ubuntu-24.04
     timeout-minutes: 360

@@ -68,18 +68,22 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
     if 支援 is not None:
         if not isinstance(支援, 支援設定):
             raise 入力不正("支援には支援設定が必要")
+        if 支援.外部通信 and 参照群:
+            raise 入力不正("外部通信と利用者提供資料の混合は許可しない")
         if 科学モジュール or _実行構成 is not None:
             raise 入力不正("コア主体の支援は旧専用実行経路と混合しない")
         from minidora.計算実行器 import 計算実行器
+        from .arithmetic_compiler import 能力HDSコンパイラ
+        構文化器 = 能力HDSコンパイラ()
         セッション = 観測セッション(支援, 問い, (r.識別子 for r in 参照群)) if 支援.参照供給器 is not None else None
         コア = HDS駆動コア(HDSコンパイラ=構文化器, 最大作用回数=40)
         from minidora.能力状態差循環 import 標準能力模型核
         from .quantity_support import 観測演算器, 数量等価作用, _EXPRESSION
         束 = 構文化器.問題コンパイル束(問い, 候補群)
         演算 = (支援.演算器 if 支援.演算器 is not None else 計算実行器()) if 支援.計算 else None
-        from .relationship_support import 外部関係作用, 提供資料共同作用, 提供資料関係作用, 専門数量作用, 関係採用証明
+        from .relationship_support import 外部関係作用, 事実結合作用, 提供資料共同作用, 提供資料関係作用, 専門数量作用, 関係採用証明
         from minidora.模型 import 候補共同参照作用, 参照関係寄与作用
-        from .tool_support import observe_tools, ツール関係作用
+        from .tool_support import observe_tools, ツール関係作用, _load
         標準 = 標準能力模型核()
         能力群 = list(標準.能力作用群)
         if セッション is not None:
@@ -88,11 +92,30 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
                         else a for a in 能力群]
             能力群.append(外部関係作用(セッション, 候補群))
         宣言群 = observe_tools(問い, tuple((r.識別子, r.内容) for r in 参照群))
-        if 宣言群:
-            # JSON function declarations are not natural-language evidence
-            # passages. Do not score the frequency of field names as proof.
+        # An explicitly supplied empty inventory is meaningful only for
+        # a structured call question. An absent materials field is not.
+        宣言適用 = bool(宣言群) or (宣言群 == {} and "資料" in 要求 and any(
+            isinstance(_load(c),dict) and set(_load(c))=={"name","arguments"} for c in 候補群))
+        from .fact_graph import proposition
+        from .clause_support import 空所関係作用
+        from .document_support import 文書項目作用
+        文書作用 = 文書項目作用(問い, 候補群, 参照群)
+        空所作用 = 空所関係作用(問い, 候補群, 参照群, セッション)
+        グラフ適用 = all(proposition(問い, c) is not None for c in 候補群)
+        if 宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable:
+            # Typed declarations and explicit propositions require their own
+            # relational observations, not lexical co-occurrence scoring.
             能力群 = [a for a in 能力群 if not isinstance(a, (候補共同参照作用, 提供資料共同作用, 参照関係寄与作用, 提供資料関係作用))]
-            能力群.append(ツール関係作用(問い, 宣言群, 候補群))
+            if グラフ適用 or 空所作用.applicable or 文書作用.applicable:
+                能力群 = [a for a in 能力群 if not isinstance(a, 外部関係作用)]
+            if 宣言適用:
+                能力群.append(ツール関係作用(問い, 宣言群, 候補群))
+        if not 宣言適用:
+            能力群.append(事実結合作用(問い, 候補群, 参照群, セッション))
+            if 空所作用.applicable:
+                能力群.append(空所作用)
+            if 文書作用.applicable:
+                能力群.append(文書作用)
         if 支援.計算:
             能力群.append(専門数量作用(束, 問い))
         if 演算 is not None and _EXPRESSION.fullmatch(問い) is not None:
@@ -107,7 +130,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
         実行 = コア.選択実行(
             問い, 候補群, 初期参照=参照群, 参照供給器=セッション,
             計算実行器_=演算, 模型核=模型, カーネル正本=束,
-            既存能力継承=not bool(宣言群),
+            既存能力継承=not (宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable),
             最大回復回数=支援.最大回復回数,
             拡張採用証明=関係採用証明 if セッション is not None else None,
         )

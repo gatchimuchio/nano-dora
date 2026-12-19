@@ -6,6 +6,7 @@ bounded observation session; the core owns the query, evaluation and terminal.
 """
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
+from hashlib import sha256
 from math import log
 import re
 import unicodedata
@@ -15,6 +16,13 @@ from minidora.参照 import 参照記録, 参照取得診断, 参照検索を診
 
 def _terms(text):
     return re.findall(r"\w+", unicodedata.normalize("NFKC", str(text)).casefold())
+
+
+def _index_terms(text):
+    # Conservative inflection normalization for retrieval, not semantic proof.
+    tokens = _terms(text)
+    return [t[:-1] if len(t)>4 and t.endswith("s") and not t.endswith(("ss","us","is","ics")) else t
+            for t in tokens]
 
 
 class 文書参照供給器:
@@ -35,7 +43,7 @@ class 文書参照供給器:
         self.postings = defaultdict(list)
         self.lengths = []
         for i, record in enumerate(self.records):
-            tokens = _terms(record.対象 + " " + record.内容)
+            tokens = _index_terms(record.対象 + " " + record.内容)
             self.lengths.append(len(tokens))
             for token, count in Counter(tokens).items():
                 self.postings[token].append((i, count))
@@ -43,7 +51,7 @@ class 文書参照供給器:
 
     def 検索(self, 問合せ, 上限=8):
         scores = defaultdict(float)
-        for token in sorted(set(_terms(問合せ))):
+        for token in sorted(set(_index_terms(問合せ))):
             postings = self.postings.get(token, ())
             weight = log(1 + (len(self.records) - len(postings) + .5) / (len(postings) + .5))
             for i, tf in postings:
@@ -131,6 +139,10 @@ class 観測セッション:
             if any(not isinstance(record, 参照記録) for record in records):
                 raise TypeError("供給器は参照記録のみ返却できる")
             records = tuple(records[:limit])
+            if self.config.外部通信:
+                records = tuple(replace(r, 識別子=r.識別子 + ":fragment:" +
+                    sha256((r.内容+"\x1f"+str(r.時点)+"\x1f"+str(r.範囲)).encode()).hexdigest()[:24])
+                    if r.供給器.startswith("Wikipedia:") else r for r in records)
             # A retrieved document cannot replace caller evidence, arithmetic
             # provenance, or a prior observation with different content.
             if any(r.識別子 in self.reserved_ids or r.識別子.startswith("compute:")
