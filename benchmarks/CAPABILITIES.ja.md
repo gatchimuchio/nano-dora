@@ -10,12 +10,12 @@
 |---|---|---|
 | When2Call | 前版の全3,423件再実行を基準に、全提案比較・追加11件をHDS再実行・全問再採点 | コア1,077正答。追加後3,279正答、113誤答、31保留。正答率95.7932%、Decision Score 96.2743 |
 | EvalSafe | 公開再構成6,611件で提案を検査。公式6,582件と29件差 | 626件を採用し624件一致、2件不一致。コア単体から正答が311件増え、退行0件。候補数上限によるエラー25件。この差分測定では5,960件のコアを未実行 |
-| MMLU-Pro | 参照資料を使わず固定12,032問のコア結果とモジュールの採用記録を入力ごとに照合 | コアは全問保留。追加後は1,663正答、20誤答、10,349保留。提案1,683件を採用。LIVE第13版を用いた測定は別集計 |
+| MMLU-Pro | 参照資料を使わず固定12,032問のコア結果とモジュールの採用記録を入力ごとに照合 | コアは全問保留。追加後は1,672正答、20誤答、10,340保留。提案1,692件を採用。LIVE第13版を用いた測定は別集計 |
 | HLE・Paperclip・Omniscience・Symmetry | 合成例と反例による接続確認 | 今回の追加規則の実データ全問成績は未確定 |
 
 MMLU-Pro の[需給計算の修正前](https://github.com/gatchimuchio/nano-dora/commit/5db9883627f735ef5b4eee5f86174e5a4746dc1d)では、需給曲線の移動に関する2問で構文解析が到達先を英語の冠詞だけとみなし、HDSが判断を保留した。需給計算の修正時には、同じ規則で提案した9件にHDSを再適用した。変更はこの2件で、両方とも正答表と一致した。両方で選択肢の逆順も検査した。[成立条件と検算](mmlu-pro/README.md)を参照。
 
-[図形計算](mmlu-pro/mmlu_geometry.py)で73件が正答になった。さらに[数列と微積分](mmlu-pro/mmlu_series.py)、[統計的推測](mmlu-pro/mmlu_inference.py)で106件の保留を解消し、うち105件が正答になった。[線形代数](mmlu-pro/mmlu_linear.py)で新たに採用した25件はすべて正答になった。続いて[力学・電磁気など6分野](mmlu-pro/README.md)で保留が229件減り、正答が228件増えた。従来の採用記録はすべて一致した。さらに[熱・流体・振動の計算](mmlu-pro/mmlu_thermofluid.py)で11問が新たに正答。以前の1,613件の採用根拠を再計算し、採用記録と全問結果の復元データは前回公開のSHA-256と一致した。さらに[音響・量子力学](mmlu-pro/mmlu_waves.py)で16問を新規採用し、16正答・0誤答。全1,624件の既存根拠は再現した。さらに[金融・経済](mmlu-pro/mmlu_finance.py)で15問を新規採用し、15正答・0誤答。全1,640件の既存根拠は再現した。さらに[電磁気・電気機械](mmlu-pro/mmlu_emfield.py)で12問を新規採用し、11正答・1誤答。全1,655件の既存根拠は再現した。さらに[計算機科学・通信](mmlu-pro/mmlu_computing.py)で16問を新規採用し、15正答・1誤答。全1,667件の既存根拠は再現した。
+[図形計算](mmlu-pro/mmlu_geometry.py)で73件が正答になった。さらに[数列と微積分](mmlu-pro/mmlu_series.py)、[統計的推測](mmlu-pro/mmlu_inference.py)で106件の保留を解消し、うち105件が正答になった。[線形代数](mmlu-pro/mmlu_linear.py)で新たに採用した25件はすべて正答になった。続いて[力学・電磁気など6分野](mmlu-pro/README.md)で保留が229件減り、正答が228件増えた。従来の採用記録はすべて一致した。さらに[熱・流体・振動の計算](mmlu-pro/mmlu_thermofluid.py)で11問が新たに正答。以前の1,613件の採用根拠を再計算し、採用記録と全問結果の復元データは前回公開のSHA-256と一致した。さらに[音響・量子力学](mmlu-pro/mmlu_waves.py)で16問を新規採用し、16正答・0誤答。全1,624件の既存根拠は再現した。さらに[金融・経済](mmlu-pro/mmlu_finance.py)で15問を新規採用し、15正答・0誤答。全1,640件の既存根拠は再現した。さらに[電磁気・電気機械](mmlu-pro/mmlu_emfield.py)で12問を新規採用し、11正答・1誤答。全1,655件の既存根拠は再現した。さらに[計算機科学・通信](mmlu-pro/mmlu_computing.py)で16問を新規採用し、15正答・1誤答。全1,667件の既存根拠は再現した。さらに[整数論・確率](mmlu-pro/mmlu_number_theory.py)で9問を新規採用し、9正答・0誤答。全1,683件の既存根拠は再現した。
 
 EvalSafe では[在庫表](decision-index/modules/evalsafe/stock.py)で20件、[予算と実績](decision-index/modules/evalsafe/budgets.py)で31件、[工事記録](decision-index/modules/evalsafe/construction.py)で38件、[講義・公演資料](decision-index/modules/evalsafe/curriculum.py)で51件、[予約・清掃・会計の日誌](decision-index/modules/evalsafe/service_log.py)で33件を新たに採用した。追加した173件はすべて正答表と一致した。うち95件はコア単体でも正答していたため、前回からの純増は78件だった。
 

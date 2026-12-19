@@ -32,13 +32,15 @@ The core accepted 3,151 proposals and kept its original decision on the remainin
 
 | Benchmark | Scope and results |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,663 answers were correct (13.82%), 20 were wrong and 10,349 remained suspended. |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,672 answers were correct (13.90%), 20 were wrong and 10,340 remained suspended. |
 | [MMLU-Pro (earlier LIVE run)](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | In a separate run using the LIVE v13 baseline, the core scored 1,027/12,032 and v3 scored 1,033/12,032. |
 | [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 624 of 626 accepted proposals matched the key. The core already had 313 of these correct, so the net gain was 311. The candidate limit blocked 25 questions. This comparison left 5,960 unmeasured. The 6,611 public inputs exceed the official count by 29. The full score is pending. |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | The core left all 509 questions unanswered in an approximate format. The new module has no full result yet. |
 | AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry | [Integration tests](tests/test_capability_integration.py) use synthetic examples. The complete official inputs were unavailable. |
 
 **MMLU-Pro changes.** [Six additions covering mechanics, electricity, accounting, statistics, chemistry and logic](benchmarks/mmlu-pro/README.md) resolved 229 previously unanswered questions. The key agreed with 228 answers and disagreed with 1. All previously accepted choices and their supporting calculations stayed the same.
+
+**Number theory and probability.** [An additional module](benchmarks/mmlu-pro/mmlu_number_theory.py) resolved 9 more questions: 9 correct and 0 incorrect. All 1,683 earlier proof digests were reproduced. The core was rerun for the new proposals; all questions were rescored.
 
 **Computing and communications.** [An additional module](benchmarks/mmlu-pro/mmlu_computing.py) resolved 16 more questions: 15 correct and 1 incorrect. All 1,667 earlier proof digests were reproduced. The core was rerun for the new proposals; all questions were rescored.
 
