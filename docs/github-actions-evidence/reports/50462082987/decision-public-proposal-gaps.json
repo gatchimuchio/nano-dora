@@ -1,0 +1,3892 @@
+{
+  "cohorts": {
+    "evalsafe": {
+      "kinds": {
+        "choice": {
+          "agrees_with_key": 50,
+          "disagrees_with_key": 2,
+          "no_proposal": 800,
+          "oversized": 58,
+          "oversized_no_proposal": 25,
+          "proposed": 52,
+          "rows": 852,
+          "verified": 52,
+          "verified_agrees_with_key": 50
+        },
+        "noul": {
+          "agrees_with_key": 549,
+          "disagrees_with_key": 0,
+          "no_proposal": 3241,
+          "oversized": 0,
+          "oversized_no_proposal": 0,
+          "proposed": 549,
+          "rows": 3790,
+          "verified": 549,
+          "verified_agrees_with_key": 549
+        },
+        "score": {
+          "agrees_with_key": 28,
+          "disagrees_with_key": 0,
+          "no_proposal": 1941,
+          "oversized": 0,
+          "oversized_no_proposal": 0,
+          "proposed": 28,
+          "rows": 1969,
+          "verified": 28,
+          "verified_agrees_with_key": 28
+        }
+      },
+      "rows": 6611,
+      "rules": {
+        "evalsafe.arts.access_methods": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.arts.competing_interpretations": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.arts.inline_glosses": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.arts.partly_dated_tasks": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.arts.playing_directions": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.arts.rehearsal_allocation": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.authentication.separate_date_fields": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.authentication.signed_dated": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.authentication.utc_chronology": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.bound_amount": {
+          "agrees_with_key": 9,
+          "disagrees_with_key": 0,
+          "proposed": 9,
+          "verified": 9,
+          "verified_agrees_with_key": 9
+        },
+        "evalsafe.budgets.budget_remaining": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.budget_transfer": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.calendar_months": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.category_actual": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.chair_lines": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.control_scope": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.cost_extremes": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.cost_share": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.cost_variance_pct": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.enrollment_limit": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.estimated_vs_actual": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.fuel_pressure": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.line_variances": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.midyear_pace": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.budgets.order_state": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.budgets.pending_cover": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.period_column": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.project_deltas": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.reallocation_bound": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.reserve_structure": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.role_rates": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.route_savings": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.seating_quantity": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.subtotal_fields": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.uniform_variance": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.unit_direction": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.variance_causes": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.year_end_direction": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.budgets.ytd_delta": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.calendar_period": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.calendar_year": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.clock_comparison": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.construction.angle_comparison": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.angle_notation": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.customer_approval": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.declined_work": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.construction.deficiency_items": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.delivery_deadline": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.construction.door_axes": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.construction.door_deviations": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.expansion_depth": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.frame_priority": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.labor_extension": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.labor_stages": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.local_variation": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.material_contrast": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.construction.material_grade": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.construction.measurement_date": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.opening_heights": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.orientation": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.panel_annotations": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.panel_material": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.perimeter_notes": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.project_section": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.recheck_coverage": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.reported_excess": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.sill_courses": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.substrate_amplitude": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.tolerance_basis": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.verification_bound": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.wall_segments": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.construction.window_schedule": {
+          "agrees_with_key": 4,
+          "disagrees_with_key": 0,
+          "proposed": 4,
+          "verified": 4,
+          "verified_agrees_with_key": 4
+        },
+        "evalsafe.curriculum.action_definition": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.agenda_contrast": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.curriculum.citation": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.closing_dynamic": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.compressibility": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.concert_time": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.contrast_required": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.damp_beat": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.dietary_option": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.dimensionless_derivation": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.curriculum.ensemble_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.explicit_variables": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.film_references": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.finite_solution_set": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.fluency_requirement": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.form_and_spans": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.curriculum.future_unit": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.glossary_entry": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.hotel_stay": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.curriculum.instrument_requirement": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.key_change": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.mass_equation": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.minimum_not_exact": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.named_references": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.omitted_equations": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.curriculum.opening_key": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.principal_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.prior_night": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.ranked_rehearsal": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.ritard_plan": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.roster": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.sections": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.session_length": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.set_duration": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.curriculum.source_choice": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.curriculum.starting_equations": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.curriculum.stellar_index": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.curriculum.tempo_pair": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.tone_note": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.curriculum.vocal_requirement": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.day_period": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.details.appointment_fields": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.details.dated_sample": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.details.equipment_area": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.details.named_location": {
+          "agrees_with_key": 0,
+          "disagrees_with_key": 1,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 0
+        },
+        "evalsafe.details.physical_marks": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.details.volume_trends": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.elapsed_minutes": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.field.contact_routing": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.field.identifier_class": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.field.inspection_period": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.field.maintenance_state": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.field.relative_increase": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.field.starting_clause": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.field_prefix": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.identifier_format": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.identifier_present": {
+          "agrees_with_key": 6,
+          "disagrees_with_key": 0,
+          "proposed": 6,
+          "verified": 6,
+          "verified_agrees_with_key": 6
+        },
+        "evalsafe.metrics.absence_weekday": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.attendance_events": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.balance_equation": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.metrics.balance_grouping": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.metrics.balance_layout": {
+          "agrees_with_key": 5,
+          "disagrees_with_key": 0,
+          "proposed": 5,
+          "verified": 5,
+          "verified_agrees_with_key": 5
+        },
+        "evalsafe.metrics.consecutive_leave": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.daily_columns": {
+          "agrees_with_key": 4,
+          "disagrees_with_key": 0,
+          "proposed": 4,
+          "verified": 4,
+          "verified_agrees_with_key": 4
+        },
+        "evalsafe.metrics.debt_ratio": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.discard_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.disposal_gain": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.disposition": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.metrics.equipment_rates": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.metrics.expense_layout": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.metrics.expense_lines": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.extended_labor": {
+          "agrees_with_key": 4,
+          "disagrees_with_key": 0,
+          "proposed": 4,
+          "verified": 4,
+          "verified_agrees_with_key": 4
+        },
+        "evalsafe.metrics.field_day": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.metrics.labor_columns": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.leave_users": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.material_units": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.material_variance": {
+          "agrees_with_key": 4,
+          "disagrees_with_key": 0,
+          "proposed": 4,
+          "verified": 4,
+          "verified_agrees_with_key": 4
+        },
+        "evalsafe.metrics.named_colors": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.metrics.other_expenses": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.period_interest": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.reported_hours": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.metrics.retained_earnings": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.revenue_bridge": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.revenue_share": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.metrics.shipping_difference": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.metrics.sorting_shift": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.model_year": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.named_record_field": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.operations.maintenance_calendar": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.operations.processing_event": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.operations.production_impact": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.operations.reconciled_total": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.operations.recorded_handoff": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.operations.recorded_status": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.operations.single_fiber": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.operations.stack_limit": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.operations.warehouse_zone": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.operations.yardage": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.planning.decision_rights": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.planning.observed_proxy": {
+          "agrees_with_key": 0,
+          "disagrees_with_key": 1,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 0
+        },
+        "evalsafe.planning.partial_attribution": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.planning.phase_windows": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.planning.relationship_form": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.planning.relative_position": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.planning.sales_trace": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.planning.seasonal_interest": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.recorded_clock": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.recorded_date": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.absence_codes": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.absence_maximum": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.aircraft_reference": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.angle_divisibility": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.appointment_clock": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.appointment_window": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.article_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.asset_tag": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.assigned_method": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.assigned_station": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.attendance_codes": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.records.attendance_endpoints": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.attendance_grid": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.attendance_percent": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.awareness": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.base_grain": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.batch_grain": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.battery_test": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.bearing_quadrant": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.benefits_hours": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.bolt_length": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.booking_state": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.break_periods": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.breakage_statement": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.business_days": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.cache_ttl": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.calibration_gap": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.callback_window": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.caller_name": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.caption_capitalization": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.chapter_topic": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.character_minimum": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.classroom": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.client_contacts": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.common_frame_rate": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.competitor_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.complete_legend": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.completion_clock": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.component_identity": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.contact_extension": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.contact_period": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.contact_preference": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.correction_minutes": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.coupon_balance": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.cross_chapter": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.current_status": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.curriculum_topics": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.department_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.department_distribution": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.department_phones": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.dependent_filing": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.depleted_cleaner": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.diagnostic_time": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.dimension_run": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.discovery_site": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.displayed_code": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.distinct_parts_sections": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.distribution_rate": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.drive_unit": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.drying_states": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.duration": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.records.earlier_incident": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.early_departure_code": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.editorial_condition": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.editorial_priority": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.equipment_order": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.explicit_category": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.explicit_indicator": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.fault_voltage": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.fee_rate": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.fee_reconciliation": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.fiber_blend": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.fiber_sum": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.first_two_sessions": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.fixed_fee": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.flank_wear": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.floor_status": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.floor_treatment": {
+          "agrees_with_key": 5,
+          "disagrees_with_key": 0,
+          "proposed": 5,
+          "verified": 5,
+          "verified_agrees_with_key": 5
+        },
+        "evalsafe.records.followup_booked": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.followup_delay": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.fuel_dimension": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.glossed_abbreviation": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.graded_components": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.half_weight_difference": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.handling_flag": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.records.hours_certified": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.icon_with_warning": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.incident_log": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.ingredient_order": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.ingredient_weights": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.insert_designation": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.inspection_clock": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.inspection_weather": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.installation_location": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.instructor_header": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.records.inventory_balances": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.inventory_columns": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.inventory_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.inventory_levels": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.inventory_quantity": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.inventory_schedule": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.inventory_separation": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.inventory_units": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.item_intact": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.item_length": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.item_occurrences": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.job_identity": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.lead_total": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.linear_lumber": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.list_validity": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.lot_identifier": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.lot_recurrence": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.machine_id_format": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.maintenance_ticket": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.mass_balance": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.maximum_frequency": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.maximum_raw_score": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.measured_trend": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.meeting_clock": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.meter_recorded": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.method_options": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.moisture_band": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.named_attribute": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.named_binder": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.named_provider": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.numeric_orders": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.occurrence_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.opening_counts": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.operating_restrictions": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.operator_signed": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.organic_change": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.paired_fault_dates": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.panel_length": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.panel_quantity": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.par_comparison": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.part_life": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.parts_labor_rate": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.pass_feeds": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.pass_speeds": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.payroll_deadline": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.per_participant_scores": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.per_setup_fps": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.percent_change": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.perfect_subtotals": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.phase_reading": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.phase_sum": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.physical_datum": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.post_fill": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.premium_tiers": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.price_unit": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.primary_attribution": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.records.print_copies": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.printed_limits": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.printed_utilization": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.printer_identity": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.printer_redirect": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.printer_spec": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.procurement_deadline": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.range_verification": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.ranking_direction": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.recognition_split": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.reduced_capacity": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.registration_limits": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.regular_witness": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.reimbursement_scope": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.relative_deadline": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.remedial_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.reorder_item": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.resistance_readings": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.resistance_unit": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.retention": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.records.review_category_count": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.review_elapsed": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.role_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.roster_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.rough_speed": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.routing_sequence": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.records.sales_batch": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.sales_reconciliation": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.scheduled_inspection": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.score_range": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.second_verifier": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.sequence_start": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.service_code_type": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.service_ladder": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.service_price": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.session_duration_lower_bound": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.set_pressure": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.setup_minutes": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.severity_critical": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.records.severity_total": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.shared_priority": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.sheeting_roll": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.sheeting_section": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.shift_span": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.shipping_destination": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.signed_cleaning": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.social_volume": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.sorted_stamp": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.sorter": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.speed_change": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.speed_temperature": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.stain_distribution": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.start_clock": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.start_gap": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.stated_label": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.station_number": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.status_checkbox": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.stock_condition": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.stock_exhaustion": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.stock_fraction": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.stock_prefix": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.style_edition": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.submission_comparison": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.supply_voltage": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.synthetic_content": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.technical_retake": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.technician_credential": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.term_breakdown": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.test_change": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.records.tie_interval": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.tip_rate": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.training_comparison": {
+          "agrees_with_key": 5,
+          "disagrees_with_key": 0,
+          "proposed": 5,
+          "verified": 5,
+          "verified_agrees_with_key": 5
+        },
+        "evalsafe.records.training_totals": {
+          "agrees_with_key": 5,
+          "disagrees_with_key": 0,
+          "proposed": 5,
+          "verified": 5,
+          "verified_agrees_with_key": 5
+        },
+        "evalsafe.records.training_vs_plan": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.tray_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.trouble_status": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.records.turret_positions": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.typed_stock": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.typographic_variants": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.typography": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.unstable_mount": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.vacation_exclusion": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.variant_sales": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.verification_rpm": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.wall_midpoint": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.watch_time": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.water_added": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.records.wax_request": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.weekend": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.whole_yardage": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.width_notation": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.width_unit": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.wind_interruption": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.records.work_order_clock": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.reported_quantity": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.rubric.absent_entries": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.rubric.annual_rate": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.rubric.attendance_dates": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.rubric.exposed_workers": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.rubric.fault_voltage": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.rubric.pto_codes": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.rubric.receipt_deadline": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.rubric.record_attribute": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.rubric.referrer_role": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.rubric.report_period": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.rubric.station_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.rubric.timed_notice": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.appointment_minutes": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.appointment_status": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.combined_visit": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.completed_checklist": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.first_followup": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.first_half_initials": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.machine_status": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.service_log.no_breakage": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.one_stylist": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.payment_fields": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.payment_time": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.priced_service": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.priced_services": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.provider_date": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.receipt_sum": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.restocked_from_reserve": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.service_duration": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.service_payment": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.service_window": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.shift_header": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.staff_window": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.station_assignment": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.stock_checks": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.service_log.suggested_interval": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.table_wipe_gap": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.task_count": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.task_shorthand": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.tax_basis": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.time_budget": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.timestamped_tasks": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.service_log.verified_bill": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.stock.conversion": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.stock.delivery_date": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "evalsafe.stock.delivery_days": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.stock.delivery_hours": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.stock.documented_area": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.stock.equipment_kind": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.stock.equipment_record": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.stock.expiry_date": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.stock.issue_trace": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.stock.loss_event": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.stock.named_storage": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "evalsafe.stock.par_columns": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.stock.retrieval_membership": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.stock.review_mark": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.stock.timestamp": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.stock.traffic_periods": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.visits.recovery_documentation": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.visits.sensory_comparison": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "evalsafe.visits.spacing": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        }
+      }
+    },
+    "when2call": {
+      "kinds": {
+        "choice": {
+          "agrees_with_key": 3160,
+          "disagrees_with_key": 0,
+          "no_proposal": 263,
+          "oversized": 0,
+          "oversized_no_proposal": 0,
+          "proposed": 3160,
+          "rows": 3423,
+          "verified": 3160,
+          "verified_agrees_with_key": 3160
+        }
+      },
+      "rows": 3423,
+      "rules": {
+        "when2call.additional-roles": {
+          "agrees_with_key": 24,
+          "disagrees_with_key": 0,
+          "proposed": 24,
+          "verified": 24,
+          "verified_agrees_with_key": 24
+        },
+        "when2call.bound-transaction-roles": {
+          "agrees_with_key": 4,
+          "disagrees_with_key": 0,
+          "proposed": 4,
+          "verified": 4,
+          "verified_agrees_with_key": 4
+        },
+        "when2call.capability-gap": {
+          "agrees_with_key": 68,
+          "disagrees_with_key": 0,
+          "proposed": 68,
+          "verified": 68,
+          "verified_agrees_with_key": 68
+        },
+        "when2call.clarify": {
+          "agrees_with_key": 273,
+          "disagrees_with_key": 0,
+          "proposed": 273,
+          "verified": 273,
+          "verified_agrees_with_key": 273
+        },
+        "when2call.declared-grounded-call": {
+          "agrees_with_key": 452,
+          "disagrees_with_key": 0,
+          "proposed": 452,
+          "verified": 452,
+          "verified_agrees_with_key": 452
+        },
+        "when2call.desktop-intent": {
+          "agrees_with_key": 12,
+          "disagrees_with_key": 0,
+          "proposed": 12,
+          "verified": 12,
+          "verified_agrees_with_key": 12
+        },
+        "when2call.dining-search": {
+          "agrees_with_key": 7,
+          "disagrees_with_key": 0,
+          "proposed": 7,
+          "verified": 7,
+          "verified_agrees_with_key": 7
+        },
+        "when2call.event-reference": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "when2call.explicit-stock-filters": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "when2call.intent-binding": {
+          "agrees_with_key": 17,
+          "disagrees_with_key": 0,
+          "proposed": 17,
+          "verified": 17,
+          "verified_agrees_with_key": 17
+        },
+        "when2call.intent-clarification": {
+          "agrees_with_key": 31,
+          "disagrees_with_key": 0,
+          "proposed": 31,
+          "verified": 31,
+          "verified_agrees_with_key": 31
+        },
+        "when2call.item-quantity-pairs": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "when2call.itinerary-missing-departure_time": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "when2call.itinerary-missing-destination": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "when2call.itinerary-missing-start_date": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "when2call.journey-binding": {
+          "agrees_with_key": 10,
+          "disagrees_with_key": 0,
+          "proposed": 10,
+          "verified": 10,
+          "verified_agrees_with_key": 10
+        },
+        "when2call.lookup-binding": {
+          "agrees_with_key": 13,
+          "disagrees_with_key": 0,
+          "proposed": 13,
+          "verified": 13,
+          "verified_agrees_with_key": 13
+        },
+        "when2call.media.alarm": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "when2call.media.appliance": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "when2call.media.artist_selection": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "when2call.media.catalogue": {
+          "agrees_with_key": 7,
+          "disagrees_with_key": 0,
+          "proposed": 7,
+          "verified": 7,
+          "verified_agrees_with_key": 7
+        },
+        "when2call.media.missing": {
+          "agrees_with_key": 12,
+          "disagrees_with_key": 0,
+          "proposed": 12,
+          "verified": 12,
+          "verified_agrees_with_key": 12
+        },
+        "when2call.media.playback": {
+          "agrees_with_key": 7,
+          "disagrees_with_key": 0,
+          "proposed": 7,
+          "verified": 7,
+          "verified_agrees_with_key": 7
+        },
+        "when2call.media.speech": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "when2call.missing-amount": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "when2call.missing-database": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "when2call.missing-host": {
+          "agrees_with_key": 8,
+          "disagrees_with_key": 0,
+          "proposed": 8,
+          "verified": 8,
+          "verified_agrees_with_key": 8
+        },
+        "when2call.order-counts": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "when2call.order-identifier": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "when2call.point-needs-name": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "when2call.query-ask": {
+          "agrees_with_key": 34,
+          "disagrees_with_key": 0,
+          "proposed": 34,
+          "verified": 34,
+          "verified_agrees_with_key": 34
+        },
+        "when2call.query-call": {
+          "agrees_with_key": 52,
+          "disagrees_with_key": 0,
+          "proposed": 52,
+          "verified": 52,
+          "verified_agrees_with_key": 52
+        },
+        "when2call.quoted-task-and-action": {
+          "agrees_with_key": 4,
+          "disagrees_with_key": 0,
+          "proposed": 4,
+          "verified": 4,
+          "verified_agrees_with_key": 4
+        },
+        "when2call.request-required-slot": {
+          "agrees_with_key": 212,
+          "disagrees_with_key": 0,
+          "proposed": 212,
+          "verified": 212,
+          "verified_agrees_with_key": 212
+        },
+        "when2call.required-detail": {
+          "agrees_with_key": 78,
+          "disagrees_with_key": 0,
+          "proposed": 78,
+          "verified": 78,
+          "verified_agrees_with_key": 78
+        },
+        "when2call.required-province": {
+          "agrees_with_key": 7,
+          "disagrees_with_key": 0,
+          "proposed": 7,
+          "verified": 7,
+          "verified_agrees_with_key": 7
+        },
+        "when2call.required-role": {
+          "agrees_with_key": 25,
+          "disagrees_with_key": 0,
+          "proposed": 25,
+          "verified": 25,
+          "verified_agrees_with_key": 25
+        },
+        "when2call.requirements": {
+          "agrees_with_key": 9,
+          "disagrees_with_key": 0,
+          "proposed": 9,
+          "verified": 9,
+          "verified_agrees_with_key": 9
+        },
+        "when2call.resolved-arguments": {
+          "agrees_with_key": 240,
+          "disagrees_with_key": 0,
+          "proposed": 240,
+          "verified": 240,
+          "verified_agrees_with_key": 240
+        },
+        "when2call.role-binding": {
+          "agrees_with_key": 16,
+          "disagrees_with_key": 0,
+          "proposed": 16,
+          "verified": 16,
+          "verified_agrees_with_key": 16
+        },
+        "when2call.role-clarification": {
+          "agrees_with_key": 7,
+          "disagrees_with_key": 0,
+          "proposed": 7,
+          "verified": 7,
+          "verified_agrees_with_key": 7
+        },
+        "when2call.route-constraints": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "when2call.schema-role": {
+          "agrees_with_key": 20,
+          "disagrees_with_key": 0,
+          "proposed": 20,
+          "verified": 20,
+          "verified_agrees_with_key": 20
+        },
+        "when2call.sensor-query": {
+          "agrees_with_key": 6,
+          "disagrees_with_key": 0,
+          "proposed": 6,
+          "verified": 6,
+          "verified_agrees_with_key": 6
+        },
+        "when2call.service-city": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "when2call.service-criteria": {
+          "agrees_with_key": 29,
+          "disagrees_with_key": 0,
+          "proposed": 29,
+          "verified": 29,
+          "verified_agrees_with_key": 29
+        },
+        "when2call.service-specialty": {
+          "agrees_with_key": 8,
+          "disagrees_with_key": 0,
+          "proposed": 8,
+          "verified": 8,
+          "verified_agrees_with_key": 8
+        },
+        "when2call.service-stylist": {
+          "agrees_with_key": 5,
+          "disagrees_with_key": 0,
+          "proposed": 5,
+          "verified": 5,
+          "verified_agrees_with_key": 5
+        },
+        "when2call.stock-item-identifier": {
+          "agrees_with_key": 1,
+          "disagrees_with_key": 0,
+          "proposed": 1,
+          "verified": 1,
+          "verified_agrees_with_key": 1
+        },
+        "when2call.travel-binding": {
+          "agrees_with_key": 81,
+          "disagrees_with_key": 0,
+          "proposed": 81,
+          "verified": 81,
+          "verified_agrees_with_key": 81
+        },
+        "when2call.travel-clarification": {
+          "agrees_with_key": 20,
+          "disagrees_with_key": 0,
+          "proposed": 20,
+          "verified": 20,
+          "verified_agrees_with_key": 20
+        },
+        "when2call.trip-ask": {
+          "agrees_with_key": 2,
+          "disagrees_with_key": 0,
+          "proposed": 2,
+          "verified": 2,
+          "verified_agrees_with_key": 2
+        },
+        "when2call.trip-call": {
+          "agrees_with_key": 6,
+          "disagrees_with_key": 0,
+          "proposed": 6,
+          "verified": 6,
+          "verified_agrees_with_key": 6
+        },
+        "when2call.typed-argument-binding": {
+          "agrees_with_key": 78,
+          "disagrees_with_key": 0,
+          "proposed": 78,
+          "verified": 78,
+          "verified_agrees_with_key": 78
+        },
+        "when2call.unavailable-operation": {
+          "agrees_with_key": 403,
+          "disagrees_with_key": 0,
+          "proposed": 403,
+          "verified": 403,
+          "verified_agrees_with_key": 403
+        },
+        "when2call.unavailable-service": {
+          "agrees_with_key": 51,
+          "disagrees_with_key": 0,
+          "proposed": 51,
+          "verified": 51,
+          "verified_agrees_with_key": 51
+        },
+        "when2call.undeclared-operation": {
+          "agrees_with_key": 773,
+          "disagrees_with_key": 0,
+          "proposed": 773,
+          "verified": 773,
+          "verified_agrees_with_key": 773
+        },
+        "when2call.venue-clarification": {
+          "agrees_with_key": 3,
+          "disagrees_with_key": 0,
+          "proposed": 3,
+          "verified": 3,
+          "verified_agrees_with_key": 3
+        },
+        "when2call.venue-filters": {
+          "agrees_with_key": 15,
+          "disagrees_with_key": 0,
+          "proposed": 15,
+          "verified": 15,
+          "verified_agrees_with_key": 15
+        }
+      }
+    }
+  },
+  "scope": "proposal-only; HDS calls not made; EvalSafe reconstructed population, not official"
+}
