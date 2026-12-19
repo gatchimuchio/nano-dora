@@ -29,6 +29,18 @@ def infer(question,choices):
 
 def _infer(q,c):
     n=_N
+    # Linear demand Q=a-bP and constant marginal cost c. The firm
+    # maximizes (P-c)(a-bP) on the nonnegative quantity interval.
+    if m:=re.fullmatch(rf"(?:a monopolist|a single firm monopolizes the entire market for [a-z ]+) can produce at constant average and marginal costs of ac=mc=({n})\. (?:originally, )?the firm faces a market demand curve given by q=({n}) *- *(?:({n}) *)?p\. (calculate|find|determine) (?:the )?(consumer surplus obtained by consumers under perfect competition \(where price=marginal cost\)|profit-maximizing price for the firm|profit-maximizing quantity for the firm)",q):
+        cost, intercept, slope=F(m[1]),F(m[2]),F(m[3] or 1)
+        if slope<=0 or cost<0 or intercept<=slope*cost:return None
+        choke=intercept/slope
+        if m[5].startswith("consumer surplus"):
+            value=(choke-cost)*(intercept-slope*cost)/2
+            return _unique(c,"linear_competitive_surplus","P=MC, triangle under linear demand",value,F)
+        price=(choke+cost)/2
+        value=price if "price" in m[5] else intercept-slope*price
+        return _unique(c,"linear_monopoly","stationary point of (P-MC)(a-bP), concave profit",value,F)
     if m:=re.fullmatch(r"find the break-even point for the cost of production c and the revenue r received for each of the following: (.+)",q):
         parts=re.findall(rf"\(([a-z])\) c=({n})x \+ ({n}),r=({n})x",m[1])
         if not parts or m[1]!=" ".join(f"({k}) c={a}x + {b},r={r}x" for k,a,b,r in parts):return None

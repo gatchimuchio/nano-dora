@@ -43,3 +43,11 @@ class Microeconomics(unittest.TestCase):
         c=("a) demand is inelastic, b) demand is elastic, c) demand is unitarily elastic","a) demand is elastic, b) demand is inelastic, c) demand is unitarily elastic")
         self.check(q,c,0,"arc_elasticity")
         self.assertIsNone(infer(q.replace("as a base b) P = 8","as a base b) P = 9"),c))
+    def test_linear_demand(self):
+        q="A monopolist can produce at constant average and marginal costs of AC = MC = 4. The firm faces a market demand curve given by Q = 20 - 2P. Calculate the consumer surplus obtained by consumers under perfect competition (where price = marginal cost)?"
+        c=("36","16","9")
+        self.check(q,c,0,"linear_competitive_surplus")
+        self.check(q.replace("MC = 4","MC = 6"),c,1,"linear_competitive_surplus")
+        q=q.replace("consumer surplus obtained by consumers under perfect competition (where price = marginal cost)","profit-maximizing price for the firm")
+        self.check(q,("7","8","10"),0,"linear_monopoly")
+        self.assertIsNone(infer(q.replace("MC = 4","MC = 11"),("7","8","10")))
