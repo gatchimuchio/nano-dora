@@ -626,24 +626,24 @@
         "wrong_answers": 0
       },
       "on": {
-        "accuracy": 0.14594414893617022,
-        "correct": 1756,
+        "accuracy": 0.1457779255319149,
+        "correct": 1754,
         "state_counts": {
-          "COMMIT": 1777,
-          "SUSPEND": 10255
+          "COMMIT": 1775,
+          "SUSPEND": 10257
         },
-        "unanswered": 10255,
+        "unanswered": 10257,
         "wrong_answers": 21
       },
       "impact": {
-        "adopted": 1777,
-        "adopted_correct": 1756,
-        "gain": 1756,
+        "adopted": 1775,
+        "adopted_correct": 1754,
+        "gain": 1754,
         "off_correct_on_proposed": 0,
-        "off_suspended": 1777,
-        "on_correct_on_proposed": 1756,
+        "off_suspended": 1775,
+        "on_correct_on_proposed": 1754,
         "on_suspended": 0,
-        "proposed": 1777,
+        "proposed": 1775,
         "regression": 0
       },
       "independent_full_reproduction": {
@@ -670,6 +670,11 @@
       "unit_tests_passed": 1279,
       "crosscheck_run": 50509964990,
       "note": "Aggregate only; public benchmark development cohort, not held-out generalization. Crosscheck branch additionally included redundant market rules, which were not adopted."
+    },
+    "reproduction_pending": {
+      "run_id": 50511310001,
+      "source_commit": "b73d53dad37592efedeb7d5dc8fddf3eb05bc1ec",
+      "scope": "Full paired HDS reproduction of population-genetics integrated results; not yet scored"
     }
   },
   "official_score": null,
