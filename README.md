@@ -32,7 +32,7 @@ nano-dora は、**候補を出すことと、その候補を採用すること�
 
 | 項目 | 測定範囲と結果 |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 参照資料なしの全12,032問で、コア単体は全問保留。追加後は1,762問正答（14.64%）、21問誤答、10,249問保留（全問根拠比較・差分HDS採点）です。 |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 参照資料なしの全12,032問で、コア単体は全問保留。追加後は1,766問正答（14.68%）、21問誤答、10,245問保留（全問根拠比較・差分HDS採点）です。 |
 | [MMLU-Pro（過去のLIVE測定）](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | LIVE第13版を使った別の測定では、全12,032問中、コア単体が1,027問、v3が1,033問正答しました。 |
 | [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 公開再構成6,611問の全問実行および差分HDS採点。コア2,625正答、追加後2,940正答、3,365誤答、281保留、25入力エラー（未測定0問）。採用631件中629件正答、うちコアでも314件正答（純増315件）。形式均等Accuracy 36.84%、Decision Score 47.2547。直近2件は独立CIでも差分再現済み。公式より29問多いため公式成績は未確定です。 |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | 近似形式で測定したコア単体は509問すべて未回答。有向グラフのウォーク数・線形合同式の追加規則は[合成試験と公開10,034問の提案退行検証](https://github.com/gatchimuchio/nano-dora/actions/runs/50459554503)を通過しました。新モジュールのHLE全問成績は未確定です。 |
@@ -358,3 +358,5 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/tes
 **Paperclipの追加能力（合成試験）**　明細数量×単価・小計・税・割引・送料・合計を整数セントで照合する能力を追加しました。HDS接続と矛盾拒否、公開10,034件の提案完全一致を[CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50467701134)で確認。公式Paperclip全問は未取得・未採点です。
 
 **Omniscienceの追加能力（合成試験）**　絶対温度と温度差を区別し、摂氏・華氏・ケルビン間の変換を検証する能力を追加しました。[CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50470050259)でPython 1,275試験および公開10,034件の提案完全一致を確認。公式Omniscience全問は未取得・未採点です。
+
+**ラプラス変換・グラフ追加後**　既存1,783根拠を全12,032問で完全保持し、指数関数・双曲線関数・対数比の変換と二色完全グラフの単色三角形最小数を計算する能力を追加。新規4件のHDS判断はすべて正答。差分集計1,766正答、21誤答、10,245保留。[独立CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50514862562)は実行中。
