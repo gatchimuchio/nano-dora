@@ -1,0 +1,141 @@
+name: MMLU-Pro dimensions capability trial
+
+on:
+  push:
+    branches: [audit/mmlu-dimensions-capability]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install pinned core and source reader
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/nano-audit-venv
+          /tmp/nano-audit-venv/bin/python -m pip install . pyarrow==20.0.0
+          /tmp/nano-audit-venv/bin/python -m pip check
+          /tmp/nano-audit-venv/bin/python -m unittest discover -s tests
+      - name: Download exact cohort and prepare question-only input
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/mmlu-score"
+          curl --fail --location --retry 4 --max-time 300 \
+            'https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet' \
+            -o "$RUNNER_TEMP/mmlu-score/test.parquet"
+          /tmp/nano-audit-venv/bin/python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          import pyarrow.parquet as pq
+          p=Path(os.environ["RUNNER_TEMP"])/"mmlu-score/test.parquet"
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"
+          rows=pq.read_table(p,columns=["question","options"]).to_pylist()
+          assert len(rows)==12032
+          assert all(set(r)=={"question","options"} for r in rows)
+          out=Path("/tmp/mmlu-audit-questions.jsonl")
+          with out.open("w",encoding="utf-8") as f:
+              for r in rows:
+                  f.write(json.dumps(r,ensure_ascii=False)+"\n")
+          print(json.dumps({"rows":len(rows),"input_sha256":hashlib.sha256(out.read_bytes()).hexdigest()}))
+          PY
+          sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-audit
+          sudo install -d -o nano-audit -g nogroup -m 700 /tmp/mmlu-audit-out
+          sudo install -d -o root -g root -m 755 /tmp/mmlu-audit-modules
+          sudo cp benchmarks/mmlu-pro/mmlu_*.py benchmarks/mmlu-pro/measure_local_impact.py /tmp/mmlu-audit-modules/
+          sudo chown root:root /tmp/mmlu-audit-modules/*.py /tmp/mmlu-audit-questions.jsonl
+          sudo chmod 444 /tmp/mmlu-audit-modules/*.py /tmp/mmlu-audit-questions.jsonl
+          sudo chmod -R a+rX /tmp/nano-audit-venv
+          sudo -u nano-audit test ! -r "$RUNNER_TEMP/mmlu-score/test.parquet"
+          sudo -u nano-audit test ! -w /tmp/mmlu-audit-modules/measure_local_impact.py
+          sudo -u nano-audit /tmp/nano-audit-venv/bin/python -c 'import nanodora,minidora'
+      - name: Compare all prior proof digests without score access
+        run: |
+          set -euo pipefail
+          sudo install -d -o root -g root -m 755 /tmp/nano-audit-old
+          git archive 68e0473ee7e860788cd74b2ba3be9af9ae07da07 benchmarks/mmlu-pro | sudo tar -x -C /tmp/nano-audit-old
+          sudo chmod -R a+rX /tmp/nano-audit-old
+          cat > /tmp/check_proof_delta.py <<'PY'
+          import json,sys
+          from mmlu_pro_proof import find_proof, proof_digest,verify_proof
+          with open("/tmp/mmlu-audit-questions.jsonl") as f:
+              for line in f:
+                  r=json.loads(line);q,c=r["question"],r["options"]
+                  p=find_proof(q,c)
+                  if p is not None:
+                      assert verify_proof(q,c,p)
+                  print(json.dumps(None if p is None else [p.rule,proof_digest(p)]))
+          PY
+          cd /tmp
+          sudo -u nano-audit -- env PYTHONPATH=/tmp/nano-audit-old/benchmarks/mmlu-pro PYTHONHASHSEED=0 /tmp/nano-audit-venv/bin/python /tmp/check_proof_delta.py > /tmp/prior-proof.jsonl
+          sudo -u nano-audit -- env PYTHONPATH=/tmp/mmlu-audit-modules PYTHONHASHSEED=0 /tmp/nano-audit-venv/bin/python /tmp/check_proof_delta.py > /tmp/new-proof.jsonl
+          /tmp/nano-audit-venv/bin/python - <<'PY'
+          import json
+          old=list(map(json.loads,open("/tmp/prior-proof.jsonl")))
+          new=list(map(json.loads,open("/tmp/new-proof.jsonl")))
+          assert len(old)==len(new)==12032
+          assert sum(x is not None for x in old)==1760
+          assert all(a==b for a,b in zip(old,new) if a is not None)
+          added=[b for a,b in zip(old,new) if a is None and b is not None]
+          assert added and all(b[0].startswith("dimensions_") for b in added)
+          print(json.dumps({"prior_proofs_exact":1760,"new_proofs":len(added)}))
+          PY
+      - name: Run both core and module paths, isolated from score data
+        run: |
+          set -euo pipefail
+          cd /tmp
+          sudo -u nano-audit -- env PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 \
+            OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+            /tmp/nano-audit-venv/bin/python /tmp/mmlu-audit-modules/measure_local_impact.py \
+              --input /tmp/mmlu-audit-questions.jsonl --out /tmp/mmlu-audit-out/predictions.json \
+              --all-rows --workers 3
+      - name: Score after inference and compare the published full counts
+        run: |
+          set -euo pipefail
+          sudo chown -R "$USER":"$USER" /tmp/mmlu-audit-out
+          /tmp/nano-audit-venv/bin/python benchmarks/mmlu-pro/score_local_impact.py \
+            --parquet "$RUNNER_TEMP/mmlu-score/test.parquet" \
+            --predictions /tmp/mmlu-audit-out/predictions.json \
+            > "$RUNNER_TEMP/mmlu-local-audit-score.json"
+          /tmp/nano-audit-venv/bin/python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"mmlu-local-audit-score.json"
+          report=json.loads(p.read_bytes())
+          old=json.loads(Path("benchmarks/capability-progress-20261219.json").read_bytes())["mmlu_pro"]
+          checks={k:report[k]==old[k] for k in ("version","mode","rows","source_sha256","off")}
+          checks["strict_improvement"]=report["on"]["correct"]>old["on"]["correct"]
+          checks["no_new_wrong"]=report["on"]["wrong_answers"]==old["on"]["wrong_answers"]
+          checks["new_rules_precise"]=all(v["adopted"]==v["adopted_correct"] for k,v in report["by_rule"].items() if k.startswith("dimensions_"))
+          checks["no_core_regression"]=report["impact"]["regression"]==0
+          checks["adoption_gain_matches_correct_gain"]=report["impact"]["adopted"]-old["impact"]["adopted"]==report["on"]["correct"]-old["on"]["correct"]
+          digest=hashlib.sha256(Path("/tmp/mmlu-audit-out/predictions.json").read_bytes()).hexdigest()
+          checks["full_count"]=report["local_coverage"]["unmeasured"]==0
+          print(json.dumps({"checks":checks,"predictions_sha256":digest,"on":report["on"],"off":report["off"]},sort_keys=True))
+          pred=json.loads(Path("/tmp/mmlu-audit-out/predictions.json").read_bytes())
+          pred.pop("mode",None)
+          for row in pred["rows"]:
+              row.pop("baseline",None)
+          print(json.dumps({"report":{k:report[k] for k in ("version","mode","rows","source_sha256","off","on","impact","local_coverage","net_correct") if k in report},"impact_output_sha256":hashlib.sha256(json.dumps(pred,sort_keys=True).encode()).hexdigest()},sort_keys=True))
+          if not all(checks.values()):
+              raise SystemExit("candidate failed acceptance checks; do not update published counts")
+          PY
+      - name: Retain aggregate score only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: mmlu-local-audit-score
+          path: ${{ runner.temp }}/mmlu-local-audit-score.json
+          if-no-files-found: ignore
+          retention-days: 30
