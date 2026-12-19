@@ -38,6 +38,8 @@ nano-dora は、**候補を出すことと、その候補を採用すること�
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | 近似形式で測定したコア単体は509問すべて未回答。有向グラフのウォーク数・線形合同式の追加規則は[合成試験と公開10,034問の提案退行検証](https://github.com/gatchimuchio/nano-dora/actions/runs/50459554503)を通過しました。新モジュールのHLE全問成績は未確定です。 |
 | AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry | 公式の全件入力は未取得です。[合成例での統合試験](tests/test_capability_integration.py)を実施しました。 |
 
+**MMLU-Proの不足能力診断**　[全12,032問の根拠走査](docs/github-actions-evidence/reports/50460413899/mmlu-proof-gap-map.json)では検証可能な提案1,760件、根拠なし10,272件を確認しました。正答表との照合は根拠走査後に実施し、1,739件一致・21件不一致でした。分野別の不足を集計した診断であり、HDS全問再実行の代替ではありません。
+
 **MMLU-Proの追加分**　[力学・電気・会計・統計・化学・論理の6分野](benchmarks/mmlu-pro/README.md)で保留が229問減り、228問が正答、1問が誤答になりました。以前の採用分では選択と計算根拠を維持しました。
 
 **半減期・指数減衰の追加分**　[専用モジュール](benchmarks/mmlu-pro/mmlu_decay.py)でさらに10問の保留を解消し、10問正答・0問誤答でした。以前の1,750件の採用根拠は全件再現し、追加提案のみコアを再実行して全問再採点しました。

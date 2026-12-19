@@ -38,6 +38,8 @@ The core accepted 3,160 proposals and kept its original decision on the remainin
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | The core left all 509 questions unanswered in an approximate format. Additional directed-walk and linear-congruence rules passed [synthetic tests and exact proposal regression checks on all 10,034 public rows](https://github.com/gatchimuchio/nano-dora/actions/runs/50459554503). The new module has no full HLE result yet. |
 | AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry | [Integration tests](tests/test_capability_integration.py) use synthetic examples. The complete official inputs were unavailable. |
 
+**MMLU-Pro capability gap diagnosis.** A [proof scan of all 12,032 items](docs/github-actions-evidence/reports/50460413899/mmlu-proof-gap-map.json) found 1,760 verified proposals and 10,272 items without a proof. The key was consulted only after the scan: 1,739 proposals agreed and 21 disagreed. This category-level diagnostic is not a fresh end-to-end HDS measurement.
+
 **MMLU-Pro changes.** [Six additions covering mechanics, electricity, accounting, statistics, chemistry and logic](benchmarks/mmlu-pro/README.md) resolved 229 previously unanswered questions. The key agreed with 228 answers and disagreed with 1. All previously accepted choices and their supporting calculations stayed the same.
 
 **Half-life and exponential decay.** [An additional module](benchmarks/mmlu-pro/mmlu_decay.py) resolved 10 more questions: 10 correct and 0 incorrect. All 1,750 earlier proof digests were reproduced. The core was rerun for the new proposals; all questions were rescored.
