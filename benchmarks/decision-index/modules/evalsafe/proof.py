@@ -722,7 +722,13 @@ def propose(question, choices, materials, kind):
             elif findings:
                 return None
         if result is None:
-            return _record_fields(question, choices, materials, kind, labels, descriptions, body)
+            prior = _record_fields(question, choices, materials, kind, labels, descriptions, body)
+            if prior is not None:
+                return prior
+            from . import ordinal
+            result = ordinal.resolve(q, labels, descriptions, body, kind)
+            if result is None:
+                return None
     return _seal(question, choices, body, kind, result)
 
 
