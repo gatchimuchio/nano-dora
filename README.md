@@ -34,7 +34,7 @@ nano-dora は、**候補を出すことと、その候補を採用すること�
 | --- | --- |
 | [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 参照資料なしの全12,032問で、コア単体は全問保留。追加後は1,684問正答（14.00%）、20問誤答、10,328問保留です。 |
 | [MMLU-Pro（過去のLIVE測定）](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | LIVE第13版を使った別の測定では、全12,032問中、コア単体が1,027問、v3が1,033問正答しました。 |
-| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 採用626件中624件が正答表と一致しました。コア単体でも313件に正答しており、正答の純増は311件です。候補数の上限で処理できなかったのは25件、差分測定の対象外は5,960件です。公開資料から再構成した6,611問は公式より29問多く、全問成績は未確定です。 |
+| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 公開再構成6,611問の全問比較を完了。コア2,625正答、追加後2,936正答、3,368誤答、282保留、25入力エラー（未測定0問）。採用626件中624件正答、うちコアでも313件正答（純増311件）。形式均等Accuracy 36.81%、Decision Score 47.2036。公式より29問多いため公式成績は未確定です。 |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | 近似形式で測定したコア単体は509問すべて未回答。新モジュールの全問成績は未確定です。 |
 | AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry | 公式の全件入力は未取得です。[合成例での統合試験](tests/test_capability_integration.py)を実施しました。 |
 
