@@ -34,7 +34,7 @@ nano-dora は、**候補を出すことと、その候補を採用すること�
 | --- | --- |
 | [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 参照資料なしの全12,032問で、コア単体は全問保留。追加後は1,762問正答（14.64%）、21問誤答、10,249問保留（全問根拠比較・差分HDS採点）です。 |
 | [MMLU-Pro（過去のLIVE測定）](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | LIVE第13版を使った別の測定では、全12,032問中、コア単体が1,027問、v3が1,033問正答しました。 |
-| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 公開再構成6,611問の全問実行＋追加3件のHDS再実行・全問再採点を完了。コア2,625正答、追加後2,938正答、3,367誤答、281保留、25入力エラー（未測定0問）。採用629件中627件正答、うちコアでも314件正答（純増313件）。形式均等Accuracy 36.83%、Decision Score 47.2244。公式より29問多いため公式成績は未確定です。 |
+| [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 公開再構成6,611問の全問実行および差分HDS採点。コア2,625正答、追加後2,940正答、3,365誤答、281保留、25入力エラー（未測定0問）。採用631件中629件正答、うちコアでも314件正答（純増315件）。形式均等Accuracy 36.84%、Decision Score 47.2547。直近2件はローカル差分検証済み、独立CI再検証中。公式より29問多いため公式成績は未確定です。 |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | 近似形式で測定したコア単体は509問すべて未回答。有向グラフのウォーク数・線形合同式の追加規則は[合成試験と公開10,034問の提案退行検証](https://github.com/gatchimuchio/nano-dora/actions/runs/50459554503)を通過しました。新モジュールのHLE全問成績は未確定です。 |
 | AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry | 公式の全件入力は未取得です。[合成例での統合試験](tests/test_capability_integration.py)を実施しました。 |
 

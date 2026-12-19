@@ -276,35 +276,40 @@
         "adopted": 3,
         "correct": 3,
         "net_correct": 2
+      },
+      "milestones": {
+        "adopted": 2,
+        "adopted_correct": 2,
+        "gain": 2
       }
     },
-    "delta_parent_commit": "b9894b88ef70bc2a94d1749506d3d3af6a6c2fe9",
+    "delta_parent_commit": "fe5668a39706eec878281730aaeddf696a999bc5",
     "full_run_commit": "9e139f2f6cdc9705849b74affbfcb541723f5880",
     "impact": {
-      "adopted": 629,
-      "adopted_correct": 627,
-      "gain": 313,
+      "adopted": 631,
+      "adopted_correct": 629,
+      "gain": 315,
       "input_errors": 58,
       "off_correct_on_proposed": 314,
       "off_suspended": 58,
-      "on_correct_on_proposed": 627,
+      "on_correct_on_proposed": 629,
       "on_suspended": 0,
-      "proposed": 629,
+      "proposed": 631,
       "regression": 0
     },
-    "impact_output_sha256": "2b45ad6c53b71d5a66cdc79cacfdbc21517cac9d81bcb776a78864a24064dfaf",
+    "impact_output_sha256": null,
     "input_sha256": "2f63d77da92b96a6dfceb15bf3fe5a0b92fa20959234c03a964fff0339a786c7",
     "local_coverage": {
-      "adopted_fraction": 0.09514445620934806,
+      "adopted_fraction": 0.09544698230222357,
       "all_rows_correct": false,
       "denominator": 6611,
-      "known_correct": 2938,
-      "known_noncorrect": 3673,
-      "max_possible_correct": 2938,
+      "known_correct": 2940,
+      "known_noncorrect": 3671,
+      "max_possible_correct": 2940,
       "unmeasured": 0
     },
     "mode": "all_delta",
-    "net_correct": 313,
+    "net_correct": 315,
     "off": {
       "accuracy": 0.39706549689910753,
       "answer_rate": 0.9399485705642112,
@@ -370,7 +375,7 @@
       "wrong_answers": 3589
     },
     "on": {
-      "accuracy": 0.44441083043412494,
+      "accuracy": 0.44471335652700045,
       "answer_rate": 0.9537135077900469,
       "by_kind": {
         "choice": {
@@ -390,12 +395,12 @@
           "wrong_answers": 603
         },
         "noul": {
-          "accuracy_all": 0.5686015831134564,
-          "accuracy_answered": 0.6070422535211267,
+          "accuracy_all": 0.5691292875989445,
+          "accuracy_answered": 0.6076056338028168,
           "answer_rate": 0.9366754617414248,
           "answered": 3550,
-          "correct": 2155,
-          "decision_score": 60.817941952506594,
+          "correct": 2157,
+          "decision_score": 60.87071240105541,
           "decline_rate": 0,
           "declined": 0,
           "n": 3790,
@@ -403,7 +408,7 @@
           "random_single_pick_decision_score": 50,
           "unanswered": 240,
           "uniform_probability_decision_score": 62.5,
-          "wrong_answers": 1395
+          "wrong_answers": 1393
         },
         "score": {
           "accuracy_all": 0.2920264093448451,
@@ -422,19 +427,19 @@
           "wrong_answers": 1369
         }
       },
-      "correct": 2938,
-      "decision_score": 47.22443349831398,
-      "format_balanced_accuracy": 0.3682531492857875,
+      "correct": 2940,
+      "decision_score": 47.25468610760153,
+      "format_balanced_accuracy": 0.36842905078095023,
       "state_counts": {
         "COMMIT": 6305,
         "ERROR": 25,
         "SUSPEND": 281
       },
       "unanswered": 306,
-      "wrong_answers": 3367
+      "wrong_answers": 3365
     },
     "original_population": 6582,
-    "output_sha256": "37d89347c9172743c48c2b508a0f2c4ac9b7598a7a6cd39b5c0e5aa479599905",
+    "output_sha256": null,
     "protocol": "Full paired execution at full_run_commit followed by an exact comparison of all 10,034 combined proposals and paired execution of three new EvalSafe proposals. All 6,611 public rows rescored, no official population match. No fresh full HDS run on this revision.",
     "rows": 6611,
     "source_sha256": {
@@ -506,7 +511,8 @@
     },
     "targets_sha256": "b5e406fc4822f32f0e4b4105954bf2c10ff76a590a26566aabe6ef3f2b6a0ad6",
     "unresolved_candidate_limit_errors": 25,
-    "full_remeasurement": {
+    "full_remeasurement": null,
+    "previous_full_remeasurement": {
       "run_id": 50456792696,
       "output_sha256": "37d89347c9172743c48c2b508a0f2c4ac9b7598a7a6cd39b5c0e5aa479599905",
       "conclusion": "score counts and format-balanced accuracy match; comparison failed because row accuracy field compared to format-balanced accuracy and extra fields",
@@ -534,6 +540,18 @@
         "on.format_balanced_accuracy": true
       },
       "normalized_conclusion": "All row counts, decision scores, three format-specific results, row accuracy and format-balanced accuracy reproduced exactly after explicit schema mapping. Original CI failure preserved."
+    },
+    "milestone_delta": {
+      "run_id": 50513981082,
+      "commit": "f6c6ad79eadf56dea179bd9ab5fd4ea9f0f13f63",
+      "status": "local_verified_ci_pending",
+      "prior_evalsafe_proofs_exact": 629,
+      "when2call_rows_unchanged": 3423,
+      "proposed": 2,
+      "correct": 2,
+      "regression": 0,
+      "unit_tests": 1287,
+      "local_output_sha256": "c2c3b3eb6952f8c2220ecbc99f49a6ae426f0ba9565aaca079e4859c003f74b6"
     }
   },
   "gpqa_changed": false,
