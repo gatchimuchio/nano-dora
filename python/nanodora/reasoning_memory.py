@@ -14,6 +14,45 @@ def unscoped(record):
         for k,_ in record.条件))
 
 
+class 能力作業記憶:
+    """Bounded, append-only derivation journal for one module and judgment.
+
+    A step is immutable and may depend only on earlier steps in this
+    namespace. No row identity, scoring data or cross-question storage.
+    """
+    def __init__(self, metrics):
+        self._steps={}
+        self._metrics=metrics
+
+    def 導出(self, name, inputs, calculate, *, 依存=()):
+        if (not isinstance(name,str) or not name.strip() or len(name)>128
+                or not isinstance(inputs,tuple) or not all(isinstance(x,str) for x in inputs)
+                or not isinstance(依存,tuple) or any(x not in self._steps for x in 依存)):
+            raise ValueError("invalid derivation identity, input or dependency")
+        if name in self._steps:
+            old_inputs, old_deps, result=self._steps[name]
+            if (old_inputs,old_deps)!=(inputs,依存):
+                raise ValueError("derivation identity conflict")
+            self._metrics["module_step_reuse"]+=1
+            return result
+        if len(self._steps)>=128:
+            raise ValueError("module step budget exhausted")
+        result=calculate()
+        if not isinstance(result,tuple) or any(not isinstance(x,str) for x in result):
+            raise TypeError("module step must be an immutable string tuple")
+        self._steps[name]=(inputs,依存,result)
+        self._metrics["module_steps"]+=1
+        return result
+
+    def 参照(self,name):
+        result=self._steps[name][2]
+        self._metrics["module_step_reuse"]+=1
+        return result
+
+    def 履歴(self):
+        return tuple((name,*step) for name,step in self._steps.items())
+
+
 class 推論作業記憶:
     def __init__(self, hypotheses=()):
         self.hypotheses = tuple(p for p in hypotheses if p is not None)
@@ -21,6 +60,7 @@ class 推論作業記憶:
         self.facts = {}
         self._semantic = {}
         self._modules = {}
+        self._module_memory = {}
         self.revision = 0
         self._graphs = {}
         self._proofs = {}
@@ -98,6 +138,11 @@ class 推論作業記憶:
         else:
             self.metrics["semantic_reuse"]+=1
         return self._semantic[key]
+
+    def module_memory(self,key):
+        if key not in self._module_memory:
+            self._module_memory[key]=能力作業記憶(self.metrics)
+        return self._module_memory[key]
 
     def module_observations(self,key,observe):
         from .module_contract import 命題観測

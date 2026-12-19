@@ -101,7 +101,10 @@ def main():
             out.write(json.dumps({"position": i, "id": identifier, **result}, ensure_ascii=False) + "\n")
             if sum(counters.values()) % 100 == 0:
                 print(sum(counters.values()), "/", len(jobs), dict(counters), flush=True)
-    metadata = {"reference_policy": policy, "mode": a.mode, "target": len(rows), "shard": a.shard, "shards": a.shards,
+    if a.specialist_calculations:
+        from specialist_module import SpecialistCalculations
+    metadata = {"specialist_version": SpecialistCalculations.版 if a.specialist_calculations else None,
+                "reference_policy": policy, "mode": a.mode, "target": len(rows), "shard": a.shard, "shards": a.shards,
                 "completed": sum(counters.values()), "statuses": dict(counters),
                 "input_sha256": hashlib.sha256(a.input.read_bytes()).hexdigest(),
                 "corpus_sha256": hashlib.sha256(a.corpus.read_bytes()).hexdigest() if a.corpus else None,

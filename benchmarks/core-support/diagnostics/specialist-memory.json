@@ -1,0 +1,118 @@
+{
+  "completed": 1802,
+  "correct": 1775,
+  "error": 0,
+  "fail": 0,
+  "perfect": false,
+  "reference_policy": {
+    "cohort": "mmlu",
+    "live_eligibility": "unconfirmed",
+    "measurement_class": "supplied-state-reconstruction",
+    "official_scope": "question and options; published inference harness",
+    "official_web_authorization": false,
+    "protocol": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+    "reference_mode": "provided"
+  },
+  "suspend": 6,
+  "target": 1802,
+  "unmeasured": 0,
+  "wrong": 21,
+  "full_population": 12032,
+  "official_full_cohort": false,
+  "applicability_selection": "Same 1802 questions selected before gold access by pre-existing specialist proof applicability",
+  "prior_source_commit": "ea70774b59ed4f46ac701ebf504dca680db5868c",
+  "prior_correct": 1585,
+  "prior_wrong": 20,
+  "prior_suspend": 197,
+  "prior_committed": 1605,
+  "prior_committed_changed": 0,
+  "specialist_version": "2",
+  "module_steps_total": 3604,
+  "module_step_reuse_total": 3604,
+  "manifest": {
+    "reference_policy": {
+      "cohort": "mmlu",
+      "reference_mode": "provided",
+      "protocol": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+      "official_scope": "question and options; published inference harness",
+      "live_eligibility": "unconfirmed",
+      "measurement_class": "supplied-state-reconstruction",
+      "official_web_authorization": false
+    },
+    "mode": "provided",
+    "target": 1802,
+    "shard": 0,
+    "shards": 1,
+    "completed": 1802,
+    "statuses": {
+      "COMMIT": 1796,
+      "SUSPEND": 6
+    },
+    "input_sha256": "ac94a5e2b25dd6877fca3b402b5cba4d92789d9808ed93cdbdfd725d6fe360aa",
+    "corpus_sha256": null,
+    "predictions_sha256": "25f707be9f0b3423655f16faf8c67d13f51b02f50e4615ac0224ae8516541f0c",
+    "budget": 12,
+    "recovery": 2,
+    "specialist_calculations": true,
+    "seconds": 296.8914627560007
+  },
+  "recovery_diagnostic": {
+    "completed": 197,
+    "correct": 190,
+    "error": 0,
+    "fail": 0,
+    "perfect": false,
+    "reference_policy": {
+      "cohort": "mmlu",
+      "live_eligibility": "unconfirmed",
+      "measurement_class": "supplied-state-reconstruction",
+      "official_scope": "question and options; published inference harness",
+      "official_web_authorization": false,
+      "protocol": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+      "reference_mode": "provided"
+    },
+    "suspend": 6,
+    "target": 197,
+    "unmeasured": 0,
+    "wrong": 1
+  },
+  "recovery_manifest": {
+    "reference_policy": {
+      "cohort": "mmlu",
+      "reference_mode": "provided",
+      "protocol": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+      "official_scope": "question and options; published inference harness",
+      "live_eligibility": "unconfirmed",
+      "measurement_class": "supplied-state-reconstruction",
+      "official_web_authorization": false
+    },
+    "mode": "provided",
+    "target": 197,
+    "shard": 0,
+    "shards": 1,
+    "completed": 197,
+    "statuses": {
+      "COMMIT": 191,
+      "SUSPEND": 6
+    },
+    "input_sha256": "63b014bcaee52299b8ac2efa5531a0d94eb71b66f2038e8c73193305e8747365",
+    "corpus_sha256": null,
+    "predictions_sha256": "0d931e0cf27d796cbcaf684168d7ea9faf908bd05c1ee774ed59b7e03508b978",
+    "budget": 12,
+    "recovery": 2,
+    "specialist_calculations": true,
+    "seconds": 36.10875801200018
+  },
+  "limitations": [
+    "Specialist-selected cohort only, no official perfect score",
+    "Six abstentions: three question meaning-loss, two unresolved state transitions, one ambiguous normalized candidate projection",
+    "Improved admission due to projection binding; journal functionality verified separately, not an isolated memory-effect experiment"
+  ],
+  "source_blob_sha256": {
+    "python/nanodora/module_contract.py": "755aa186c883fa13b3ce84e1c6605806d1edd9ecfe76e3c62d93fc2bae99eb34",
+    "python/nanodora/reasoning_memory.py": "13fd3cb126411f6778920951daf455d4e773744f779c7e623b2dce9c3938b35f",
+    "python/nanodora/__init__.py": "cdf120492b012ee00bd0587f1a4ba28f97c6e31ea36bf8becee917c17b5f9f2d",
+    "python/nanodora/support.py": "87e34132392c19c1211e6c80c260245e20ffc55bbf2e64d2dc2d061fe482f72e",
+    "benchmarks/core-support/specialist_module.py": "82c5886b7c3dffc077ab01739a2c1af1cf0a36cd1cb945b8be2af20a2a369560"
+  }
+}

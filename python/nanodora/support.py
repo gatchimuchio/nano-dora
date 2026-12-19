@@ -130,7 +130,7 @@ class 支援設定:
             raise TypeError("登録能力は不変tuple")
         names=[]
         for module in self.登録能力:
-            if not all(isinstance(getattr(module,k,None),str) and getattr(module,k).strip() for k in ("名前","版")) or not callable(getattr(module,"観測",None)):
+            if not all(isinstance(getattr(module,k,None),str) and getattr(module,k).strip() for k in ("名前","版")) or not any(callable(getattr(module,n,None)) for n in ("観測","記憶観測")):
                 raise TypeError("登録能力の観測契約が不正")
             names.append(module.名前)
         if len(set(names))!=len(names):

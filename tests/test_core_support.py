@@ -511,6 +511,69 @@ class CoreSupport(unittest.TestCase):
         self.assertIsNone(unresolved["採用"])
         self.assertEqual(unresolved["支援観測"]["推論作業記憶"]["module_observations"],0)
 
+    def test_registered_module_working_memory_and_projection(self):
+        from nanodora import 命題観測
+        class Calculation:
+            名前="memory-fixture"
+            版="1"
+            def 記憶観測(self,q,c,memory):
+                self.assertions(memory)
+                value=memory.導出("intermediate",(q,),lambda:("12",))
+                proof=memory.導出("verified",c,lambda:memory.参照("intermediate"),依存=("intermediate",))
+                # Original option whitespace must survive the projection.
+                return (命題観測(next(x for x in c if x.strip()==proof[0]),("synthetic verified intermediate",)),)
+            def assertions(self,memory):
+                if memory.履歴():
+                    raise AssertionError("memory leaked across judgments")
+        cfg=支援設定(登録能力=(Calculation(),))
+        q={"問い":"A machine operates steadily.\nWhat is its total?","候補":[" 12 ","15"]}
+        for options,label in ((q["候補"],"A"),(list(reversed(q["候補"])),"B")):
+            result=判断({**q,"候補":options},支援=cfg)
+            self.assertEqual(result["採用"]["ラベル"],label)
+            m=result["支援観測"]["推論作業記憶"]
+            self.assertEqual((m["module_steps"],m["module_step_reuse"]),(2,1))
+
+    def test_derivation_memory_conflicts_and_isolation(self):
+        from nanodora.reasoning_memory import 推論作業記憶
+        m=推論作業記憶()
+        a=m.module_memory(("a","1"))
+        b=m.module_memory(("b","1"))
+        with self.assertRaises(ValueError):
+            a.導出("future",(),lambda:(),依存=("missing",))
+        self.assertEqual(a.導出("base",("x",),lambda:("1",)),("1",))
+        self.assertEqual(a.導出("base",("x",),lambda:self.fail("not reused")),("1",))
+        with self.assertRaises(ValueError):
+            a.導出("base",("y",),lambda:("2",))
+        with self.assertRaises(TypeError):
+            a.導出("mutable",(),lambda:["2"])
+        self.assertFalse(b.履歴())
+        self.assertFalse(推論作業記憶().module_memory(("a","1")).履歴())
+
+    def test_module_projection_rejects_substitution_and_ambiguity(self):
+        from nanodora.arithmetic_compiler import 能力HDSコンパイラ
+        from nanodora.module_contract import _projection, 能力観測作用, 命題観測
+        from nanodora.reasoning_memory import 推論作業記憶
+        from dataclasses import replace
+        from minidora.模型 import 文脈付き言語状態
+        q="What is the total?"
+        cs=(" 12 ","15")
+        bundle=能力HDSコンパイラ().問題コンパイル束(q,cs)
+        self.assertIsNone(_projection(bundle,q,tuple(reversed(cs))))
+        class Calculation:
+            名前="binding-fixture"
+            版="1"
+            def 観測(self,q,c):
+                return (命題観測(c[0],("fixture",)),)
+        action=能力観測作用(q,cs,(Calculation(),),推論作業記憶(),bundle)
+        q_state,expected,_=action.projection
+        context=文脈付き言語状態(q_state)
+        self.assertEqual(set(action.評価群(context,tuple(expected.items()))),{"A"})
+        changed=tuple((k,replace(v,識別子="wrong")) for k,v in expected.items())
+        self.assertFalse(action.評価群(context,changed))
+        ambiguous=("12"," 12 ")
+        dup=能力HDSコンパイラ().問題コンパイル束(q,ambiguous)
+        self.assertIsNone(_projection(dup,q,ambiguous))
+
     def test_registered_modules_disagree_without_voting(self):
         from nanodora import 命題観測
         class Calculation:

@@ -5,12 +5,12 @@ from string import ascii_uppercase
 
 from minidora.HDS構文化器_v1 import 公開HDSコンパイラ
 from minidora.HDS選択継承循環 import 入力残差影成果名, 回答成果名, 現行結果成果名, 参照成果名
-from .module_contract import 命題観測, 判断能力
+from .module_contract import 命題観測, 判断能力, 記憶判断能力
 from .support import 支援設定, 観測セッション, 文書参照供給器, 公開参照供給器, Web検索供給器
 from minidora.HDS駆動コア import HDS駆動コア
 from minidora.参照 import 参照記録
 
-__all__ = ["入力不正", "判断", "支援設定", "文書参照供給器", "公開参照供給器", "Web検索供給器", "命題観測", "判断能力"]
+__all__ = ["入力不正", "判断", "支援設定", "文書参照供給器", "公開参照供給器", "Web検索供給器", "命題観測", "判断能力", "記憶判断能力"]
 
 
 class 入力不正(ValueError):
@@ -154,7 +154,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
                 能力群.append(数量等価作用(演算, 計画, 問い, 束.数量計算契約))
         if 支援.登録能力 and not 宣言適用 and not 参照群:
             from .module_contract import 能力観測作用, 能力整合作用
-            登録作用 = 能力観測作用(問い, 候補群, 支援.登録能力, 作業記憶)
+            登録作用 = 能力観測作用(問い, 候補群, 支援.登録能力, 作業記憶, 束)
             # No benchmark identity participates in the condition.
             # Closed inventories/supplied document questions stay isolated.
             if 登録作用.observations() or 登録作用.conflict:

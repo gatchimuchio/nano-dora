@@ -152,7 +152,18 @@ not sandboxed. Conflicting observations abstain instead of voting.
 Supplied-document and closed-tool tasks are excluded from this calculation
 adapter; their evidence boundary is unchanged. Existing specialist readers
 are reused through `specialist_module.py`, with exact input/reversal proof
-verification. Their historical specialized admission routes remain intact;
+verification. Adapters may instead implement `記憶観測(question, choices, memory)`.
+The per-module, per-judgment journal retains immutable derived values,
+input identities and dependencies on prior stages. Repeated reads reuse
+the intermediate, conflicting step identities and forward references fail,
+and the journal is capped at 128 stages. The existing specialist adapter
+now records the computation and its independent input/reversal verification
+as distinct dependent stages. The journal is an execution capability,
+not additional knowledge or persistent question-answer storage.
+The observation is bound to the original kernel bundle and exact formal
+question/candidate projection, including candidate identity; normalization
+does not sever that binding, and ambiguous projections are rejected.
+Their historical specialized admission routes remain intact;
 the common-model route has separate measurements and is not guaranteed to
 reproduce historical resolutions of compiler residuals.
 
@@ -165,6 +176,12 @@ the existing audited calculation source and the question inputs.
 契約で接続する。旧専用の採用経路は保存するが、新経路の成績とは混同しない。
 作業記憶は設問ごとに独立し、同一モジュールの観測を再利用する。
 競合を投票で解消せず、閉鎖された資料・ツールの評価境界は保持する。
+`記憶観測` 契約では演算途中の値・入力・先行段階への依存を不変の
+作業記憶へ保持する。同一設問かつ同一モジュール内でのみ再参照できる。
+128段階を上限とし、同名の異なる導出・未成立の先行依存を拒否する。
+専門演算は計算と再検証を別段階として実行する。原文の候補と正本の
+正式射影を照合し、候補識別子を維持する。正規化による不一致を修復するが、
+意味損失・曖昧な射影を許可しない。
 
 Prior semantic grammar diagnostic (source commit `815a7fa`): 81 of
 12,032 question-only inputs satisfied the finite grammar; all 81 suspended
@@ -179,3 +196,12 @@ gold to select them. Result: 1,585 correct, 20 wrong, 197 suspended.
 [Sealed manifest and score](diagnostics/specialist-reconnection.json).
 The legacy path is retained because common-model admission is not yet
 non-regressive. This is not the official full-cohort score.
+
+Version 2 retested the exact same 1,802 inputs: 1,775 correct, 21 wrong,
+6 suspended. All 1,605 previously committed choices remained unchanged.
+The journal recorded two stages on each input and 3,604 intermediate reads.
+[Sealed aggregate and evidence](diagnostics/specialist-memory.json).
+The admission gain is attributable to repairing formal projection binding,
+not a controlled memory-only effect. Three meaning losses, two unresolved
+state transitions and one ambiguous candidate projection remain.
+The scorer and CI aggregation reject mixing adapter versions.
