@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "impact": true,
+    "local_coverage": true,
+    "mode": true,
+    "net_correct": true,
+    "off": true,
+    "on": true,
+    "per_row_full_sha256": true,
+    "rows": true,
+    "source_sha256": true,
+    "version": true
+  },
+  "off": {
+    "accuracy": 0,
+    "correct": 0,
+    "state_counts": {
+      "SUSPEND": 12032
+    },
+    "unanswered": 12032,
+    "wrong_answers": 0
+  },
+  "on": {
+    "accuracy": 0.14453125,
+    "correct": 1739,
+    "state_counts": {
+      "COMMIT": 1760,
+      "SUSPEND": 10272
+    },
+    "unanswered": 10272,
+    "wrong_answers": 21
+  },
+  "predictions_sha256": "3d3c926c8cf2ab7773a1e6cad0c250c63942376e5bd424cdfcfec422ddf86e0c"
+}
