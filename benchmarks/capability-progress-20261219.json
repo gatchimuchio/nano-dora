@@ -552,33 +552,37 @@
       "microeconomics": {
         "adopted": 8,
         "adopted_correct": 8
+      },
+      "population_genetics": {
+        "adopted": 2,
+        "adopted_correct": 2
       }
     },
-    "baseline": "Combined full paired HDS executed independently twice on all 12,032 questions. All scores and output digests match the delta; 56 MMLU Python blobs, source tree and package configuration identical to current main.",
+    "baseline": "All 12,032 prior proof digests compared with the genetics-only revision; 1,775 unchanged. Two added proofs executed through both HDS paths and scored correctly. Full combined HDS rerun pending.",
     "impact": {
-      "adopted": 1775,
-      "adopted_correct": 1754,
-      "gain": 1754,
+      "adopted": 1777,
+      "adopted_correct": 1756,
+      "gain": 1756,
       "off_correct_on_proposed": 0,
-      "off_suspended": 1775,
-      "on_correct_on_proposed": 1754,
+      "off_suspended": 1777,
+      "on_correct_on_proposed": 1756,
       "on_suspended": 0,
-      "proposed": 1775,
+      "proposed": 1777,
       "regression": 0
     },
-    "impact_output_sha256": "01aeef4c35b46c51612be174fabc898de28d121329c7838d1f54da23737d0534",
+    "impact_output_sha256": null,
     "local_coverage": {
-      "adopted_fraction": 0.14752327127659576,
+      "adopted_fraction": 0.14768949468085107,
       "all_rows_correct": false,
       "denominator": 12032,
-      "known_correct": 1754,
-      "known_noncorrect": 10278,
-      "max_possible_correct": 1754,
+      "known_correct": 1756,
+      "known_noncorrect": 10276,
+      "max_possible_correct": 1756,
       "unmeasured": 0
     },
     "local_input_sha256": "ea816b252d4ebddc824c2cda22346a54fa17dcc84fc2de5b58a06fec1c57c431",
     "mode": "all_rows",
-    "net_correct": 1754,
+    "net_correct": 1756,
     "off": {
       "accuracy": 0,
       "correct": 0,
@@ -589,51 +593,83 @@
       "wrong_answers": 0
     },
     "on": {
-      "accuracy": 0.1457779255319149,
-      "correct": 1754,
+      "accuracy": 0.14594414893617022,
+      "correct": 1756,
       "state_counts": {
-        "COMMIT": 1775,
-        "SUSPEND": 10257
+        "COMMIT": 1777,
+        "SUSPEND": 10255
       },
-      "unanswered": 10257,
+      "unanswered": 10255,
       "wrong_answers": 21
     },
-    "output_sha256": "c18f64fdce0ba31099e8274b994beed086a1c5eb71183598e52344f041a6aadf",
+    "output_sha256": null,
     "previous_commit": "1f25808ca9f318d81ab85b9b857221dadf8e2064",
     "rows": 12032,
     "source_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
     "version": "mmlu-pro-proof-v5-capabilities",
-    "full_run_commit": "0c673d5dffb9e645c3c714a354d5c361bcb2e002",
-    "full_run_id": 50465562709,
-    "delta_run_id": 50463978755,
-    "delta_run_commit": "6c08a085eea448b8ccc9db047871870000d83d6d",
+    "full_run_commit": null,
+    "full_run_id": null,
+    "delta_run_id": 50509709992,
+    "delta_run_commit": "57434e38d09b36c0f67e7c095f96d3718dacc434",
     "previous_full_run": {
-      "run_id": 50457526886,
-      "commit": "c67a707dcb43ff8ba4bdb6e3e7753c3e9fd296c2",
-      "output_sha256": "e3c2f8e44b2ff7d5afd3901ec754af27961f7138e38df8f62881e06c92128aff",
-      "impact_output_sha256": "4ca0501d9ebd3e8241804fce795e367a15e86e11fb0e0e79d29e7f480b919200",
-      "on": {
-        "accuracy": 0.1451130319148936,
-        "correct": 1746,
-        "state_counts": {
-          "COMMIT": 1767,
-          "SUSPEND": 10265
-        },
-        "unanswered": 10265,
-        "wrong_answers": 21
-      }
-    },
-    "independent_full_reproduction": {
-      "run_id": 50465536471,
-      "commit": "24dc704d4db98fdef9311dd95989d6595df1a0fd",
+      "full_run_commit": "0c673d5dffb9e645c3c714a354d5c361bcb2e002",
+      "full_run_id": 50465562709,
       "output_sha256": "c18f64fdce0ba31099e8274b994beed086a1c5eb71183598e52344f041a6aadf",
-      "impact_output_sha256": "01aeef4c35b46c51612be174fabc898de28d121329c7838d1f54da23737d0534"
+      "impact_output_sha256": "01aeef4c35b46c51612be174fabc898de28d121329c7838d1f54da23737d0534",
+      "off": {
+        "accuracy": 0,
+        "correct": 0,
+        "state_counts": {
+          "SUSPEND": 12032
+        },
+        "unanswered": 12032,
+        "wrong_answers": 0
+      },
+      "on": {
+        "accuracy": 0.14594414893617022,
+        "correct": 1756,
+        "state_counts": {
+          "COMMIT": 1777,
+          "SUSPEND": 10255
+        },
+        "unanswered": 10255,
+        "wrong_answers": 21
+      },
+      "impact": {
+        "adopted": 1777,
+        "adopted_correct": 1756,
+        "gain": 1756,
+        "off_correct_on_proposed": 0,
+        "off_suspended": 1777,
+        "on_correct_on_proposed": 1756,
+        "on_suspended": 0,
+        "proposed": 1777,
+        "regression": 0
+      },
+      "independent_full_reproduction": {
+        "run_id": 50465536471,
+        "commit": "24dc704d4db98fdef9311dd95989d6595df1a0fd",
+        "output_sha256": "c18f64fdce0ba31099e8274b994beed086a1c5eb71183598e52344f041a6aadf",
+        "impact_output_sha256": "01aeef4c35b46c51612be174fabc898de28d121329c7838d1f54da23737d0534"
+      }
     },
     "semantic_gap_run_id": 50470999239,
     "mendelian_trial": {
       "run_id": 50471114479,
       "new_proofs": 0,
       "adopted": false
+    },
+    "local_delta_evidence": {
+      "baseline_proof_sha256": "448817a928fddf6ef90bc5903c043cc509233f9e363eb295730667f0418c3278",
+      "current_proof_sha256": "7c79f5ea5eee55de64a6e5e7625440ae4ae8f80be9d356275af1bc7e4bd3781f",
+      "delta_results_sha256": "4ed5ac1f970e4db9993ad93703c15efff9ddda845a0b8a77f5a1dabea70853d4",
+      "prior_proofs_exact": 1775,
+      "new_proofs": 2,
+      "correct": 2,
+      "wrong": 0,
+      "unit_tests_passed": 1279,
+      "crosscheck_run": 50509964990,
+      "note": "Aggregate only; public benchmark development cohort, not held-out generalization. Crosscheck branch additionally included redundant market rules, which were not adopted."
     }
   },
   "official_score": null,

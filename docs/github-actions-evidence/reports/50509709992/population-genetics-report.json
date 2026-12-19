@@ -1,0 +1,29 @@
+{
+  "by_rule": {
+    "population_genetics_autosomal_carriers": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "population_genetics_x_linked": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    }
+  },
+  "scope": "new HDS decisions only; all 12032 prior proof digests compared",
+  "totals": {
+    "adopted": 2,
+    "correct": 2,
+    "off_answered": 0,
+    "off_correct": 0,
+    "proposed": 2,
+    "wrong": 0
+  }
+}

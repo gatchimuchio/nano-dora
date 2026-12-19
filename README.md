@@ -32,7 +32,7 @@ nano-dora は、**候補を出すことと、その候補を採用すること�
 
 | 項目 | 測定範囲と結果 |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 参照資料なしの全12,032問で、コア単体は全問保留。追加後は1,754問正答（14.58%）、21問誤答、10,257問保留です。 |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 参照資料なしの全12,032問で、コア単体は全問保留。追加後は1,756問正答（14.59%）、21問誤答、10,255問保留です。 |
 | [MMLU-Pro（過去のLIVE測定）](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | LIVE第13版を使った別の測定では、全12,032問中、コア単体が1,027問、v3が1,033問正答しました。 |
 | [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 公開再構成6,611問の全問実行＋追加3件のHDS再実行・全問再採点を完了。コア2,625正答、追加後2,938正答、3,367誤答、281保留、25入力エラー（未測定0問）。採用629件中627件正答、うちコアでも314件正答（純増313件）。形式均等Accuracy 36.83%、Decision Score 47.2244。公式より29問多いため公式成績は未確定です。 |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | 近似形式で測定したコア単体は509問すべて未回答。有向グラフのウォーク数・線形合同式の追加規則は[合成試験と公開10,034問の提案退行検証](https://github.com/gatchimuchio/nano-dora/actions/runs/50459554503)を通過しました。新モジュールのHLE全問成績は未確定です。 |
@@ -43,6 +43,8 @@ nano-dora は、**候補を出すことと、その候補を採用すること�
 **MMLU-Proの全問再実行（情報理論追加前）**　[全12,032問のコア・モジュール再実行](https://github.com/gatchimuchio/nano-dora/actions/runs/50456448604)で1,739正答、21誤答、10,272保留と全行出力SHA-256を完全再現しました。この実行時点では得点を更新していません。
 
 **HLE能力拡張（合成試験のみ）**　有限半順序集合の線形拡張数を順方向・逆方向の独立した部分集合DPで検算。 [退行検証](https://github.com/gatchimuchio/nano-dora/actions/runs/50466497171)で公開10,034提案が完全一致。HLE実データの得点は未測定。
+
+**集団遺伝学追加後**　[差分検証](https://github.com/gatchimuchio/nano-dora/actions/runs/50509709992)でHardy-Weinberg平衡における常染色体劣性形質保因者率とX連鎖劣性形質の頻度を計算する能力を追加。全12,032問の根拠比較で既存1,775件は完全一致、追加2件のHDS実行は全件正答。全問差分集計1,756正答、21誤答、10,255保留。新構成の全問HDS再実行は未完了。
 
 **ミクロ経済追加後**　[統合差分検証](https://github.com/gatchimuchio/nano-dora/actions/runs/50463978755)で情報理論7件とミクロ経済8件が全て正答。全12,032問の旧根拠比較と追加15件のHDS再実行を行い、合計1,754正答、21誤答、10,257保留。統合版は[独立した全問HDS再実行1](https://github.com/gatchimuchio/nano-dora/actions/runs/50465536471)・[再実行2](https://github.com/gatchimuchio/nano-dora/actions/runs/50465562709)とも集計と全行出力SHA-256が完全一致しました。満点には未達です。
 

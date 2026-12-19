@@ -32,7 +32,7 @@ The core accepted 3,160 proposals and kept its original decision on the remainin
 
 | Benchmark | Scope and results |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,754 answers were correct (14.58%), 21 were wrong and 10,257 remained suspended. |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,756 answers were correct (14.59%), 21 were wrong and 10,255 remained suspended. |
 | [MMLU-Pro (earlier LIVE run)](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | In a separate run using the LIVE v13 baseline, the core scored 1,027/12,032 and v3 scored 1,033/12,032. |
 | [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | Full paired run plus three new paired decisions, rescored across all 6,611 reconstructed public rows: core 2,625 correct; with modules 2,938 correct, 3,367 wrong, 281 suspended, 25 input errors, 0 unmeasured. 627 of 629 accepted proposals correct; 314 already correct in the core (net gain 313). Format-balanced accuracy 36.83%, Decision Score 47.2244. The cohort exceeds the official count by 29; official score pending. |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | The core left all 509 questions unanswered in an approximate format. Additional directed-walk and linear-congruence rules passed [synthetic tests and exact proposal regression checks on all 10,034 public rows](https://github.com/gatchimuchio/nano-dora/actions/runs/50459554503). The new module has no full HLE result yet. |
@@ -43,6 +43,8 @@ The core accepted 3,160 proposals and kept its original decision on the remainin
 **MMLU-Pro full reproduction (before information capability).** The [full paired HDS execution of all 12,032 items](https://github.com/gatchimuchio/nano-dora/actions/runs/50456448604) reproduced 1,739 correct, 21 wrong, 10,272 suspended and the complete output SHA-256 exactly. The score was unchanged in that run.
 
 **HLE capability extension (synthetic only).** Added finite partial-order linear extension counting, cross-checked by independent forward and reverse subset dynamic programs. [Regression audit](https://github.com/gatchimuchio/nano-dora/actions/runs/50466497171): 10,034 existing public decision proposals unchanged. No HLE score is claimed.
+
+**Population genetics update.** [Delta audit](https://github.com/gatchimuchio/nano-dora/actions/runs/50509709992): Hardy-Weinberg calculations for autosomal recessive carriers and X-linked recessive frequency added two verified HDS decisions, both correct. All 1,775 earlier proof digests remained identical across the 12,032-item cohort. Delta aggregate: 1,756 correct, 21 wrong, 10,255 suspended. A fresh full paired run is pending.
 
 **Microeconomics update.** The [combined delta audit](https://github.com/gatchimuchio/nano-dora/actions/runs/50463978755) preserved all 1,760 original proof digests and verified all 15 added HDS decisions (7 information, 8 microeconomics). Aggregate: 1,754 correct, 21 wrong, 10,257 suspended. Two independent [full HDS runs](https://github.com/gatchimuchio/nano-dora/actions/runs/50465536471) ([second run](https://github.com/gatchimuchio/nano-dora/actions/runs/50465562709)) reproduced all counts and output SHA-256 digests exactly. The perfect-score acceptance condition remains unmet.
 
