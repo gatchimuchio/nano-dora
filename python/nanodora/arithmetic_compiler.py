@@ -62,6 +62,35 @@ class 能力HDSコンパイラ(公開HDSコンパイラ):
     def __init__(self, *args, web=False, **kwargs):
         super().__init__(*args, **kwargs)
         self.web = web
+        self._source_memory = None
+        self._source_texts = frozenset()
+        self.source_compilations = 0
+        self.source_reuse = 0
+
+    def 資料記憶接続(self, records, question, choices, memory):
+        if memory is not None and not self.web:
+            from minidora.hds入力参照境界 import HDS入力資料本文
+            from .source_memory import 資料構文化記憶
+            if not isinstance(memory,資料構文化記憶):
+                raise TypeError("source-only compilation memory required")
+            self._source_memory=memory
+            self._source_texts=frozenset(HDS入力資料本文(r) for r in records)-{question,*choices}
+
+    def _意味束(self, 入力, *, 前回結果=None, HDS履歴=(), 文脈=None):
+        from minidora.HDS適合器 import HDS文脈
+        parent=super()._意味束
+        def produce():
+            return parent(入力,前回結果=前回結果,HDS履歴=HDS履歴,文脈=文脈)
+        # Preserve the two distinct compiler invocation contracts. Stateful
+        # history, nonempty context and all non-source inputs use the original.
+        if (self._source_memory is None or 入力 not in self._source_texts
+                or 前回結果 is not None or HDS履歴 or
+                (文脈 is not None and 文脈!=HDS文脈())):
+            return produce()
+        result,reused=self._source_memory.compile(入力,文脈 is None,produce)
+        self.source_reuse+=int(reused)
+        self.source_compilations+=int(not reused)
+        return result
 
     def 問題コンパイル束(self, question, choices):
         bundle = super().問題コンパイル束(question, choices)

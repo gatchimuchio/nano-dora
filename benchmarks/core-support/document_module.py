@@ -44,3 +44,73 @@ class SuppliedStateReasoning:
             return ()
         v=memory.参照("derive")
         return (命題観測(choices[int(v[0])],(*v[1:],signature,"derive -> verify")),)
+
+
+def judge_wide(payload,config):
+    """Globally verify a supplied-state proposition, then ask HDS to
+    compare it against EVERY alternative in label-bounded windows.
+    A local winner never establishes a global proof. No benchmark IDs
+    participate, and no window is allowed to substitute its own winner.
+    """
+    from dataclasses import replace
+    from nanodora import 判断, _参照群, _対象, _文字列
+    from nanodora.reasoning_memory import 推論作業記憶
+    _対象(payload,{"問い","候補"},{"資料","形式"},"wide request")
+    if not isinstance(payload["候補"],list):
+        raise ValueError("wide candidates must be a list")
+    choices=tuple(_文字列(c,"候補") for c in payload["候補"])
+    q=_文字列(payload["問い"],"問い")
+    kind=payload.get("形式","choice")
+    def suspend(reason, windows=0):
+        return {"status":"SUSPEND","choice":None,"residuals":[reason],
+                "observations":{"wide_windows_verified":windows}}
+    if (not 26<len(choices)<=256 or len(set(choices))!=len(choices)
+            or kind not in ("choice","score","noul","yes_no")
+            or "資料" not in payload or config.外部通信 or config.参照供給器 is not None
+            or not config.登録資料能力):
+        return suspend("WIDE_INPUT_UNRESOLVED")
+    refs=_参照群(payload["資料"])
+    memory=推論作業記憶()
+    observations={}
+    for module in config.登録資料能力:
+        key=(module.名前,module.版)
+        for item in memory.module_observations(key,lambda:module.資料観測(q,choices,refs,kind,memory.module_memory(key))):
+            if item.本文 not in choices:
+                raise ValueError("wide observation outside full candidates")
+            observations.setdefault(item.本文,[]).extend(f"{key[0]}@{key[1]}: {x}" for x in item.根拠)
+    if len(observations)!=1:
+        return suspend("WIDE_GLOBAL_PROOF_UNRESOLVED")
+    winner,trace=next(iter(observations.items()))
+    index=choices.index(winner)
+    rivals=[i for i in range(len(choices)) if i!=index]
+    checked=set()
+    windows=[]
+    total_compiled=total_reused=0
+    for first in range(0,len(rivals),25):
+        positions=tuple(sorted([index,*rivals[first:first+25]]))
+        local=tuple(choices[i] for i in positions)
+        class BoundWindow:
+            名前="global-proof-window"
+            版="1"
+            def 資料観測(self,question,candidates,records,format,memory):
+                if (question,candidates,records,format)!=(q,local,refs,kind):
+                    return ()
+                return (命題観測(winner,tuple(trace)),)
+        window_config=replace(config,登録資料能力=(BoundWindow(),),登録能力=())
+        result=判断({**payload,"候補":list(local)},支援=window_config)
+        state=result["支援観測"]
+        total_compiled+=state["資料構文化記憶"]["compiled"]
+        total_reused+=state["資料構文化記憶"]["reused"]
+        if (result["状態"]!="COMMIT" or result["採用"]["本文"]!=winner
+                or result["採用"]["ラベル"]!=chr(65+positions.index(index))
+                or not any("登録資料能力観測: global-proof-window@1:" in t
+                           for item in state["能力根拠"] for t in item["根拠"])):
+            return suspend("WIDE_CORE_WINDOW_UNRESOLVED",len(windows))
+        checked.update(positions)
+        windows.append(positions)
+    if checked!=set(range(len(choices))):
+        return suspend("WIDE_CANDIDATE_COVERAGE_INCOMPLETE",len(windows))
+    return {"status":"COMMIT","choice":index,"residuals":[],
+            "observations":{"wide_windows_verified":len(windows),"wide_candidates_verified":len(checked),
+                            "wide_windows":windows,"global_evidence":trace,"推論作業記憶":memory.snapshot(),
+                            "資料構文化記憶":{"compiled":total_compiled,"reused":total_reused}}}

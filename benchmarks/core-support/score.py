@@ -39,7 +39,7 @@ def main():
                 or md["completed"] != len(predictions)
                 or md["predictions_sha256"] != hashlib.sha256(path.read_bytes()).hexdigest()):
             raise ValueError("Prediction manifest mismatch")
-        modes.add((md["mode"], md["corpus_sha256"], md["budget"], md["recovery"], md["shards"], md.get("specialist_calculations",False), md.get("specialist_version"), md.get("supplied_state_version"), json.dumps(md.get("reference_policy"),sort_keys=True)))
+        modes.add((md["mode"], md["corpus_sha256"], md["budget"], md["recovery"], md["shards"], md.get("specialist_calculations",False), md.get("specialist_version"), md.get("supplied_state_version"), md.get("source_memory_version"), md.get("wide_judgment_version"), json.dumps(md.get("reference_policy"),sort_keys=True)))
         for r in predictions:
             identifier = r["id"]
             if identifier not in ids or identifier in seen or ids[identifier] != r["position"]:
@@ -54,9 +54,23 @@ def main():
             cohort = (md.get("reference_policy") or {}).get("cohort")
             decision = cohort in {"when2call","evalsafe"}
             if status == "COMMIT":
-                if not isinstance(choice, str) or len(choice) != 1 or not 0 <= ord(choice)-65 < len(candidates):
+                if type(choice) is int and len(candidates)>26:
+                    obs=r.get("observations",{})
+                    windows=obs.get("wide_windows",[])
+                    if (md.get("wide_judgment_version")!="1" or not 0<=choice<len(candidates) or not isinstance(windows,list) or not windows or
+                        any(not isinstance(w,list) or not 2<=len(w)<=26 or choice not in w
+                            or any(type(i) is not int for i in w) or len(set(w))!=len(w) for w in windows)
+                        or {i for w in windows for i in w}!=set(range(len(candidates)))
+                        or obs.get("wide_windows_verified")!=len(windows)
+                        or obs.get("wide_candidates_verified")!=len(candidates)
+                        or not obs.get("global_evidence")):
+                        raise ValueError("Invalid full-candidate proof coverage")
+                    selected=choice
+                elif isinstance(choice,str) and len(choice)==1 and len(candidates)<=26 and 0<=ord(choice)-65<len(candidates):
+                    selected=ord(choice)-65
+                else:
                     raise ValueError("Invalid committed label")
-                correct = ord(choice)-65 == keyed[identifier]
+                correct = selected == keyed[identifier]
                 totals["correct" if correct else "wrong"] += 1
                 if decision:
                     decision_sum += 100.0 if correct else 0.0

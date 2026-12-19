@@ -230,8 +230,7 @@ worker, not any labels or benchmark orchestration scripts.
 資料能力は原資料と回答形式を受け取り、記憶に導出結果を保持して再検証する。
 資料の追加・置換・欠落、および情報源の意味損失は採用根拠にしない。
 閉鎖資料・ツール宣言の外部検索は禁止する。候補を削って採用しない。
-共通コアの26候補制約を超える要求は保留として全件測定に含める。
-旧専用経路にある全候補照合は保持するが、新経路とは別測定とする。
+26候補制約を超える提供資料要求は、全候補に対する一意な根拠を形成し、共通コアの比較群ですべての対立候補を照合する。不成立なら保留する。旧専用経路とは別測定とする。
 
 Applicability-only scan before target access: 3,160/3,423 When2Call and
 598/6,611 EvalSafe public-reconstruction questions produced verified reader
@@ -244,3 +243,38 @@ An answer-blind selected integration smoke on the first 32 eligible
 When2Call inputs and 16 shortest eligible EvalSafe documents completed
 32/32 and 16/16 correct respectively. [Sealed score and selection scope](diagnostics/supplied-state-smoke.json).
 These are deliberately selected integration tests, not full-cohort scores.
+
+
+### Source-only compilation memory and full-candidate comparison
+
+`資料構文化記憶` is an opt-in local bounded memory (8 entries by default).
+It retains exact independently compiled supplied-document text and separate
+empty-context invocation modes. Mutable nested compiler products are
+deep-copied at the boundary. Questions, alternatives, proofs and terminal
+states are never cached. Nonempty history/context and external retrieval
+are excluded. The per-judgment diagnostic reports compilation and reuse
+counts. Clearing the host memory removes these entries. The runner enables
+it only for supplied-state mode; manifest and CI aggregation bind the
+source-memory version.
+
+The wide supplied-state adapter requires an observation verified against the
+entire input with reversal rechecking before the model runs. Every rival
+must then be compared against that same proposition through the ordinary
+HDS route inside a window of at most 26 candidates. The window must commit
+with the globally verified observation in its evidence trace. It cannot
+choose a different proposition. The scorer verifies full candidate coverage
+and uses the original zero-based index for such wide judgments. No candidate
+is silently removed. Each window is a separate local judgment; the public
+single-window API still accepts only 2–26 choices. The runner can process
+up to 256 choices with this provided-only adapter.
+
+資料メモリは構文化済み原資料に限定し、設問間で推論結果・正答を
+保存しない。原資料変更時は再構文化する。全候補照合は一意な全域根拠と
+全比較群のHDS採用を成立条件とし、局所採用で全域を代替しない。
+
+[All 58 wide public-reconstruction inputs](diagnostics/source-memory-wide.json):
+31 correct, 2 wrong, 25 suspended; all 33 verified global proposals passed
+every comparison window. The remaining 25 have no verified global proof.
+The identical 16-item EvalSafe memory retest changed no terminal, candidate,
+residual or evidence trace (16/16 correct, 8 compilations, 56 reuse events).
+These are focused diagnostics, not a full-cohort perfect score.

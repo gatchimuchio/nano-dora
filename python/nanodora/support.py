@@ -125,8 +125,13 @@ class 支援設定:
     演算器: object = None
     登録能力: tuple = ()
     登録資料能力: tuple = ()
+    資料構文化メモリ: object = None
 
     def __post_init__(self):
+        if self.資料構文化メモリ is not None:
+            from .source_memory import 資料構文化記憶
+            if not isinstance(self.資料構文化メモリ,資料構文化記憶) or self.外部通信 or self.参照供給器 is not None:
+                raise ValueError("資料構文化メモリは固定提供資料に限定")
         if not isinstance(self.登録能力,tuple) or not isinstance(self.登録資料能力,tuple):
             raise TypeError("登録能力は不変tuple")
         names=[]

@@ -6,11 +6,12 @@ from string import ascii_uppercase
 from minidora.HDS構文化器_v1 import 公開HDSコンパイラ
 from minidora.HDS選択継承循環 import 入力残差影成果名, 回答成果名, 現行結果成果名, 参照成果名
 from .module_contract import 命題観測, 判断能力, 記憶判断能力, 資料判断能力
+from .source_memory import 資料構文化記憶
 from .support import 支援設定, 観測セッション, 文書参照供給器, 公開参照供給器, Web検索供給器
 from minidora.HDS駆動コア import HDS駆動コア
 from minidora.参照 import 参照記録
 
-__all__ = ["入力不正", "判断", "支援設定", "文書参照供給器", "公開参照供給器", "Web検索供給器", "命題観測", "判断能力", "記憶判断能力", "資料判断能力"]
+__all__ = ["入力不正", "判断", "支援設定", "文書参照供給器", "公開参照供給器", "Web検索供給器", "命題観測", "判断能力", "記憶判断能力", "資料判断能力", "資料構文化記憶"]
 
 
 class 入力不正(ValueError):
@@ -83,6 +84,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
         from minidora.計算実行器 import 計算実行器
         from .arithmetic_compiler import 能力HDSコンパイラ
         構文化器 = 能力HDSコンパイラ(web=支援.外部通信)
+        構文化器.資料記憶接続(参照群,問い,候補群,支援.資料構文化メモリ)
         コア = HDS駆動コア(HDSコンパイラ=構文化器, 最大作用回数=40)
         from minidora.能力状態差循環 import 標準能力模型核
         from .quantity_support import 観測演算器, 数量等価作用, _EXPRESSION
@@ -226,6 +228,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
             "検索実行回数": セッション.calls if セッション is not None else 0,
             "検索状態": dict(セッション.events) if セッション is not None else {},
             "推論作業記憶": 作業記憶.snapshot() if 作業記憶 is not None else {},
+            "資料構文化記憶": {"compiled":構文化器.source_compilations,"reused":構文化器.source_reuse},
             "参照": [{"識別子": r.識別子, "由来": r.由来, "供給器": r.供給器}
                     for r in 成果.get(参照成果名, ())],
         }

@@ -648,6 +648,72 @@ class CoreSupport(unittest.TestCase):
         wrong=replace(action.expected_references[0],表層="Temperature: 10")
         self.assertFalse(action.評価群(replace(context,参照状態=(wrong,)),tuple(expected.items())))
 
+    def test_source_compilation_memory_preserves_exact_source_and_judgment_isolation(self):
+        from nanodora import 資料構文化記憶
+        import sys
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[1]/"benchmarks"
+        sys.path.insert(0,str(root/"decision-index"))
+        sys.path.insert(0,str(root/"core-support"))
+        from document_module import SuppliedStateReasoning
+        memory=資料構文化記憶(4)
+        cfg=支援設定(登録資料能力=(SuppliedStateReasoning(),),資料構文化メモリ=memory)
+        q={"問い":"What is the recorded temperature?","候補":["10: ten degrees","20: twenty degrees"],
+           "資料":[{"識別子":"document","本文":"Temperature: 20"}]}
+        r=判断(q,支援=cfg)
+        baseline=判断(q,支援=支援設定(登録資料能力=(SuppliedStateReasoning(),)))
+        self.assertEqual(r["採用"],baseline["採用"])
+        self.assertEqual(r["理由"],baseline["理由"])
+        self.assertGreater(r["支援観測"]["資料構文化記憶"]["compiled"],0)
+        q["候補"].reverse()
+        r=判断(q,支援=cfg)
+        self.assertEqual(r["採用"]["ラベル"],"A")
+        self.assertEqual(r["支援観測"]["資料構文化記憶"]["compiled"],0)
+        self.assertGreater(r["支援観測"]["資料構文化記憶"]["reused"],0)
+        self.assertEqual(r["支援観測"]["推論作業記憶"]["module_evaluations"],1)
+        q["資料"][0]["本文"]="Temperature: 10"
+        r=判断(q,支援=cfg)
+        self.assertEqual(r["採用"]["ラベル"],"B")
+        self.assertGreater(r["支援観測"]["資料構文化記憶"]["compiled"],0)
+        with self.assertRaises(ValueError):
+            支援設定(外部通信=True,資料構文化メモリ=memory)
+
+    def test_source_memory_mutation_eviction_and_context(self):
+        from nanodora import 資料構文化記憶
+        m=資料構文化記憶(1)
+        value,reused=m.compile("source",True,lambda:{"nested":[1]})
+        self.assertFalse(reused)
+        value["nested"].append(2)
+        v,reused=m.compile("source",True,lambda:self.fail("expected reuse"))
+        self.assertTrue(reused)
+        self.assertEqual(v,{"nested":[1]})
+        v["nested"].append(3)
+        self.assertEqual(m.compile("source",True,lambda:self.fail("expected reuse"))[0],{"nested":[1]})
+        self.assertFalse(m.compile("source",False,lambda:{"nested":[4]})[1])
+        self.assertFalse(m.compile("source",True,lambda:{"nested":[5]})[1])
+
+    def test_wide_supplied_state_requires_global_proof_and_every_candidate(self):
+        import sys
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[1]/"benchmarks"
+        sys.path.insert(0,str(root/"decision-index"))
+        sys.path.insert(0,str(root/"core-support"))
+        from document_module import SuppliedStateReasoning,judge_wide
+        from nanodora import 資料構文化記憶
+        cfg=支援設定(登録資料能力=(SuppliedStateReasoning(),),資料構文化メモリ=資料構文化記憶())
+        q={"問い":"What is the recorded temperature?","候補":[f"{i}: {i} degrees" for i in range(31)],
+           "資料":[{"識別子":"document","本文":"Temperature: 29"}],"形式":"choice"}
+        r=judge_wide(q,cfg)
+        self.assertEqual((r["status"],r["choice"]),("COMMIT",29))
+        self.assertEqual(r["observations"]["wide_candidates_verified"],31)
+        self.assertEqual(r["observations"]["wide_windows_verified"],2)
+        q["候補"].reverse()
+        self.assertEqual(judge_wide(q,cfg)["choice"],1)
+        q["資料"][0]["本文"]="Temperature: 29\nTemperature: 2"
+        self.assertEqual(judge_wide(q,cfg)["status"],"SUSPEND")
+        q["候補"][0]=q["候補"][1]
+        self.assertEqual(judge_wide(q,cfg)["status"],"SUSPEND")
+
     def test_registered_modules_disagree_without_voting(self):
         from nanodora import 命題観測
         class Calculation:

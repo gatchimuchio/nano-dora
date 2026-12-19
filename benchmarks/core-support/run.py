@@ -13,7 +13,7 @@ from pathlib import Path
 import time
 
 from minidora.参照 import 参照記録
-from nanodora import 判断, 支援設定, 文書参照供給器, 公開参照供給器
+from nanodora import 判断, 支援設定, 文書参照供給器, 公開参照供給器, 資料構文化記憶
 
 from reference_policy import PROFILES, validate
 
@@ -43,6 +43,7 @@ def initialize(mode, corpus, budget, recovery, specialist=False, documents=False
         from document_module import SuppliedStateReasoning
         document_modules=(SuppliedStateReasoning(),)
     CONFIG = 支援設定(provider, 外部通信=mode == "live", 登録能力=modules, 登録資料能力=document_modules,
+                    資料構文化メモリ=資料構文化記憶() if documents and mode=="provided" else None,
                     最大検索回数=budget, 最大回復回数=recovery)
 
 
@@ -56,11 +57,12 @@ def request(row):
 
 
 def run(payload):
-    if len(payload["候補"])>26:
-        # Preserve the complete candidate set. The fixed common core's
-        # 26-label limit is a known unresolved capability, not a truncation.
-        return {"status":"SUSPEND","choice":None,"residuals":["COMMON_CORE_CANDIDATE_CAPACITY"],"observations":{}}
     try:
+        if len(payload["候補"])>26:
+            if CONFIG.登録資料能力:
+                from document_module import judge_wide
+                return judge_wide(payload,CONFIG)
+            return {"status":"SUSPEND","choice":None,"residuals":["COMMON_CORE_CANDIDATE_CAPACITY"],"observations":{}}
         result = 判断(payload, 支援=CONFIG)
         return {"status": result["状態"], "choice": (result["採用"] or {}).get("ラベル"),
                 "observations": result["支援観測"], "residuals": result["残差"]}
@@ -116,7 +118,9 @@ def main():
         from specialist_module import SpecialistCalculations
     if a.supplied_state:
         from document_module import SuppliedStateReasoning
-    metadata = {"supplied_state_version": SuppliedStateReasoning.版 if a.supplied_state else None,
+    metadata = {"wide_judgment_version": "1" if a.supplied_state else None,
+                "source_memory_version": "1" if a.supplied_state else None,
+                "supplied_state_version": SuppliedStateReasoning.版 if a.supplied_state else None,
                 "specialist_version": SpecialistCalculations.版 if a.specialist_calculations else None,
                 "reference_policy": policy, "mode": a.mode, "target": len(rows), "shard": a.shard, "shards": a.shards,
                 "completed": sum(counters.values()), "statuses": dict(counters),
