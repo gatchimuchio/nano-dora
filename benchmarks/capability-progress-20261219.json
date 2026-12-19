@@ -789,7 +789,10 @@
       "delta_ci_pending": {
         "run_id": 50514862562,
         "source_commit": "e54cb2055330d837d8b5fca8645bc423f9a9fa03",
-        "scope": "combined Laplace and graph"
+        "scope": "combined Laplace and graph",
+        "status": "success",
+        "report_path": "docs/github-actions-evidence/reports/50514862562/laplace-graph-report.json",
+        "unit_tests_passed": 1291
       }
     }
   },

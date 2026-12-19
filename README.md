@@ -359,6 +359,6 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/tes
 
 **Omniscienceの追加能力（合成試験）**　絶対温度と温度差を区別し、摂氏・華氏・ケルビン間の変換を検証する能力を追加しました。[CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50470050259)でPython 1,275試験および公開10,034件の提案完全一致を確認。公式Omniscience全問は未取得・未採点です。
 
-**ラプラス変換・グラフ追加後**　既存1,783根拠を全12,032問で完全保持し、指数関数・双曲線関数・対数比の変換と二色完全グラフの単色三角形最小数を計算する能力を追加。新規4件のHDS判断はすべて正答。差分集計1,766正答、21誤答、10,245保留。[独立CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50514862562)は実行中。
+**ラプラス変換・グラフ追加後**　既存1,783根拠を全12,032問で完全保持し、指数関数・双曲線関数・対数比の変換と二色完全グラフの単色三角形最小数を計算する能力を追加。新規4件のHDS判断はすべて正答。差分集計1,766正答、21誤答、10,245保留。[独立CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50514862562)は成功（全12,032問の比較・新規4件正答を再現）。
 
 **量子・相対論追加後**　全12,032問で既存1,787根拠完全一致。スピン角運動量の固有値と相対論的エネルギー・運動量不変量による新規4件のHDS判断は全件正答。差分集計1,770正答、21誤答、10,241保留。[独立CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50515783809)は実行中。
