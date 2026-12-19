@@ -89,7 +89,7 @@ jobs:
           import json,re
           from pathlib import Path
           from collections import Counter,defaultdict
-          questions=map(json.loads,Path("/tmp/mmlu-audit-questions.jsonl").read_text().splitlines())
+          questions=map(json.loads,Path("/tmp/mmlu-audit-questions.jsonl").open(encoding="utf-8"))
           proofs=map(json.loads,Path("/tmp/mmlu-audit-out/proofs.jsonl").read_text().splitlines())
           patterns={
               "which_statement":r"\bwhich (?:of the following )?(?:statement|statements|claim|claims|assertion|assertions)\b",
