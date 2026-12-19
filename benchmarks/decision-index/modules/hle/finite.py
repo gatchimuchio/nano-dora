@@ -385,8 +385,86 @@ def _necklaces(match, audit):
         f"sum_fixed_rotations={rotation_sum}", f"sum_fixed_reflections={reflection_sum}")
 
 
+
+# Count walks in an explicitly specified directed graph. Multiplicity is
+# carried by repeated visits, never inferred edges or undirected symmetry.
+_WALKS = re.compile(
+    r"Let G be a directed graph with vertices (.+?) and edges (.+?)\. "
+    r"(?:How many|Find the number of) walks of length ([0-9]{1,3}) "
+    r"(?:are there )?from (?-i:([A-Z])) to (?-i:([A-Z]))[?.]?", _FLAGS)
+
+def _walks(m, audit):
+    vertices = re.split(r",? and |, ", m[1])
+    if (not 1 <= len(vertices) <= 12 or len(set(vertices)) != len(vertices)
+            or any(not re.fullmatch("[A-Z]", x) for x in vertices)):
+        raise ValueError("invalid vertex set")
+    edge_text = re.split(r",? and |, (?=\()", m[2])
+    edges = []
+    for text in edge_text:
+        pair = re.fullmatch(r"\(([A-Z]), *([A-Z])\)", text)
+        if not pair or not set(pair.groups()) <= set(vertices):
+            raise ValueError("invalid edge")
+        edges.append(pair.groups())
+    if len(set(edges)) != len(edges):
+        raise ValueError("ambiguous parallel edges")
+    length, source, target = int(m[3]), m[4], m[5]
+    if length > 128 or source not in vertices or target not in vertices:
+        raise ValueError("request outside bounds")
+    if audit:
+        # Matrix powering is independent from the successive walk count.
+        n = len(vertices)
+        a = [[int((v,w) in edges) for w in vertices] for v in vertices]
+        x = [[int(i==j) for j in range(n)] for i in range(n)]
+        def mul(b,c):
+            return [[sum(u*v for u,v in zip(row,col)) for col in zip(*c)] for row in b]
+        k = length
+        while k:
+            if k&1:
+                x=mul(x,a)
+            k >>= 1
+            if k:
+                a=mul(a,a)
+        result=x[vertices.index(source)][vertices.index(target)]
+    else:
+        counts={v:int(v==source) for v in vertices}
+        for _ in range(length):
+            nxt=dict.fromkeys(vertices,0)
+            for a,b in edges:
+                nxt[b]+=counts[a]
+            counts=nxt
+        result=counts[target]
+    return "hle.directed_walks", result, (
+        f"vertices={','.join(vertices)}", f"edges={tuple(sorted(edges))}",
+        f"length={length}", f"from={source}", f"to={target}")
+
+
+# Solve a linear congruence over exactly one complete residue system.
+_CONGRUENCE = re.compile(
+    r"(?:How many|Find the number of) (?:distinct )?solutions "
+    r"(?:in integers |in x )?(?:modulo|mod) ([1-9][0-9]{0,6}) (?:are there )?to "
+    r"(-?[0-9]{1,7})\s*x\s*(?:≡|=)\s*(-?[0-9]{1,7})(?: *\(mod(?:ulo)? ([1-9][0-9]{0,6})\))?[?.]?",
+    _FLAGS)
+
+def _congruence(m, audit):
+    mod,a,b=map(int,m.group(1,2,3))
+    if mod>20000 or m[4] and int(m[4])!=mod:
+        raise ValueError("inconsistent or oversized modulus")
+    divisor=gcd(a,mod)
+    if audit:
+        result=sum((a*x-b)%mod==0 for x in range(mod))
+    else:
+        result=divisor if b%divisor==0 else 0
+    return "hle.linear_congruence_count",result,(
+        f"a={a}",f"b={b}",f"modulus={mod}",f"gcd={divisor}",
+        "one complete residue system")
+
+
 def derive(question, audit=False):
     """Return the rule, exact value and replayable evidence, or defer."""
+    if match := _WALKS.fullmatch(question):
+        return _walks(match, audit)
+    if match := _CONGRUENCE.fullmatch(question):
+        return _congruence(match, audit)
     if match := _SET.fullmatch(question):
         return _sets(match, audit)
     if match := _MASS.fullmatch(question):

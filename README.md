@@ -35,7 +35,7 @@ nano-dora は、**候補を出すことと、その候補を採用すること�
 | [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 参照資料なしの全12,032問で、コア単体は全問保留。追加後は1,739問正答（14.45%）、21問誤答、10,272問保留です。 |
 | [MMLU-Pro（過去のLIVE測定）](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | LIVE第13版を使った別の測定では、全12,032問中、コア単体が1,027問、v3が1,033問正答しました。 |
 | [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 公開再構成6,611問の全問実行＋追加3件のHDS再実行・全問再採点を完了。コア2,625正答、追加後2,938正答、3,367誤答、281保留、25入力エラー（未測定0問）。採用629件中627件正答、うちコアでも314件正答（純増313件）。形式均等Accuracy 36.83%、Decision Score 47.2244。公式より29問多いため公式成績は未確定です。 |
-| [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | 近似形式で測定したコア単体は509問すべて未回答。新モジュールの全問成績は未確定です。 |
+| [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | 近似形式で測定したコア単体は509問すべて未回答。有向グラフのウォーク数・線形合同式の追加規則は[合成試験と公開10,034問の提案退行検証](https://github.com/gatchimuchio/nano-dora/actions/runs/50459554503)を通過しました。新モジュールのHLE全問成績は未確定です。 |
 | AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry | 公式の全件入力は未取得です。[合成例での統合試験](tests/test_capability_integration.py)を実施しました。 |
 
 **MMLU-Proの追加分**　[力学・電気・会計・統計・化学・論理の6分野](benchmarks/mmlu-pro/README.md)で保留が229問減り、228問が正答、1問が誤答になりました。以前の採用分では選択と計算根拠を維持しました。
