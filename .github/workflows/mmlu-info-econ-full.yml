@@ -1,4 +1,4 @@
-name: MMLU-Pro combined full remeasurement
+name: MMLU-Pro combined full remeasurement (verified delta baseline)
 
 on:
   push:
