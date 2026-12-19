@@ -1,9 +1,10 @@
 {
   "combined_proposal_check": {
+    "rows": 10034,
+    "proposals": 3791,
     "disagreements": 0,
-    "mode": "Exact comparison of all 10,034 proposals before and after delta. Three new EvalSafe proposals, 10,031 unchanged including all When2Call rows.",
-    "proposals": 3789,
-    "rows": 10034
+    "mode": "Independent CI exact comparison of all 10,034 proposals; two new EvalSafe milestone proposals, all previously proposed evidence unchanged and all When2Call rows unchanged.",
+    "run_id": 50513981082
   },
   "complete": false,
   "date_jst": "2026-12-19",
