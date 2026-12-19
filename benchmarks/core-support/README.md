@@ -171,3 +171,11 @@ Prior semantic grammar diagnostic (source commit `815a7fa`): 81 of
 on the pinned independent five-book corpus (12 fetches, recovery 2).
 This is a selected capability diagnostic, not the official cohort score.
 No correct answer was established by that diagnostic.
+
+The registered calculation route at `ea70774` completed a selected
+capability diagnostic on all 1,802 of 12,032 questions for which the
+pre-existing specialist proof reader produced a proposal, without using
+gold to select them. Result: 1,585 correct, 20 wrong, 197 suspended.
+[Sealed manifest and score](diagnostics/specialist-reconnection.json).
+The legacy path is retained because common-model admission is not yet
+non-regressive. This is not the official full-cohort score.

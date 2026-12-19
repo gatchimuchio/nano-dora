@@ -1,0 +1,59 @@
+{
+  "completed": 1802,
+  "correct": 1585,
+  "error": 0,
+  "fail": 0,
+  "perfect": false,
+  "reference_policy": {
+    "cohort": "mmlu",
+    "live_eligibility": "unconfirmed",
+    "measurement_class": "supplied-state-reconstruction",
+    "official_scope": "question and options; published inference harness",
+    "official_web_authorization": false,
+    "protocol": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+    "reference_mode": "provided"
+  },
+  "suspend": 197,
+  "target": 1802,
+  "unmeasured": 0,
+  "wrong": 20,
+  "source_commit": "ea70774b59ed4f46ac701ebf504dca680db5868c",
+  "full_population": 12032,
+  "applicability_selection": "All questions for which existing specialist proof engine returned a proposal before gold access",
+  "official_full_cohort": false,
+  "manifest": {
+    "reference_policy": {
+      "cohort": "mmlu",
+      "reference_mode": "provided",
+      "protocol": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+      "official_scope": "question and options; published inference harness",
+      "live_eligibility": "unconfirmed",
+      "measurement_class": "supplied-state-reconstruction",
+      "official_web_authorization": false
+    },
+    "mode": "provided",
+    "target": 1802,
+    "shard": 0,
+    "shards": 1,
+    "completed": 1802,
+    "statuses": {
+      "COMMIT": 1605,
+      "SUSPEND": 197
+    },
+    "input_sha256": "ac94a5e2b25dd6877fca3b402b5cba4d92789d9808ed93cdbdfd725d6fe360aa",
+    "corpus_sha256": null,
+    "predictions_sha256": "b97d931228d5f7a7cf1cc09d40ad7532df745d4a776fe7fab1cea5957950f02c",
+    "budget": 12,
+    "recovery": 2,
+    "specialist_calculations": true,
+    "seconds": 347.8617170819998
+  },
+  "population_input_sha256": "ea816b252d4ebddc824c2cda22346a54fa17dcc84fc2de5b58a06fec1c57c431",
+  "suspend_residuals": {
+    "HDS選択:観測不足": 195,
+    "HDS残差:未解共参照:参照先文脈が存在しない": 64,
+    "HDS選択:数量法則不足": 40,
+    "HDS選択:問題意味損失": 3,
+    "HDS残差:未閉包状態遷移:状態遷移の端点が入力から一意に固定できない": 2
+  }
+}

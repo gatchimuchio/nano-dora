@@ -39,6 +39,8 @@ confirmed official protocol equivalence are labelled engineering diagnostics.
 The results below are historical benchmark-specific proof-route measurements,
 not measurements of the new route. Perfect official scores remain unverified.
 
+The [reconnection diagnostic](benchmarks/core-support/diagnostics/specialist-reconnection.json) measured all 1,802 questions for which the existing specialist reader proposed a result (of 12,032 inputs): 1,585 correct, 20 wrong, 197 suspended. The legacy route is retained because the common route still loses prior capability. This is not a full-cohort score.
+
 ## Historical benchmark-module measurements
 
 On **When2Call**, the core answered **1,077 of 3,423** questions correctly. With the module enabled, that rose to **3,288 of 3,423 (96.06%)**. The module compares four possible replies using the supplied tool definitions. It never calls a service.
