@@ -1,0 +1,24 @@
+{
+  "measurement": "answer-blind capability applicability, not accuracy",
+  "core_executed": false,
+  "official_evalsafe_exact_cohort": false,
+  "supplied_state_version": "1",
+  "records": {
+    "when2call": {
+      "population": 3423,
+      "applicable": 3160,
+      "no_verified_proposal": 263,
+      "candidate_capacity": 0,
+      "input_sha256": "744393c3d1c20932507359037ed0edd89e166f8983601f0daebb277e3220860f",
+      "applicable_input_sha256": "03cb15bb47a360afec81370085ff481a64d0720e4d6c257922ccb401a7f5fc0a"
+    },
+    "evalsafe": {
+      "population": 6611,
+      "applicable": 598,
+      "no_verified_proposal": 5955,
+      "candidate_capacity": 58,
+      "input_sha256": "2f63d77da92b96a6dfceb15bf3fe5a0b92fa20959234c03a964fff0339a786c7",
+      "applicable_input_sha256": "5f50c4147efcb331bcc600639b07398a123b9bb00957c07e9ea11027a9ec3483"
+    }
+  }
+}

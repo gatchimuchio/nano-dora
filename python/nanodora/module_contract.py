@@ -36,6 +36,12 @@ class 記憶判断能力(Protocol):
     def 記憶観測(self, 問い: str, 候補: tuple[str,...], 記憶) -> tuple[命題観測,...]: ...
 
 
+class 資料判断能力(Protocol):
+    名前: str
+    版: str
+    def 資料観測(self, 問い: str, 候補: tuple[str,...], 資料: tuple, 形式: str, 記憶) -> tuple[命題観測,...]: ...
+
+
 def _projection(bundle, question, choices):
     """Bind original inputs to the pinned kernel's formal candidate projection."""
     from minidora.HDS実行系射影 import HDSK質問射影, HDSK候補射影, HDS模型候補代入可能
@@ -105,6 +111,63 @@ class 能力観測作用:
             return {}
         return {cid:関係寄与(self.名称,1,tuple(observations[originals[cid]]))
                 for cid,c in candidates if c.証拠利用可 and originals[cid] in observations}
+
+
+class 資料能力観測作用(能力観測作用):
+    """Only the exact supplied state may justify document/tool observations."""
+    名称="参照関係寄与:登録資料能力観測"
+
+    def __init__(self,question,choices,modules,memory,bundle,records,kind,compiler):
+        super().__init__(question,choices,modules,memory,bundle)
+        self.records=tuple(records)
+        self.kind=kind
+        self.compiler=compiler
+        self.expected_references=None
+
+    def observations(self):
+        if self.observed is not None:
+            return self.observed
+        observations={}
+        for module in self.modules:
+            key=(module.名前,module.版)
+            values=self.memory.module_observations(key,lambda:module.資料観測(
+                self.question,self.choices,self.records,self.kind,self.memory.module_memory(key)))
+            for v in values:
+                if v.本文 not in self.choices:
+                    raise ValueError("document observation outside candidate domain")
+                observations.setdefault(v.本文,[]).extend(f"{key[0]}@{key[1]}: {x}" for x in v.根拠)
+        self.conflict=len(observations)>1
+        self.observed=observations
+        if observations and self.projection is not None:
+            from minidora.HDS適合器 import HDS独立コンパイル
+            from minidora.HDS実行系射影 import HDSK資料射影
+            from minidora.HDS模型射影 import HDS内部言語状態
+            from minidora.hds入力参照境界 import HDS入力資料本文,HDS入力出典ID
+            from minidora.模型 import 言語対応
+            try:
+                q=self.projection[0]
+                self.expected_references=tuple(
+                    言語対応().内部化(HDS内部言語状態(HDSK資料射影(
+                        HDS独立コンパイル(self.compiler,HDS入力資料本文(r))),
+                        識別子=HDS入力出典ID(r),言語体系=q.言語体系,証拠境界=True))
+                    for r in self.records)
+            except (ValueError,TypeError,RecursionError):
+                self.expected_references=None
+        return observations
+
+    def 評価群(self,context,candidates):
+        # The model deduplicates identical semantic reference states. Do not
+        # allow a missing/blocked/replaced record, or an added external source.
+        if self.expected_references is None:
+            return {}
+        if any(not r.証拠利用可 for r in self.expected_references):
+            return {}
+        expected={}
+        for r in self.expected_references:
+            expected.setdefault(r.構造署名,r)
+        if tuple(expected.values())!=context.参照状態:
+            return {}
+        return super().評価群(context,candidates)
 
 
 class 能力整合作用:

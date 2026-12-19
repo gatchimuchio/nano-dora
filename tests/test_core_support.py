@@ -574,6 +574,80 @@ class CoreSupport(unittest.TestCase):
         dup=能力HDSコンパイラ().問題コンパイル束(q,ambiguous)
         self.assertIsNone(_projection(dup,q,ambiguous))
 
+    def test_registered_supplied_state_and_working_memory(self):
+        import sys
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[1]/"benchmarks"
+        sys.path.insert(0,str(root/"decision-index"))
+        sys.path.insert(0,str(root/"core-support"))
+        from document_module import SuppliedStateReasoning
+        q={"問い":"What is the recorded temperature?","候補":["10: ten degrees","20: twenty degrees"],
+           "資料":[{"識別子":"document","本文":"Temperature: 20"}],"形式":"choice"}
+        cfg=支援設定(登録資料能力=(SuppliedStateReasoning(),))
+        r=判断(q,支援=cfg)
+        self.assertEqual(r["採用"]["ラベル"],"B")
+        self.assertTrue(any("recorded_field" in t for x in r["支援観測"]["能力根拠"] for t in x["根拠"]))
+        self.assertEqual(r["支援観測"]["検索実行回数"],0)
+        self.assertEqual(r["支援観測"]["推論作業記憶"]["module_steps"],2)
+        q["候補"].reverse()
+        self.assertEqual(判断(q,支援=cfg)["採用"]["ラベル"],"A")
+        q["資料"][0]["本文"]="Temperature: 10"
+        self.assertEqual(判断(q,支援=cfg)["採用"]["ラベル"],"B")
+        q["資料"][0]["本文"]="Temperature: 10\nTemperature: 20"
+        self.assertIsNone(判断(q,支援=cfg)["採用"])
+
+    def test_registered_document_scope_and_conflict(self):
+        from nanodora import 命題観測
+        class Reader:
+            版="1"
+            def __init__(self,name,choice):
+                self.名前=name
+                self.choice=choice
+            def 資料観測(self,q,c,refs,kind,memory):
+                return (命題観測(self.choice,("synthetic observation",)),)
+        a=Reader("a","20")
+        b=Reader("b","10")
+        q={"問い":"What is the temperature?","候補":["10","20"],
+           "資料":[{"識別子":"log","本文":"Temperature: 20"}]}
+        self.assertIsNone(判断(q,支援=支援設定(登録資料能力=(a,b)))["採用"])
+        self.assertIsNone(判断(q,支援=支援設定(登録資料能力=(b,)))["採用"])
+        with self.assertRaises(ValueError):
+            支援設定(登録資料能力=(a,),計算=False)
+        with self.assertRaises(入力不正):
+            判断({**q,"形式":"unsupported"},支援=支援設定(登録資料能力=(a,)))
+        with self.assertRaises(入力不正):
+            判断(q,支援=支援設定(文書参照供給器(()),登録資料能力=(a,)))
+        with self.assertRaises(入力不正):
+            判断({**q,"資料":[]},支援=支援設定(外部通信=True))
+        q.pop("資料")
+        r=判断(q,支援=支援設定(登録資料能力=(a,)))
+        self.assertEqual(r["支援観測"]["推論作業記憶"]["module_observations"],0)
+
+    def test_registered_document_projection_checks_entire_state(self):
+        from nanodora.module_contract import 資料能力観測作用, 命題観測
+        from nanodora.arithmetic_compiler import 能力HDSコンパイラ
+        from nanodora.reasoning_memory import 推論作業記憶
+        from minidora.模型 import 文脈付き言語状態
+        from dataclasses import replace
+        class Reader:
+            名前="scope-fixture"
+            版="1"
+            def 資料観測(self,q,c,refs,kind,memory):
+                return (命題観測(c[0],("fixture",)),)
+        q="What is the temperature?"
+        cs=("20","10")
+        refs=(参照記録("log","record","Temperature: 20","fixture","fixture"),)
+        compiler=能力HDSコンパイラ()
+        bundle=compiler.問題コンパイル束(q,cs)
+        action=資料能力観測作用(q,cs,(Reader(),),推論作業記憶(),bundle,refs,"choice",compiler)
+        action.observations()
+        question,expected,_=action.projection
+        context=文脈付き言語状態(question,参照状態=action.expected_references)
+        self.assertEqual(set(action.評価群(context,tuple(expected.items()))),{"A"})
+        self.assertFalse(action.評価群(replace(context,参照状態=()),tuple(expected.items())))
+        wrong=replace(action.expected_references[0],表層="Temperature: 10")
+        self.assertFalse(action.評価群(replace(context,参照状態=(wrong,)),tuple(expected.items())))
+
     def test_registered_modules_disagree_without_voting(self):
         from nanodora import 命題観測
         class Calculation:

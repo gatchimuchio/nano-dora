@@ -25,7 +25,7 @@ def read_rows(path):
         yield from (json.loads(line) for line in file if line.strip())
 
 
-def initialize(mode, corpus, budget, recovery, specialist=False):
+def initialize(mode, corpus, budget, recovery, specialist=False, documents=False):
     global CONFIG
     provider = None
     if mode == "corpus":
@@ -38,7 +38,11 @@ def initialize(mode, corpus, budget, recovery, specialist=False):
     if specialist:
         from specialist_module import SpecialistCalculations
         modules=(SpecialistCalculations(),)
-    CONFIG = 支援設定(provider, 外部通信=mode == "live", 登録能力=modules,
+    document_modules=()
+    if documents:
+        from document_module import SuppliedStateReasoning
+        document_modules=(SuppliedStateReasoning(),)
+    CONFIG = 支援設定(provider, 外部通信=mode == "live", 登録能力=modules, 登録資料能力=document_modules,
                     最大検索回数=budget, 最大回復回数=recovery)
 
 
@@ -47,11 +51,15 @@ def request(row):
     if fields in ({"question", "options"}, {"question_id", "question", "options"}):
         return {"問い": row["question"], "候補": row["options"]}
     if fields == {"request_id", "question", "candidates", "materials", "kind"}:
-        return {"問い": row["question"], "候補": row["candidates"], "資料": row["materials"]}
+        return {"問い": row["question"], "候補": row["candidates"], "資料": row["materials"], "形式": row["kind"]}
     raise ValueError("Unexpected input fields: inference inputs must exclude gold")
 
 
 def run(payload):
+    if len(payload["候補"])>26:
+        # Preserve the complete candidate set. The fixed common core's
+        # 26-label limit is a known unresolved capability, not a truncation.
+        return {"status":"SUSPEND","choice":None,"residuals":["COMMON_CORE_CANDIDATE_CAPACITY"],"observations":{}}
     try:
         result = 判断(payload, 支援=CONFIG)
         return {"status": result["状態"], "choice": (result["採用"] or {}).get("ラベル"),
@@ -69,6 +77,7 @@ def main():
     p.add_argument("--open-web-diagnostic", action="store_true")
     p.add_argument("--corpus", type=Path)
     p.add_argument("--specialist-calculations", action="store_true", help="Explicitly install the verified calculation adapter")
+    p.add_argument("--supplied-state", action="store_true", help="Install the audited supplied-state readers")
     p.add_argument("--budget", type=int, default=12)
     p.add_argument("--recovery", type=int, default=2)
     p.add_argument("--workers", type=int, default=4)
@@ -77,6 +86,8 @@ def main():
     a = p.parse_args()
     if not 0 <= a.shard < a.shards or a.workers < 1:
         p.error("invalid shard or worker count")
+    if a.supplied_state and a.mode != "provided":
+        p.error("supplied-state readers require provided-only mode")
     if (a.mode == "corpus") != (a.corpus is not None):
         p.error("corpus mode requires independent corpus JSONL")
     try:
@@ -94,7 +105,7 @@ def main():
     started = time.monotonic()
     with a.output.open("x", encoding="utf-8", buffering=1) as out, ProcessPoolExecutor(
         max_workers=a.workers, initializer=initialize,
-        initargs=(a.mode, a.corpus, a.budget, a.recovery, a.specialist_calculations),
+        initargs=(a.mode, a.corpus, a.budget, a.recovery, a.specialist_calculations, a.supplied_state),
     ) as pool:
         for (i, identifier, _), result in zip(jobs, pool.map(run, (x[2] for x in jobs), chunksize=1)):
             counters[result["status"]] += 1
@@ -103,7 +114,10 @@ def main():
                 print(sum(counters.values()), "/", len(jobs), dict(counters), flush=True)
     if a.specialist_calculations:
         from specialist_module import SpecialistCalculations
-    metadata = {"specialist_version": SpecialistCalculations.版 if a.specialist_calculations else None,
+    if a.supplied_state:
+        from document_module import SuppliedStateReasoning
+    metadata = {"supplied_state_version": SuppliedStateReasoning.版 if a.supplied_state else None,
+                "specialist_version": SpecialistCalculations.版 if a.specialist_calculations else None,
                 "reference_policy": policy, "mode": a.mode, "target": len(rows), "shard": a.shard, "shards": a.shards,
                 "completed": sum(counters.values()), "statuses": dict(counters),
                 "input_sha256": hashlib.sha256(a.input.read_bytes()).hexdigest(),

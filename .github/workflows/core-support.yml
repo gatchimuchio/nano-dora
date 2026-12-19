@@ -24,6 +24,7 @@ on:
       - 'tests/test_core_support.py'
       - 'python/nanodora/__init__.py'
       - 'benchmarks/core-support/**'
+      - 'benchmarks/decision-index/modules/**/*.py'
       - '.github/workflows/core-support.yml'
   workflow_dispatch:
     inputs:
@@ -169,6 +170,24 @@ jobs:
           sudo install -m 444 benchmarks/core-support/run.py /tmp/core-support-infer.py
           sudo install -m 444 benchmarks/core-support/reference_policy.py /tmp/reference_policy.py
           sudo install -m 444 benchmarks/core-support/specialist_module.py /tmp/specialist_module.py
+          sudo install -m 444 benchmarks/core-support/document_module.py /tmp/document_module.py
+          # Copy only the active supplied-state proof-reader packages.
+          install -d -m 755 /tmp/supplied-state/modules
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          root=Path("benchmarks/decision-index/modules")
+          dest=Path("/tmp/supplied-state/modules")
+          for p in root.rglob("*.py"):
+              if "rejected" in p.name:
+                  continue
+              if p.parent==root and p.name not in {"__init__.py","combined.py","capability.py","evidence.py"}:
+                  continue
+              target=dest/p.relative_to(root)
+              target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p,target)
+          PY
+          chmod -R a+rX /tmp/supplied-state
           # Only audited capability source, never datasets/results or the
           # benchmark orchestration scripts, enters the isolated worker.
           install -d -m 755 /tmp/specialist-calculations
@@ -193,12 +212,12 @@ jobs:
           chmod -R a+rX /tmp/specialist-calculations
           sudo chmod -R a+rX /tmp/core-support-venv
           sudo -u nano-support test ! -r "$NANO_DORA_DI_ROOT"
-          mode=(--mode provided --specialist-calculations)
+          mode=(--mode provided --supplied-state --specialist-calculations)
           if [ "$COHORT" = mmlu ]; then
             mode=(--mode corpus --corpus /tmp/core-corpus.jsonl --specialist-calculations)
           fi
           cd /tmp
-          sudo -u nano-support -- env PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/specialist-calculations \
+          sudo -u nano-support -- env PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/specialist-calculations:/tmp/supplied-state \
             /tmp/core-support-venv/bin/python /tmp/core-support-infer.py --input /tmp/core-input.jsonl \
             --output /tmp/core-support-output/predictions.jsonl --cohort "$COHORT" "${mode[@]}" \
             --shards "$SHARDS" --shard "$SHARD" --workers 4
@@ -255,7 +274,7 @@ jobs:
                   assert m["target"]==s["target"]==n and m["shards"]==count and m["shard"]==shard
                   assert m["completed"]==s["completed"]==expected
                   assert sum(s[k] for k in ("correct","wrong","suspend","fail","error"))==expected
-                  config.add((m["mode"],m["input_sha256"],m["corpus_sha256"],m["budget"],m["recovery"],m.get("specialist_calculations",False),m.get("specialist_version"),json.dumps(m["reference_policy"],sort_keys=True)))
+                  config.add((m["mode"],m["input_sha256"],m["corpus_sha256"],m["budget"],m["recovery"],m.get("specialist_calculations",False),m.get("specialist_version"),m.get("supplied_state_version"),json.dumps(m["reference_policy"],sort_keys=True)))
                   assert s["reference_policy"]==m["reference_policy"]
                   decision_sum+=s.get("decision_score_sum",0.0)
                   totals.update({k:s[k] for k in ("correct","wrong","suspend","fail","error","completed")})

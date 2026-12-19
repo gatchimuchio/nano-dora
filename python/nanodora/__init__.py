@@ -5,12 +5,12 @@ from string import ascii_uppercase
 
 from minidora.HDS構文化器_v1 import 公開HDSコンパイラ
 from minidora.HDS選択継承循環 import 入力残差影成果名, 回答成果名, 現行結果成果名, 参照成果名
-from .module_contract import 命題観測, 判断能力, 記憶判断能力
+from .module_contract import 命題観測, 判断能力, 記憶判断能力, 資料判断能力
 from .support import 支援設定, 観測セッション, 文書参照供給器, 公開参照供給器, Web検索供給器
 from minidora.HDS駆動コア import HDS駆動コア
 from minidora.参照 import 参照記録
 
-__all__ = ["入力不正", "判断", "支援設定", "文書参照供給器", "公開参照供給器", "Web検索供給器", "命題観測", "判断能力", "記憶判断能力"]
+__all__ = ["入力不正", "判断", "支援設定", "文書参照供給器", "公開参照供給器", "Web検索供給器", "命題観測", "判断能力", "記憶判断能力", "資料判断能力"]
 
 
 class 入力不正(ValueError):
@@ -54,7 +54,10 @@ def _参照群(資料群):
 
 def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援設定 | None = None, _実行構成=None) -> dict:
     """原文・候補・資料を一件独立で処理し、最終採否と理由を返す。"""
-    _対象(要求, {"問い", "候補"}, {"資料"}, "要求")
+    _対象(要求, {"問い", "候補"}, {"資料","形式"}, "要求")
+    形式 = 要求.get("形式","choice")
+    if 形式 not in ("choice","score","noul","yes_no"):
+        raise 入力不正("未対応の回答形式")
     問い = _文字列(要求["問い"], "問い")
     候補 = 要求["候補"]
     if not isinstance(候補, list) or not 2 <= len(候補) <= len(ascii_uppercase):
@@ -71,8 +74,10 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
     if 支援 is not None:
         if not isinstance(支援, 支援設定):
             raise 入力不正("支援には支援設定が必要")
-        if 支援.外部通信 and 参照群:
+        if 支援.外部通信 and "資料" in 要求:
             raise 入力不正("外部通信と利用者提供資料の混合は許可しない")
+        if 支援.登録資料能力 and "資料" in 要求 and 支援.参照供給器 is not None:
+            raise 入力不正("登録資料能力は提供資料のみを使用する")
         if 科学モジュール or _実行構成 is not None:
             raise 入力不正("コア主体の支援は旧専用実行経路と混合しない")
         from minidora.計算実行器 import 計算実行器
@@ -152,7 +157,17 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
             if 計画 is not None:
                 演算 = 観測演算器(演算)
                 能力群.append(数量等価作用(演算, 計画, 問い, 束.数量計算契約))
-        if 支援.登録能力 and not 宣言適用 and not 参照群:
+        # An explicit supplied state (including an empty inventory) is the
+        # boundary of document readers; it is never mixed with retrieval.
+        if 支援.登録資料能力 and "資料" in 要求 and not 支援.外部通信 and 支援.参照供給器 is None:
+            from .module_contract import 資料能力観測作用, 能力整合作用
+            登録作用 = 資料能力観測作用(問い, 候補群, 支援.登録資料能力, 作業記憶, 束, 参照群, 形式, 構文化器)
+            # Even when the reader has no proof, lexical overlap cannot
+            # stand in for documentary evidence. Keep native typed actions.
+            登録作用.observations()
+            能力群 = [a for a in 能力群 if not isinstance(a, (候補共同参照作用, 提供資料共同作用, 参照関係寄与作用, 提供資料関係作用))]
+            能力群 = [能力整合作用((*能力群,登録作用),登録作用)]
+        elif 支援.登録能力 and not 宣言適用 and not 参照群:
             from .module_contract import 能力観測作用, 能力整合作用
             登録作用 = 能力観測作用(問い, 候補群, 支援.登録能力, 作業記憶, 束)
             # No benchmark identity participates in the condition.

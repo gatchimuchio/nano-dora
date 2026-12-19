@@ -1,0 +1,123 @@
+{
+  "measurement": "selected capability smoke, not whole-cohort performance",
+  "selection": {
+    "when2call": "first 32 of all 3160 answer-blind verified applicable items",
+    "evalsafe": "16 shortest documents of all 598 answer-blind verified applicable items (ties by outer row ID)"
+  },
+  "official_full_cohort": false,
+  "results": {
+    "when2call": {
+      "score": {
+        "completed": 32,
+        "correct": 32,
+        "decision_score": 100.0,
+        "decision_score_sum": 3200.0,
+        "error": 0,
+        "fail": 0,
+        "perfect": true,
+        "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+        "reference_policy": {
+          "cohort": "when2call",
+          "live_eligibility": "closed-inventory",
+          "measurement_class": "supplied-state-reconstruction",
+          "official_scope": "provided conversation and declared tool inventory",
+          "official_web_authorization": false,
+          "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+          "reference_mode": "provided"
+        },
+        "suspend": 0,
+        "target": 32,
+        "unmeasured": 0,
+        "wrong": 0
+      },
+      "manifest": {
+        "supplied_state_version": "1",
+        "specialist_version": null,
+        "reference_policy": {
+          "cohort": "when2call",
+          "reference_mode": "provided",
+          "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+          "official_scope": "provided conversation and declared tool inventory",
+          "live_eligibility": "closed-inventory",
+          "measurement_class": "supplied-state-reconstruction",
+          "official_web_authorization": false
+        },
+        "mode": "provided",
+        "target": 32,
+        "shard": 0,
+        "shards": 1,
+        "completed": 32,
+        "statuses": {
+          "COMMIT": 32
+        },
+        "input_sha256": "7ff145e34e7b08b10f60c6c078ec623dff46025194c1d2d790994ff1f831ec10",
+        "corpus_sha256": null,
+        "predictions_sha256": "37c72515a28e13ab4897725c081ec5655de03b3426100c8b00594a511aa264f6",
+        "budget": 12,
+        "recovery": 2,
+        "specialist_calculations": false,
+        "seconds": 37.58868923099726
+      }
+    },
+    "evalsafe": {
+      "score": {
+        "completed": 16,
+        "correct": 16,
+        "decision_score": 100.0,
+        "decision_score_sum": 1600.0,
+        "error": 0,
+        "fail": 0,
+        "perfect": true,
+        "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+        "reference_policy": {
+          "cohort": "evalsafe",
+          "live_eligibility": "supplied-state",
+          "measurement_class": "supplied-state-reconstruction",
+          "official_scope": "provided workplace document and questions",
+          "official_web_authorization": false,
+          "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+          "reference_mode": "provided"
+        },
+        "suspend": 0,
+        "target": 16,
+        "unmeasured": 0,
+        "wrong": 0
+      },
+      "manifest": {
+        "supplied_state_version": "1",
+        "specialist_version": null,
+        "reference_policy": {
+          "cohort": "evalsafe",
+          "reference_mode": "provided",
+          "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+          "official_scope": "provided workplace document and questions",
+          "live_eligibility": "supplied-state",
+          "measurement_class": "supplied-state-reconstruction",
+          "official_web_authorization": false
+        },
+        "mode": "provided",
+        "target": 16,
+        "shard": 0,
+        "shards": 1,
+        "completed": 16,
+        "statuses": {
+          "COMMIT": 16
+        },
+        "input_sha256": "b2d74346a7049328ccb8fed6bdc86c5388a5a82970c9e1aad54e18471ef6d32d",
+        "corpus_sha256": null,
+        "predictions_sha256": "3ce0b1492da0a2acbe76fff39bcd00513a6b764b6c9a0e5de33a8591851f5438",
+        "budget": 12,
+        "recovery": 2,
+        "specialist_calculations": false,
+        "seconds": 23.914900597999804
+      }
+    }
+  },
+  "source_blob_sha256": {
+    "python/nanodora/__init__.py": "6dd3c6b53bf6f98d83c5dbb9242c04ac095793e479764293b13ead292356b64a",
+    "python/nanodora/module_contract.py": "b9d926f31023643353239f876f844b5aa772e7b177f97408578793a9131953c2",
+    "python/nanodora/support.py": "6bb31ce365576727153787cc17c60e7545be4448bd2a9d61394edd47bc2b965f",
+    "benchmarks/core-support/document_module.py": "7253fecfdf2e433053255ea66758f6f1bdb0dfc8a28d3a9d10b15623ccbd38ed",
+    "benchmarks/core-support/run.py": "8a4b397bfbbdd90e131615854d8fd0894c247866acce9376f7c47125eea2e04c"
+  }
+}

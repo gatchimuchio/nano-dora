@@ -205,3 +205,42 @@ The admission gain is attributable to repairing formal projection binding,
 not a controlled memory-only effect. Three meaning losses, two unresolved
 state transitions and one ambiguous candidate projection remain.
 The scorer and CI aggregation reject mixing adapter versions.
+
+### Supplied-state capability / 登録資料能力
+
+Install `支援設定(登録資料能力=(module,))` separately from the calculation
+contract. A trusted stateless reader implements
+`資料観測(question, choices, records, format, memory)`. The records are
+the immutable caller-provided references, including an explicitly empty
+inventory. This route requires a provided-only state and cannot add external
+retrieval. The format is a task input (choice, score, noul, yes_no), not a
+benchmark identifier. Original question, alternatives and exact formal
+reference states must match the active model. The registered reader and
+native typed evidence actions are reconciled; competing observations and
+missing evidence are not settled by a lexical-overlap vote.
+
+`document_module.py` uses all six existing Decision Index evidence readers
+with applicability checks. It retains a derivation and a separate
+reverification stage, checks reversal, rejects the legacy named-choice
+lexical proxy, and returns an observation rather than a terminal.
+Enable with `--supplied-state --mode provided`. The manifest records its
+adapter version, and CI admits only proof-reader source into the isolated
+worker, not any labels or benchmark orchestration scripts.
+
+資料能力は原資料と回答形式を受け取り、記憶に導出結果を保持して再検証する。
+資料の追加・置換・欠落、および情報源の意味損失は採用根拠にしない。
+閉鎖資料・ツール宣言の外部検索は禁止する。候補を削って採用しない。
+共通コアの26候補制約を超える要求は保留として全件測定に含める。
+旧専用経路にある全候補照合は保持するが、新経路とは別測定とする。
+
+Applicability-only scan before target access: 3,160/3,423 When2Call and
+598/6,611 EvalSafe public-reconstruction questions produced verified reader
+observations with the common 26-candidate limit; 58 EvalSafe questions
+exceed that limit. These counts are **not** accuracy or completed core
+judgments. Full-cohort scoring is separate.
+
+[Applicability report](diagnostics/supplied-state-applicability.json).
+An answer-blind selected integration smoke on the first 32 eligible
+When2Call inputs and 16 shortest eligible EvalSafe documents completed
+32/32 and 16/16 correct respectively. [Sealed score and selection scope](diagnostics/supplied-state-smoke.json).
+These are deliberately selected integration tests, not full-cohort scores.
