@@ -836,6 +836,38 @@
       "commit": "63302a29c77d0c0e2eaf6937543cccc7fa4707a8",
       "scope": "previous 1770-correct configuration",
       "status": "started"
+    },
+    "current_ci": {
+      "research_checks": {
+        "run_id": 50530067937,
+        "status": "success"
+      },
+      "independent_delta": {
+        "run_id": 50530187668,
+        "source_commit": "d8020b950256f4f31a127804ff779aaa9eac8437",
+        "status": "started"
+      },
+      "full_hds": {
+        "run_id": 50530848209,
+        "source_commit": "4028bd7169fa687fcb12364e652d5c55ce8aaa42",
+        "status": "started"
+      }
+    },
+    "knowledge_retrieval_trial": {
+      "adopted": false,
+      "source_revisions": {
+        "psychology": "8cf5d39a7e16d02f3098cd2b594c50b85ce6985b",
+        "biology": "adfb10b34d35586e49efe77780b04364792aad4e",
+        "chemistry": "13211cf0ef4e65f8338ce27df3f2b0a5401639eb",
+        "economics": "782d7abd99d81f6ebd6fbfbf5b397b744ad46b1e",
+        "us_history": "7a5b9af9bd7aead37add90e5b74d755819d4c90d"
+      },
+      "publisher_glossary_definitions": 7927,
+      "strict_predicate_equality_proposals": 0,
+      "psychology_passages_excluding_explicit_exercises": 14260,
+      "passage_retrieval_hypotheses": 95,
+      "passage_retrieval_key_agreement": 18,
+      "note": "Development-only local retrieval trials. No evaluation data included in source index. Neither method establishes general entailment or sufficient accuracy. No predictions or source texts added to runtime."
     }
   },
   "official_score": null,
