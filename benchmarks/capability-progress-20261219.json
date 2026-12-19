@@ -566,7 +566,7 @@
         "adopted_correct": 2
       }
     },
-    "baseline": "Local full comparison of 12,032 proof digests against population-genetics-integrated main; all 1,777 prior proofs exact. Six new HDS decisions all correctly scored after inference. Independent CI delta and full paired reproduction pending.",
+    "baseline": "Local full comparison of 12,032 proof digests against population-genetics-integrated main; all 1,777 prior proofs exact. Six new HDS decisions all correctly scored after inference. Independent isolated CI reproduced the six correct decisions and 1,777 exact prior proof digests. Full paired run pending.",
     "impact": {
       "adopted": 1783,
       "adopted_correct": 1762,
@@ -617,8 +617,8 @@
     "version": "mmlu-pro-proof-v5-capabilities",
     "full_run_commit": null,
     "full_run_id": null,
-    "delta_run_id": null,
-    "delta_run_commit": null,
+    "delta_run_id": 50512583852,
+    "delta_run_commit": "f6f3d3ade43633f86efeacc30eb4ea252142007b",
     "previous_full_run": {
       "full_run_commit": "0c673d5dffb9e645c3c714a354d5c361bcb2e002",
       "full_run_id": 50465562709,
@@ -704,11 +704,6 @@
         "crosscheck_run": 50509964990,
         "note": "Aggregate only; public benchmark development cohort, not held-out generalization. Crosscheck branch additionally included redundant market rules, which were not adopted."
       }
-    },
-    "delta_ci_pending": {
-      "run_id": 50512583852,
-      "source_commit": "f6f3d3ade43633f86efeacc30eb4ea252142007b",
-      "scope": "combined work and phase equilibrium"
     },
     "rejected_calorimetry_trial": {
       "run_id": 50511672168,
@@ -1024,6 +1019,17 @@
       "run_capabilities.py": "dc76a79c892bfdfb18eb43a8aa99753d0acb4047db331c31aa646db1ca257db5"
     },
     "targets_sha256": "37a98f20ec76e15b64db4911673a36de07e19c09934c74f93c1fda95fa9ffc01",
-    "verified_proposals_commit": "661fca590cdb5c7991cb47d617e4c35e26de35cb"
+    "verified_proposals_commit": "661fca590cdb5c7991cb47d617e4c35e26de35cb",
+    "rejected_event_disjunction_trial": {
+      "scope": "local development cohort",
+      "prior_proposals_exact": 3160,
+      "new_proposals": 4,
+      "adopted": 4,
+      "new_correct": 0,
+      "regressions": 3,
+      "adopted_into_main": false,
+      "reason": "Single scalar category clarification was not supported by the benchmark scoring; no answer-specific override",
+      "output_sha256": "368468f45627c615d1a473d79fba7e8c6cd5d8843266784282fda94b2eb5c071"
+    }
   }
 }
