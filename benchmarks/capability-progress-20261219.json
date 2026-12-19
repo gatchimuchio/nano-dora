@@ -919,10 +919,14 @@
     },
     "current_ci": {
       "research_checks": {
-        "status": "pending"
+        "run_id": 50536005576,
+        "source_commit": "79bef087b49985bd6a9035fcec1b53270d5ece0e",
+        "status": "success"
       },
       "independent_delta": {
-        "status": "pending"
+        "run_id": 50536022574,
+        "source_commit": "79bef087b49985bd6a9035fcec1b53270d5ece0e",
+        "status": "started"
       },
       "full_hds": {
         "status": "not_yet_run"
@@ -939,6 +943,40 @@
       "proposal_count": 0,
       "adopted": false,
       "reason": "No unique fully bound candidate from typed document comparisons."
+    },
+    "shared_science_transfer_trial": {
+      "source_commit": "79bef087b49985bd6a9035fcec1b53270d5ece0e",
+      "rows": 10230,
+      "scope": "Previously unproposed MMLU-Pro rows. Frozen legacy, verified, quantity/algebra, expansion and supplemental readers; proposal order reversed; quantity trial used empty coordinate context with matching source text.",
+      "new_proposals": 0,
+      "adopted": false
+    },
+    "ordered_definition_trial": {
+      "source": "Open English WordNet and five independent OpenStax textbook repositories",
+      "definition_records": 193136,
+      "rows": 10230,
+      "new_proposals": 0,
+      "adopted": false,
+      "reason": "No unique match under ordered clause alignment and conservative single-sense equivalence."
+    },
+    "reference_core_trial": {
+      "source_revisions": {
+        "psychology": "8cf5d39a7e16d02f3098cd2b594c50b85ce6985b",
+        "biology": "adfb10b34d35586e49efe77780b04364792aad4e",
+        "chemistry": "13211cf0ef4e65f8338ce27df3f2b0a5401639eb",
+        "economics": "782d7abd99d81f6ebd6fbfbf5b397b744ad46b1e",
+        "us_history": "7a5b9af9bd7aead37add90e5b74d755819d4c90d"
+      },
+      "corpus_paragraphs": 22882,
+      "sample_seed": 20261220,
+      "scope": "Uniform pseudorandom sample of 160 previously unproposed rows; BM25 on question text only; up to three independent textbook paragraphs per row; no exercises or solutions. Frozen core only.",
+      "rows": 160,
+      "correct": 8,
+      "wrong": 71,
+      "suspended": 81,
+      "results_sha256": "b415684cb69b860f2bfc5ea04d45bc8b9ea1b6789b4b5a5a27b1433207fea2b2",
+      "adopted": false,
+      "note": "Development pilot across all residual domains, not a held-out or whole-cohort score. No runtime modification."
     }
   },
   "official_score": null,
