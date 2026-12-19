@@ -223,3 +223,5 @@ workflowは完走済みコア基準run `50313039467` の暗号化checkpointを�
 ### 未処理能力の集計と試作の不採用
 
 [設問のみを用いた能力不足の集計](../../docs/github-actions-evidence/reports/50470999239/semantic-gap.json)で、未提案10,257問のうち選択肢が過半数数値形式のものは2,723問、その他は7,534問だった。重複する分野キーワードによる診断であり、正誤や厳密な分野分類ではない。[遺伝計算の試作](../../docs/github-actions-evidence/reports/50471114479/mendelian-rejection.json)では既存1,775件の根拠は一致したが新規提案0件だったため、mainに実装を採用していない。
+
+集団遺伝学（[検証](https://github.com/gatchimuchio/nano-dora/actions/runs/50507732325)）とSI次元解析（[検証](https://github.com/gatchimuchio/nano-dora/actions/runs/50508322318)）も全12,032問の比較で既存1,775根拠が一致し、新規提案は0件だったため不採用。
