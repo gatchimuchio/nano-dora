@@ -82,36 +82,36 @@
   ],
   "mmlu_pro": {
     "added_by_domain": {
-      "thermofluid": {
-        "adopted": 11,
-        "adopted_correct": 11
+      "waves": {
+        "adopted": 16,
+        "adopted_correct": 16
       }
     },
-    "baseline": "Local without reference materials. Reconstructed prior adoption and full-result records matched both committed SHA-256 hashes exactly. Every prior proof recomputed; new proposals received paired HDS evaluation. All 12,032 rows scored. Separate from LIVE v13.",
+    "baseline": "Local without reference materials. Every prior decision reproduced by proof digest; new proposals received paired HDS evaluation and choice-order reversal checks. Unchanged core baseline reused from previous full run. All 12,032 rows scored. Separate from LIVE v13.",
     "impact": {
-      "adopted": 1624,
-      "adopted_correct": 1606,
-      "gain": 1606,
+      "adopted": 1640,
+      "adopted_correct": 1622,
+      "gain": 1622,
       "off_correct_on_proposed": 0,
-      "off_suspended": 1624,
-      "on_correct_on_proposed": 1606,
+      "off_suspended": 1640,
+      "on_correct_on_proposed": 1622,
       "on_suspended": 0,
-      "proposed": 1624,
+      "proposed": 1640,
       "regression": 0
     },
-    "impact_output_sha256": "7126e669a2dc90142373d56dd9b53d4d89fb982234098ac22310483835e8d05b",
+    "impact_output_sha256": "91ee51ae9604830f331acd5de73a475058ffd0c1367c9e16872d54dc652a171e",
     "local_coverage": {
-      "adopted_fraction": 0.13497340425531915,
+      "adopted_fraction": 0.1363031914893617,
       "all_rows_correct": false,
       "denominator": 12032,
-      "known_correct": 1606,
-      "known_noncorrect": 10426,
-      "max_possible_correct": 1606,
+      "known_correct": 1622,
+      "known_noncorrect": 10410,
+      "max_possible_correct": 1622,
       "unmeasured": 0
     },
     "local_input_sha256": "ea816b252d4ebddc824c2cda22346a54fa17dcc84fc2de5b58a06fec1c57c431",
     "mode": "all_rows",
-    "net_correct": 1606,
+    "net_correct": 1622,
     "off": {
       "accuracy": 0.0,
       "correct": 0,
@@ -122,17 +122,17 @@
       "wrong_answers": 0
     },
     "on": {
-      "accuracy": 0.13347739361702127,
-      "correct": 1606,
+      "accuracy": 0.13480718085106383,
+      "correct": 1622,
       "state_counts": {
-        "COMMIT": 1624,
-        "SUSPEND": 10408
+        "COMMIT": 1640,
+        "SUSPEND": 10392
       },
-      "unanswered": 10408,
+      "unanswered": 10392,
       "wrong_answers": 18
     },
-    "output_sha256": "4e22e0c3a19682d94e597999c5650e90ded9a7eb800e8e8b416a44f69122888a",
-    "previous_commit": "bc4e6fcd567b773b2745fc6723b141340d4376f6",
+    "output_sha256": "633a991c4a1eff4fa68c05eeb06bb2f85968b713a7276aad109d61f2cc3ab560",
+    "previous_commit": "de5bf42529ac6ec1742672dc56d602a88cf13d14",
     "rows": 12032,
     "source_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
     "version": "mmlu-pro-proof-v5-capabilities"
