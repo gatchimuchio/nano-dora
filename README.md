@@ -40,6 +40,8 @@ nano-dora は、**候補を出すことと、その候補を採用すること�
 
 **Decision Index公開コホートの不足能力診断**　[全10,034問の提案走査](docs/github-actions-evidence/reports/50462082987/decision-public-proposal-gaps.json)で、When2Callは3,160件の検証可能な提案（全件正答キーと一致）と263件の未提案、EvalSafe公開再構成は629件の提案（627件一致・2件不一致）と5,982件の未提案を確認しました。HDSを再実行した測定ではありません。
 
+**MMLU-Proの全問再実行**　[全12,032問のコア・モジュール再実行](https://github.com/gatchimuchio/nano-dora/actions/runs/50456448604)で1,739正答、21誤答、10,272保留と全行出力SHA-256を完全再現しました。得点は更新していません。
+
 **MMLU-Proの不足能力診断**　[全12,032問の根拠走査](docs/github-actions-evidence/reports/50460413899/mmlu-proof-gap-map.json)では検証可能な提案1,760件、根拠なし10,272件を確認しました。正答表との照合は根拠走査後に実施し、1,739件一致・21件不一致でした。分野別の不足を集計した診断であり、HDS全問再実行の代替ではありません。
 
 **MMLU-Proの追加分**　[力学・電気・会計・統計・化学・論理の6分野](benchmarks/mmlu-pro/README.md)で保留が229問減り、228問が正答、1問が誤答になりました。以前の採用分では選択と計算根拠を維持しました。

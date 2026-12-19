@@ -40,6 +40,8 @@ The core accepted 3,160 proposals and kept its original decision on the remainin
 
 **Public Decision Index capability gaps.** A [proposal scan of all 10,034 rows](docs/github-actions-evidence/reports/50462082987/decision-public-proposal-gaps.json) found 3,160 verified proposals (all agreeing with the key) and 263 without a proposal in When2Call; the reconstructed EvalSafe cohort had 629 verified proposals (627 agreeing, 2 disagreeing) and 5,982 without a proposal. This is not a new HDS execution.
 
+**MMLU-Pro full reproduction.** The [full paired HDS execution of all 12,032 items](https://github.com/gatchimuchio/nano-dora/actions/runs/50456448604) reproduced 1,739 correct, 21 wrong, 10,272 suspended and the complete output SHA-256 exactly. The score is unchanged.
+
 **MMLU-Pro capability gap diagnosis.** A [proof scan of all 12,032 items](docs/github-actions-evidence/reports/50460413899/mmlu-proof-gap-map.json) found 1,760 verified proposals and 10,272 items without a proof. The key was consulted only after the scan: 1,739 proposals agreed and 21 disagreed. This category-level diagnostic is not a fresh end-to-end HDS measurement.
 
 **MMLU-Pro changes.** [Six additions covering mechanics, electricity, accounting, statistics, chemistry and logic](benchmarks/mmlu-pro/README.md) resolved 229 previously unanswered questions. The key agreed with 228 answers and disagreed with 1. All previously accepted choices and their supporting calculations stayed the same.
