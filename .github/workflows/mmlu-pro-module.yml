@@ -194,6 +194,7 @@ jobs:
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_emfield.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_computing.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_number_theory.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_ode.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_graph.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_interest.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_language.py" \
