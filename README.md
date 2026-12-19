@@ -350,3 +350,5 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/tes
 - 研究で[公開版 v0.2.0b12](https://github.com/gatchimuchio/nano-dora/releases/tag/v0.2.0b12)を引用する際は [CITATION.cff](CITATION.cff) と併せて、使用したコミット、測定範囲、該当する集計JSONを示してください。
 - コードとテストは [Apache-2.0](LICENSE-APACHE-2.0)、文書と図表は [CC BY 4.0](LICENSE-CC-BY-4.0) を適用します。[適用範囲](LICENSE) · [帰属と由来](NOTICE)
 - [GitHub Actions の実行記録と証拠の保存規則](docs/GITHUB_ACTIONS_EVIDENCE.md)
+
+**Paperclipの追加能力（合成試験）**　明細数量×単価・小計・税・割引・送料・合計を整数セントで照合する能力を追加しました。HDS接続と矛盾拒否、公開10,034件の提案完全一致を[CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50467701134)で確認。公式Paperclip全問は未取得・未採点です。

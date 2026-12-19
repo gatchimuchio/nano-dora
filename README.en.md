@@ -350,3 +350,5 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/tes
 - When citing [v0.2.0b12](https://github.com/gatchimuchio/nano-dora/releases/tag/v0.2.0b12), use [CITATION.cff](CITATION.cff) and include the commit, measurement scope and corresponding JSON report.
 - [Apache-2.0](LICENSE-APACHE-2.0) covers software and tests. [CC BY 4.0](LICENSE-CC-BY-4.0) covers documentation and figures. See [license scope](LICENSE) and [attribution](NOTICE).
 - [GitHub Actions run records and evidence retention](docs/GITHUB_ACTIONS_EVIDENCE.en.md)
+
+**Paperclip extension (synthetic tests):** Reconcile line quantities × unit prices, subtotal, tax, discount, shipping and total using integer cents. [CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50467701134) verifies HDS admission, inconsistent-document rejection and unchanged proposals across all 10,034 public rows. Official Paperclip cohort remains unavailable and unscored.

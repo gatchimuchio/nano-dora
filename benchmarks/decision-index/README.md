@@ -219,3 +219,5 @@ NANO_DORA_DI_RESULTS="$MODULE_RESULTS" "$PY" \
 - 非公開3項目および公式選択肢形式の再構成待ちのHLEを保留し、6項目総合点と全項目100点達成の判定は行いません
 
 この記録はnano-doraによる自己測定です。Artificial Analysisの独立評価や公式掲載を示すものではありません。
+
+**Paperclip extension (synthetic tests):** Reconcile line quantities × unit prices, subtotal, tax, discount, shipping and total using integer cents. [CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50467701134) verifies HDS admission, inconsistent-document rejection and unchanged proposals across all 10,034 public rows. Official Paperclip cohort remains unavailable and unscored.
