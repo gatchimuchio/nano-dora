@@ -1,0 +1,449 @@
+﻿2026-12-19T08:50:17.5810383Z Current runner version: '2.338.2'
+2026-12-19T08:50:17.5835798Z ##[group]Runner Image Provisioner
+2026-12-19T08:50:17.5836867Z Hosted Compute Agent
+2026-12-19T08:50:17.5837911Z Version: 20261111.635
+2026-12-19T08:50:17.5838610Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-19T08:50:17.5839353Z Build Date: 2026-11-11T01:49:01Z
+2026-12-19T08:50:17.5840059Z Worker ID: {7cb30dcf-e833-41a7-8f5d-ebe38432ad36}
+2026-12-19T08:50:17.5840833Z Region: eastus
+2026-12-19T08:50:17.5841411Z Cloud: Azure
+2026-12-19T08:50:17.5842020Z ##[endgroup]
+2026-12-19T08:50:17.5844243Z ##[group]Operating System
+2026-12-19T08:50:17.5844863Z Ubuntu
+2026-12-19T08:50:17.5845859Z 24.04.5
+2026-12-19T08:50:17.5846425Z LTS
+2026-12-19T08:50:17.5847121Z ##[endgroup]
+2026-12-19T08:50:17.5847886Z ##[group]Runner Image
+2026-12-19T08:50:17.5848492Z Image: ubuntu-24.04
+2026-12-19T08:50:17.5849129Z Version: 20261129.29.1
+2026-12-19T08:50:17.5850447Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-19T08:50:17.5852029Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-19T08:50:17.5852963Z ##[endgroup]
+2026-12-19T08:50:17.5854330Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T08:50:17.5856481Z Contents: read
+2026-12-19T08:50:17.5857530Z Metadata: read
+2026-12-19T08:50:17.5858102Z ##[endgroup]
+2026-12-19T08:50:17.5860240Z Secret source: Actions
+2026-12-19T08:50:17.5861234Z Cache mode: write
+2026-12-19T08:50:17.5861989Z Prepare workflow directory
+2026-12-19T08:50:17.6191561Z Prepare all required actions
+2026-12-19T08:50:17.6240318Z Getting action download info
+2026-12-19T08:50:17.9556441Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-19T08:50:18.1230575Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-19T08:50:18.1973317Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-19T08:50:18.3891947Z Complete job name: full-audit
+2026-12-19T08:50:18.4809526Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-19T08:50:18.4810698Z with:
+2026-12-19T08:50:18.4811188Z   persist-credentials: false
+2026-12-19T08:50:18.4811757Z   fetch-depth: 0
+2026-12-19T08:50:18.4812263Z   repository: gatchimuchio/nano-dora
+2026-12-19T08:50:18.4816403Z   token: ***
+2026-12-19T08:50:18.4816875Z   ssh-strict: true
+2026-12-19T08:50:18.4817528Z   ssh-user: git
+2026-12-19T08:50:18.4817993Z   clean: true
+2026-12-19T08:50:18.4818472Z   sparse-checkout-cone-mode: true
+2026-12-19T08:50:18.4819048Z   fetch-tags: false
+2026-12-19T08:50:18.4819541Z   show-progress: true
+2026-12-19T08:50:18.4820020Z   lfs: false
+2026-12-19T08:50:18.4820455Z   submodules: false
+2026-12-19T08:50:18.4820949Z   set-safe-directory: true
+2026-12-19T08:50:18.4821501Z   allow-unsafe-pr-checkout: false
+2026-12-19T08:50:18.4822368Z ##[endgroup]
+2026-12-19T08:50:18.7977809Z Syncing repository: gatchimuchio/nano-dora
+2026-12-19T08:50:18.7981113Z ##[group]Getting Git version info
+2026-12-19T08:50:18.7982640Z Working directory is '/home/runner/work/nano-dora/nano-dora'
+2026-12-19T08:50:18.7984403Z [command]/usr/bin/git version
+2026-12-19T08:50:18.8077800Z git version 2.56.1
+2026-12-19T08:50:18.8102609Z ##[endgroup]
+2026-12-19T08:50:18.8117614Z Temporarily overriding HOME='/home/runner/work/_temp/3efb07fc-7f31-4828-ab8c-e7527939ef34' before making global git config changes
+2026-12-19T08:50:18.8120215Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T08:50:18.8124012Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+2026-12-19T08:50:18.8184667Z Deleting the contents of '/home/runner/work/nano-dora/nano-dora'
+2026-12-19T08:50:18.8189614Z ##[group]Determining repository object format
+2026-12-19T08:50:18.8191931Z ##[endgroup]
+2026-12-19T08:50:18.8193346Z ##[group]Initializing the repository
+2026-12-19T08:50:18.8196680Z [command]/usr/bin/git init /home/runner/work/nano-dora/nano-dora
+2026-12-19T08:50:18.8354895Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T08:50:18.8356581Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T08:50:18.8358806Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T08:50:18.8360344Z hint: call:
+2026-12-19T08:50:18.8360925Z hint:
+2026-12-19T08:50:18.8361616Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T08:50:18.8362643Z hint:
+2026-12-19T08:50:18.8364079Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T08:50:18.8366002Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T08:50:18.8367726Z hint:
+2026-12-19T08:50:18.8368685Z hint: 	git branch -m <name>
+2026-12-19T08:50:18.8369776Z hint:
+2026-12-19T08:50:18.8371169Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T08:50:18.8373406Z Initialized empty Git repository in /home/runner/work/nano-dora/nano-dora/.git/
+2026-12-19T08:50:18.8388558Z [command]/usr/bin/git remote add origin https://github.com/gatchimuchio/nano-dora
+2026-12-19T08:50:18.8447624Z ##[endgroup]
+2026-12-19T08:50:18.8448893Z ##[group]Disabling automatic garbage collection
+2026-12-19T08:50:18.8451095Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-19T08:50:18.8494998Z ##[endgroup]
+2026-12-19T08:50:18.8496666Z ##[group]Setting up auth
+2026-12-19T08:50:18.8498120Z Removing SSH command configuration
+2026-12-19T08:50:18.8504220Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T08:50:18.8554752Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T08:50:18.8997709Z Removing HTTP extra header
+2026-12-19T08:50:18.9005115Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T08:50:18.9052068Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T08:50:18.9287473Z Removing includeIf entries pointing to credentials config files
+2026-12-19T08:50:18.9294702Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T08:50:18.9341398Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T08:50:18.9583316Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T08:50:18.9632145Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config
+2026-12-19T08:50:18.9675756Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config
+2026-12-19T08:50:18.9720649Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config
+2026-12-19T08:50:18.9770406Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config
+2026-12-19T08:50:18.9807942Z ##[endgroup]
+2026-12-19T08:50:18.9808778Z ##[group]Fetching the repository
+2026-12-19T08:50:18.9816089Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-19T08:50:20.3989368Z From https://github.com/gatchimuchio/nano-dora
+2026-12-19T08:50:20.3992900Z  * [new branch]      audit/decision-public-gap-map -> origin/audit/decision-public-gap-map
+2026-12-19T08:50:20.3996437Z  * [new branch]      audit/evalsafe-completeness-capability -> origin/audit/evalsafe-completeness-capability
+2026-12-19T08:50:20.4000127Z  * [new branch]      audit/evalsafe-ordinal-capability -> origin/audit/evalsafe-ordinal-capability
+2026-12-19T08:50:20.4003067Z  * [new branch]      audit/evalsafe-public-remeasurement -> origin/audit/evalsafe-public-remeasurement
+2026-12-19T08:50:20.4005316Z  * [new branch]      audit/evalsafe-rubric-structure -> origin/audit/evalsafe-rubric-structure
+2026-12-19T08:50:20.4007969Z  * [new branch]      audit/evalsafe-table-relations -> origin/audit/evalsafe-table-relations
+2026-12-19T08:50:20.4010119Z  * [new branch]      audit/hle-finite-posets -> origin/audit/hle-finite-posets
+2026-12-19T08:50:20.4012003Z  * [new branch]      audit/hle-graph-congruence -> origin/audit/hle-graph-congruence
+2026-12-19T08:50:20.4014258Z  * [new branch]      audit/mmlu-architecture-capability -> origin/audit/mmlu-architecture-capability
+2026-12-19T08:50:20.4016885Z  * [new branch]      audit/mmlu-capability-gap-map -> origin/audit/mmlu-capability-gap-map
+2026-12-19T08:50:20.4020026Z  * [new branch]      audit/mmlu-categorical-capability -> origin/audit/mmlu-categorical-capability
+2026-12-19T08:50:20.4022729Z  * [new branch]      audit/mmlu-combined-info-econ -> origin/audit/mmlu-combined-info-econ
+2026-12-19T08:50:20.4025700Z  * [new branch]      audit/mmlu-composition-capability -> origin/audit/mmlu-composition-capability
+2026-12-19T08:50:20.4029028Z  * [new branch]      audit/mmlu-concept-relations -> origin/audit/mmlu-concept-relations
+2026-12-19T08:50:20.4032262Z  * [new branch]      audit/mmlu-dimensional-vector-algebra -> origin/audit/mmlu-dimensional-vector-algebra
+2026-12-19T08:50:20.4035504Z  * [new branch]      audit/mmlu-dimensions-capability -> origin/audit/mmlu-dimensions-capability
+2026-12-19T08:50:20.4039078Z  * [new branch]      audit/mmlu-genetics-capability -> origin/audit/mmlu-genetics-capability
+2026-12-19T08:50:20.4041838Z  * [new branch]      audit/mmlu-grammar-gap-map -> origin/audit/mmlu-grammar-gap-map
+2026-12-19T08:50:20.4044475Z  * [new branch]      audit/mmlu-info-econ-full -> origin/audit/mmlu-info-econ-full
+2026-12-19T08:50:20.4047518Z  * [new branch]      audit/mmlu-information-capability -> origin/audit/mmlu-information-capability
+2026-12-19T08:50:20.4050673Z  * [new branch]      audit/mmlu-local-remeasurement -> origin/audit/mmlu-local-remeasurement
+2026-12-19T08:50:20.4054026Z  * [new branch]      audit/mmlu-microeconomics-capability -> origin/audit/mmlu-microeconomics-capability
+2026-12-19T08:50:20.4057753Z  * [new branch]      audit/mmlu-recurring-grammar -> origin/audit/mmlu-recurring-grammar
+2026-12-19T08:50:20.4062552Z  * [new branch]      audit/when2call-binding-gap-classes -> origin/audit/when2call-binding-gap-classes
+2026-12-19T08:50:20.4067412Z  * [new branch]      audit/when2call-explicit-defaults -> origin/audit/when2call-explicit-defaults
+2026-12-19T08:50:20.4071227Z  * [new branch]      audit/when2call-structured-argument -> origin/audit/when2call-structured-argument
+2026-12-19T08:50:20.4074681Z  * [new branch]      audit/when2call-unhandled-structure -> origin/audit/when2call-unhandled-structure
+2026-12-19T08:50:20.4078430Z  * [new branch]      codex/mmlu-core-seed-37c298b2 -> origin/codex/mmlu-core-seed-37c298b2
+2026-12-19T08:50:20.4081854Z  * [new branch]      main                    -> origin/main
+2026-12-19T08:50:20.4083928Z  * [new tag]         codex/backup-main       -> codex/backup-main
+2026-12-19T08:50:20.4086022Z  * [new tag]         codex/backup-main-prev  -> codex/backup-main-prev
+2026-12-19T08:50:20.4088322Z  * [new tag]         v0.2.0b12               -> v0.2.0b12
+2026-12-19T08:50:20.4092678Z [command]/usr/bin/git branch --list --remote origin/audit/mmlu-recurring-grammar
+2026-12-19T08:50:20.4095967Z   origin/audit/mmlu-recurring-grammar
+2026-12-19T08:50:20.4100075Z [command]/usr/bin/git rev-parse refs/remotes/origin/audit/mmlu-recurring-grammar
+2026-12-19T08:50:20.4103064Z 8ba44581a23c7e1501bb485227750f55ea635611
+2026-12-19T08:50:20.4109628Z ##[endgroup]
+2026-12-19T08:50:20.4111633Z ##[group]Determining the checkout info
+2026-12-19T08:50:20.4114319Z ##[endgroup]
+2026-12-19T08:50:20.4115563Z [command]/usr/bin/git sparse-checkout disable
+2026-12-19T08:50:20.4182009Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T08:50:20.4221004Z ##[group]Checking out the ref
+2026-12-19T08:50:20.4224523Z [command]/usr/bin/git checkout --progress --force -B audit/mmlu-recurring-grammar refs/remotes/origin/audit/mmlu-recurring-grammar
+2026-12-19T08:50:20.5000414Z Switched to a new branch 'audit/mmlu-recurring-grammar'
+2026-12-19T08:50:20.5006531Z branch 'audit/mmlu-recurring-grammar' set up to track 'origin/audit/mmlu-recurring-grammar'.
+2026-12-19T08:50:20.5020179Z ##[endgroup]
+2026-12-19T08:50:20.5075654Z [command]/usr/bin/git log -1 --format=%H
+2026-12-19T08:50:20.5111449Z 8ba44581a23c7e1501bb485227750f55ea635611
+2026-12-19T08:50:20.5123433Z ##[group]Removing auth
+2026-12-19T08:50:20.5125443Z Removing SSH command configuration
+2026-12-19T08:50:20.5129100Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T08:50:20.5177295Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T08:50:20.5418626Z Removing HTTP extra header
+2026-12-19T08:50:20.5423027Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T08:50:20.5469101Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T08:50:20.5712294Z Removing includeIf entries pointing to credentials config files
+2026-12-19T08:50:20.5717365Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T08:50:20.5758957Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+2026-12-19T08:50:20.5762648Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+2026-12-19T08:50:20.5765333Z includeif.gitdir:/github/workspace/.git.path
+2026-12-19T08:50:20.5767425Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-19T08:50:20.5773781Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+2026-12-19T08:50:20.5806397Z /home/runner/work/_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config
+2026-12-19T08:50:20.5819562Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config
+2026-12-19T08:50:20.5865471Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+2026-12-19T08:50:20.5898032Z /home/runner/work/_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config
+2026-12-19T08:50:20.5910602Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config
+2026-12-19T08:50:20.5964202Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-19T08:50:20.5998386Z /github/runner_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config
+2026-12-19T08:50:20.6008587Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config
+2026-12-19T08:50:20.6049542Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-19T08:50:20.6084518Z /github/runner_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config
+2026-12-19T08:50:20.6094358Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config
+2026-12-19T08:50:20.6135619Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T08:50:20.6372701Z Removing credentials config '/home/runner/work/_temp/git-credentials-1b30e573-c2a5-4076-97bf-8d4af8ff7f4f.config'
+2026-12-19T08:50:20.6381568Z ##[endgroup]
+2026-12-19T08:50:20.6837791Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+2026-12-19T08:50:20.6839512Z with:
+2026-12-19T08:50:20.6840391Z   python-version: 3.12
+2026-12-19T08:50:20.6841401Z   check-latest: false
+2026-12-19T08:50:20.6850873Z   token: ***
+2026-12-19T08:50:20.6851827Z   update-environment: true
+2026-12-19T08:50:20.6852909Z   allow-prereleases: false
+2026-12-19T08:50:20.6853976Z   freethreaded: false
+2026-12-19T08:50:20.6854956Z ##[endgroup]
+2026-12-19T08:50:20.8253128Z ##[group]Installed versions
+2026-12-19T08:50:20.8351937Z Successfully set up CPython (3.12.16)
+2026-12-19T08:50:20.8353975Z ##[endgroup]
+2026-12-19T08:50:20.8559586Z ##[group]Run set -euo pipefail
+2026-12-19T08:50:20.8560615Z [36;1mset -euo pipefail[0m
+2026-12-19T08:50:20.8561609Z [36;1mpython -m venv /tmp/nano-audit-venv[0m
+2026-12-19T08:50:20.8563023Z [36;1m/tmp/nano-audit-venv/bin/python -m pip install . pyarrow==20.0.0[0m
+2026-12-19T08:50:20.8564516Z [36;1m/tmp/nano-audit-venv/bin/python -m pip check[0m
+2026-12-19T08:50:20.8645917Z shell: /usr/bin/bash -e {0}
+2026-12-19T08:50:20.8647290Z env:
+2026-12-19T08:50:20.8648500Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:50:20.8650144Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T08:50:20.8651686Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:50:20.8654284Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:50:20.8656808Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:50:20.8659192Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T08:50:20.8661217Z ##[endgroup]
+2026-12-19T08:50:24.0030798Z Processing /home/runner/work/nano-dora/nano-dora
+2026-12-19T08:50:24.0046827Z   Installing build dependencies: started
+2026-12-19T08:50:25.1510003Z   Installing build dependencies: finished with status 'done'
+2026-12-19T08:50:25.1516363Z   Getting requirements to build wheel: started
+2026-12-19T08:50:25.4225092Z   Getting requirements to build wheel: finished with status 'done'
+2026-12-19T08:50:25.4234145Z   Preparing metadata (pyproject.toml): started
+2026-12-19T08:50:25.6179324Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-12-19T08:50:25.7370244Z Collecting pyarrow==20.0.0
+2026-12-19T08:50:25.7670746Z   Downloading pyarrow-20.0.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+2026-12-19T08:50:25.7720743Z Collecting minidora-notnn@ git+https://github.com/gatchimuchio/MINIDORA-BETA.git@fe5822de63644bdaea9208a98046f71684dffae2 (from nano-dora==0.2.0b12)
+2026-12-19T08:50:25.7724633Z   Cloning https://github.com/gatchimuchio/MINIDORA-BETA.git (to revision fe5822de63644bdaea9208a98046f71684dffae2) to /tmp/pip-install-skg8flzv/minidora-notnn_2c36999f1cd844258b29c964c3d40a4d
+2026-12-19T08:50:25.7745977Z   Running command git clone --filter=blob:none --quiet https://github.com/gatchimuchio/MINIDORA-BETA.git /tmp/pip-install-skg8flzv/minidora-notnn_2c36999f1cd844258b29c964c3d40a4d
+2026-12-19T08:50:27.4048527Z   Running command git rev-parse -q --verify 'sha^fe5822de63644bdaea9208a98046f71684dffae2'
+2026-12-19T08:50:27.4069048Z   Running command git fetch -q https://github.com/gatchimuchio/MINIDORA-BETA.git fe5822de63644bdaea9208a98046f71684dffae2
+2026-12-19T08:50:27.4871113Z   Running command git checkout -q fe5822de63644bdaea9208a98046f71684dffae2
+2026-12-19T08:50:27.8775159Z   Resolved https://github.com/gatchimuchio/MINIDORA-BETA.git to commit fe5822de63644bdaea9208a98046f71684dffae2
+2026-12-19T08:50:27.8809934Z   Installing build dependencies: started
+2026-12-19T08:50:28.9606590Z   Installing build dependencies: finished with status 'done'
+2026-12-19T08:50:28.9612385Z   Getting requirements to build wheel: started
+2026-12-19T08:50:29.1622800Z   Getting requirements to build wheel: finished with status 'done'
+2026-12-19T08:50:29.1633466Z   Preparing metadata (pyproject.toml): started
+2026-12-19T08:50:29.3665598Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-12-19T08:50:29.3937678Z Collecting SudachiPy==0.6.11 (from minidora-notnn@ git+https://github.com/gatchimuchio/MINIDORA-BETA.git@fe5822de63644bdaea9208a98046f71684dffae2->nano-dora==0.2.0b12)
+2026-12-19T08:50:29.3980593Z   Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (12 kB)
+2026-12-19T08:50:29.4123415Z Collecting SudachiDict-core==20260723 (from minidora-notnn@ git+https://github.com/gatchimuchio/MINIDORA-BETA.git@fe5822de63644bdaea9208a98046f71684dffae2->nano-dora==0.2.0b12)
+2026-12-19T08:50:29.4229697Z   Downloading sudachidict_core-20260723-py3-none-any.whl.metadata (2.7 kB)
+2026-12-19T08:50:29.4337470Z Downloading pyarrow-20.0.0-cp312-cp312-manylinux_2_28_x86_64.whl (42.3 MB)
+2026-12-19T08:50:29.6177214Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.3/42.3 MB 241.4 MB/s eta 0:00:00
+2026-12-19T08:50:29.6235149Z Downloading sudachidict_core-20260723-py3-none-any.whl (72.3 MB)
+2026-12-19T08:50:29.9343871Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.3/72.3 MB 234.3 MB/s eta 0:00:00
+2026-12-19T08:50:29.9420381Z Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.6 MB)
+2026-12-19T08:50:29.9521245Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 200.3 MB/s eta 0:00:00
+2026-12-19T08:50:30.0463292Z Building wheels for collected packages: nano-dora, minidora-notnn
+2026-12-19T08:50:30.0472615Z   Building wheel for nano-dora (pyproject.toml): started
+2026-12-19T08:50:30.3260987Z   Building wheel for nano-dora (pyproject.toml): finished with status 'done'
+2026-12-19T08:50:30.3270392Z   Created wheel for nano-dora: filename=nano_dora-0.2.0b12-py3-none-any.whl size=328358 sha256=2e9795e32b1f0a0c72a242662b93db6bddfce3165578894c237f1505ba05ab4f
+2026-12-19T08:50:30.3271831Z   Stored in directory: /home/runner/.cache/pip/wheels/e4/b5/b5/a59d1a72bba0431ebfabcc66a601786dfc0ebfbc5f7d8fddbc
+2026-12-19T08:50:30.3364862Z   Building wheel for minidora-notnn (pyproject.toml): started
+2026-12-19T08:50:30.8818204Z   Building wheel for minidora-notnn (pyproject.toml): finished with status 'done'
+2026-12-19T08:50:30.8837693Z   Created wheel for minidora-notnn: filename=minidora_notnn-0.6.0b1-py3-none-any.whl size=1195654 sha256=aa6ee7419e88413c17be5e647500634a31a099187d05e3d5b935463d765bbc97
+2026-12-19T08:50:30.8839176Z   Stored in directory: /home/runner/.cache/pip/wheels/37/52/0c/f67b33c1784c54b84564d15dd5a7c2654449df9d7d159c9a94
+2026-12-19T08:50:30.8897089Z Successfully built nano-dora minidora-notnn
+2026-12-19T08:50:30.9181703Z Installing collected packages: SudachiPy, SudachiDict-core, pyarrow, minidora-notnn, nano-dora
+2026-12-19T08:50:34.1676792Z Successfully installed SudachiDict-core-20260723 SudachiPy-0.6.11 minidora-notnn-0.6.0b1 nano-dora-0.2.0b12 pyarrow-20.0.0
+2026-12-19T08:50:34.2510712Z 
+2026-12-19T08:50:34.2511201Z [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+2026-12-19T08:50:34.2511890Z [notice] To update, run: python -m pip install --upgrade pip
+2026-12-19T08:50:34.5861202Z No broken requirements found.
+2026-12-19T08:50:34.6170813Z ##[group]Run set -euo pipefail
+2026-12-19T08:50:34.6171178Z [36;1mset -euo pipefail[0m
+2026-12-19T08:50:34.6171429Z [36;1mumask 077[0m
+2026-12-19T08:50:34.6171681Z [36;1mmkdir -p "$RUNNER_TEMP/mmlu-score"[0m
+2026-12-19T08:50:34.6172251Z [36;1mcurl --fail --location --retry 4 --max-time 300 \[0m
+2026-12-19T08:50:34.6173006Z [36;1m  'https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet' \[0m
+2026-12-19T08:50:34.6173728Z [36;1m  -o "$RUNNER_TEMP/mmlu-score/test.parquet"[0m
+2026-12-19T08:50:34.6174079Z [36;1m/tmp/nano-audit-venv/bin/python - <<'PY'[0m
+2026-12-19T08:50:34.6174399Z [36;1mimport hashlib, json, os[0m
+2026-12-19T08:50:34.6174670Z [36;1mfrom pathlib import Path[0m
+2026-12-19T08:50:34.6174946Z [36;1mimport pyarrow.parquet as pq[0m
+2026-12-19T08:50:34.6175318Z [36;1mp=Path(os.environ["RUNNER_TEMP"])/"mmlu-score/test.parquet"[0m
+2026-12-19T08:50:34.6176005Z [36;1massert hashlib.sha256(p.read_bytes()).hexdigest()=="0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"[0m
+2026-12-19T08:50:34.6176661Z [36;1mrows=pq.read_table(p,columns=["question","options"]).to_pylist()[0m
+2026-12-19T08:50:34.6177379Z [36;1massert len(rows)==12032[0m
+2026-12-19T08:50:34.6177732Z [36;1massert all(set(r)=={"question","options"} for r in rows)[0m
+2026-12-19T08:50:34.6178135Z [36;1mout=Path("/tmp/mmlu-audit-questions.jsonl")[0m
+2026-12-19T08:50:34.6178491Z [36;1mwith out.open("w",encoding="utf-8") as f:[0m
+2026-12-19T08:50:34.6178801Z [36;1m    for r in rows:[0m
+2026-12-19T08:50:34.6179100Z [36;1m        f.write(json.dumps(r,ensure_ascii=False)+"\n")[0m
+2026-12-19T08:50:34.6179624Z [36;1mprint(json.dumps({"rows":len(rows),"input_sha256":hashlib.sha256(out.read_bytes()).hexdigest()}))[0m
+2026-12-19T08:50:34.6180093Z [36;1mPY[0m
+2026-12-19T08:50:34.6180529Z [36;1msudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-audit[0m
+2026-12-19T08:50:34.6181156Z [36;1msudo install -d -o nano-audit -g nogroup -m 700 /tmp/mmlu-audit-out[0m
+2026-12-19T08:50:34.6181636Z [36;1msudo install -d -o root -g root -m 755 /tmp/mmlu-audit-modules[0m
+2026-12-19T08:50:34.6182260Z [36;1msudo cp benchmarks/mmlu-pro/mmlu_*.py benchmarks/mmlu-pro/measure_local_impact.py /tmp/mmlu-audit-modules/[0m
+2026-12-19T08:50:34.6182954Z [36;1msudo chown root:root /tmp/mmlu-audit-modules/*.py /tmp/mmlu-audit-questions.jsonl[0m
+2026-12-19T08:50:34.6183531Z [36;1msudo chmod 444 /tmp/mmlu-audit-modules/*.py /tmp/mmlu-audit-questions.jsonl[0m
+2026-12-19T08:50:34.6183977Z [36;1msudo chmod -R a+rX /tmp/nano-audit-venv[0m
+2026-12-19T08:50:34.6184406Z [36;1msudo -u nano-audit test ! -r "$RUNNER_TEMP/mmlu-score/test.parquet"[0m
+2026-12-19T08:50:34.6184922Z [36;1msudo -u nano-audit test ! -w /tmp/mmlu-audit-modules/measure_local_impact.py[0m
+2026-12-19T08:50:34.6185486Z [36;1msudo -u nano-audit /tmp/nano-audit-venv/bin/python -c 'import nanodora,minidora'[0m
+2026-12-19T08:50:34.6228593Z shell: /usr/bin/bash -e {0}
+2026-12-19T08:50:34.6228858Z env:
+2026-12-19T08:50:34.6229128Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:50:34.6229590Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T08:50:34.6230048Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:50:34.6230440Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:50:34.6230829Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:50:34.6231220Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T08:50:34.6231549Z ##[endgroup]
+2026-12-19T08:50:34.6389651Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-19T08:50:34.6390430Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-19T08:50:34.6390889Z 
+2026-12-19T08:50:34.7075065Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-19T08:50:34.7076101Z 100  1086  100  1086    0     0  15817      0 --:--:-- --:--:-- --:--:-- 15970
+2026-12-19T08:50:34.7686209Z 
+2026-12-19T08:50:34.7876847Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-19T08:50:34.7877871Z 100 4047k  100 4047k    0     0  26.5M      0 --:--:-- --:--:-- --:--:--  208M
+2026-12-19T08:50:35.2692670Z {"rows": 12032, "input_sha256": "ea816b252d4ebddc824c2cda22346a54fa17dcc84fc2de5b58a06fec1c57c431"}
+2026-12-19T08:50:35.8765182Z ##[group]Run set -euo pipefail
+2026-12-19T08:50:35.8765610Z [36;1mset -euo pipefail[0m
+2026-12-19T08:50:35.8765934Z [36;1mcat >/tmp/gap_scan.py <<'PY'[0m
+2026-12-19T08:50:35.8766257Z [36;1mimport json[0m
+2026-12-19T08:50:35.8766582Z [36;1mfrom concurrent.futures import ProcessPoolExecutor[0m
+2026-12-19T08:50:35.8767336Z [36;1mfrom mmlu_pro_proof import find_proof,verify_proof,proof_digest[0m
+2026-12-19T08:50:35.8767756Z [36;1mdef check(row):[0m
+2026-12-19T08:50:35.8768024Z [36;1m    q,c=row["question"],row["options"][0m
+2026-12-19T08:50:35.8768325Z [36;1m    p=find_proof(q,c)[0m
+2026-12-19T08:50:35.8768583Z [36;1m    if p is None:[0m
+2026-12-19T08:50:35.8768825Z [36;1m        return None[0m
+2026-12-19T08:50:35.8769085Z [36;1m    assert verify_proof(q,c,p)[0m
+2026-12-19T08:50:35.8769503Z [36;1m    return {"rule":p.rule,"index":p.index,"proof_sha256":proof_digest(p)}[0m
+2026-12-19T08:50:35.8769903Z [36;1mif __name__=="__main__":[0m
+2026-12-19T08:50:35.8770410Z [36;1m    with open("/tmp/mmlu-audit-questions.jsonl") as f, ProcessPoolExecutor(max_workers=4) as pool:[0m
+2026-12-19T08:50:35.8770988Z [36;1m        with open("/tmp/mmlu-audit-out/proofs.jsonl","x") as out:[0m
+2026-12-19T08:50:35.8771487Z [36;1m            for n,p in enumerate(pool.map(check,map(json.loads,f),chunksize=16),1):[0m
+2026-12-19T08:50:35.8771976Z [36;1m                out.write(json.dumps(p,sort_keys=True)+"\n")[0m
+2026-12-19T08:50:35.8772375Z [36;1m                if n%1000==0: print("scanned",n,flush=True)[0m
+2026-12-19T08:50:35.8772694Z [36;1mPY[0m
+2026-12-19T08:50:35.8772897Z [36;1mcd /tmp[0m
+2026-12-19T08:50:35.8773548Z [36;1msudo -u nano-audit -- env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/tmp/mmlu-audit-modules /tmp/nano-audit-venv/bin/python /tmp/gap_scan.py[0m
+2026-12-19T08:50:35.8816158Z shell: /usr/bin/bash -e {0}
+2026-12-19T08:50:35.8816423Z env:
+2026-12-19T08:50:35.8816698Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:50:35.8817392Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T08:50:35.8817840Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:50:35.8818243Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:50:35.8818647Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:50:35.8819042Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T08:50:35.8819376Z ##[endgroup]
+2026-12-19T08:51:14.1247986Z scanned 1000
+2026-12-19T08:51:18.0057836Z scanned 2000
+2026-12-19T08:51:24.7397949Z scanned 3000
+2026-12-19T08:51:57.9707865Z scanned 4000
+2026-12-19T08:52:24.3017939Z scanned 5000
+2026-12-19T08:52:35.9087783Z scanned 6000
+2026-12-19T08:52:46.1427825Z scanned 7000
+2026-12-19T08:53:27.8858211Z scanned 8000
+2026-12-19T08:54:27.2047825Z scanned 9000
+2026-12-19T08:55:10.9887811Z scanned 10000
+2026-12-19T08:55:27.1929254Z scanned 11000
+2026-12-19T08:56:09.7383054Z scanned 12000
+2026-12-19T08:56:09.7660268Z ##[group]Run set -euo pipefail
+2026-12-19T08:56:09.7660653Z [36;1mset -euo pipefail[0m
+2026-12-19T08:56:09.7660955Z [36;1mcat >/tmp/recurring_grammar.py <<'PY'[0m
+2026-12-19T08:56:09.7661263Z [36;1mimport json,re[0m
+2026-12-19T08:56:09.7661506Z [36;1mfrom pathlib import Path[0m
+2026-12-19T08:56:09.7661788Z [36;1mfrom collections import Counter[0m
+2026-12-19T08:56:09.7662071Z [36;1mcounts=Counter()[0m
+2026-12-19T08:56:09.7662309Z [36;1mfragments=Counter()[0m
+2026-12-19T08:56:09.7662553Z [36;1mlexical=Counter()[0m
+2026-12-19T08:56:09.7662996Z [36;1mquestions=map(json.loads,Path("/tmp/mmlu-audit-questions.jsonl").open(encoding="utf-8"))[0m
+2026-12-19T08:56:09.7663649Z [36;1mproofs=map(json.loads,Path("/tmp/mmlu-audit-out/proofs.jsonl").open(encoding="utf-8"))[0m
+2026-12-19T08:56:09.7664425Z [36;1m# Retain only common task-grammar words, with other words and[0m
+2026-12-19T08:56:09.7664921Z [36;1m# numerical/object literals redacted. Never emit question text.[0m
+2026-12-19T08:56:09.7668554Z [36;1mlex=set("""what when where who which how is are was were be been the a an of for to from in on by with or and if then not except least most best following find calculate compute determine evaluate solve given assume consider statement true false correct incorrect value number total mean average ratio probability percent percentage difference change increase decrease equal maximum minimum type process theory system method constant equation expression function derivative integral matrix vector rate amount cost price time energy work force power voltage current resistance temperature pressure volume mass concentration acid base reaction compound molecule atom electron sample population test distribution variance standard deviation data hypothesis group definition example characteristic relationship reason result effect cause between required necessary sufficient valid invalid argument conclusion""".split())[0m
+2026-12-19T08:56:09.7671886Z [36;1mfor row,p in zip(questions,proofs,strict=True):[0m
+2026-12-19T08:56:09.7672227Z [36;1m    counts["total"]+=1[0m
+2026-12-19T08:56:09.7672525Z [36;1m    if p is not None:continue[0m
+2026-12-19T08:56:09.7672804Z [36;1m    counts["unhandled"]+=1[0m
+2026-12-19T08:56:09.7673082Z [36;1m    q=row["question"].lower()[0m
+2026-12-19T08:56:09.7673383Z [36;1m    raw=re.findall(r"[a-z]+|\d+(?:\.\d+)?",q)[0m
+2026-12-19T08:56:09.7673785Z [36;1m    masked=[w if w in lex else "#" if w[0].isdigit() else "_" for w in raw][0m
+2026-12-19T08:56:09.7674171Z [36;1m    for n in (3,4,5):[0m
+2026-12-19T08:56:09.7674416Z [36;1m        found=set()[0m
+2026-12-19T08:56:09.7674684Z [36;1m        for i in range(len(masked)-n+1):[0m
+2026-12-19T08:56:09.7674987Z [36;1m            part=masked[i:i+n][0m
+2026-12-19T08:56:09.7675329Z [36;1m            if sum(w not in ("_","#") for w in part)<n-1:continue[0m
+2026-12-19T08:56:09.7675741Z [36;1m            if "_" not in part and "#" not in part:continue[0m
+2026-12-19T08:56:09.7676408Z [36;1m            if not set(part)&{"what","which","how","find","calculate","determine","compute","evaluate","solve","given","if","except","following"}:continue[0m
+2026-12-19T08:56:09.7677215Z [36;1m            found.add(" ".join(part))[0m
+2026-12-19T08:56:09.7677556Z [36;1m        for frag in found:fragments[(n,frag)]+=1[0m
+2026-12-19T08:56:09.7677959Z [36;1m    # Opening and closing grammar only; redact named entities.[0m
+2026-12-19T08:56:09.7678410Z [36;1m    for side,seq in (("opening",masked[:7]),("closing",masked[-7:])):[0m
+2026-12-19T08:56:09.7678824Z [36;1m        if sum(w not in ("_","#") for w in seq)>=3:[0m
+2026-12-19T08:56:09.7679172Z [36;1m            lexical[side+" "+" ".join(seq)]+=1[0m
+2026-12-19T08:56:09.7679555Z [36;1massert counts["total"]==12032 and counts["unhandled"]==10257[0m
+2026-12-19T08:56:09.7680106Z [36;1mresult={"scope":"aggregate masked common grammar only; no targets or unique question text",[0m
+2026-12-19T08:56:09.7680582Z [36;1m        "counts":dict(counts),[0m
+2026-12-19T08:56:09.7681248Z [36;1m        "fragments":{str(n):{s:v for (k,s),v in fragments.most_common(300) if k==n and v>=10} for n in (3,4,5)},[0m
+2026-12-19T08:56:09.7681848Z [36;1m        "opening_closing":{s:v for s,v in lexical.most_common(80) if v>=10}}[0m
+2026-12-19T08:56:09.7682271Z [36;1mprint(json.dumps(result,sort_keys=True))[0m
+2026-12-19T08:56:09.7682846Z [36;1mPath("/tmp/mmlu-audit-out/recurring-grammar.json").write_text(json.dumps(result,sort_keys=True,indent=2)+"\n")[0m
+2026-12-19T08:56:09.7683376Z [36;1mPY[0m
+2026-12-19T08:56:09.7683572Z [36;1mcd /tmp[0m
+2026-12-19T08:56:09.7684237Z [36;1msudo -u nano-audit -- env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/tmp/mmlu-audit-modules /tmp/nano-audit-venv/bin/python /tmp/recurring_grammar.py[0m
+2026-12-19T08:56:09.7685149Z [36;1msudo cp /tmp/mmlu-audit-out/recurring-grammar.json "$RUNNER_TEMP/recurring-grammar.json"[0m
+2026-12-19T08:56:09.7685820Z [36;1msudo chmod 644 "$RUNNER_TEMP/recurring-grammar.json"[0m
+2026-12-19T08:56:09.7728019Z shell: /usr/bin/bash -e {0}
+2026-12-19T08:56:09.7728274Z env:
+2026-12-19T08:56:09.7728550Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:56:09.7728998Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T08:56:09.7729441Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:56:09.7729832Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:56:09.7730220Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:56:09.7730612Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T08:56:09.7730944Z ##[endgroup]
+2026-12-19T08:56:11.3999226Z {"counts": {"total": 12032, "unhandled": 10257}, "fragments": {"3": {"# calculate the": 58, "# determine the": 35, "# find the": 63, "# if the": 55, "# what is": 146, "# which of": 102, "_ a what": 25, "_ and how": 22, "_ and if": 28, "_ and what": 21, "_ are given": 20, "_ by which": 29, "_ calculate a": 38, "_ calculate the": 292, "_ compute the": 21, "_ determine a": 20, "_ determine the": 181, "_ find a": 21, "_ find the": 216, "_ following the": 21, "_ for which": 65, "_ from which": 21, "_ given by": 17, "_ given the": 17, "_ how is": 17, "_ how the": 30, "_ how to": 19, "_ if a": 69, "_ if the": 606, "_ in which": 163, "_ is given": 63, "_ of what": 16, "_ of which": 103, "_ on which": 26, "_ the following": 242, "_ to determine": 59, "_ to evaluate": 20, "_ to find": 41, "_ to what": 17, "_ to which": 56, "_ what are": 46, "_ what is": 565, "_ what percentage": 40, "_ what temperature": 17, "_ what was": 40, "_ which are": 21, "_ which is": 92, "_ which of": 758, "_ which the": 59, "_ which was": 49, "_ with which": 26, "a _ if": 28, "a _ what": 18, "a _ which": 65, "a given _": 21, "a how _": 18, "an _ which": 18, "and _ if": 33, "and _ what": 25, "and _ which": 28, "and how _": 20, "and if _": 20, "are given _": 19, "be _ if": 34, "calculate the _": 336, "compute the _": 46, "determine _ the": 16, "determine the _": 178, "find a _": 28, "find the _": 286, "following _ a": 23, "following _ are": 30, "following _ be": 41, "following _ best": 34, "following _ in": 31, "following _ is": 170, "following _ most": 19, "following _ of": 91, "following _ the": 125, "following _ to": 30, "following are _": 16, "following best _": 62, "following data _": 18, "following is _": 37, "following the _": 27, "for which _": 27, "given _ the": 40, "given by _": 50, "given the _": 30, "how _ is": 28, "how _ of": 17, "how _ the": 64, "how are _": 16, "how is _": 19, "how the _": 31, "how to _": 19, "if _ are": 26, "if _ is": 87, "if _ of": 26, "if _ was": 17, "if _ were": 18, "if a _": 90, "if the _": 661, "in _ if": 19, "in _ which": 30, "in what _": 45, "in which _": 90, "is # what": 30, "is _ if": 24, "is _ what": 29, "is _ which": 27, "is given _": 20, "of # what": 22, "of _ calculate": 16, "of _ how": 24, "of _ if": 42, "of _ what": 42, "of _ which": 87, "of what _": 17, "of which _": 38, "the _ find": 18, "the _ how": 44, "the _ if": 158, "the _ what": 83, "the _ which": 157, "the following _": 1443, "the given _": 20, "to _ if": 29, "to _ what": 20, "to _ which": 42, "to determine _": 22, "to what _": 16, "to which _": 20, "what _ be": 127, "what _ is": 40, "what _ of": 83, "what _ the": 83, "what _ to": 18, "what are _": 46, "what is _": 220, "what was _": 25, "which _ a": 40, "which _ are": 24, "which _ be": 28, "which _ is": 41, "which _ of": 89, "which _ the": 38, "which a _": 19, "which are _": 20, "which is _": 65, "which of _": 70, "which statement _": 23, "which the _": 152, "which was _": 51}, "4": {"# what is the": 122, "# which of the": 101, "_ a what is": 17, "_ calculate a the": 28, "_ calculate the number": 17, "_ for which of": 16, "_ for which the": 22, "_ in which of": 24, "_ in which the": 54, "_ is given by": 37, "_ of the following": 145, "_ of which of": 28, "_ the following data": 25, "_ to determine the": 23, "_ to the following": 242, "_ to which of": 30, "_ what are the": 26, "_ what is the": 470, "_ what percentage of": 40, "_ what was the": 28, "_ which is the": 16, "_ which of the": 749, "a _ in which": 24, "calculate a the _": 25, "calculate the _ of": 90, "determine the _ of": 52, "find the _ of": 69, "following _ is correct": 24, "following _ is most": 21, "following _ is not": 16, "following _ is the": 18, "following _ is true": 19, "following _ of the": 17, "following best _ the": 39, "following is a _": 31, "following is most _": 18, "following is not _": 29, "following is the _": 49, "following is true _": 23, "for which the _": 22, "if _ is a": 16, "if _ of the": 19, "if the _ is": 104, "if the _ of": 63, "in the _ which": 19, "in the following _": 17, "in which the _": 55, "is # what is": 23, "is _ which of": 22, "is given by _": 38, "of _ if the": 21, "of _ what is": 18, "of _ which of": 43, "of the _ if": 36, "of the _ what": 18, "of the _ which": 30, "of the following _": 1047, "the _ if the": 100, "the _ in which": 36, "the _ of which": 26, "the _ what is": 45, "the _ which of": 71, "the following _ a": 23, "the following _ are": 30, "the following _ be": 41, "the following _ best": 34, "the following _ in": 31, "the following _ is": 169, "the following _ most": 19, "the following _ of": 86, "the following _ the": 124, "the following _ to": 27, "the following are _": 16, "the following best _": 62, "the following data _": 18, "the following is _": 37, "to _ which of": 30, "to determine the _": 22, "to the following _": 239, "what _ be the": 102, "what _ of the": 28, "what are the _": 93, "what is _ by": 39, "what is a _": 21, "what is the _": 560, "what percentage of _": 30, "what was the _": 27, "which _ of the": 46, "which of the _": 22}, "5": {"# which of the following": 99, "_ a what is the": 17, "_ calculate the number of": 17, "_ for which of the": 16, "_ in which of the": 24, "_ of which of the": 28, "_ to which of the": 30, "_ what is the probability": 29, "_ which of the following": 736, "calculate the _ of the": 37, "calculate the number of _": 29, "determine the _ of the": 28, "find the _ of the": 29, "following is not _ of": 16, "following is not a _": 27, "following is the most _": 171, "if the _ of the": 28, "is # what is the": 18, "is _ which of the": 22, "of _ which of the": 43, "of the _ if the": 27, "of the _ which of": 18, "of the following _ a": 16, "of the following _ are": 23, "of the following _ be": 40, "of the following _ best": 34, "of the following _ in": 16, "of the following _ is": 155, "of the following _ most": 19, "of the following _ of": 73, "of the following _ the": 49, "of the following best _": 62, "of the following is _": 37, "the _ in which the": 17, "the _ what is the": 37, "the _ which of the": 71, "the following _ is correct": 24, "the following _ is most": 21, "the following _ is not": 16, "the following _ is the": 17, "the following _ is true": 19, "the following best _ the": 39, "the following is a _": 31, "the following is most _": 18, "the following is not _": 29, "the following is the _": 49, "the following is true _": 23, "to _ which of the": 29, "to the following _ the": 52, "what are the _ of": 31, "what is _ by the": 18, "what is the _ for": 16, "what is the _ of": 169, "what is the most _": 21, "what is the probability _": 32, "which _ of the following": 38, "which of the following _": 930}}, "opening_closing": {"closing # for _ and # for _": 12, "closing _ _ _ which of the following": 16, "closing _ _ the _ of the _": 17, "closing _ _ which of the following _": 18, "closing _ in the _ of _ _": 13, "closing _ in which of the following _": 12, "closing _ the _ _ of the _": 12, "closing _ the _ of the _ _": 19, "closing _ which of the following _ _": 12, "closing _ which of the following is true": 13, "closing following is the most _ _ _": 19, "closing of the following _ _ _ _": 10, "closing the _ _ _ of the _": 10, "closing the _ _ in the _ _": 13, "closing the _ _ of the _ _": 16, "closing the _ of the _ _ _": 17, "closing the following is the most _ _": 44, "closing the most _ _ _ in _": 25, "closing what is the _ _ of _": 17, "closing what is the _ of the _": 12, "closing which of the following _ is correct": 11, "opening _ _ _ to the following _": 236, "opening _ of # _ what percentage of": 22, "opening _ the _ of a _ _": 16, "opening _ the _ of the _ _": 15, "opening a _ _ _ a _ of": 11, "opening a _ _ a _ of _": 10, "opening a _ _ in a _ _": 10, "opening a _ and a _ _ _": 10, "opening the _ _ of a _ _": 17, "opening the _ _ of the _ _": 12, "opening the _ of a _ _ _": 23, "opening what are the _ _ of _": 13, "opening what is _ by the _ _": 10, "opening what is the _ _ of _": 19, "opening what is the _ of _ _": 12, "opening what is the _ of the _": 15, "opening which of the following _ _ _": 89, "opening which of the following _ _ a": 14, "opening which of the following _ _ be": 14, "opening which of the following _ _ is": 10, "opening which of the following _ _ not": 15, "opening which of the following _ _ the": 36, "opening which of the following _ best _": 11, "opening which of the following _ is _": 10, "opening which of the following _ is correct": 11, "opening which of the following _ is not": 13, "opening which of the following _ is true": 10, "opening which of the following _ most _": 10, "opening which of the following _ of _": 16, "opening which of the following _ the _": 18, "opening which of the following is a _": 21, "opening which of the following is not _": 22, "opening which of the following is not a": 32, "opening which of the following is not an": 12, "opening which of the following is the _": 22, "opening which of the following is true _": 15, "opening which of the following is true of": 11}, "scope": "aggregate masked common grammar only; no targets or unique question text"}
+2026-12-19T08:56:11.4275632Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-19T08:56:11.4276073Z with:
+2026-12-19T08:56:11.4276282Z   name: recurring-grammar
+2026-12-19T08:56:11.4276600Z   path: /home/runner/work/_temp/recurring-grammar.json
+2026-12-19T08:56:11.4277198Z   retention-days: 30
+2026-12-19T08:56:11.4277476Z   if-no-files-found: warn
+2026-12-19T08:56:11.4277716Z   compression-level: 6
+2026-12-19T08:56:11.4277946Z   overwrite: false
+2026-12-19T08:56:11.4278169Z   include-hidden-files: false
+2026-12-19T08:56:11.4278415Z   archive: true
+2026-12-19T08:56:11.4278611Z env:
+2026-12-19T08:56:11.4278869Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:56:11.4279308Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T08:56:11.4279738Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:56:11.4280133Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:56:11.4280545Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:56:11.4280944Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T08:56:11.4281277Z ##[endgroup]
+2026-12-19T08:56:11.5780876Z With the provided path, there will be 1 file uploaded
+2026-12-19T08:56:11.5794147Z Artifact name is valid!
+2026-12-19T08:56:11.5797481Z Root directory input is valid!
+2026-12-19T08:56:11.7819858Z Uploading artifact: recurring-grammar.zip
+2026-12-19T08:56:11.7883845Z Beginning upload of artifact content to blob storage
+2026-12-19T08:56:11.8796623Z Uploaded bytes 2360
+2026-12-19T08:56:11.8929927Z Finished uploading artifact content to blob storage!
+2026-12-19T08:56:11.8930985Z SHA256 digest of uploaded artifact is 171c6de2f99967639a214f2c298733a89b9f48720fd8071cb136e6869cd48c24
+2026-12-19T08:56:11.8931937Z Finalizing artifact upload
+2026-12-19T08:56:12.2096751Z Artifact recurring-grammar successfully finalized. Artifact ID 17301956240
+2026-12-19T08:56:12.2098194Z Artifact recurring-grammar has been successfully uploaded! Final size is 2360 bytes. Artifact ID is 17301956240
+2026-12-19T08:56:12.2102613Z Artifact download URL: https://github.com/gatchimuchio/nano-dora/actions/runs/50467335481/artifacts/17301956240
+2026-12-19T08:56:12.2318239Z Post job cleanup.
+2026-12-19T08:56:12.3744972Z Post job cleanup.
+2026-12-19T08:56:12.4694520Z [command]/usr/bin/git version
+2026-12-19T08:56:12.4740765Z git version 2.56.1
+2026-12-19T08:56:12.4813305Z Temporarily overriding HOME='/home/runner/work/_temp/5891ffdc-ab6e-41b0-b069-369b516af119' before making global git config changes
+2026-12-19T08:56:12.4814645Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T08:56:12.4819078Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+2026-12-19T08:56:12.4855248Z Removing SSH command configuration
+2026-12-19T08:56:12.4862939Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T08:56:12.4902077Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T08:56:12.5167909Z Removing HTTP extra header
+2026-12-19T08:56:12.5174433Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T08:56:12.5222297Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T08:56:12.5569920Z Removing includeIf entries pointing to credentials config files
+2026-12-19T08:56:12.5582901Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T08:56:12.5641607Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T08:56:12.6068276Z Cleaning up orphan processes
