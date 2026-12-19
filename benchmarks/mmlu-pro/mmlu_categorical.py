@@ -36,7 +36,7 @@ def _label(s):
     return " ".join(s.lower().split()).rstrip(".?")
 
 def infer(question,choices):
-    if len(question)>1200 or not re.search(r"syllogism|mood|figure",question,re.I):return
+    if len(question)>1200 or not re.search(r"syllogism|mood|figure|existential import|boolean interpretation|modern interpretation|set-theoretic interpretation",question,re.I):return
     q=_label(question);c=tuple(map(_label,choices))
     # Require explicitly stated existential convention for any validity
     # judgment. Classical Aristotelian usage is not necessarily identical
