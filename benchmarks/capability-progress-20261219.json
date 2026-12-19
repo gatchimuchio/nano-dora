@@ -595,33 +595,41 @@
       "quantum_spin": {
         "adopted": 4,
         "adopted_correct": 4
+      },
+      "stoichiometry": {
+        "adopted": 2,
+        "adopted_correct": 2
+      },
+      "cashflows": {
+        "adopted": 1,
+        "adopted_correct": 1
       }
     },
-    "baseline": "Local full comparison of all 12,032 proofs, 1,787 prior proofs exact, four new HDS decisions all correct. Independent quantum CI pending.",
+    "baseline": "All 12,032 proof rows compared locally; 1,791 prior proofs identical, three new HDS decisions correct. Previous quantum delta independently reproduced.",
     "impact": {
-      "adopted": 1791,
-      "adopted_correct": 1770,
-      "gain": 1770,
+      "adopted": 1794,
+      "adopted_correct": 1773,
+      "gain": 1773,
       "off_correct_on_proposed": 0,
-      "off_suspended": 1791,
-      "on_correct_on_proposed": 1770,
+      "off_suspended": 1794,
+      "on_correct_on_proposed": 1773,
       "on_suspended": 0,
-      "proposed": 1791,
+      "proposed": 1794,
       "regression": 0
     },
     "impact_output_sha256": null,
     "local_coverage": {
-      "adopted_fraction": 0.1488530585106383,
+      "adopted_fraction": 0.14910239361702127,
       "all_rows_correct": false,
       "denominator": 12032,
-      "known_correct": 1770,
-      "known_noncorrect": 10262,
-      "max_possible_correct": 1770,
+      "known_correct": 1773,
+      "known_noncorrect": 10259,
+      "max_possible_correct": 1773,
       "unmeasured": 0
     },
     "local_input_sha256": "ea816b252d4ebddc824c2cda22346a54fa17dcc84fc2de5b58a06fec1c57c431",
-    "mode": "all_rows",
-    "net_correct": 1770,
+    "mode": "all_rows_proof_comparison_plus_delta_hds",
+    "net_correct": 1773,
     "off": {
       "accuracy": 0,
       "correct": 0,
@@ -632,17 +640,17 @@
       "wrong_answers": 0
     },
     "on": {
-      "accuracy": 0.14710771276595744,
-      "correct": 1770,
+      "accuracy": 0.1473570478723404,
+      "correct": 1773,
       "state_counts": {
-        "COMMIT": 1791,
-        "SUSPEND": 10241
+        "COMMIT": 1794,
+        "SUSPEND": 10238
       },
-      "unanswered": 10241,
+      "unanswered": 10238,
       "wrong_answers": 21
     },
     "output_sha256": null,
-    "previous_commit": "b1832414b9726443cf384917122a5ebaa21bc8da",
+    "previous_commit": "a180b49df2bf554b3e9329e26d5e9bffbf43dd47",
     "rows": 12032,
     "source_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
     "version": "mmlu-pro-proof-v5-capabilities",
@@ -699,20 +707,19 @@
       "adopted": false
     },
     "local_delta_evidence": {
-      "baseline_proof_sha256": "515d0016413247ce3ce73caa774bbb72a270c1820e41d2cd1ff80ff3e8832ad1",
-      "current_proof_sha256": "38a2de6c4deed059251eefe6e69be26e5f92dc7a12a906c961102b0d4a3d32e3",
-      "delta_results_sha256": "3f4cfbeabd4a18ac2cd038834d069111ced0bd604f4f167450498f215f2fffb5",
-      "prior_proofs_exact": 1787,
-      "new_proofs": 4,
-      "correct": 4,
+      "baseline_proof_sha256": "38a2de6c4deed059251eefe6e69be26e5f92dc7a12a906c961102b0d4a3d32e3",
+      "current_proof_sha256": "4be1cae61a97072bbca93051ed03921fba81207304431d0cdc51bf18247202d3",
+      "delta_results_sha256": "d425a8933155ff7494ad958d338e8d1954b95c6fe24784497b42341b377d4395",
+      "prior_proofs_exact": 1791,
+      "new_proofs": 3,
+      "correct": 3,
       "wrong": 0,
       "by_rule": {
-        "quantum_spin_projection": 1,
-        "quantum_spin_magnitude": 2,
-        "quantum_mass_invariant": 1
+        "stoichiometry_composition": 2,
+        "cashflow_balance_interest": 1
       },
-      "note": "Local all-row proof comparison and separate paired HDS delta score; independent CI confirmed.",
-      "unit_tests_passed": 1293
+      "mmlu_unit_tests_passed": 461,
+      "note": "Local all-row proof comparison and separate paired HDS delta score. Public development cohort, not held-out generalization. Independent CI pending."
     },
     "previous_delta_run": {
       "delta_run_id": 50512583852,
@@ -807,6 +814,28 @@
       "new_hds_correct": 4,
       "new_hds_wrong": 0,
       "unit_tests_passed": 1293
+    },
+    "previous_quantum_local_delta": {
+      "baseline_proof_sha256": "515d0016413247ce3ce73caa774bbb72a270c1820e41d2cd1ff80ff3e8832ad1",
+      "current_proof_sha256": "38a2de6c4deed059251eefe6e69be26e5f92dc7a12a906c961102b0d4a3d32e3",
+      "delta_results_sha256": "3f4cfbeabd4a18ac2cd038834d069111ced0bd604f4f167450498f215f2fffb5",
+      "prior_proofs_exact": 1787,
+      "new_proofs": 4,
+      "correct": 4,
+      "wrong": 0,
+      "by_rule": {
+        "quantum_spin_projection": 1,
+        "quantum_spin_magnitude": 2,
+        "quantum_mass_invariant": 1
+      },
+      "note": "Local all-row proof comparison and separate paired HDS delta score; independent CI confirmed.",
+      "unit_tests_passed": 1293
+    },
+    "current_full_baseline_reproduction": {
+      "run_id": 50529408679,
+      "commit": "63302a29c77d0c0e2eaf6937543cccc7fa4707a8",
+      "scope": "previous 1770-correct configuration",
+      "status": "started"
     }
   },
   "official_score": null,

@@ -63,6 +63,8 @@ from mmlu_work import infer as infer_work
 from mmlu_laplace_extended import infer as infer_laplace_extended
 from mmlu_monochromatic import infer as infer_monochromatic
 from mmlu_quantum_spin import infer as infer_quantum_spin
+from mmlu_stoichiometric import infer as infer_stoichiometric
+from mmlu_cashflows import infer as infer_cashflows
 from mmlu_discrete import infer as infer_discrete
 from mmlu_logic import infer as infer_logic
 from mmlu_language import infer as infer_language
@@ -1076,7 +1078,7 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
                   infer_economics, infer_thermal, infer_optics, infer_commerce, infer_numeric, infer_markets, infer_geometry,
                   infer_series, infer_sampling, infer_linear,
                   infer_accounting, infer_atoms, infer_design, infer_discourse, infer_electrical, infer_motion,
-                  infer_thermofluid, infer_waves, infer_finance, infer_emfield, infer_computing, infer_number_theory, infer_ode, infer_solution, infer_laplace, infer_electronics, infer_radix, infer_random_variables, infer_polynomial_roots, infer_molecular, infer_decay, infer_information, infer_microeconomics, infer_population_genetics, infer_phase_equilibrium, infer_work, infer_laplace_extended, infer_monochromatic, infer_quantum_spin):
+                  infer_thermofluid, infer_waves, infer_finance, infer_emfield, infer_computing, infer_number_theory, infer_ode, infer_solution, infer_laplace, infer_electronics, infer_radix, infer_random_variables, infer_polynomial_roots, infer_molecular, infer_decay, infer_information, infer_microeconomics, infer_population_genetics, infer_phase_equilibrium, infer_work, infer_laplace_extended, infer_monochromatic, infer_quantum_spin, infer_stoichiometric, infer_cashflows):
         match = infer(question, normalized_choices)
         if match is not None:
             index, rule, expression, value = match
