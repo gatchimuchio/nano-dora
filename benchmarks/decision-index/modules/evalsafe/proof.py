@@ -684,8 +684,16 @@ def propose(question, choices, materials, kind):
             result = labels.index(str(truth).lower()), rule, facts
         else:
             from . import records
-            return (records.propose(question, choices, materials, kind)
-                    or _record_fields(question, choices, materials, kind, labels, descriptions, body))
+            prior = (records.propose(question, choices, materials, kind)
+                     or _record_fields(question, choices, materials, kind, labels, descriptions, body))
+            if prior is not None:
+                return prior
+            from . import authentication
+            result = authentication.resolve(q, body)
+            if result is None:
+                return None
+            truth, rule, facts = result
+            return _seal(question, choices, body, kind, (labels.index(str(truth).lower()), rule, facts))
     elif repeated:
         # A common heading is not a category. Only a reader that evaluates
         # the complete, distinct descriptions may resolve this format.

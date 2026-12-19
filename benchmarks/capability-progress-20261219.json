@@ -1,47 +1,13 @@
 {
   "combined_proposal_check": {
     "disagreements": 0,
-    "mode": "Exact comparison of all combined proposals before and after delta. 10,025 unchanged, 9 additional When2Call proposals. No EvalSafe proposals changed.",
-    "proposals": 3786,
+    "mode": "Exact comparison of all 10,034 proposals before and after delta. Three new EvalSafe proposals, 10,031 unchanged including all When2Call rows.",
+    "proposals": 3789,
     "rows": 10034
   },
   "complete": false,
   "date_jst": "2026-12-19",
-  "earlier_when2call_full_rerun": {
-    "commit": "5db9883627f735ef5b4eee5f86174e5a4746dc1d",
-    "configuration": "combined",
-    "input_sha256": "744393c3d1c20932507359037ed0edd89e166f8983601f0daebb277e3220860f",
-    "mode": "all",
-    "off": {
-      "accuracy": 0.31463628396143734,
-      "correct": 1077,
-      "decision_score": 42.063796377446685,
-      "selection_sha256": "a6ad7c4da703399bbc4669824b3bf4fb6266bde8df190187dfb587deeffd90f4",
-      "state_counts": {
-        "COMMIT": 2740,
-        "SUSPEND": 683
-      },
-      "unanswered": 683,
-      "wrong_answers": 1663
-    },
-    "on": {
-      "accuracy": 0.9535495179666958,
-      "correct": 3264,
-      "decision_score": 95.88263219398189,
-      "selection_sha256": "6edfb9ede7292d47633784e0b6e8f6bfa016f26d25c234641db80899f8ede779",
-      "state_counts": {
-        "COMMIT": 3389,
-        "SUSPEND": 34
-      },
-      "unanswered": 34,
-      "wrong_answers": 125
-    },
-    "output_sha256": "0b6ebad3dc30b56e3769261dc695afda874a561c76c7297281ac975674416472",
-    "rows": 3423,
-    "scope": "when2call",
-    "targets_sha256": "37a98f20ec76e15b64db4911673a36de07e19c09934c74f93c1fda95fa9ffc01"
-  },
-  "evalsafe": {
+  "earlier_evalsafe_full_run": {
     "full_run_commit": "9e139f2f6cdc9705849b74affbfcb541723f5880",
     "impact": {
       "adopted": 626,
@@ -269,6 +235,277 @@
     "targets_sha256": "b5e406fc4822f32f0e4b4105954bf2c10ff76a590a26566aabe6ef3f2b6a0ad6",
     "unresolved_candidate_limit_errors": 25,
     "verified_proposals_commit": "7d09608449493ce7a691446e9042b7895d36cbd8"
+  },
+  "earlier_when2call_full_rerun": {
+    "commit": "5db9883627f735ef5b4eee5f86174e5a4746dc1d",
+    "configuration": "combined",
+    "input_sha256": "744393c3d1c20932507359037ed0edd89e166f8983601f0daebb277e3220860f",
+    "mode": "all",
+    "off": {
+      "accuracy": 0.31463628396143734,
+      "correct": 1077,
+      "decision_score": 42.063796377446685,
+      "selection_sha256": "a6ad7c4da703399bbc4669824b3bf4fb6266bde8df190187dfb587deeffd90f4",
+      "state_counts": {
+        "COMMIT": 2740,
+        "SUSPEND": 683
+      },
+      "unanswered": 683,
+      "wrong_answers": 1663
+    },
+    "on": {
+      "accuracy": 0.9535495179666958,
+      "correct": 3264,
+      "decision_score": 95.88263219398189,
+      "selection_sha256": "6edfb9ede7292d47633784e0b6e8f6bfa016f26d25c234641db80899f8ede779",
+      "state_counts": {
+        "COMMIT": 3389,
+        "SUSPEND": 34
+      },
+      "unanswered": 34,
+      "wrong_answers": 125
+    },
+    "output_sha256": "0b6ebad3dc30b56e3769261dc695afda874a561c76c7297281ac975674416472",
+    "rows": 3423,
+    "scope": "when2call",
+    "targets_sha256": "37a98f20ec76e15b64db4911673a36de07e19c09934c74f93c1fda95fa9ffc01"
+  },
+  "evalsafe": {
+    "added_by_domain": {
+      "authentication": {
+        "adopted": 3,
+        "correct": 3,
+        "net_correct": 2
+      }
+    },
+    "delta_parent_commit": "b9894b88ef70bc2a94d1749506d3d3af6a6c2fe9",
+    "full_run_commit": "9e139f2f6cdc9705849b74affbfcb541723f5880",
+    "impact": {
+      "adopted": 629,
+      "adopted_correct": 627,
+      "gain": 313,
+      "input_errors": 58,
+      "off_correct_on_proposed": 314,
+      "off_suspended": 58,
+      "on_correct_on_proposed": 627,
+      "on_suspended": 0,
+      "proposed": 629,
+      "regression": 0
+    },
+    "impact_output_sha256": "2b45ad6c53b71d5a66cdc79cacfdbc21517cac9d81bcb776a78864a24064dfaf",
+    "input_sha256": "2f63d77da92b96a6dfceb15bf3fe5a0b92fa20959234c03a964fff0339a786c7",
+    "local_coverage": {
+      "adopted_fraction": 0.09514445620934806,
+      "all_rows_correct": false,
+      "denominator": 6611,
+      "known_correct": 2938,
+      "known_noncorrect": 3673,
+      "max_possible_correct": 2938,
+      "unmeasured": 0
+    },
+    "mode": "all_delta",
+    "net_correct": 313,
+    "off": {
+      "accuracy": 0.39706549689910753,
+      "answer_rate": 0.9399485705642112,
+      "by_kind": {
+        "choice": {
+          "accuracy_all": 0.18896713615023475,
+          "accuracy_answered": 0.20747422680412372,
+          "answer_rate": 0.9107981220657277,
+          "answered": 776,
+          "correct": 161,
+          "decision_score": 23.389808932018955,
+          "decline_rate": 0.0,
+          "declined": 0,
+          "n": 852,
+          "random_single_pick_accuracy": 0.1459360201258899,
+          "random_single_pick_decision_score": 14.59360201258899,
+          "unanswered": 76,
+          "uniform_probability_decision_score": 51.36337563576588,
+          "wrong_answers": 615
+        },
+        "noul": {
+          "accuracy_all": 0.5023746701846966,
+          "accuracy_answered": 0.5449341728677733,
+          "answer_rate": 0.9218997361477572,
+          "answered": 3494,
+          "correct": 1904,
+          "decision_score": 55.11873350923483,
+          "decline_rate": 0.0,
+          "declined": 0,
+          "n": 3790,
+          "random_single_pick_accuracy": 0.5,
+          "random_single_pick_decision_score": 50.0,
+          "unanswered": 296,
+          "uniform_probability_decision_score": 62.5,
+          "wrong_answers": 1590
+        },
+        "score": {
+          "accuracy_all": 0.2844083291010665,
+          "accuracy_answered": 0.2880658436213992,
+          "answer_rate": 0.9873031995937024,
+          "answered": 1944,
+          "correct": 560,
+          "decision_score": 29.113728062750408,
+          "decline_rate": 0.0,
+          "declined": 0,
+          "n": 1969,
+          "random_single_pick_accuracy": 0.24032503809039907,
+          "random_single_pick_decision_score": 24.03250380903991,
+          "unanswered": 25,
+          "uniform_probability_decision_score": 52.928474691044606,
+          "wrong_answers": 1384
+        }
+      },
+      "correct": 2625,
+      "decision_score": 43.28438175247855,
+      "format_balanced_accuracy": 0.3252500451453326,
+      "state_counts": {
+        "COMMIT": 6214,
+        "ERROR": 58,
+        "SUSPEND": 339
+      },
+      "unanswered": 397,
+      "wrong_answers": 3589
+    },
+    "on": {
+      "accuracy": 0.44441083043412494,
+      "answer_rate": 0.9537135077900469,
+      "by_kind": {
+        "choice": {
+          "accuracy_all": 0.24413145539906103,
+          "accuracy_answered": 0.2564734895191122,
+          "answer_rate": 0.9518779342723005,
+          "answered": 811,
+          "correct": 208,
+          "decision_score": 26.849529696946217,
+          "decline_rate": 0.0,
+          "declined": 0,
+          "n": 852,
+          "random_single_pick_accuracy": 0.1459360201258899,
+          "random_single_pick_decision_score": 14.59360201258899,
+          "unanswered": 41,
+          "uniform_probability_decision_score": 51.36337563576588,
+          "wrong_answers": 603
+        },
+        "noul": {
+          "accuracy_all": 0.5686015831134564,
+          "accuracy_answered": 0.6070422535211267,
+          "answer_rate": 0.9366754617414248,
+          "answered": 3550,
+          "correct": 2155,
+          "decision_score": 60.817941952506594,
+          "decline_rate": 0.0,
+          "declined": 0,
+          "n": 3790,
+          "random_single_pick_accuracy": 0.5,
+          "random_single_pick_decision_score": 50.0,
+          "unanswered": 240,
+          "uniform_probability_decision_score": 62.5,
+          "wrong_answers": 1395
+        },
+        "score": {
+          "accuracy_all": 0.2920264093448451,
+          "accuracy_answered": 0.2957818930041152,
+          "answer_rate": 0.9873031995937024,
+          "answered": 1944,
+          "correct": 575,
+          "decision_score": 29.875536087128264,
+          "decline_rate": 0.0,
+          "declined": 0,
+          "n": 1969,
+          "random_single_pick_accuracy": 0.24032503809039907,
+          "random_single_pick_decision_score": 24.03250380903991,
+          "unanswered": 25,
+          "uniform_probability_decision_score": 52.928474691044606,
+          "wrong_answers": 1369
+        }
+      },
+      "correct": 2938,
+      "decision_score": 47.22443349831398,
+      "format_balanced_accuracy": 0.3682531492857875,
+      "state_counts": {
+        "COMMIT": 6305,
+        "ERROR": 25,
+        "SUSPEND": 281
+      },
+      "unanswered": 306,
+      "wrong_answers": 3367
+    },
+    "original_population": 6582,
+    "output_sha256": "37d89347c9172743c48c2b508a0f2c4ac9b7598a7a6cd39b5c0e5aa479599905",
+    "protocol": "Full paired execution at full_run_commit followed by an exact comparison of all 10,034 combined proposals and paired execution of three new EvalSafe proposals. All 6,611 public rows rescored, no official population match. No fresh full HDS run on this revision.",
+    "rows": 6611,
+    "source_sha256": {
+      "modules/capability.py": "75220b7a8ee9cae9e159b98bb3fe64083788039dc00cc59ec621454bb3a524cd",
+      "modules/combined.py": "0a07d1c5572c13492be9a8c3ca3780a815726506a3fc92ea1c6b13b815eaed5c",
+      "modules/evalsafe/__init__.py": "9b5a3b8406ad52271881462eeaee590416247aa144c0baf401f4e9ab5d8ffb59",
+      "modules/evalsafe/arts.py": "477d253c397a997be638e07a349d547c84dd9004a4bf2fb1e758d13c0c622b2c",
+      "modules/evalsafe/authentication.py": "50d48bb8be2a7b5d2716a33695bccda82e50fd57f3c3972095aa4321353a35b0",
+      "modules/evalsafe/budgets.py": "c30208d198a251b8621f5a3dcb52c60bcfbe8d624d2351653bea01413f7ebb7b",
+      "modules/evalsafe/business.py": "cb252e53553f20682f6caf850be50caa6118873bd9a8eab77436f85e1ab46d9e",
+      "modules/evalsafe/construction.py": "d947163840e5ede0289b516463b1ce21a9a0ef53f17d388ce9a66fce561d60da",
+      "modules/evalsafe/curriculum.py": "2d7961de8fd0bdaf6136aa67fd865ad70c7d5af2aaf8db7077ed307f9cbb1790",
+      "modules/evalsafe/details.py": "e010882b3d1a7d065c6472d3a8ed63afd0f19726ba2d4ff4101e6252347e7850",
+      "modules/evalsafe/fields.py": "9881f8aca77bc0c8f995513eb2c168598d4222dbec93035757bb92d10c093850",
+      "modules/evalsafe/forms.py": "13efd635bff720c9414d3464a4cb01fec72335b4ee7d5d8551de738c95914a3b",
+      "modules/evalsafe/large_candidate_bracketing.py": "daf16b40a07035158d76312351eae3b76dca52e4c92faa1129bcc0846a4f3007",
+      "modules/evalsafe/ledger.py": "c570e4ac334e4626193cd712dab4f1351d5c73359540fdd4553d0c06e25a42ea",
+      "modules/evalsafe/metrics.py": "3036ed19937dd3231732d4612e055b118346857df2d8e3d93163a0fc0f26d205",
+      "modules/evalsafe/noul_paragraph_context.py": "7c17334cece9474767c13eb56629bcf8e3683765281001058a3aa50c60adcba9",
+      "modules/evalsafe/operations.py": "64503abbc0d2100909acc23e50a65c0bf96f7679c256b59b71b2c0eb1c0d39dc",
+      "modules/evalsafe/paragraph_context_full_trial_rejected.py": "df95d0fc22423f88058cce6ba0aef2e112ed83fc836d0893687cb6f41c1f2c9f",
+      "modules/evalsafe/planning.py": "4dfd0cf04d5bedd316da97ffac5ca9dcb894a8e4ec4c513c81bfb609a33ed8ac",
+      "modules/evalsafe/proof.py": "408e610390828cd624614980c7573b761b509955328bd5253502b4b05313092c",
+      "modules/evalsafe/reconcile.py": "901e534ee5eb16d772c13a2ad0afa20f92b702746037dafeb77c3bcf55bc11bb",
+      "modules/evalsafe/records.py": "975d7a50f0cb75af695434fbc5dc5bc7d42d6a42ef7868d30a8577852dc8decd",
+      "modules/evalsafe/rubric.py": "79331b79ed5c1825623301f215e3742d538f8190ea2854cdf90ff142466049e1",
+      "modules/evalsafe/service_log.py": "261031b9acd74d6492ef100691d61090886d7576c7dcc58946a7406d0f060fa7",
+      "modules/evalsafe/stock.py": "a474e3b99ce10ab3ea8a6b5cc0cacfd937db21da8e32f34130c93f7b8bb38c36",
+      "modules/evalsafe/visits.py": "0fb9cae3eb74286d220b554f7a8c741877237bf934ce034f4e4a079afa31e066",
+      "modules/evidence.py": "8b446fd5f86d3520eb89dc6f903ff8c40939e7b6f779feca8afcc532d86dc169",
+      "modules/hle/arithmetic_evidence.py": "79e1d005a68d1b877d0c21ab5769280412979532e00cb7fc28a07a08a0bd1151",
+      "modules/hle/candidate_verification.py": "31c2f472da607e84a8151da93e752dea78ccf89cbe5dbce10f2c0622b8dd1b8b",
+      "modules/hle/choice_consensus.py": "6f3e6b25a46bae5ed42c65e46f3a7721f64095374f30093a01e5179de33e27e8",
+      "modules/hle/finite.py": "b604f79a1260df3e47063558aea2c8376a9252462af2748a8510b43e3c1e667d",
+      "modules/hle/proof.py": "9f124e3bc9f2f4baa4c9fc28ed54906d6d3d364decaa01ff923b80aae121b8f7",
+      "modules/hle/question_context_candidate_gate.py": "0fda17ba62264cec099941022649e9e42d3be4b9ed01b9e46f9166b1c60c2116",
+      "modules/hle/question_context_material.py": "31a69c59c9b9b8dff30519559b2258aaf5c711106579d5a29e0b917ef3daaeb4",
+      "modules/hle/scientific_reasoning.py": "66cfab208e44108a0a73cf9e7cf836138511a7360492e8d1609fc6e98f073699",
+      "modules/omniscience/__init__.py": "fc79aa62e61cb833c31a85c449ba11cbb16ea3e4263964dec2c58a894963645b",
+      "modules/omniscience/proof.py": "4bbd304e2f79e92b5701f0873a67eb7d367bbaa4373cd0b33b9ab2c125ebf009",
+      "modules/paperclip/__init__.py": "03e283db7067ce9539ab02955219afb2a9eee99ae15bea939f3a52387fd9be32",
+      "modules/paperclip/proof.py": "167c964844d7b94a3b306262cff485c3bdb4ebd4dfb9c41412996d8e90c61a57",
+      "modules/symmetry/__init__.py": "d5ed316f2b66e6aa4067744dbac8be907924fad97c5d804025ea99845799fc30",
+      "modules/symmetry/proof.py": "21daa56b5917ab43c42754d5f773635c556775894180684b9180dc2c1c92fa5b",
+      "modules/when2call/__init__.py": "421ec3dca4218d57d253f75a85d5e31f229fa16ebb021e88d1ee9c74b4b1fcc9",
+      "modules/when2call/binding.py": "3bd88de0c6c53e7c30ea730cb714faf0f430495f4161fe0e7a29fc33f31308dd",
+      "modules/when2call/clarify.py": "43724b25890aa9bff89e8fdac9848b15c73c3c4a563389573a94d6c589183d50",
+      "modules/when2call/extra.py": "e9692805faf73c8fdb5cecb20d7132d07ede3e403af6d5c416a958815323c1d5",
+      "modules/when2call/intent.py": "b98747890dc9fa55b7d086fd906797b65fda3cef39a6398a4aabf6a172c43b54",
+      "modules/when2call/itinerary.py": "fb6d837f345a777217394e78912883cf481069dce35054bb7d7e7c7f0c3d045c",
+      "modules/when2call/journey.py": "fd00810c86ef6778e3d088d7ec74638b9a2c3a294b51567f26075645e169b6a9",
+      "modules/when2call/lookup.py": "d6468057984c0005644562ea79cb0b4de1312f928cde9a8d4b44cd98ca03e32f",
+      "modules/when2call/media.py": "18f6cc704616a27a6ec844f3461a2987bb9a31fc44cb12b6661bd69ab987ee09",
+      "modules/when2call/observations.py": "45100f5e8e857f26ee223c1fa534f5667c59d5d9bfffb425712554766de78f64",
+      "modules/when2call/proof.py": "6bdefb4a087f6193a1a411a778acef24e5dcd9fe1e68aa0af6a46a7c7590bc43",
+      "modules/when2call/query.py": "65bf05942857161fa144946457aa53b38392bd1749846cb1bc571423903a67ee",
+      "modules/when2call/requirements.py": "350558971d8c793f53c7621861313f68586f3aaffa641445e1309142092a040e",
+      "modules/when2call/resolution.py": "48783d1ee3a4d26859fa5315f917bbd5fcd065d20cc015d5637a3f612df37eb2",
+      "modules/when2call/ride.py": "075bc230208ccab2b48acc25e6735b9a07e9362f0ca657e628d8f8e50df3131e",
+      "modules/when2call/roles.py": "ecee409e0ebb8b807dfa3ad78d8522a14f3cc077d054a40330e1d631541ebf51",
+      "modules/when2call/schema_roles.py": "aca867ba7b67ba382235c0f53e82588d2f43545a8f5104dda64db2154bd631bd",
+      "modules/when2call/services.py": "bd00db4658388b8b7c2c972a11996caab52b4684a06b89f09595b6b4ad3d70e9",
+      "modules/when2call/settings.py": "7ee16226830063b79e03c99fcdda3ada2b933066f5dbf20374644da3397932f7",
+      "modules/when2call/tool_schema_availability.py": "49af2b9e78343f7b8ccd96fbcf29745b7d2352c9388c8621f26af9431ac24e05",
+      "modules/when2call/travel.py": "60e9b20b79f3f7cd03e8547cfb1568435c62a7a78f1347bdc0f8e28282261333",
+      "modules/when2call/unavailable.py": "793ec3a4f2c692ccb4b4fc0ba5e9c531a5e410807e0918df277dff170814c7c7",
+      "modules/when2call/venue.py": "08cf13da75a21c0f9b310f0662298aa5d10e099a93a05150b679de140e1a5152",
+      "run_capabilities.py": "dc76a79c892bfdfb18eb43a8aa99753d0acb4047db331c31aa646db1ca257db5"
+    },
+    "targets_sha256": "b5e406fc4822f32f0e4b4105954bf2c10ff76a590a26566aabe6ef3f2b6a0ad6",
+    "unresolved_candidate_limit_errors": 25
   },
   "gpqa_changed": false,
   "missing_full_runs": [
