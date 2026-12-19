@@ -1,0 +1,37 @@
+{
+  "counts": {
+    "all_args_bound": 19,
+    "ambiguous_clarify": 21,
+    "direction_unresolved": 9,
+    "extra_arguments": 3,
+    "invalid_type_or_enum": 44,
+    "missing_required": 12,
+    "same_number_roles": 4,
+    "topic_unresolved": 67,
+    "unbound_value": 201,
+    "unhandled": 263
+  },
+  "scope": "unhandled input-only call argument audit; counts overlap",
+  "unbound_role_classes": {
+    "amount": 1,
+    "date": 40,
+    "destination": 7,
+    "genre": 7,
+    "id": 15,
+    "location": 27,
+    "name": 2,
+    "origin": 9,
+    "other": 138,
+    "price": 1,
+    "time": 10,
+    "type": 23,
+    "year": 2
+  },
+  "untyped_schema_types": {
+    "any": 2,
+    "array": 5,
+    "dict": 23,
+    "integer": 4,
+    "string": 13
+  }
+}
