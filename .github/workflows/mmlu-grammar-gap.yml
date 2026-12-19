@@ -1,0 +1,145 @@
+name: MMLU-Pro unhandled task grammar diagnostic
+
+on:
+  push:
+    branches: [audit/mmlu-grammar-gap-map]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install pinned core and source reader
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/nano-audit-venv
+          /tmp/nano-audit-venv/bin/python -m pip install . pyarrow==20.0.0
+          /tmp/nano-audit-venv/bin/python -m pip check
+      - name: Download exact cohort and prepare question-only input
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/mmlu-score"
+          curl --fail --location --retry 4 --max-time 300 \
+            'https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet' \
+            -o "$RUNNER_TEMP/mmlu-score/test.parquet"
+          /tmp/nano-audit-venv/bin/python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          import pyarrow.parquet as pq
+          p=Path(os.environ["RUNNER_TEMP"])/"mmlu-score/test.parquet"
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"
+          rows=pq.read_table(p,columns=["question","options"]).to_pylist()
+          assert len(rows)==12032
+          assert all(set(r)=={"question","options"} for r in rows)
+          out=Path("/tmp/mmlu-audit-questions.jsonl")
+          with out.open("w",encoding="utf-8") as f:
+              for r in rows:
+                  f.write(json.dumps(r,ensure_ascii=False)+"\n")
+          print(json.dumps({"rows":len(rows),"input_sha256":hashlib.sha256(out.read_bytes()).hexdigest()}))
+          PY
+          sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-audit
+          sudo install -d -o nano-audit -g nogroup -m 700 /tmp/mmlu-audit-out
+          sudo install -d -o root -g root -m 755 /tmp/mmlu-audit-modules
+          sudo cp benchmarks/mmlu-pro/mmlu_*.py benchmarks/mmlu-pro/measure_local_impact.py /tmp/mmlu-audit-modules/
+          sudo chown root:root /tmp/mmlu-audit-modules/*.py /tmp/mmlu-audit-questions.jsonl
+          sudo chmod 444 /tmp/mmlu-audit-modules/*.py /tmp/mmlu-audit-questions.jsonl
+          sudo chmod -R a+rX /tmp/nano-audit-venv
+          sudo -u nano-audit test ! -r "$RUNNER_TEMP/mmlu-score/test.parquet"
+          sudo -u nano-audit test ! -w /tmp/mmlu-audit-modules/measure_local_impact.py
+          sudo -u nano-audit /tmp/nano-audit-venv/bin/python -c 'import nanodora,minidora'
+      - name: Scan proof coverage without target or category access
+        run: |
+          set -euo pipefail
+          cat >/tmp/gap_scan.py <<'PY'
+          import json
+          from concurrent.futures import ProcessPoolExecutor
+          from mmlu_pro_proof import find_proof,verify_proof,proof_digest
+          def check(row):
+              q,c=row["question"],row["options"]
+              p=find_proof(q,c)
+              if p is None:
+                  return None
+              assert verify_proof(q,c,p)
+              return {"rule":p.rule,"index":p.index,"proof_sha256":proof_digest(p)}
+          if __name__=="__main__":
+              with open("/tmp/mmlu-audit-questions.jsonl") as f, ProcessPoolExecutor(max_workers=4) as pool:
+                  with open("/tmp/mmlu-audit-out/proofs.jsonl","x") as out:
+                      for n,p in enumerate(pool.map(check,map(json.loads,f),chunksize=16),1):
+                          out.write(json.dumps(p,sort_keys=True)+"\n")
+                          if n%1000==0: print("scanned",n,flush=True)
+          PY
+          cd /tmp
+          sudo -u nano-audit -- env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/tmp/mmlu-audit-modules /tmp/nano-audit-venv/bin/python /tmp/gap_scan.py
+      - name: Aggregate recurring unhandled task grammar without answer keys
+        run: |
+          set -euo pipefail
+          cat >/tmp/mmlu_grammar.py <<'PY'
+          import json,re
+          from pathlib import Path
+          from collections import Counter,defaultdict
+          questions=map(json.loads,Path("/tmp/mmlu-audit-questions.jsonl").read_text().splitlines())
+          proofs=map(json.loads,Path("/tmp/mmlu-audit-out/proofs.jsonl").read_text().splitlines())
+          patterns={
+              "which_statement":r"\bwhich (?:of the following )?(?:statement|statements|claim|claims|assertion|assertions)\b",
+              "which_definition":r"\b(?:which of the following best (?:describes|defines|explains)|is defined as|refers to)\b",
+              "which_example":r"\b(?:which of the following is an example|an example of)\b",
+              "which_negative":r"\b(?:which of the following|which statement).{0,80}\b(?:not|false|incorrect|except|least)\b",
+              "explicit_conditions":r"\b(?:assume|suppose|given that|if)\b",
+              "which_theory":r"\b(?:theory|theorem|principle|model|hypothesis)\b",
+              "compare_statements":r"\b(?:statement (?:i|1|a)|assertion (?:i|1|a))\b",
+              "sequence":r"\b(?:correct order|sequence|arrangement|chronological order)\b",
+              "choose_relation":r"\b(?:relationship|relation|associated with|corresponds to|proportional to)\b",
+              "derive_value":r"\b(?:calculate|compute|evaluate|find the value|determine the value)\b",
+              "conversion":r"\b(?:convert|express|equivalent to)\b",
+              "probability":r"\b(?:probability|random variable|expected value|variance|distribution)\b",
+              "matrix":r"\b(?:matrix|eigenvalue|determinant|rank|linear transformation)\b",
+              "function":r"\b(?:function|derivative|integral|limit|polynomial|equation)\b",
+              "units":r"\b(?:units of|dimension(?:al)? formula|si (?:unit|base unit)|physical dimension)\b",
+              "logic":r"\b(?:valid argument|syllogism|logical|logically|tautology|truth table|predicate)\b",
+              "energy":r"\b(?:energy|power|work|force|momentum|kinetic|potential energy)\b",
+              "electrical":r"\b(?:voltage|current|resistance|impedance|capacitor|inductor|electric field)\b",
+              "chemistry":r"\b(?:mole|molar|compound|molecule|oxidation|chemical formula|equilibrium|reaction|solution)\b",
+              "economics":r"\b(?:price|revenue|cost|demand|supply|elasticity|profit|equilibrium)\b",
+              "statistical":r"\b(?:hypothesis test|p-value|confidence interval|correlation|regression|sample mean)\b",
+              "computing":r"\b(?:algorithm|processor|cache|binary|logic gate|database|network|complexity)\b",
+          }
+          stats=Counter(); forms=defaultdict(Counter)
+          for row,p in zip(questions,proofs,strict=True):
+              if p is not None:continue
+              stats["unhandled"]+=1
+              q=row["question"].lower()
+              c=row["options"]
+              shape="text"
+              if all(re.fullmatch(r"\s*[-+]?\d+(?:\.\d+)?(?:\s*[a-z%/]+)?\s*",x,re.I) for x in c):shape="numeric"
+              elif all(re.fullmatch(r"\s*(?:true|false|yes|no)\s*",x,re.I) for x in c):shape="boolean"
+              elif all(len(x.split())<=4 for x in c):shape="short_phrase"
+              elif all(len(x.split())>=5 for x in c):shape="long_phrase"
+              stats["shape_"+shape]+=1
+              for key,regex in patterns.items():
+                  if re.search(regex,q):forms[key][shape]+=1
+          assert stats["unhandled"]==10272
+          report={"scope":"unhandled input morphology, no category/answer access","totals":dict(stats),"patterns":dict(forms)}
+          print(json.dumps(report,sort_keys=True))
+          Path("/tmp/mmlu-audit-out/grammar-gap.json").write_text(json.dumps(report,sort_keys=True,indent=2)+"\n")
+          PY
+          cd /tmp
+          sudo -u nano-audit -- env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/tmp/mmlu-audit-modules /tmp/nano-audit-venv/bin/python /tmp/mmlu_grammar.py
+          sudo cp /tmp/mmlu-audit-out/grammar-gap.json "$RUNNER_TEMP/grammar-gap.json"
+          sudo chmod 644 "$RUNNER_TEMP/grammar-gap.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: mmlu-grammar-gap
+          path: ${{ runner.temp }}/grammar-gap.json
+          retention-days: 30
