@@ -578,8 +578,9 @@
     "configuration": "combined",
     "delta_adopted": 9,
     "delta_correct": 9,
-    "delta_output_sha256": "ea5343f3235d0dcf9f5cddde5d9b751b6316c61ad178e0d29f3bdddbf779684a",
+    "delta_output_sha256": "5d939c3f8ddb4f54800b9a003e00fa8e7d70eb1d1c5897bb5ba8b3168786757a",
     "delta_previous_commit": "657230c3d7b122c1b2994ee10d3e46cbc88460a9",
+    "full_run_commit": "62f6b4a1cb95dfb44774de078f7873d95cf6c697",
     "impact": {
       "adopted": 3160,
       "adopted_correct": 3160,
@@ -601,7 +602,7 @@
       "max_possible_correct": 3288,
       "unmeasured": 0
     },
-    "mode": "all_composed",
+    "mode": "all",
     "net_correct": 2211,
     "off": {
       "accuracy": 0.31463628396143734,
@@ -627,7 +628,7 @@
       "unanswered": 31,
       "wrong_answers": 104
     },
-    "output_sha256": "5d939c3f8ddb4f54800b9a003e00fa8e7d70eb1d1c5897bb5ba8b3168786757a",
+    "output_sha256": "b68d35f6e6f1fdf150af86eaa254c8f6aa24f679d947ee441bd464ce6ca6b92f",
     "post_score_enum_audit": {
       "by_field": {
         "duration": 1,
@@ -791,7 +792,8 @@
       },
       "verified_current_commit": "6f9800c8277ce3468f00a7391c44fcda7e80215c"
     },
-    "protocol": "Previous full combined paired run, then all 10,034 public inputs rechecked for exact proposal equality. Nine newly proposed rows rerun through HDS. All 3,423 When2Call rows scored; new all-row HDS run remains pending.",
+    "proposal_selection_sha256": "97df416317aa7b0772f7164394388536d4341e4fa1f618a8ff9ee005de9ab051",
+    "protocol": "Full paired execution of all 3,423 canonical public rows, all six domains enabled. Both state/selection hashes exactly match the preceding delta. Runner source hashes verified at full_run_commit; all 3,423 proposal records identical after EvalSafe-only change at verified_proposals_commit.",
     "rows": 3423,
     "source_sha256": {
       "modules/capability.py": "75220b7a8ee9cae9e159b98bb3fe64083788039dc00cc59ec621454bb3a524cd",
@@ -859,6 +861,7 @@
       "modules/when2call/venue.py": "08cf13da75a21c0f9b310f0662298aa5d10e099a93a05150b679de140e1a5152",
       "run_capabilities.py": "dc76a79c892bfdfb18eb43a8aa99753d0acb4047db331c31aa646db1ca257db5"
     },
-    "targets_sha256": "37a98f20ec76e15b64db4911673a36de07e19c09934c74f93c1fda95fa9ffc01"
+    "targets_sha256": "37a98f20ec76e15b64db4911673a36de07e19c09934c74f93c1fda95fa9ffc01",
+    "verified_proposals_commit": "661fca590cdb5c7991cb47d617e4c35e26de35cb"
   }
 }
