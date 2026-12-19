@@ -159,12 +159,20 @@ class 観測セッション:
         self.formula_request = formula_request
         self.formula_asked = set()
         self.formula_records = {}
+        self.semantic_query = None
+        self.semantic_asked = False
         from .reasoning_memory import 推論作業記憶
         self.memory = 推論作業記憶(hypotheses)
 
     def 検索診断(self, 問合せ, 上限=8):
         # Only on a core-scheduled observation. The original request remains
         # primary; a grounded missing premise may use one remaining search.
+        if self.semantic_query and not self.semantic_asked:
+            self.semantic_asked=True
+            self.events["SEMANTIC_QUERY"]+=1
+            records, diagnostic = self._検索診断(self.semantic_query, 上限)
+            if records:
+                return records,diagnostic
         records, diagnostic = self._検索診断(問合せ, 上限)
         remaining = min(上限, self.config.一検索上限) - len(records)
         if remaining > 0 and self.calls < self.config.最大検索回数:

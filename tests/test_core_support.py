@@ -446,3 +446,64 @@ class CoreSupport(unittest.TestCase):
         self.assertEqual(len(queries),2)
         self.assertEqual(r["支援観測"]["検索状態"]["MISSING_EQUATION_QUERY"],1)
         self.assertFalse(any(any(c.isdigit() for c in q) for q in queries))
+
+    def test_semantic_memory_open_predicate_and_passive_voice(self):
+        r=参照記録("r","Fixture","Instrument A developed the procedure. Instrument B did not develop the procedure.","fixture","fixture")
+        config=支援設定(文書参照供給器([r]),最大回復回数=1)
+        q={"問い":"Who developed the procedure?","候補":["Instrument B","Instrument A"]}
+        result=判断(q,支援=config)
+        self.assertEqual(result["採用"]["本文"],"Instrument A")
+        self.assertTrue(any(x["関係"]=="参照関係寄与:意味関係記憶" for x in result["支援観測"]["能力根拠"]))
+        q["問い"]="What was developed by Instrument A?"
+        q["候補"]=["the instrument","the procedure"]
+        self.assertEqual(判断(q,支援=config)["採用"]["ラベル"],"B")
+
+    def test_semantic_memory_explicit_object_definition_and_false(self):
+        r=参照記録("r","Fixture","Module A regulates flow. A regulator is a control device. The pump is not stopped.","fixture","fixture")
+        config=支援設定(文書参照供給器([r]),最大回復回数=1)
+        for q,options,answer in [
+            ("What does Module A regulate?",["pressure","flow"],"flow"),
+            ("Which of the following best describes a regulator?",["a control device","a display device"],"a control device"),
+            ("Which statement is false?",["The pump is stopped","The pump is running"],"The pump is stopped")
+        ]:
+            result=判断({"問い":q,"候補":options},支援=config)
+            self.assertEqual(result["採用"]["本文"],answer)
+
+    def test_semantic_memory_web_anchor_and_audit(self):
+        from nanodora import Web検索供給器
+        calls=[]
+        def search(q,n):
+            calls.append(q)
+            if q=="module A regulate":
+                return [{"url":"https://example.org/fixture","title":"Regulation","text":"Module A regulates flow."}]
+            return []
+        result=判断({"問い":"What does Module A regulate?","候補":["pressure","flow"]},
+                  支援=支援設定(Web検索供給器(search),外部通信=True,最大回復回数=2))
+        self.assertEqual(result["採用"]["本文"],"flow")
+        self.assertEqual(calls[0],"module A regulate")
+        self.assertGreaterEqual(result["支援観測"]["推論作業記憶"]["semantic_clauses"],1)
+        self.assertEqual(result["支援観測"]["検索状態"]["SEMANTIC_QUERY"],1)
+        self.assertTrue(any("Module A regulates flow." in w for x in result["支援観測"]["能力根拠"] for w in x["根拠"]))
+        # A second question starts an independent memory, not a cached answer.
+        result=判断({"問い":"What does Module B regulate?","候補":["pressure","flow"]},
+                  支援=支援設定(Web検索供給器(search),外部通信=True,最大回復回数=1))
+        self.assertIsNone(result["採用"])
+        self.assertEqual(result["支援観測"]["推論作業記憶"]["semantic_clauses"],0)
+
+    def test_semantic_memory_scope_and_contradiction(self):
+        from nanodora.semantic_memory import parse_text,parse_clause
+        self.assertFalse(parse_text("f","If the motor is active, the pump is running."))
+        self.assertFalse(parse_text("f","The motor may regulate flow."))
+        self.assertFalse(parse_text("f","The titration curves shown in illustrate the choice of a suitable indicator."))
+        self.assertFalse(parse_text("f","Genomic analysis has also become useful in this field."))
+        self.assertFalse(parse_text("f","A valve has been open."))
+        self.assertEqual(len(parse_text("f","Matter occupies space and has mass.")),2)
+        q={"問い":"What does Module A regulate?","候補":["pressure","flow"]}
+        def decide(text):
+            r=参照記録("r","Fixture",text,"fixture","fixture")
+            return 判断(q,支援=支援設定(文書参照供給器([r]),最大回復回数=1))["採用"]
+        self.assertIsNone(decide("Module A regulated flow."))
+        self.assertIsNone(decide("Module B regulates flow."))
+        self.assertIsNone(decide("Module A regulates flow. Module A does not regulate flow."))
+        self.assertIsNone(decide("Module A regulates flow. Module A regulates pressure."))
+        self.assertEqual(decide("Module A regulates flow.")["本文"],"flow")

@@ -19,6 +19,7 @@ class 推論作業記憶:
         self.hypotheses = tuple(p for p in hypotheses if p is not None)
         self.records = {}
         self.facts = {}
+        self._semantic = {}
         self.revision = 0
         self._graphs = {}
         self._proofs = {}
@@ -87,6 +88,16 @@ class 推論作業記憶:
                     return query
         return None
 
+    def semantic(self,key):
+        from .semantic_memory import parse_text
+        if key not in self._semantic:
+            r=self.records[key]
+            self._semantic[key]=parse_text(key,r.内容) if unscoped(r) else ()
+            self.metrics["semantic_parses"]+=1
+        else:
+            self.metrics["semantic_reuse"]+=1
+        return self._semantic[key]
+
     def snapshot(self):
         return {"sources":len(self.records), "facts":sum(map(len,self.facts.values())),
-                "revision":self.revision, **dict(self.metrics)}
+                "revision":self.revision, "semantic_clauses":sum(map(len,self._semantic.values())), **dict(self.metrics)}
