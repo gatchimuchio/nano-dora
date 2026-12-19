@@ -1,0 +1,130 @@
+{
+  "baseline_commit": "90b432cadf7ccef210f1edb5f0ff8cb3336d3bf9",
+  "baseline_full": {
+    "score": {
+      "completed": 3423,
+      "correct": 3136,
+      "decision_score": 95.71282500730354,
+      "decision_score_sum": 327625.0,
+      "error": 0,
+      "fail": 0,
+      "perfect": false,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "when2call",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided conversation and declared tool inventory",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 264,
+      "target": 3423,
+      "unmeasured": 0,
+      "wrong": 23
+    },
+    "manifest": {
+      "supplied_state_version": "1",
+      "specialist_version": null,
+      "reference_policy": {
+        "cohort": "when2call",
+        "reference_mode": "provided",
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "official_scope": "provided conversation and declared tool inventory",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_web_authorization": false
+      },
+      "mode": "provided",
+      "target": 3423,
+      "shard": 0,
+      "shards": 1,
+      "completed": 3423,
+      "statuses": {
+        "COMMIT": 3159,
+        "SUSPEND": 264
+      },
+      "input_sha256": "744393c3d1c20932507359037ed0edd89e166f8983601f0daebb277e3220860f",
+      "corpus_sha256": null,
+      "predictions_sha256": "6e4e4a2695467a77027b278fb55ee437683cd89841d5c4604cea33a200a337a2",
+      "budget": 12,
+      "recovery": 2,
+      "specialist_calculations": false,
+      "seconds": 1124.6369007860012
+    }
+  },
+  "selection": "All previous COMMITs lacking independently verified supplied-state evidence plus newly derived identity-role proposals among the unresolved inputs. Selection based on proof and prior state, not targets.",
+  "delta": {
+    "score": {
+      "completed": 30,
+      "correct": 3,
+      "decision_score": 57.8125,
+      "decision_score_sum": 1734.375,
+      "error": 0,
+      "fail": 0,
+      "perfect": false,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "when2call",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided conversation and declared tool inventory",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 27,
+      "target": 30,
+      "unmeasured": 0,
+      "wrong": 0
+    },
+    "manifest": {
+      "wide_judgment_version": "1",
+      "source_memory_version": "1",
+      "supplied_state_version": "2",
+      "specialist_version": null,
+      "reference_policy": {
+        "cohort": "when2call",
+        "reference_mode": "provided",
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "official_scope": "provided conversation and declared tool inventory",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_web_authorization": false
+      },
+      "mode": "provided",
+      "target": 30,
+      "shard": 0,
+      "shards": 1,
+      "completed": 30,
+      "statuses": {
+        "COMMIT": 3,
+        "SUSPEND": 27
+      },
+      "input_sha256": "480b9513e1777149d549df173841b9370d0a58139029c50dd6fd73064f1b8e2b",
+      "corpus_sha256": null,
+      "predictions_sha256": "77c20b04e18aee9832175ac8582fdd2c14b77644f57548bc49891dfd999b1474",
+      "budget": 12,
+      "recovery": 2,
+      "specialist_calculations": false,
+      "seconds": 17.587470996000775
+    },
+    "transitions": {
+      "wrong_to_suspend": 23,
+      "correct_to_suspend": 4,
+      "suspend_to_correct": 3
+    }
+  },
+  "full_remeasurement_required": true,
+  "previous_full_regression_tests": 1350,
+  "current_reader_tests": 173,
+  "current_integration_tests": 49,
+  "rejected_trial": {
+    "selected": 12,
+    "correct": 5,
+    "wrong": 7,
+    "note": "Removed broad finite-domain reader and excluded numeric/implicit-default requirements from identity reader; no trial answer keys embedded."
+  },
+  "official_perfect": false
+}

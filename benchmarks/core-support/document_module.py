@@ -12,7 +12,7 @@ from nanodora import 命題観測
 
 class SuppliedStateReasoning:
     名前="supplied-state-reasoning"
-    版="1"
+    版="2"
 
     def 資料観測(self,question,choices,records,kind,memory):
         from modules import combined

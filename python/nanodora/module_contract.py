@@ -201,5 +201,14 @@ class 能力整合作用:
         if self.module.conflict or len(results)!=1 or any(cid in negative for cid in results):
             return {}
         cid,items=next(iter(results.items()))
+        # When a supplied-state verifier is installed, an apparent missing
+        # parameter or unavailable action from coarse lexical matching is a
+        # hypothesis, not enough to establish a reply. Exact grounded calls
+        # and other independently supported native relations remain valid.
+        if isinstance(self.module,資料能力観測作用) and all(
+                v.関係名=="参照関係寄与:宣言ツール適合" and
+                any(f.startswith(("required-unobserved=","requested-action=")) for f in v.根拠)
+                for v in items):
+            return {}
         trace=tuple(dict.fromkeys(f"{v.関係名}: {s}" for v in items for s in v.根拠))
         return {cid:関係寄与(self.名称,1,trace)} if trace else {}

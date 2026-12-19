@@ -623,6 +623,28 @@ class CoreSupport(unittest.TestCase):
         r=判断(q,支援=支援設定(登録資料能力=(a,)))
         self.assertEqual(r["支援観測"]["推論作業記憶"]["module_observations"],0)
 
+    def test_registered_reader_requires_verification_of_weak_tool_gap(self):
+        import json
+        from nanodora import 命題観測
+        class Reader:
+            名前="independent-reader"
+            版="1"
+            def __init__(self,observed=None):
+                self.observed=observed
+            def 資料観測(self,q,c,refs,kind,memory):
+                return (命題観測(self.observed,("verified relation",)),) if self.observed else ()
+        req={"問い":"Plan transport from Osaka to Tokyo.",
+             "候補":[json.dumps({"name":"plan_transport","arguments":{"origin":"Osaka","destination":"Tokyo","transport_type":"train"}}),
+                     "Which transport type do you prefer?","I cannot plan transport."],
+             "資料":[{"識別子":"schema","本文":json.dumps({"name":"plan_transport","description":"Plan transport between cities.",
+                 "parameters":{"type":"object","properties":{"origin":{"type":"string"},"destination":{"type":"string"},
+                 "transport_type":{"type":"string","enum":["bus","train"]}},"required":["origin","destination","transport_type"]}})}]}
+        self.assertEqual(判断(req,支援=支援設定())["採用"]["本文"],req["候補"][1])
+        self.assertIsNone(判断(req,支援=支援設定(登録資料能力=(Reader(),)))["採用"])
+        self.assertEqual(判断(req,支援=支援設定(登録資料能力=(Reader(req["候補"][1]),)))["採用"]["本文"],req["候補"][1])
+        req["問い"]="Plan transport from Osaka to Tokyo by train."
+        self.assertEqual(判断(req,支援=支援設定(登録資料能力=(Reader(),)))["採用"]["本文"],req["候補"][0])
+
     def test_registered_document_projection_checks_entire_state(self):
         from nanodora.module_contract import 資料能力観測作用, 命題観測
         from nanodora.arithmetic_compiler import 能力HDSコンパイラ
