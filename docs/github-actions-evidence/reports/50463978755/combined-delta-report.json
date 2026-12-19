@@ -1,0 +1,133 @@
+{
+  "by_rule": {
+    "information_achromatic": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "information_bayes_risk": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "information_cache_ways": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "information_dyadic_entropy": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "information_identifier_growth": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "information_rgb_bits": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "information_z_channel": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "microeconomics_arc_elasticity": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "microeconomics_average_marginal": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "microeconomics_breakeven": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "microeconomics_cross_relation": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "microeconomics_cross_sign": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "microeconomics_integrated_cost": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "microeconomics_monopsony": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "microeconomics_revenue_elasticity": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    }
+  },
+  "scope": "new HDS decisions only; all 12032 prior proof digests compared",
+  "totals": {
+    "adopted": 15,
+    "correct": 15,
+    "off_answered": 0,
+    "off_correct": 0,
+    "proposed": 15,
+    "wrong": 0
+  }
+}

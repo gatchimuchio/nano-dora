@@ -1,0 +1,464 @@
+﻿2026-12-19T08:13:34.0685723Z Current runner version: '2.338.2'
+2026-12-19T08:13:34.0711095Z ##[group]Runner Image Provisioner
+2026-12-19T08:13:34.0712071Z Hosted Compute Agent
+2026-12-19T08:13:34.0712684Z Version: 20261111.635
+2026-12-19T08:13:34.0713321Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-19T08:13:34.0714183Z Build Date: 2026-11-11T01:49:01Z
+2026-12-19T08:13:34.0714901Z Worker ID: {69183153-5c71-4bf9-83db-ea6c2cbae71d}
+2026-12-19T08:13:34.0715654Z Region: westus
+2026-12-19T08:13:34.0716218Z Cloud: Azure
+2026-12-19T08:13:34.0716725Z ##[endgroup]
+2026-12-19T08:13:34.0719336Z ##[group]Operating System
+2026-12-19T08:13:34.0720037Z Ubuntu
+2026-12-19T08:13:34.0720622Z 24.04.5
+2026-12-19T08:13:34.0721160Z LTS
+2026-12-19T08:13:34.0721678Z ##[endgroup]
+2026-12-19T08:13:34.0722345Z ##[group]Runner Image
+2026-12-19T08:13:34.0722991Z Image: ubuntu-24.04
+2026-12-19T08:13:34.0723605Z Version: 20261129.29.1
+2026-12-19T08:13:34.0724898Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-19T08:13:34.0726528Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-19T08:13:34.0727916Z ##[endgroup]
+2026-12-19T08:13:34.0729142Z ##[group]GITHUB_TOKEN Permissions
+2026-12-19T08:13:34.0731348Z Contents: read
+2026-12-19T08:13:34.0732041Z Metadata: read
+2026-12-19T08:13:34.0732667Z ##[endgroup]
+2026-12-19T08:13:34.0734831Z Secret source: Actions
+2026-12-19T08:13:34.0735903Z Cache mode: write
+2026-12-19T08:13:34.0736611Z Prepare workflow directory
+2026-12-19T08:13:34.1085082Z Prepare all required actions
+2026-12-19T08:13:34.1134148Z Getting action download info
+2026-12-19T08:13:34.6009948Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-19T08:13:34.7688600Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-19T08:13:34.8751003Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-19T08:13:35.0604282Z Complete job name: full-audit
+2026-12-19T08:13:35.1617187Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-19T08:13:35.1618456Z with:
+2026-12-19T08:13:35.1618903Z   persist-credentials: false
+2026-12-19T08:13:35.1619403Z   fetch-depth: 0
+2026-12-19T08:13:35.1619858Z   repository: gatchimuchio/nano-dora
+2026-12-19T08:13:35.1623809Z   token: ***
+2026-12-19T08:13:35.1624230Z   ssh-strict: true
+2026-12-19T08:13:35.1624714Z   ssh-user: git
+2026-12-19T08:13:35.1625127Z   clean: true
+2026-12-19T08:13:35.1625574Z   sparse-checkout-cone-mode: true
+2026-12-19T08:13:35.1626095Z   fetch-tags: false
+2026-12-19T08:13:35.1626536Z   show-progress: true
+2026-12-19T08:13:35.1626988Z   lfs: false
+2026-12-19T08:13:35.1627555Z   submodules: false
+2026-12-19T08:13:35.1628017Z   set-safe-directory: true
+2026-12-19T08:13:35.1628523Z   allow-unsafe-pr-checkout: false
+2026-12-19T08:13:35.1629472Z ##[endgroup]
+2026-12-19T08:13:35.4329641Z Syncing repository: gatchimuchio/nano-dora
+2026-12-19T08:13:35.4332721Z ##[group]Getting Git version info
+2026-12-19T08:13:35.4334070Z Working directory is '/home/runner/work/nano-dora/nano-dora'
+2026-12-19T08:13:35.4335847Z [command]/usr/bin/git version
+2026-12-19T08:13:35.4414169Z git version 2.56.1
+2026-12-19T08:13:35.4441654Z ##[endgroup]
+2026-12-19T08:13:35.4459030Z Temporarily overriding HOME='/home/runner/work/_temp/686a89f6-e6cf-4460-9004-82f2eb29f8f5' before making global git config changes
+2026-12-19T08:13:35.4461685Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T08:13:35.4465585Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+2026-12-19T08:13:35.4530404Z Deleting the contents of '/home/runner/work/nano-dora/nano-dora'
+2026-12-19T08:13:35.4535647Z ##[group]Determining repository object format
+2026-12-19T08:13:35.4540854Z ##[endgroup]
+2026-12-19T08:13:35.4547860Z ##[group]Initializing the repository
+2026-12-19T08:13:35.4549711Z [command]/usr/bin/git init /home/runner/work/nano-dora/nano-dora
+2026-12-19T08:13:35.4698458Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-19T08:13:35.4701252Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-19T08:13:35.4702644Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-19T08:13:35.4704120Z hint: call:
+2026-12-19T08:13:35.4705095Z hint:
+2026-12-19T08:13:35.4705980Z hint: 	git config --global init.defaultBranch <name>
+2026-12-19T08:13:35.4707034Z hint:
+2026-12-19T08:13:35.4708226Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-19T08:13:35.4709791Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-19T08:13:35.4711064Z hint:
+2026-12-19T08:13:35.4711842Z hint: 	git branch -m <name>
+2026-12-19T08:13:35.4712811Z hint:
+2026-12-19T08:13:35.4713967Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-19T08:13:35.4715840Z Initialized empty Git repository in /home/runner/work/nano-dora/nano-dora/.git/
+2026-12-19T08:13:35.4729011Z [command]/usr/bin/git remote add origin https://github.com/gatchimuchio/nano-dora
+2026-12-19T08:13:35.4813892Z ##[endgroup]
+2026-12-19T08:13:35.4815361Z ##[group]Disabling automatic garbage collection
+2026-12-19T08:13:35.4816614Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-19T08:13:35.4859841Z ##[endgroup]
+2026-12-19T08:13:35.4860611Z ##[group]Setting up auth
+2026-12-19T08:13:35.4861159Z Removing SSH command configuration
+2026-12-19T08:13:35.4861948Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T08:13:35.4910692Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T08:13:35.5365859Z Removing HTTP extra header
+2026-12-19T08:13:35.5379602Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T08:13:35.5434431Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T08:13:35.5690329Z Removing includeIf entries pointing to credentials config files
+2026-12-19T08:13:35.5698116Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T08:13:35.5745705Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T08:13:35.5993089Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-19T08:13:35.6043746Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config
+2026-12-19T08:13:35.6088130Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config
+2026-12-19T08:13:35.6132442Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config
+2026-12-19T08:13:35.6181856Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config
+2026-12-19T08:13:35.6220243Z ##[endgroup]
+2026-12-19T08:13:35.6221574Z ##[group]Fetching the repository
+2026-12-19T08:13:35.6230375Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-19T08:13:36.9262171Z From https://github.com/gatchimuchio/nano-dora
+2026-12-19T08:13:36.9264748Z  * [new branch]      audit/decision-public-gap-map -> origin/audit/decision-public-gap-map
+2026-12-19T08:13:36.9268380Z  * [new branch]      audit/evalsafe-completeness-capability -> origin/audit/evalsafe-completeness-capability
+2026-12-19T08:13:36.9272188Z  * [new branch]      audit/evalsafe-ordinal-capability -> origin/audit/evalsafe-ordinal-capability
+2026-12-19T08:13:36.9276110Z  * [new branch]      audit/evalsafe-public-remeasurement -> origin/audit/evalsafe-public-remeasurement
+2026-12-19T08:13:36.9280028Z  * [new branch]      audit/evalsafe-rubric-structure -> origin/audit/evalsafe-rubric-structure
+2026-12-19T08:13:36.9283128Z  * [new branch]      audit/hle-graph-congruence -> origin/audit/hle-graph-congruence
+2026-12-19T08:13:36.9286655Z  * [new branch]      audit/mmlu-architecture-capability -> origin/audit/mmlu-architecture-capability
+2026-12-19T08:13:36.9290642Z  * [new branch]      audit/mmlu-capability-gap-map -> origin/audit/mmlu-capability-gap-map
+2026-12-19T08:13:36.9293757Z  * [new branch]      audit/mmlu-categorical-capability -> origin/audit/mmlu-categorical-capability
+2026-12-19T08:13:36.9296412Z  * [new branch]      audit/mmlu-combined-info-econ -> origin/audit/mmlu-combined-info-econ
+2026-12-19T08:13:36.9299534Z  * [new branch]      audit/mmlu-composition-capability -> origin/audit/mmlu-composition-capability
+2026-12-19T08:13:36.9302506Z  * [new branch]      audit/mmlu-dimensions-capability -> origin/audit/mmlu-dimensions-capability
+2026-12-19T08:13:36.9306264Z  * [new branch]      audit/mmlu-genetics-capability -> origin/audit/mmlu-genetics-capability
+2026-12-19T08:13:36.9309123Z  * [new branch]      audit/mmlu-grammar-gap-map -> origin/audit/mmlu-grammar-gap-map
+2026-12-19T08:13:36.9311777Z  * [new branch]      audit/mmlu-information-capability -> origin/audit/mmlu-information-capability
+2026-12-19T08:13:36.9314723Z  * [new branch]      audit/mmlu-local-remeasurement -> origin/audit/mmlu-local-remeasurement
+2026-12-19T08:13:36.9318141Z  * [new branch]      audit/mmlu-microeconomics-capability -> origin/audit/mmlu-microeconomics-capability
+2026-12-19T08:13:36.9321017Z  * [new branch]      codex/mmlu-core-seed-37c298b2 -> origin/codex/mmlu-core-seed-37c298b2
+2026-12-19T08:13:36.9322959Z  * [new branch]      main                   -> origin/main
+2026-12-19T08:13:36.9324561Z  * [new tag]         codex/backup-main      -> codex/backup-main
+2026-12-19T08:13:36.9327026Z  * [new tag]         codex/backup-main-prev -> codex/backup-main-prev
+2026-12-19T08:13:36.9330021Z  * [new tag]         v0.2.0b12              -> v0.2.0b12
+2026-12-19T08:13:36.9335852Z [command]/usr/bin/git branch --list --remote origin/audit/mmlu-combined-info-econ
+2026-12-19T08:13:36.9339338Z   origin/audit/mmlu-combined-info-econ
+2026-12-19T08:13:36.9344266Z [command]/usr/bin/git rev-parse refs/remotes/origin/audit/mmlu-combined-info-econ
+2026-12-19T08:13:36.9375298Z 6c08a085eea448b8ccc9db047871870000d83d6d
+2026-12-19T08:13:36.9381743Z ##[endgroup]
+2026-12-19T08:13:36.9384018Z ##[group]Determining the checkout info
+2026-12-19T08:13:36.9386470Z ##[endgroup]
+2026-12-19T08:13:36.9387912Z [command]/usr/bin/git sparse-checkout disable
+2026-12-19T08:13:36.9459454Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-19T08:13:36.9501621Z ##[group]Checking out the ref
+2026-12-19T08:13:36.9505514Z [command]/usr/bin/git checkout --progress --force -B audit/mmlu-combined-info-econ refs/remotes/origin/audit/mmlu-combined-info-econ
+2026-12-19T08:13:37.0244097Z Switched to a new branch 'audit/mmlu-combined-info-econ'
+2026-12-19T08:13:37.0249856Z branch 'audit/mmlu-combined-info-econ' set up to track 'origin/audit/mmlu-combined-info-econ'.
+2026-12-19T08:13:37.0262410Z ##[endgroup]
+2026-12-19T08:13:37.0318618Z [command]/usr/bin/git log -1 --format=%H
+2026-12-19T08:13:37.0354824Z 6c08a085eea448b8ccc9db047871870000d83d6d
+2026-12-19T08:13:37.0365585Z ##[group]Removing auth
+2026-12-19T08:13:37.0366715Z Removing SSH command configuration
+2026-12-19T08:13:37.0370268Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T08:13:37.0415810Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T08:13:37.0662055Z Removing HTTP extra header
+2026-12-19T08:13:37.0665769Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T08:13:37.0712024Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T08:13:37.0960680Z Removing includeIf entries pointing to credentials config files
+2026-12-19T08:13:37.0965780Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T08:13:37.1010822Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+2026-12-19T08:13:37.1014023Z includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+2026-12-19T08:13:37.1016885Z includeif.gitdir:/github/workspace/.git.path
+2026-12-19T08:13:37.1019328Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-19T08:13:37.1024150Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path
+2026-12-19T08:13:37.1057602Z /home/runner/work/_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config
+2026-12-19T08:13:37.1071584Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git.path /home/runner/work/_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config
+2026-12-19T08:13:37.1121028Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path
+2026-12-19T08:13:37.1155349Z /home/runner/work/_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config
+2026-12-19T08:13:37.1261428Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nano-dora/nano-dora/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config
+2026-12-19T08:13:37.1263471Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-19T08:13:37.1264240Z /github/runner_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config
+2026-12-19T08:13:37.1272626Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config
+2026-12-19T08:13:37.1315368Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-19T08:13:37.1347592Z /github/runner_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config
+2026-12-19T08:13:37.1356760Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config
+2026-12-19T08:13:37.1399278Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T08:13:37.1643721Z Removing credentials config '/home/runner/work/_temp/git-credentials-adf04b5f-7796-40f3-b8ec-73239fdcc12f.config'
+2026-12-19T08:13:37.1653715Z ##[endgroup]
+2026-12-19T08:13:37.1928633Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+2026-12-19T08:13:37.1929207Z with:
+2026-12-19T08:13:37.1929493Z   python-version: 3.12
+2026-12-19T08:13:37.1929811Z   check-latest: false
+2026-12-19T08:13:37.1932636Z   token: ***
+2026-12-19T08:13:37.1932940Z   update-environment: true
+2026-12-19T08:13:37.1933299Z   allow-prereleases: false
+2026-12-19T08:13:37.1933671Z   freethreaded: false
+2026-12-19T08:13:37.1934214Z ##[endgroup]
+2026-12-19T08:13:37.3317582Z ##[group]Installed versions
+2026-12-19T08:13:37.3419245Z Successfully set up CPython (3.12.16)
+2026-12-19T08:13:37.3420488Z ##[endgroup]
+2026-12-19T08:13:37.3596430Z ##[group]Run set -euo pipefail
+2026-12-19T08:13:37.3596986Z [36;1mset -euo pipefail[0m
+2026-12-19T08:13:37.3597657Z [36;1mpython -m venv /tmp/nano-audit-venv[0m
+2026-12-19T08:13:37.3598268Z [36;1m/tmp/nano-audit-venv/bin/python -m pip install . pyarrow==20.0.0[0m
+2026-12-19T08:13:37.3598880Z [36;1m/tmp/nano-audit-venv/bin/python -m pip check[0m
+2026-12-19T08:13:37.3599449Z [36;1m/tmp/nano-audit-venv/bin/python -m unittest discover -s tests[0m
+2026-12-19T08:13:37.3659378Z shell: /usr/bin/bash -e {0}
+2026-12-19T08:13:37.3660247Z env:
+2026-12-19T08:13:37.3660997Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:13:37.3662059Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T08:13:37.3663047Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:13:37.3663895Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:13:37.3664851Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:13:37.3665783Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T08:13:37.3666578Z ##[endgroup]
+2026-12-19T08:13:40.5413030Z Processing /home/runner/work/nano-dora/nano-dora
+2026-12-19T08:13:40.5430208Z   Installing build dependencies: started
+2026-12-19T08:13:41.7566529Z   Installing build dependencies: finished with status 'done'
+2026-12-19T08:13:41.7574648Z   Getting requirements to build wheel: started
+2026-12-19T08:13:42.0397952Z   Getting requirements to build wheel: finished with status 'done'
+2026-12-19T08:13:42.0409499Z   Preparing metadata (pyproject.toml): started
+2026-12-19T08:13:42.2382782Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-12-19T08:13:42.3837859Z Collecting pyarrow==20.0.0
+2026-12-19T08:13:42.4357778Z   Downloading pyarrow-20.0.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+2026-12-19T08:13:42.4412689Z Collecting minidora-notnn@ git+https://github.com/gatchimuchio/MINIDORA-BETA.git@fe5822de63644bdaea9208a98046f71684dffae2 (from nano-dora==0.2.0b12)
+2026-12-19T08:13:42.4416113Z   Cloning https://github.com/gatchimuchio/MINIDORA-BETA.git (to revision fe5822de63644bdaea9208a98046f71684dffae2) to /tmp/pip-install-87ki0lqp/minidora-notnn_d103713317dd4d48922f1221be64390e
+2026-12-19T08:13:42.4439230Z   Running command git clone --filter=blob:none --quiet https://github.com/gatchimuchio/MINIDORA-BETA.git /tmp/pip-install-87ki0lqp/minidora-notnn_d103713317dd4d48922f1221be64390e
+2026-12-19T08:13:44.7054208Z   Running command git rev-parse -q --verify 'sha^fe5822de63644bdaea9208a98046f71684dffae2'
+2026-12-19T08:13:44.7075299Z   Running command git fetch -q https://github.com/gatchimuchio/MINIDORA-BETA.git fe5822de63644bdaea9208a98046f71684dffae2
+2026-12-19T08:13:44.9714141Z   Running command git checkout -q fe5822de63644bdaea9208a98046f71684dffae2
+2026-12-19T08:13:45.5309661Z   Resolved https://github.com/gatchimuchio/MINIDORA-BETA.git to commit fe5822de63644bdaea9208a98046f71684dffae2
+2026-12-19T08:13:45.5347175Z   Installing build dependencies: started
+2026-12-19T08:13:46.6171953Z   Installing build dependencies: finished with status 'done'
+2026-12-19T08:13:46.6177248Z   Getting requirements to build wheel: started
+2026-12-19T08:13:46.8211616Z   Getting requirements to build wheel: finished with status 'done'
+2026-12-19T08:13:46.8220899Z   Preparing metadata (pyproject.toml): started
+2026-12-19T08:13:47.0259379Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-12-19T08:13:47.0591953Z Collecting SudachiPy==0.6.11 (from minidora-notnn@ git+https://github.com/gatchimuchio/MINIDORA-BETA.git@fe5822de63644bdaea9208a98046f71684dffae2->nano-dora==0.2.0b12)
+2026-12-19T08:13:47.0725539Z   Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (12 kB)
+2026-12-19T08:13:47.0969740Z Collecting SudachiDict-core==20260723 (from minidora-notnn@ git+https://github.com/gatchimuchio/MINIDORA-BETA.git@fe5822de63644bdaea9208a98046f71684dffae2->nano-dora==0.2.0b12)
+2026-12-19T08:13:47.1090993Z   Downloading sudachidict_core-20260723-py3-none-any.whl.metadata (2.7 kB)
+2026-12-19T08:13:47.1267953Z Downloading pyarrow-20.0.0-cp312-cp312-manylinux_2_28_x86_64.whl (42.3 MB)
+2026-12-19T08:13:47.3695131Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.3/42.3 MB 195.0 MB/s eta 0:00:00
+2026-12-19T08:13:47.3812110Z Downloading sudachidict_core-20260723-py3-none-any.whl (72.3 MB)
+2026-12-19T08:13:47.8646170Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.3/72.3 MB 150.2 MB/s eta 0:00:00
+2026-12-19T08:13:47.8772461Z Downloading sudachipy-0.6.11-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.6 MB)
+2026-12-19T08:13:47.8937932Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 105.9 MB/s eta 0:00:00
+2026-12-19T08:13:47.9882462Z Building wheels for collected packages: nano-dora, minidora-notnn
+2026-12-19T08:13:47.9891548Z   Building wheel for nano-dora (pyproject.toml): started
+2026-12-19T08:13:48.2721739Z   Building wheel for nano-dora (pyproject.toml): finished with status 'done'
+2026-12-19T08:13:48.2731384Z   Created wheel for nano-dora: filename=nano_dora-0.2.0b12-py3-none-any.whl size=328029 sha256=18bcde72d64bf004c08d7ceb4fb7f4e763efe7bc4a7aa0f96436578ce203b507
+2026-12-19T08:13:48.2733596Z   Stored in directory: /home/runner/.cache/pip/wheels/e4/b5/b5/a59d1a72bba0431ebfabcc66a601786dfc0ebfbc5f7d8fddbc
+2026-12-19T08:13:48.2831476Z   Building wheel for minidora-notnn (pyproject.toml): started
+2026-12-19T08:13:48.8434842Z   Building wheel for minidora-notnn (pyproject.toml): finished with status 'done'
+2026-12-19T08:13:48.8454492Z   Created wheel for minidora-notnn: filename=minidora_notnn-0.6.0b1-py3-none-any.whl size=1195654 sha256=2e554333731d35e35124bcb3a57de40f31a0c38ce18a6feac78bd7be0fc306c1
+2026-12-19T08:13:48.8456502Z   Stored in directory: /home/runner/.cache/pip/wheels/37/52/0c/f67b33c1784c54b84564d15dd5a7c2654449df9d7d159c9a94
+2026-12-19T08:13:48.8512571Z Successfully built nano-dora minidora-notnn
+2026-12-19T08:13:48.8799612Z Installing collected packages: SudachiPy, SudachiDict-core, pyarrow, minidora-notnn, nano-dora
+2026-12-19T08:13:52.1566844Z Successfully installed SudachiDict-core-20260723 SudachiPy-0.6.11 minidora-notnn-0.6.0b1 nano-dora-0.2.0b12 pyarrow-20.0.0
+2026-12-19T08:13:52.2444147Z 
+2026-12-19T08:13:52.2444787Z [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+2026-12-19T08:13:52.2445301Z [notice] To update, run: python -m pip install --upgrade pip
+2026-12-19T08:13:52.5793287Z No broken requirements found.
+2026-12-19T08:16:24.5138756Z .....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+2026-12-19T08:16:24.5145689Z ----------------------------------------------------------------------
+2026-12-19T08:16:24.5146790Z Ran 1269 tests in 149.842s
+2026-12-19T08:16:24.5147028Z 
+2026-12-19T08:16:24.5147148Z OK
+2026-12-19T08:16:24.5150729Z {"input_rows": 2, "questions_sha256": "a5b8b43dd1a884d91f06e58939078ece40839cd164c4be12fe41f09dd09a73c8", "order_sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684", "baseline_rows_sha256": "a978d0055e6bdc7c30ce598d09ebd3ee798b8d8a05069f6167676a501678ed1a", "gold_available_to_inference": false, "labels_sha256_verified_outside_inference": "c724929c772fdda77f8db6d1fa6bc7ced24467e6ab03132612b83febaa95c442", "test_parquet_sha256_verified_outside_inference": "ddcfa65199891d2b420b2f90fa1e3602c38bf025020a2357c3b2dd2e7f9aae3a"}
+2026-12-19T08:16:24.5154665Z {"state": "COMPLETE", "rows": 2, "off_correct": 1, "on_correct": 2, "fires": 1, "accepted": 1, "improvements": 1, "regressions": 0, "net_correct_change": 1, "verification": "matched"}
+2026-12-19T08:16:24.5831463Z ##[group]Run set -euo pipefail
+2026-12-19T08:16:24.5831814Z [36;1mset -euo pipefail[0m
+2026-12-19T08:16:24.5832062Z [36;1mumask 077[0m
+2026-12-19T08:16:24.5832300Z [36;1mmkdir -p "$RUNNER_TEMP/mmlu-score"[0m
+2026-12-19T08:16:24.5832652Z [36;1mcurl --fail --location --retry 4 --max-time 300 \[0m
+2026-12-19T08:16:24.5833388Z [36;1m  'https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet' \[0m
+2026-12-19T08:16:24.5834097Z [36;1m  -o "$RUNNER_TEMP/mmlu-score/test.parquet"[0m
+2026-12-19T08:16:24.5834439Z [36;1m/tmp/nano-audit-venv/bin/python - <<'PY'[0m
+2026-12-19T08:16:24.5834734Z [36;1mimport hashlib, json, os[0m
+2026-12-19T08:16:24.5834990Z [36;1mfrom pathlib import Path[0m
+2026-12-19T08:16:24.5835249Z [36;1mimport pyarrow.parquet as pq[0m
+2026-12-19T08:16:24.5835594Z [36;1mp=Path(os.environ["RUNNER_TEMP"])/"mmlu-score/test.parquet"[0m
+2026-12-19T08:16:24.5836265Z [36;1massert hashlib.sha256(p.read_bytes()).hexdigest()=="0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"[0m
+2026-12-19T08:16:24.5836906Z [36;1mrows=pq.read_table(p,columns=["question","options"]).to_pylist()[0m
+2026-12-19T08:16:24.5837272Z [36;1massert len(rows)==12032[0m
+2026-12-19T08:16:24.5837837Z [36;1massert all(set(r)=={"question","options"} for r in rows)[0m
+2026-12-19T08:16:24.5838239Z [36;1mout=Path("/tmp/mmlu-audit-questions.jsonl")[0m
+2026-12-19T08:16:24.5838582Z [36;1mwith out.open("w",encoding="utf-8") as f:[0m
+2026-12-19T08:16:24.5838878Z [36;1m    for r in rows:[0m
+2026-12-19T08:16:24.5839160Z [36;1m        f.write(json.dumps(r,ensure_ascii=False)+"\n")[0m
+2026-12-19T08:16:24.5839678Z [36;1mprint(json.dumps({"rows":len(rows),"input_sha256":hashlib.sha256(out.read_bytes()).hexdigest()}))[0m
+2026-12-19T08:16:24.5840132Z [36;1mPY[0m
+2026-12-19T08:16:24.5840551Z [36;1msudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-audit[0m
+2026-12-19T08:16:24.5841163Z [36;1msudo install -d -o nano-audit -g nogroup -m 700 /tmp/mmlu-audit-out[0m
+2026-12-19T08:16:24.5841670Z [36;1msudo install -d -o root -g root -m 755 /tmp/mmlu-audit-modules[0m
+2026-12-19T08:16:24.5842284Z [36;1msudo cp benchmarks/mmlu-pro/mmlu_*.py benchmarks/mmlu-pro/measure_local_impact.py /tmp/mmlu-audit-modules/[0m
+2026-12-19T08:16:24.5842963Z [36;1msudo chown root:root /tmp/mmlu-audit-modules/*.py /tmp/mmlu-audit-questions.jsonl[0m
+2026-12-19T08:16:24.5843524Z [36;1msudo chmod 444 /tmp/mmlu-audit-modules/*.py /tmp/mmlu-audit-questions.jsonl[0m
+2026-12-19T08:16:24.5843963Z [36;1msudo chmod -R a+rX /tmp/nano-audit-venv[0m
+2026-12-19T08:16:24.5844373Z [36;1msudo -u nano-audit test ! -r "$RUNNER_TEMP/mmlu-score/test.parquet"[0m
+2026-12-19T08:16:24.5844879Z [36;1msudo -u nano-audit test ! -w /tmp/mmlu-audit-modules/measure_local_impact.py[0m
+2026-12-19T08:16:24.5845435Z [36;1msudo -u nano-audit /tmp/nano-audit-venv/bin/python -c 'import nanodora,minidora'[0m
+2026-12-19T08:16:24.5890183Z shell: /usr/bin/bash -e {0}
+2026-12-19T08:16:24.5890434Z env:
+2026-12-19T08:16:24.5890870Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:16:24.5891315Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T08:16:24.5891754Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:16:24.5892134Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:16:24.5892521Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:16:24.5892903Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T08:16:24.5893221Z ##[endgroup]
+2026-12-19T08:16:24.6049067Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-19T08:16:24.6049875Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-19T08:16:24.6050361Z 
+2026-12-19T08:16:24.7164748Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-19T08:16:24.7165527Z 100  1092  100  1092    0     0   9783      0 --:--:-- --:--:-- --:--:--  9837
+2026-12-19T08:16:24.9542046Z 
+2026-12-19T08:16:24.9542574Z 100 4047k  100 4047k    0     0  11.3M      0 --:--:-- --:--:-- --:--:-- 11.3M
+2026-12-19T08:16:25.4445279Z {"rows": 12032, "input_sha256": "ea816b252d4ebddc824c2cda22346a54fa17dcc84fc2de5b58a06fec1c57c431"}
+2026-12-19T08:16:26.0513853Z ##[group]Run set -euo pipefail
+2026-12-19T08:16:26.0514216Z [36;1mset -euo pipefail[0m
+2026-12-19T08:16:26.0514563Z [36;1msudo install -d -o root -g root -m 755 /tmp/nano-audit-old[0m
+2026-12-19T08:16:26.0515196Z [36;1mgit archive 672c059f06537c78237f4122ac629d56d2911eb0 benchmarks/mmlu-pro | sudo tar -x -C /tmp/nano-audit-old[0m
+2026-12-19T08:16:26.0515798Z [36;1msudo chmod -R a+rX /tmp/nano-audit-old[0m
+2026-12-19T08:16:26.0516138Z [36;1mcat >/tmp/combined_delta_scan.py <<'PY'[0m
+2026-12-19T08:16:26.0516432Z [36;1mimport json,sys[0m
+2026-12-19T08:16:26.0516733Z [36;1mfrom concurrent.futures import ProcessPoolExecutor[0m
+2026-12-19T08:16:26.0517169Z [36;1mfrom mmlu_pro_proof import find_proof,verify_proof,proof_digest[0m
+2026-12-19T08:16:26.0517826Z [36;1mdef check(row):[0m
+2026-12-19T08:16:26.0518088Z [36;1m    q,c=row["question"],row["options"][0m
+2026-12-19T08:16:26.0518374Z [36;1m    p=find_proof(q,c)[0m
+2026-12-19T08:16:26.0518648Z [36;1m    if p is None:return None[0m
+2026-12-19T08:16:26.0518931Z [36;1m    assert verify_proof(q,c,p)[0m
+2026-12-19T08:16:26.0519282Z [36;1m    return [p.rule,proof_digest(p)][0m
+2026-12-19T08:16:26.0519567Z [36;1mif __name__=="__main__":[0m
+2026-12-19T08:16:26.0520043Z [36;1m    with open("/tmp/mmlu-audit-questions.jsonl") as f, ProcessPoolExecutor(max_workers=4) as pool:[0m
+2026-12-19T08:16:26.0520622Z [36;1m        for p in pool.map(check,map(json.loads,f),chunksize=16):[0m
+2026-12-19T08:16:26.0520996Z [36;1m            print(json.dumps(p))[0m
+2026-12-19T08:16:26.0521254Z [36;1mPY[0m
+2026-12-19T08:16:26.0521433Z [36;1mcd /tmp[0m
+2026-12-19T08:16:26.0522263Z [36;1msudo -u nano-audit -- env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/tmp/nano-audit-old/benchmarks/mmlu-pro /tmp/nano-audit-venv/bin/python /tmp/combined_delta_scan.py > /tmp/prior-combined.jsonl[0m
+2026-12-19T08:16:26.0523707Z [36;1msudo -u nano-audit -- env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/tmp/mmlu-audit-modules /tmp/nano-audit-venv/bin/python /tmp/combined_delta_scan.py > /tmp/current-combined.jsonl[0m
+2026-12-19T08:16:26.0524570Z [36;1m/tmp/nano-audit-venv/bin/python - <<'PY'[0m
+2026-12-19T08:16:26.0524885Z [36;1mfrom collections import Counter[0m
+2026-12-19T08:16:26.0525145Z [36;1mimport json[0m
+2026-12-19T08:16:26.0525362Z [36;1mfrom pathlib import Path[0m
+2026-12-19T08:16:26.0525789Z [36;1mold=list(map(json.loads,Path("/tmp/prior-combined.jsonl").read_text().splitlines()))[0m
+2026-12-19T08:16:26.0526410Z [36;1mnew=list(map(json.loads,Path("/tmp/current-combined.jsonl").read_text().splitlines()))[0m
+2026-12-19T08:16:26.0526977Z [36;1massert len(old)==len(new)==12032 and sum(p is not None for p in old)==1760[0m
+2026-12-19T08:16:26.0527857Z [36;1massert all(x==y for x,y in zip(old,new) if x is not None)[0m
+2026-12-19T08:16:26.0528327Z [36;1mdelta=[i for i,(x,y) in enumerate(zip(old,new)) if x is None and y is not None][0m
+2026-12-19T08:16:26.0528913Z [36;1massert delta and all(new[i][0].startswith(("information_","microeconomics_")) for i in delta)[0m
+2026-12-19T08:16:26.0529625Z [36;1mprint(json.dumps({"prior_proofs_exact":1760,"added_by_rule":dict(Counter(new[i][0] for i in delta))},sort_keys=True))[0m
+2026-12-19T08:16:26.0530266Z [36;1mPath("/tmp/combined-delta.json").write_text(json.dumps(delta))[0m
+2026-12-19T08:16:26.0530617Z [36;1mPY[0m
+2026-12-19T08:16:26.0530837Z [36;1msudo chmod 444 /tmp/combined-delta.json[0m
+2026-12-19T08:16:26.0574065Z shell: /usr/bin/bash -e {0}
+2026-12-19T08:16:26.0574315Z env:
+2026-12-19T08:16:26.0574580Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:16:26.0575029Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T08:16:26.0575497Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:16:26.0575896Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:16:26.0576306Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:16:26.0576887Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T08:16:26.0577228Z ##[endgroup]
+2026-12-19T08:26:42.3572971Z {"added_by_rule": {"information_achromatic": 1, "information_bayes_risk": 1, "information_cache_ways": 1, "information_dyadic_entropy": 1, "information_identifier_growth": 1, "information_rgb_bits": 1, "information_z_channel": 1, "microeconomics_arc_elasticity": 1, "microeconomics_average_marginal": 1, "microeconomics_breakeven": 1, "microeconomics_cross_relation": 1, "microeconomics_cross_sign": 1, "microeconomics_integrated_cost": 1, "microeconomics_monopsony": 1, "microeconomics_revenue_elasticity": 1}, "prior_proofs_exact": 1760}
+2026-12-19T08:26:42.3730503Z ##[group]Run set -euo pipefail
+2026-12-19T08:26:42.3730896Z [36;1mset -euo pipefail[0m
+2026-12-19T08:26:42.3731203Z [36;1mcat >/tmp/combined_delta_infer.py <<'PY'[0m
+2026-12-19T08:26:42.3731526Z [36;1mimport json[0m
+2026-12-19T08:26:42.3731758Z [36;1mfrom pathlib import Path[0m
+2026-12-19T08:26:42.3732101Z [36;1mfrom concurrent.futures import ProcessPoolExecutor[0m
+2026-12-19T08:26:42.3732554Z [36;1mfrom mmlu_pro_proof import find_proof,verify_proof,proof_digest[0m
+2026-12-19T08:26:42.3732963Z [36;1mfrom measure_local_impact import compare[0m
+2026-12-19T08:26:42.3733270Z [36;1mdef check(row):[0m
+2026-12-19T08:26:42.3733531Z [36;1m    q,c=row["question"],row["options"][0m
+2026-12-19T08:26:42.3733834Z [36;1m    p=find_proof(q,c)[0m
+2026-12-19T08:26:42.3734127Z [36;1m    assert p is not None and verify_proof(q,c,p)[0m
+2026-12-19T08:26:42.3734448Z [36;1m    return compare((q,c,p))[0m
+2026-12-19T08:26:42.3734705Z [36;1mif __name__=="__main__":[0m
+2026-12-19T08:26:42.3735198Z [36;1m    all_rows=list(map(json.loads,Path("/tmp/mmlu-audit-questions.jsonl").open(encoding="utf-8")))[0m
+2026-12-19T08:26:42.3735808Z [36;1m    selected=json.loads(Path("/tmp/combined-delta.json").read_text())[0m
+2026-12-19T08:26:42.3736255Z [36;1m    with ProcessPoolExecutor(max_workers=4) as pool:[0m
+2026-12-19T08:26:42.3736676Z [36;1m        results=list(pool.map(check,(all_rows[i] for i in selected)))[0m
+2026-12-19T08:26:42.3737262Z [36;1m    Path("/tmp/mmlu-audit-out/combined-results.json").write_text(json.dumps(results,sort_keys=True))[0m
+2026-12-19T08:26:42.3738186Z [36;1mPY[0m
+2026-12-19T08:26:42.3738379Z [36;1mcd /tmp[0m
+2026-12-19T08:26:42.3739057Z [36;1msudo -u nano-audit -- env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/tmp/mmlu-audit-modules /tmp/nano-audit-venv/bin/python /tmp/combined_delta_infer.py[0m
+2026-12-19T08:26:42.3782377Z shell: /usr/bin/bash -e {0}
+2026-12-19T08:26:42.3782627Z env:
+2026-12-19T08:26:42.3782909Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:26:42.3783356Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T08:26:42.3783992Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:26:42.3784391Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:26:42.3784779Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:26:42.3785167Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T08:26:42.3785490Z ##[endgroup]
+2026-12-19T08:26:56.4732085Z ##[group]Run set -euo pipefail
+2026-12-19T08:26:56.4732445Z [36;1mset -euo pipefail[0m
+2026-12-19T08:26:56.4732754Z [36;1msudo chown -R "$USER":"$USER" /tmp/mmlu-audit-out[0m
+2026-12-19T08:26:56.4733124Z [36;1m/tmp/nano-audit-venv/bin/python - <<'PY'[0m
+2026-12-19T08:26:56.4733440Z [36;1mfrom collections import Counter[0m
+2026-12-19T08:26:56.4733717Z [36;1mimport json,os[0m
+2026-12-19T08:26:56.4733950Z [36;1mfrom pathlib import Path[0m
+2026-12-19T08:26:56.4734214Z [36;1mimport pyarrow.parquet as pq[0m
+2026-12-19T08:26:56.4734775Z [36;1mscore=pq.read_table(Path(os.environ["RUNNER_TEMP"])/"mmlu-score/test.parquet",columns=["answer_index"]).to_pylist()[0m
+2026-12-19T08:26:56.4735461Z [36;1mselected=json.loads(Path("/tmp/combined-delta.json").read_text())[0m
+2026-12-19T08:26:56.4735934Z [36;1mraw=Path("/tmp/mmlu-audit-out/combined-results.json")[0m
+2026-12-19T08:26:56.4736303Z [36;1mresults=json.loads(raw.read_text())[0m
+2026-12-19T08:26:56.4736769Z [36;1mrules={}[0m
+2026-12-19T08:26:56.4737188Z [36;1mfor i,r in zip(selected,results,strict=True):[0m
+2026-12-19T08:26:56.4737925Z [36;1m    t=score[i]["answer_index"][0m
+2026-12-19T08:26:56.4738492Z [36;1m    c=rules.setdefault(r["rule"],Counter())[0m
+2026-12-19T08:26:56.4738882Z [36;1m    c["proposed"]+=1[0m
+2026-12-19T08:26:56.4739136Z [36;1m    c["adopted"]+=int(r["adopted"])[0m
+2026-12-19T08:26:56.4739453Z [36;1m    c["correct"]+=int(r["adopted"] and r["on"]==t)[0m
+2026-12-19T08:26:56.4739797Z [36;1m    c["wrong"]+=int(r["adopted"] and r["on"]!=t)[0m
+2026-12-19T08:26:56.4740118Z [36;1m    c["off_correct"]+=int(r["off"]==t)[0m
+2026-12-19T08:26:56.4740436Z [36;1m    c["off_answered"]+=int(r["off"] is not None)[0m
+2026-12-19T08:26:56.4740744Z [36;1mtotals=Counter()[0m
+2026-12-19T08:26:56.4741000Z [36;1mfor c in rules.values():totals.update(c)[0m
+2026-12-19T08:26:56.4741669Z [36;1mreport={"scope":"new HDS decisions only; all 12032 prior proof digests compared","totals":dict(totals),"by_rule":{k:dict(v) for k,v in rules.items()}}[0m
+2026-12-19T08:26:56.4742337Z [36;1mprint(json.dumps(report,sort_keys=True))[0m
+2026-12-19T08:26:56.4742928Z [36;1m(Path(os.environ["RUNNER_TEMP"])/"combined-delta-report.json").write_text(json.dumps(report,sort_keys=True,indent=2)+"\n")[0m
+2026-12-19T08:26:56.4743690Z [36;1massert totals["adopted"]==totals["correct"]==totals["proposed"] and totals["off_answered"]==0[0m
+2026-12-19T08:26:56.4744150Z [36;1mPY[0m
+2026-12-19T08:26:56.4786266Z shell: /usr/bin/bash -e {0}
+2026-12-19T08:26:56.4786517Z env:
+2026-12-19T08:26:56.4786794Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:26:56.4787235Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T08:26:56.4787939Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:26:56.4788342Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:26:56.4788749Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:26:56.4789141Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T08:26:56.4789463Z ##[endgroup]
+2026-12-19T08:26:56.6303203Z {"by_rule": {"information_achromatic": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "information_bayes_risk": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "information_cache_ways": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "information_dyadic_entropy": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "information_identifier_growth": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "information_rgb_bits": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "information_z_channel": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "microeconomics_arc_elasticity": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "microeconomics_average_marginal": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "microeconomics_breakeven": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "microeconomics_cross_relation": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "microeconomics_cross_sign": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "microeconomics_integrated_cost": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "microeconomics_monopsony": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}, "microeconomics_revenue_elasticity": {"adopted": 1, "correct": 1, "off_answered": 0, "off_correct": 0, "proposed": 1, "wrong": 0}}, "scope": "new HDS decisions only; all 12032 prior proof digests compared", "totals": {"adopted": 15, "correct": 15, "off_answered": 0, "off_correct": 0, "proposed": 15, "wrong": 0}}
+2026-12-19T08:26:56.6562367Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-19T08:26:56.6562800Z with:
+2026-12-19T08:26:56.6563003Z   name: combined-delta-report
+2026-12-19T08:26:56.6563320Z   path: /home/runner/work/_temp/combined-delta-report.json
+2026-12-19T08:26:56.6563656Z   if-no-files-found: ignore
+2026-12-19T08:26:56.6563888Z   retention-days: 30
+2026-12-19T08:26:56.6564117Z   compression-level: 6
+2026-12-19T08:26:56.6564323Z   overwrite: false
+2026-12-19T08:26:56.6564531Z   include-hidden-files: false
+2026-12-19T08:26:56.6564757Z   archive: true
+2026-12-19T08:26:56.6564940Z env:
+2026-12-19T08:26:56.6565183Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:26:56.6565615Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-19T08:26:56.6566045Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:26:56.6566448Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:26:56.6566856Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-19T08:26:56.6567245Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-19T08:26:56.6567756Z ##[endgroup]
+2026-12-19T08:26:56.8092027Z With the provided path, there will be 1 file uploaded
+2026-12-19T08:26:56.8097932Z Artifact name is valid!
+2026-12-19T08:26:56.8098920Z Root directory input is valid!
+2026-12-19T08:26:57.1916446Z Uploading artifact: combined-delta-report.zip
+2026-12-19T08:26:57.1957260Z Beginning upload of artifact content to blob storage
+2026-12-19T08:26:57.5138336Z Uploaded bytes 509
+2026-12-19T08:26:57.5909892Z Finished uploading artifact content to blob storage!
+2026-12-19T08:26:57.5910914Z SHA256 digest of uploaded artifact is 3cd62c071f270b3c9d901a1058e9dc245dc9685cc55f4fae52cefb0ab255a10e
+2026-12-19T08:26:57.5911784Z Finalizing artifact upload
+2026-12-19T08:26:58.0822115Z Artifact combined-delta-report successfully finalized. Artifact ID 17299919185
+2026-12-19T08:26:58.0823391Z Artifact combined-delta-report has been successfully uploaded! Final size is 509 bytes. Artifact ID is 17299919185
+2026-12-19T08:26:58.0826776Z Artifact download URL: https://github.com/gatchimuchio/nano-dora/actions/runs/50463978755/artifacts/17299919185
+2026-12-19T08:26:58.1033429Z Post job cleanup.
+2026-12-19T08:26:58.2493112Z Post job cleanup.
+2026-12-19T08:26:58.3514574Z [command]/usr/bin/git version
+2026-12-19T08:26:58.3552655Z git version 2.56.1
+2026-12-19T08:26:58.3600815Z Temporarily overriding HOME='/home/runner/work/_temp/e4fb9da9-db07-4cca-a181-f87174c05bac' before making global git config changes
+2026-12-19T08:26:58.3602561Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T08:26:58.3607879Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nano-dora/nano-dora
+2026-12-19T08:26:58.3649481Z Removing SSH command configuration
+2026-12-19T08:26:58.3659058Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T08:26:58.3704505Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T08:26:58.4019785Z Removing HTTP extra header
+2026-12-19T08:26:58.4020863Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T08:26:58.4079969Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T08:26:58.4498438Z Removing includeIf entries pointing to credentials config files
+2026-12-19T08:26:58.4499648Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T08:26:58.4548434Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T08:26:58.5003373Z Cleaning up orphan processes

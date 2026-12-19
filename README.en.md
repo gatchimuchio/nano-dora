@@ -32,7 +32,7 @@ The core accepted 3,160 proposals and kept its original decision on the remainin
 
 | Benchmark | Scope and results |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,746 answers were correct (14.51%), 21 were wrong and 10,265 remained suspended. |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,754 answers were correct (14.58%), 21 were wrong and 10,257 remained suspended. |
 | [MMLU-Pro (earlier LIVE run)](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | In a separate run using the LIVE v13 baseline, the core scored 1,027/12,032 and v3 scored 1,033/12,032. |
 | [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | Full paired run plus three new paired decisions, rescored across all 6,611 reconstructed public rows: core 2,625 correct; with modules 2,938 correct, 3,367 wrong, 281 suspended, 25 input errors, 0 unmeasured. 627 of 629 accepted proposals correct; 314 already correct in the core (net gain 313). Format-balanced accuracy 36.83%, Decision Score 47.2244. The cohort exceeds the official count by 29; official score pending. |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | The core left all 509 questions unanswered in an approximate format. Additional directed-walk and linear-congruence rules passed [synthetic tests and exact proposal regression checks on all 10,034 public rows](https://github.com/gatchimuchio/nano-dora/actions/runs/50459554503). The new module has no full HLE result yet. |
@@ -41,6 +41,8 @@ The core accepted 3,160 proposals and kept its original decision on the remainin
 **Public Decision Index capability gaps.** A [proposal scan of all 10,034 rows](docs/github-actions-evidence/reports/50462082987/decision-public-proposal-gaps.json) found 3,160 verified proposals (all agreeing with the key) and 263 without a proposal in When2Call; the reconstructed EvalSafe cohort had 629 verified proposals (627 agreeing, 2 disagreeing) and 5,982 without a proposal. This is not a new HDS execution.
 
 **MMLU-Pro full reproduction (before information capability).** The [full paired HDS execution of all 12,032 items](https://github.com/gatchimuchio/nano-dora/actions/runs/50456448604) reproduced 1,739 correct, 21 wrong, 10,272 suspended and the complete output SHA-256 exactly. The score was unchanged in that run.
+
+**Microeconomics update.** The [combined delta audit](https://github.com/gatchimuchio/nano-dora/actions/runs/50463978755) preserved all 1,760 original proof digests and verified all 15 added HDS decisions (7 information, 8 microeconomics). Aggregate: 1,754 correct, 21 wrong, 10,257 suspended. A fresh combined full HDS run is pending.
 
 **Information capability update.** The [full paired HDS execution](https://github.com/gatchimuchio/nano-dora/actions/runs/50457526886) scored 1,746 correct, 21 wrong and 10,265 suspended across 12,032 items. All 1,760 prior proof digests matched; seven new proposals were all correct. Not a perfect score.
 

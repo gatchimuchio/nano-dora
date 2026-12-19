@@ -527,33 +527,37 @@
       "information": {
         "adopted": 7,
         "adopted_correct": 7
+      },
+      "microeconomics": {
+        "adopted": 8,
+        "adopted_correct": 8
       }
     },
-    "baseline": "Full paired HDS execution on all 12,032 fixed questions without reference material; previous 1,760 proof digests exact; 7 new correct, no new wrong.",
+    "baseline": "All 12,032 proof digests compared to previous 1,760; all 15 new proofs HDS-evaluated correctly. Information-only full HDS run retained as baseline (1,746 correct). Eight additional microeconomics items measured. Combined fresh full HDS run pending.",
     "impact": {
-      "adopted": 1767,
-      "adopted_correct": 1746,
-      "gain": 1746,
+      "adopted": 1775,
+      "adopted_correct": 1754,
+      "gain": 1754,
       "off_correct_on_proposed": 0,
-      "off_suspended": 1767,
-      "on_correct_on_proposed": 1746,
+      "off_suspended": 1775,
+      "on_correct_on_proposed": 1754,
       "on_suspended": 0,
-      "proposed": 1767,
+      "proposed": 1775,
       "regression": 0
     },
-    "impact_output_sha256": "4ca0501d9ebd3e8241804fce795e367a15e86e11fb0e0e79d29e7f480b919200",
+    "impact_output_sha256": null,
     "local_coverage": {
-      "adopted_fraction": 0.14685837765957446,
+      "adopted_fraction": 0.14752327127659576,
       "all_rows_correct": false,
       "denominator": 12032,
-      "known_correct": 1746,
-      "known_noncorrect": 10286,
-      "max_possible_correct": 1746,
+      "known_correct": 1754,
+      "known_noncorrect": 10278,
+      "max_possible_correct": 1754,
       "unmeasured": 0
     },
     "local_input_sha256": "ea816b252d4ebddc824c2cda22346a54fa17dcc84fc2de5b58a06fec1c57c431",
     "mode": "all_rows",
-    "net_correct": 1746,
+    "net_correct": 1754,
     "off": {
       "accuracy": 0,
       "correct": 0,
@@ -564,22 +568,40 @@
       "wrong_answers": 0
     },
     "on": {
-      "accuracy": 0.1451130319148936,
-      "correct": 1746,
+      "accuracy": 0.1457779255319149,
+      "correct": 1754,
       "state_counts": {
-        "COMMIT": 1767,
-        "SUSPEND": 10265
+        "COMMIT": 1775,
+        "SUSPEND": 10257
       },
-      "unanswered": 10265,
+      "unanswered": 10257,
       "wrong_answers": 21
     },
-    "output_sha256": "e3c2f8e44b2ff7d5afd3901ec754af27961f7138e38df8f62881e06c92128aff",
-    "previous_commit": "90f12944a5c15570f4cac28b51f685caa3dc3478",
+    "output_sha256": null,
+    "previous_commit": "1f25808ca9f318d81ab85b9b857221dadf8e2064",
     "rows": 12032,
     "source_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
     "version": "mmlu-pro-proof-v5-capabilities",
-    "full_run_commit": "c67a707dcb43ff8ba4bdb6e3e7753c3e9fd296c2",
-    "full_run_id": 50457526886
+    "full_run_commit": null,
+    "full_run_id": null,
+    "delta_run_id": 50463978755,
+    "delta_run_commit": "6c08a085eea448b8ccc9db047871870000d83d6d",
+    "previous_full_run": {
+      "run_id": 50457526886,
+      "commit": "c67a707dcb43ff8ba4bdb6e3e7753c3e9fd296c2",
+      "output_sha256": "e3c2f8e44b2ff7d5afd3901ec754af27961f7138e38df8f62881e06c92128aff",
+      "impact_output_sha256": "4ca0501d9ebd3e8241804fce795e367a15e86e11fb0e0e79d29e7f480b919200",
+      "on": {
+        "accuracy": 0.1451130319148936,
+        "correct": 1746,
+        "state_counts": {
+          "COMMIT": 1767,
+          "SUSPEND": 10265
+        },
+        "unanswered": 10265,
+        "wrong_answers": 21
+      }
+    }
   },
   "official_score": null,
   "source_revision": "MINIDORA-BETA fe5822de63644bdaea9208a98046f71684dffae2",
