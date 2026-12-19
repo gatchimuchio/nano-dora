@@ -691,7 +691,8 @@ def propose(question, choices, materials, kind):
             from . import authentication
             result = authentication.resolve(q, body)
             if result is None:
-                return None
+                from . import table_relations
+                return table_relations.resolve(question, choices, body, kind)
             truth, rule, facts = result
             return _seal(question, choices, body, kind, (labels.index(str(truth).lower()), rule, facts))
     elif repeated:
@@ -722,7 +723,11 @@ def propose(question, choices, materials, kind):
             elif findings:
                 return None
         if result is None:
-            return _record_fields(question, choices, materials, kind, labels, descriptions, body)
+            prior = _record_fields(question, choices, materials, kind, labels, descriptions, body)
+            if prior is not None:
+                return prior
+            from . import table_relations
+            return table_relations.resolve(question, choices, body, kind)
     return _seal(question, choices, body, kind, result)
 
 
