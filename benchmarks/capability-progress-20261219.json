@@ -885,6 +885,13 @@
       "proposal_count": 0,
       "adopted": false,
       "reason": "Strict field and claim predicate matching insufficient."
+    },
+    "rejected_vector_trial": {
+      "scope": "full 12032 question-only input, previously unproposed rows",
+      "proposal_count": 3,
+      "key_agreement": 3,
+      "adopted": false,
+      "reason": "Small coverage; optional symbolic algebra dependency and unverified general integration/resource bounds. Does not meet broad capability expansion objective."
     }
   },
   "official_score": null,
