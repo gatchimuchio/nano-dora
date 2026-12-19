@@ -556,33 +556,41 @@
       "population_genetics": {
         "adopted": 2,
         "adopted_correct": 2
+      },
+      "work": {
+        "adopted": 4,
+        "adopted_correct": 4
+      },
+      "phase_equilibrium": {
+        "adopted": 2,
+        "adopted_correct": 2
       }
     },
-    "baseline": "All 12,032 prior proof digests compared with the genetics-only revision; 1,775 unchanged. Two added proofs executed through both HDS paths and scored correctly. Full combined HDS rerun pending.",
+    "baseline": "Local full comparison of 12,032 proof digests against population-genetics-integrated main; all 1,777 prior proofs exact. Six new HDS decisions all correctly scored after inference. Independent CI delta and full paired reproduction pending.",
     "impact": {
-      "adopted": 1777,
-      "adopted_correct": 1756,
-      "gain": 1756,
+      "adopted": 1783,
+      "adopted_correct": 1762,
+      "gain": 1762,
       "off_correct_on_proposed": 0,
-      "off_suspended": 1777,
-      "on_correct_on_proposed": 1756,
+      "off_suspended": 1783,
+      "on_correct_on_proposed": 1762,
       "on_suspended": 0,
-      "proposed": 1777,
+      "proposed": 1783,
       "regression": 0
     },
     "impact_output_sha256": null,
     "local_coverage": {
-      "adopted_fraction": 0.14768949468085107,
+      "adopted_fraction": 0.14818816489361702,
       "all_rows_correct": false,
       "denominator": 12032,
-      "known_correct": 1756,
-      "known_noncorrect": 10276,
-      "max_possible_correct": 1756,
+      "known_correct": 1762,
+      "known_noncorrect": 10270,
+      "max_possible_correct": 1762,
       "unmeasured": 0
     },
     "local_input_sha256": "ea816b252d4ebddc824c2cda22346a54fa17dcc84fc2de5b58a06fec1c57c431",
     "mode": "all_rows",
-    "net_correct": 1756,
+    "net_correct": 1762,
     "off": {
       "accuracy": 0,
       "correct": 0,
@@ -593,13 +601,13 @@
       "wrong_answers": 0
     },
     "on": {
-      "accuracy": 0.14594414893617022,
-      "correct": 1756,
+      "accuracy": 0.14644281914893617,
+      "correct": 1762,
       "state_counts": {
-        "COMMIT": 1777,
-        "SUSPEND": 10255
+        "COMMIT": 1783,
+        "SUSPEND": 10249
       },
-      "unanswered": 10255,
+      "unanswered": 10249,
       "wrong_answers": 21
     },
     "output_sha256": null,
@@ -609,8 +617,8 @@
     "version": "mmlu-pro-proof-v5-capabilities",
     "full_run_commit": null,
     "full_run_id": null,
-    "delta_run_id": 50509709992,
-    "delta_run_commit": "57434e38d09b36c0f67e7c095f96d3718dacc434",
+    "delta_run_id": null,
+    "delta_run_commit": null,
     "previous_full_run": {
       "full_run_commit": "0c673d5dffb9e645c3c714a354d5c361bcb2e002",
       "full_run_id": 50465562709,
@@ -660,21 +668,54 @@
       "adopted": false
     },
     "local_delta_evidence": {
-      "baseline_proof_sha256": "448817a928fddf6ef90bc5903c043cc509233f9e363eb295730667f0418c3278",
-      "current_proof_sha256": "7c79f5ea5eee55de64a6e5e7625440ae4ae8f80be9d356275af1bc7e4bd3781f",
-      "delta_results_sha256": "4ed5ac1f970e4db9993ad93703c15efff9ddda845a0b8a77f5a1dabea70853d4",
-      "prior_proofs_exact": 1775,
-      "new_proofs": 2,
-      "correct": 2,
+      "baseline_proof_sha256": "7c79f5ea5eee55de64a6e5e7625440ae4ae8f80be9d356275af1bc7e4bd3781f",
+      "current_proof_sha256": "47ec5a8cf813109e51e7afc7e51078e2297be5f7bd0d245f021217df7327aac1",
+      "delta_results_sha256": "aff568b87b6d165b48c5171a5a98e33db4dbde0660037de929912fca7f332ff1",
+      "prior_proofs_exact": 1777,
+      "new_proofs": 6,
+      "correct": 6,
       "wrong": 0,
-      "unit_tests_passed": 1279,
-      "crosscheck_run": 50509964990,
-      "note": "Aggregate only; public benchmark development cohort, not held-out generalization. Crosscheck branch additionally included redundant market rules, which were not adopted."
+      "unit_tests_passed": 1285,
+      "by_rule": {
+        "work_lift": 2,
+        "work_cable": 1,
+        "work_dot_product": 1,
+        "phase_raoult_binary": 2
+      },
+      "note": "Local question-only proof scan and separate scoring. Public development cohort, not held-out generalization."
     },
     "reproduction_pending": {
       "run_id": 50511310001,
       "source_commit": "b73d53dad37592efedeb7d5dc8fddf3eb05bc1ec",
       "scope": "Full paired HDS reproduction of population-genetics integrated results; not yet scored"
+    },
+    "previous_delta_run": {
+      "delta_run_id": 50509709992,
+      "delta_run_commit": "57434e38d09b36c0f67e7c095f96d3718dacc434",
+      "local_delta_evidence": {
+        "baseline_proof_sha256": "448817a928fddf6ef90bc5903c043cc509233f9e363eb295730667f0418c3278",
+        "current_proof_sha256": "7c79f5ea5eee55de64a6e5e7625440ae4ae8f80be9d356275af1bc7e4bd3781f",
+        "delta_results_sha256": "4ed5ac1f970e4db9993ad93703c15efff9ddda845a0b8a77f5a1dabea70853d4",
+        "prior_proofs_exact": 1775,
+        "new_proofs": 2,
+        "correct": 2,
+        "wrong": 0,
+        "unit_tests_passed": 1279,
+        "crosscheck_run": 50509964990,
+        "note": "Aggregate only; public benchmark development cohort, not held-out generalization. Crosscheck branch additionally included redundant market rules, which were not adopted."
+      }
+    },
+    "delta_ci_pending": {
+      "run_id": 50512583852,
+      "source_commit": "f6f3d3ade43633f86efeacc30eb4ea252142007b",
+      "scope": "combined work and phase equilibrium"
+    },
+    "rejected_calorimetry_trial": {
+      "run_id": 50511672168,
+      "local_new_proofs": 1,
+      "local_key_agreement": 0,
+      "adopted": false,
+      "reason": "Mismatch with distributed key; no key-specific override or exclusion"
     }
   },
   "official_score": null,
