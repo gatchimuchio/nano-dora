@@ -52,6 +52,7 @@ from mmlu_laplace import infer as infer_laplace
 from mmlu_electronics import infer as infer_electronics
 from mmlu_radix import infer as infer_radix
 from mmlu_random_variables import infer as infer_random_variables
+from mmlu_polynomial_roots import infer as infer_polynomial_roots
 from mmlu_discrete import infer as infer_discrete
 from mmlu_logic import infer as infer_logic
 from mmlu_language import infer as infer_language
@@ -1065,7 +1066,7 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
                   infer_economics, infer_thermal, infer_optics, infer_commerce, infer_numeric, infer_markets, infer_geometry,
                   infer_series, infer_sampling, infer_linear,
                   infer_accounting, infer_atoms, infer_design, infer_discourse, infer_electrical, infer_motion,
-                  infer_thermofluid, infer_waves, infer_finance, infer_emfield, infer_computing, infer_number_theory, infer_ode, infer_solution, infer_laplace, infer_electronics, infer_radix, infer_random_variables):
+                  infer_thermofluid, infer_waves, infer_finance, infer_emfield, infer_computing, infer_number_theory, infer_ode, infer_solution, infer_laplace, infer_electronics, infer_radix, infer_random_variables, infer_polynomial_roots):
         match = infer(question, normalized_choices)
         if match is not None:
             index, rule, expression, value = match

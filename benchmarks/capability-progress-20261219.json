@@ -516,36 +516,36 @@
   ],
   "mmlu_pro": {
     "added_by_domain": {
-      "random_variables": {
-        "adopted": 8,
+      "polynomial_roots": {
+        "adopted": 9,
         "adopted_correct": 8
       }
     },
     "baseline": "Local without reference materials. Every prior decision reproduced by proof digest; new proposals received paired HDS evaluation and choice-order reversal checks. Unchanged core baseline reused from previous full run. All 12,032 rows scored. Separate from LIVE v13.",
     "impact": {
-      "adopted": 1733,
-      "adopted_correct": 1713,
-      "gain": 1713,
+      "adopted": 1742,
+      "adopted_correct": 1721,
+      "gain": 1721,
       "off_correct_on_proposed": 0,
-      "off_suspended": 1733,
-      "on_correct_on_proposed": 1713,
+      "off_suspended": 1742,
+      "on_correct_on_proposed": 1721,
       "on_suspended": 0,
-      "proposed": 1733,
+      "proposed": 1742,
       "regression": 0
     },
-    "impact_output_sha256": "501a73d310c46564cbef510bd59244bbfc815bfbd90a9ba3278f0d2067502df7",
+    "impact_output_sha256": "a4405fc873c13afe4600619db5cf841c6763cf3edfe8764afcce61841b4295e1",
     "local_coverage": {
-      "adopted_fraction": 0.14403257978723405,
+      "adopted_fraction": 0.14478058510638298,
       "all_rows_correct": false,
       "denominator": 12032,
-      "known_correct": 1713,
-      "known_noncorrect": 10319,
-      "max_possible_correct": 1713,
+      "known_correct": 1721,
+      "known_noncorrect": 10311,
+      "max_possible_correct": 1721,
       "unmeasured": 0
     },
     "local_input_sha256": "ea816b252d4ebddc824c2cda22346a54fa17dcc84fc2de5b58a06fec1c57c431",
     "mode": "all_rows",
-    "net_correct": 1713,
+    "net_correct": 1721,
     "off": {
       "accuracy": 0.0,
       "correct": 0,
@@ -556,17 +556,17 @@
       "wrong_answers": 0
     },
     "on": {
-      "accuracy": 0.14237034574468085,
-      "correct": 1713,
+      "accuracy": 0.14303523936170212,
+      "correct": 1721,
       "state_counts": {
-        "COMMIT": 1733,
-        "SUSPEND": 10299
+        "COMMIT": 1742,
+        "SUSPEND": 10290
       },
-      "unanswered": 10299,
-      "wrong_answers": 20
+      "unanswered": 10290,
+      "wrong_answers": 21
     },
-    "output_sha256": "c7f4a9e09412c876c7eb22138b4f5af8cdd79060700d319db3eaabfd34e69077",
-    "previous_commit": "5f4daec4296910f38e93f8c0dc69f930b79179b9",
+    "output_sha256": "22db22c47f542b537568770d23f394df46bb6bd2c6b0162860e406267409e1ef",
+    "previous_commit": "cba01dc8312b89be88efb91ed00d18a69b3becbc",
     "rows": 12032,
     "source_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
     "version": "mmlu-pro-proof-v5-capabilities"

@@ -32,13 +32,15 @@ The core accepted 3,160 proposals and kept its original decision on the remainin
 
 | Benchmark | Scope and results |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,713 answers were correct (14.24%), 20 were wrong and 10,299 remained suspended. |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,721 answers were correct (14.30%), 21 were wrong and 10,290 remained suspended. |
 | [MMLU-Pro (earlier LIVE run)](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | In a separate run using the LIVE v13 baseline, the core scored 1,027/12,032 and v3 scored 1,033/12,032. |
 | [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | Full paired run plus three new paired decisions, rescored across all 6,611 reconstructed public rows: core 2,625 correct; with modules 2,938 correct, 3,367 wrong, 281 suspended, 25 input errors, 0 unmeasured. 627 of 629 accepted proposals correct; 314 already correct in the core (net gain 313). Format-balanced accuracy 36.83%, Decision Score 47.2244. The cohort exceeds the official count by 29; official score pending. |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | The core left all 509 questions unanswered in an approximate format. The new module has no full result yet. |
 | AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry | [Integration tests](tests/test_capability_integration.py) use synthetic examples. The complete official inputs were unavailable. |
 
 **MMLU-Pro changes.** [Six additions covering mechanics, electricity, accounting, statistics, chemistry and logic](benchmarks/mmlu-pro/README.md) resolved 229 previously unanswered questions. The key agreed with 228 answers and disagreed with 1. All previously accepted choices and their supporting calculations stayed the same.
+
+**Polynomial roots and coefficients.** [An additional module](benchmarks/mmlu-pro/mmlu_polynomial_roots.py) resolved 9 more questions: 8 correct and 1 incorrect. All 1,733 earlier proof digests were reproduced. The core was rerun for the new proposals; all questions were rescored.
 
 **Random variables and entropy.** [An additional module](benchmarks/mmlu-pro/mmlu_random_variables.py) resolved 8 more questions: 8 correct and 0 incorrect. All 1,725 earlier proof digests were reproduced. The core was rerun for the new proposals; all questions were rescored.
 

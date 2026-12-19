@@ -200,6 +200,7 @@ jobs:
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_electronics.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_radix.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_random_variables.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_polynomial_roots.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_graph.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_interest.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_language.py" \
