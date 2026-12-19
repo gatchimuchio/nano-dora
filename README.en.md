@@ -40,7 +40,7 @@ The core accepted 3,160 proposals and kept its original decision on the remainin
 
 **MMLU-Pro changes.** [Six additions covering mechanics, electricity, accounting, statistics, chemistry and logic](benchmarks/mmlu-pro/README.md) resolved 229 previously unanswered questions. The key agreed with 228 answers and disagreed with 1. All previously accepted choices and their supporting calculations stayed the same.
 
-**Molar quantities and decay mass.** [An additional module](benchmarks/mmlu-pro/mmlu_decay.py) resolved 10 more questions: 10 correct and 0 incorrect. All 1,750 earlier proof digests were reproduced. The core was rerun for the new proposals; all questions were rescored.
+**Half-life and exponential decay.** [An additional module](benchmarks/mmlu-pro/mmlu_decay.py) resolved 10 more questions: 10 correct and 0 incorrect. All 1,750 earlier proof digests were reproduced. The core was rerun for the new proposals; all questions were rescored.
 
 **Molar quantities and molecular mass.** [An additional module](benchmarks/mmlu-pro/mmlu_molecular.py) resolved 8 more questions: 8 correct and 0 incorrect. All 1,742 earlier proof digests were reproduced. The core was rerun for the new proposals; all questions were rescored.
 
