@@ -368,3 +368,5 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/tes
 **常微分方程式の軌道モデル追加後**　定数係数の二階方程式・振動系の閾値通過・変数分離ロジスティック方程式・インパルス応答・実根系の境界を解析解から計算する。公開開発母集団12,032問で既存1,794根拠は完全一致、新規HDS判断8件は全件正答。差分集計1,781正答、21誤答、10,230保留。当構成の独立CIと全問HDS再実行は未確定。未知問題への汎化性能ではない。
 
 **共通能力の診断（未採用）**　MMLU-Proの未採用10,230問に既存GPQA科学計算経路を適用した結果、新規提案0件。独立の辞書・教科書から得た193,136定義を順序付き文節で照合した試作も0件。未採用から固定乱数で抽出した160問で、設問だけを検索クエリとし、独立教科書22,882段落（問題・解答を除外）から最大3段落をBM25で取得して凍結コアに入力した結果は8正答、71誤答、81保留。実装・得点には採用しない。常微分方程式追加時の[本体CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50536005576)は合格、[独立差分CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50536022574)は未確定。
+
+[旧1,770正答構成の全問ペアCI](https://github.com/gatchimuchio/nano-dora/actions/runs/50529408679)成功。全12,032問で1,770正答・21誤答・10,241保留と全影響集計を再現。[現1,781正答構成の全問ペアCI](https://github.com/gatchimuchio/nano-dora/actions/runs/50537155641)は開始済み、未確定。

@@ -844,7 +844,13 @@
       "run_id": 50529408679,
       "commit": "63302a29c77d0c0e2eaf6937543cccc7fa4707a8",
       "scope": "previous 1770-correct configuration",
-      "status": "started"
+      "status": "success",
+      "rows": 12032,
+      "correct": 1770,
+      "wrong": 21,
+      "suspended": 10241,
+      "output_sha256": "1742e2722cf32fbf38a3a0013c32834e2a43e77456ae7097920a22bffc370427",
+      "impact_output_sha256": "499f59253450587f86ff86932bae3a3989615e48a354ccef671fc2035abdc6a0"
     },
     "knowledge_retrieval_trial": {
       "adopted": false,
@@ -929,7 +935,9 @@
         "status": "started"
       },
       "full_hds": {
-        "status": "not_yet_run"
+        "run_id": 50537155641,
+        "source_commit": "0befd42318f6b944c05dfe99b9a31d0ebb9847fd",
+        "status": "started"
       }
     },
     "rejected_nested_schema_trial": {
