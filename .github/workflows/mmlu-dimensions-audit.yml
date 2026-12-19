@@ -1,0 +1,160 @@
+name: MMLU-Pro dimensional algebra delta audit
+
+on:
+  push:
+    branches: [audit/mmlu-dimensional-vector-algebra]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install pinned core and source reader
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/nano-audit-venv
+          /tmp/nano-audit-venv/bin/python -m pip install . pyarrow==20.0.0
+          /tmp/nano-audit-venv/bin/python -m pip check
+          /tmp/nano-audit-venv/bin/python -m unittest discover -s tests
+      - name: Download exact cohort and prepare question-only input
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/mmlu-score"
+          curl --fail --location --retry 4 --max-time 300 \
+            'https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet' \
+            -o "$RUNNER_TEMP/mmlu-score/test.parquet"
+          /tmp/nano-audit-venv/bin/python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          import pyarrow.parquet as pq
+          p=Path(os.environ["RUNNER_TEMP"])/"mmlu-score/test.parquet"
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"
+          rows=pq.read_table(p,columns=["question","options"]).to_pylist()
+          assert len(rows)==12032
+          assert all(set(r)=={"question","options"} for r in rows)
+          out=Path("/tmp/mmlu-audit-questions.jsonl")
+          with out.open("w",encoding="utf-8") as f:
+              for r in rows:
+                  f.write(json.dumps(r,ensure_ascii=False)+"\n")
+          print(json.dumps({"rows":len(rows),"input_sha256":hashlib.sha256(out.read_bytes()).hexdigest()}))
+          PY
+          sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-audit
+          sudo install -d -o nano-audit -g nogroup -m 700 /tmp/mmlu-audit-out
+          sudo install -d -o root -g root -m 755 /tmp/mmlu-audit-modules
+          sudo cp benchmarks/mmlu-pro/mmlu_*.py benchmarks/mmlu-pro/measure_local_impact.py /tmp/mmlu-audit-modules/
+          sudo chown root:root /tmp/mmlu-audit-modules/*.py /tmp/mmlu-audit-questions.jsonl
+          sudo chmod 444 /tmp/mmlu-audit-modules/*.py /tmp/mmlu-audit-questions.jsonl
+          sudo chmod -R a+rX /tmp/nano-audit-venv
+          sudo -u nano-audit test ! -r "$RUNNER_TEMP/mmlu-score/test.parquet"
+          sudo -u nano-audit test ! -w /tmp/mmlu-audit-modules/measure_local_impact.py
+          sudo -u nano-audit /tmp/nano-audit-venv/bin/python -c 'import nanodora,minidora'
+      - name: Compare all proof digests with isolated parallel scans
+        run: |
+          set -euo pipefail
+          sudo install -d -o root -g root -m 755 /tmp/nano-audit-old
+          git archive 672c059f06537c78237f4122ac629d56d2911eb0 benchmarks/mmlu-pro | sudo tar -x -C /tmp/nano-audit-old
+          sudo chmod -R a+rX /tmp/nano-audit-old
+          cat >/tmp/combined_delta_scan.py <<'PY'
+          import json,sys
+          from concurrent.futures import ProcessPoolExecutor
+          from mmlu_pro_proof import find_proof,verify_proof,proof_digest
+          def check(row):
+              q,c=row["question"],row["options"]
+              p=find_proof(q,c)
+              if p is None:return None
+              assert verify_proof(q,c,p)
+              return [p.rule,proof_digest(p)]
+          if __name__=="__main__":
+              with open("/tmp/mmlu-audit-questions.jsonl") as f, ProcessPoolExecutor(max_workers=4) as pool:
+                  for p in pool.map(check,map(json.loads,f),chunksize=16):
+                      print(json.dumps(p))
+          PY
+          cd /tmp
+          sudo -u nano-audit -- env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/tmp/nano-audit-old/benchmarks/mmlu-pro /tmp/nano-audit-venv/bin/python /tmp/combined_delta_scan.py > /tmp/prior-combined.jsonl
+          sudo -u nano-audit -- env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/tmp/mmlu-audit-modules /tmp/nano-audit-venv/bin/python /tmp/combined_delta_scan.py > /tmp/current-combined.jsonl
+          /tmp/nano-audit-venv/bin/python - <<'PY'
+          from collections import Counter
+          import json
+          from pathlib import Path
+          old=list(map(json.loads,Path("/tmp/prior-combined.jsonl").read_text().splitlines()))
+          new=list(map(json.loads,Path("/tmp/current-combined.jsonl").read_text().splitlines()))
+          assert len(old)==len(new)==12032 and sum(p is not None for p in old)==1760
+          assert all(x==y for x,y in zip(old,new) if x is not None)
+          delta=[i for i,(x,y) in enumerate(zip(old,new)) if x is None and y is not None]
+          assert delta and all(new[i][0].startswith(("dimensions_",)) for i in delta)
+          print(json.dumps({"prior_proofs_exact":1760,"added_by_rule":dict(Counter(new[i][0] for i in delta))},sort_keys=True))
+          Path("/tmp/combined-delta.json").write_text(json.dumps(delta))
+          PY
+          sudo chmod 444 /tmp/combined-delta.json
+      - name: Execute both HDS paths for new proposals only
+        run: |
+          set -euo pipefail
+          cat >/tmp/combined_delta_infer.py <<'PY'
+          import json
+          from pathlib import Path
+          from concurrent.futures import ProcessPoolExecutor
+          from mmlu_pro_proof import find_proof,verify_proof,proof_digest
+          from measure_local_impact import compare
+          def check(row):
+              q,c=row["question"],row["options"]
+              p=find_proof(q,c)
+              assert p is not None and verify_proof(q,c,p)
+              return compare((q,c,p))
+          if __name__=="__main__":
+              all_rows=list(map(json.loads,Path("/tmp/mmlu-audit-questions.jsonl").open(encoding="utf-8")))
+              selected=json.loads(Path("/tmp/combined-delta.json").read_text())
+              with ProcessPoolExecutor(max_workers=4) as pool:
+                  results=list(pool.map(check,(all_rows[i] for i in selected)))
+              Path("/tmp/mmlu-audit-out/combined-results.json").write_text(json.dumps(results,sort_keys=True))
+          PY
+          cd /tmp
+          sudo -u nano-audit -- env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH=/tmp/mmlu-audit-modules /tmp/nano-audit-venv/bin/python /tmp/combined_delta_infer.py
+      - name: Score delta only after HDS exits
+        run: |
+          set -euo pipefail
+          sudo chown -R "$USER":"$USER" /tmp/mmlu-audit-out
+          /tmp/nano-audit-venv/bin/python - <<'PY'
+          from collections import Counter
+          import json,os
+          from pathlib import Path
+          import pyarrow.parquet as pq
+          score=pq.read_table(Path(os.environ["RUNNER_TEMP"])/"mmlu-score/test.parquet",columns=["answer_index"]).to_pylist()
+          selected=json.loads(Path("/tmp/combined-delta.json").read_text())
+          raw=Path("/tmp/mmlu-audit-out/combined-results.json")
+          results=json.loads(raw.read_text())
+          rules={}
+          for i,r in zip(selected,results,strict=True):
+              t=score[i]["answer_index"]
+              c=rules.setdefault(r["rule"],Counter())
+              c["proposed"]+=1
+              c["adopted"]+=int(r["adopted"])
+              c["correct"]+=int(r["adopted"] and r["on"]==t)
+              c["wrong"]+=int(r["adopted"] and r["on"]!=t)
+              c["off_correct"]+=int(r["off"]==t)
+              c["off_answered"]+=int(r["off"] is not None)
+          totals=Counter()
+          for c in rules.values():totals.update(c)
+          report={"scope":"new HDS decisions only; all 12032 prior proof digests compared","totals":dict(totals),"by_rule":{k:dict(v) for k,v in rules.items()}}
+          print(json.dumps(report,sort_keys=True))
+          (Path(os.environ["RUNNER_TEMP"])/"dimensions-delta-report.json").write_text(json.dumps(report,sort_keys=True,indent=2)+"\n")
+          assert totals["adopted"]==totals["correct"]==totals["proposed"] and totals["off_answered"]==0
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: dimensions-delta-report
+          path: ${{ runner.temp }}/dimensions-delta-report.json
+          if-no-files-found: ignore
+          retention-days: 30

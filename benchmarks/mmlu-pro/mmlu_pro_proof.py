@@ -55,6 +55,7 @@ from mmlu_random_variables import infer as infer_random_variables
 from mmlu_polynomial_roots import infer as infer_polynomial_roots
 from mmlu_molecular import infer as infer_molecular
 from mmlu_decay import infer as infer_decay
+from mmlu_dimensions import infer as infer_dimensions
 from mmlu_discrete import infer as infer_discrete
 from mmlu_logic import infer as infer_logic
 from mmlu_language import infer as infer_language
@@ -1098,7 +1099,12 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
     # when both derivations identify the same candidate.
     alternate = infer_algebra(question, normalized_choices)
     if alternate is None:
-        return primary
+        if primary is not None:
+            return primary
+        dimensions = infer_dimensions(question, normalized_choices)
+        if dimensions is None:
+            return None
+        return MMLUProof(*dimensions, _json_digest(question), _json_digest(normalized_choices))
     index, rule, expression, value = alternate
     if type(index) is not int or not 0 <= index < len(normalized_choices):
         return None
