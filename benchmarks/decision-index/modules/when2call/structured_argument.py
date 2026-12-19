@@ -25,7 +25,7 @@ def _leaf(q,key,v,spec):
     if type(v) not in (str,int,float,bool):return False
     if isinstance(v,str) and (not v or len(v)>120 or "\n" in v):return False
     value=str(v).lower() if type(v) is bool else str(v)
-    pattern=r"\b"+_match_name(key)+r"\s*(?::|=|\bis\b)\s*(?:['\x22])?"+re.escape(value)+r"(?![\w.+-])"
+    pattern=r"\b"+_match_name(key)+r"\s*(?::|=|\bis\b)\s*(?:['\x22])?"+re.escape(value)+r"(?![\w+-]|\.\d)"
     return bool(re.search(pattern,q,re.I))
 
 
