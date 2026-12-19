@@ -1,0 +1,137 @@
+{
+  "patterns": {
+    "chemistry": {
+      "long_phrase": 179,
+      "numeric": 187,
+      "short_phrase": 277,
+      "text": 40
+    },
+    "choose_relation": {
+      "long_phrase": 57,
+      "numeric": 12,
+      "short_phrase": 45,
+      "text": 33
+    },
+    "compare_statements": {
+      "short_phrase": 21,
+      "text": 42
+    },
+    "computing": {
+      "long_phrase": 20,
+      "numeric": 20,
+      "short_phrase": 20,
+      "text": 14
+    },
+    "conversion": {
+      "long_phrase": 30,
+      "numeric": 10,
+      "short_phrase": 25,
+      "text": 6
+    },
+    "derive_value": {
+      "long_phrase": 238,
+      "numeric": 226,
+      "short_phrase": 351,
+      "text": 31
+    },
+    "economics": {
+      "long_phrase": 279,
+      "numeric": 87,
+      "short_phrase": 178,
+      "text": 75
+    },
+    "electrical": {
+      "long_phrase": 116,
+      "numeric": 57,
+      "short_phrase": 113,
+      "text": 39
+    },
+    "energy": {
+      "long_phrase": 300,
+      "numeric": 141,
+      "short_phrase": 318,
+      "text": 109
+    },
+    "explicit_conditions": {
+      "long_phrase": 789,
+      "numeric": 408,
+      "short_phrase": 646,
+      "text": 256
+    },
+    "function": {
+      "long_phrase": 142,
+      "numeric": 75,
+      "short_phrase": 125,
+      "text": 66
+    },
+    "logic": {
+      "long_phrase": 11,
+      "short_phrase": 1,
+      "text": 7
+    },
+    "matrix": {
+      "long_phrase": 4,
+      "numeric": 2,
+      "short_phrase": 6,
+      "text": 7
+    },
+    "probability": {
+      "long_phrase": 45,
+      "numeric": 56,
+      "short_phrase": 74,
+      "text": 27
+    },
+    "sequence": {
+      "long_phrase": 18,
+      "numeric": 11,
+      "short_phrase": 10,
+      "text": 5
+    },
+    "statistical": {
+      "long_phrase": 20,
+      "numeric": 6,
+      "short_phrase": 8,
+      "text": 20
+    },
+    "units": {
+      "long_phrase": 13,
+      "numeric": 3,
+      "short_phrase": 4
+    },
+    "which_definition": {
+      "long_phrase": 187,
+      "numeric": 3,
+      "short_phrase": 48,
+      "text": 73
+    },
+    "which_example": {
+      "long_phrase": 19,
+      "short_phrase": 29,
+      "text": 10
+    },
+    "which_negative": {
+      "long_phrase": 123,
+      "short_phrase": 74,
+      "text": 60
+    },
+    "which_statement": {
+      "long_phrase": 184,
+      "short_phrase": 5,
+      "text": 30
+    },
+    "which_theory": {
+      "long_phrase": 148,
+      "numeric": 22,
+      "short_phrase": 99,
+      "text": 74
+    }
+  },
+  "scope": "unhandled input morphology, no category/answer access",
+  "totals": {
+    "shape_long_phrase": 4106,
+    "shape_numeric": 1296,
+    "shape_short_phrase": 3202,
+    "shape_text": 1668,
+    "unhandled": 10272
+  }
+}
