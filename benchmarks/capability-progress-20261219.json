@@ -554,7 +554,7 @@
         "adopted_correct": 8
       }
     },
-    "baseline": "All 12,032 proof digests compared to previous 1,760; all 15 new proofs HDS-evaluated correctly. Information-only full HDS run retained as baseline (1,746 correct). Eight additional microeconomics items measured. Combined fresh full HDS run pending.",
+    "baseline": "Combined full paired HDS executed independently twice on all 12,032 questions. All scores and output digests match the delta; 56 MMLU Python blobs, source tree and package configuration identical to current main.",
     "impact": {
       "adopted": 1775,
       "adopted_correct": 1754,
@@ -566,7 +566,7 @@
       "proposed": 1775,
       "regression": 0
     },
-    "impact_output_sha256": null,
+    "impact_output_sha256": "01aeef4c35b46c51612be174fabc898de28d121329c7838d1f54da23737d0534",
     "local_coverage": {
       "adopted_fraction": 0.14752327127659576,
       "all_rows_correct": false,
@@ -598,13 +598,13 @@
       "unanswered": 10257,
       "wrong_answers": 21
     },
-    "output_sha256": null,
+    "output_sha256": "c18f64fdce0ba31099e8274b994beed086a1c5eb71183598e52344f041a6aadf",
     "previous_commit": "1f25808ca9f318d81ab85b9b857221dadf8e2064",
     "rows": 12032,
     "source_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
     "version": "mmlu-pro-proof-v5-capabilities",
-    "full_run_commit": null,
-    "full_run_id": null,
+    "full_run_commit": "0c673d5dffb9e645c3c714a354d5c361bcb2e002",
+    "full_run_id": 50465562709,
     "delta_run_id": 50463978755,
     "delta_run_commit": "6c08a085eea448b8ccc9db047871870000d83d6d",
     "previous_full_run": {
@@ -622,6 +622,18 @@
         "unanswered": 10265,
         "wrong_answers": 21
       }
+    },
+    "independent_full_reproduction": {
+      "run_id": 50465536471,
+      "commit": "24dc704d4db98fdef9311dd95989d6595df1a0fd",
+      "output_sha256": "c18f64fdce0ba31099e8274b994beed086a1c5eb71183598e52344f041a6aadf",
+      "impact_output_sha256": "01aeef4c35b46c51612be174fabc898de28d121329c7838d1f54da23737d0534"
+    },
+    "semantic_gap_run_id": 50470999239,
+    "mendelian_trial": {
+      "run_id": 50471114479,
+      "new_proofs": 0,
+      "adopted": false
     }
   },
   "official_score": null,

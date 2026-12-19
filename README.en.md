@@ -44,7 +44,7 @@ The core accepted 3,160 proposals and kept its original decision on the remainin
 
 **HLE capability extension (synthetic only).** Added finite partial-order linear extension counting, cross-checked by independent forward and reverse subset dynamic programs. [Regression audit](https://github.com/gatchimuchio/nano-dora/actions/runs/50466497171): 10,034 existing public decision proposals unchanged. No HLE score is claimed.
 
-**Microeconomics update.** The [combined delta audit](https://github.com/gatchimuchio/nano-dora/actions/runs/50463978755) preserved all 1,760 original proof digests and verified all 15 added HDS decisions (7 information, 8 microeconomics). Aggregate: 1,754 correct, 21 wrong, 10,257 suspended. A fresh combined full HDS run is pending.
+**Microeconomics update.** The [combined delta audit](https://github.com/gatchimuchio/nano-dora/actions/runs/50463978755) preserved all 1,760 original proof digests and verified all 15 added HDS decisions (7 information, 8 microeconomics). Aggregate: 1,754 correct, 21 wrong, 10,257 suspended. Two independent [full HDS runs](https://github.com/gatchimuchio/nano-dora/actions/runs/50465536471) ([second run](https://github.com/gatchimuchio/nano-dora/actions/runs/50465562709)) reproduced all counts and output SHA-256 digests exactly. The perfect-score acceptance condition remains unmet.
 
 **Information capability update.** The [full paired HDS execution](https://github.com/gatchimuchio/nano-dora/actions/runs/50457526886) scored 1,746 correct, 21 wrong and 10,265 suspended across 12,032 items. All 1,760 prior proof digests matched; seven new proposals were all correct. Not a perfect score.
 

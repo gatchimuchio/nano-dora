@@ -17,7 +17,7 @@
 
 ### ミクロ経済の追加分
 
-[追加モジュール](mmlu_microeconomics.py)で損益分岐点、平均・限界費用、弾力性、買手独占の計算を追加。 [統合差分検証](https://github.com/gatchimuchio/nano-dora/actions/runs/50463978755)で既存1,760件の根拠を保持し、情報理論7件・ミクロ経済8件の新規HDS判定がすべて正答。統合全問成績は差分集計であり、新たな全行出力ハッシュは未測定。
+[追加モジュール](mmlu_microeconomics.py)で損益分岐点、平均・限界費用、弾力性、買手独占の計算を追加。 [統合差分検証](https://github.com/gatchimuchio/nano-dora/actions/runs/50463978755)で既存1,760件の根拠を保持し、情報理論7件・ミクロ経済8件の新規HDS判定がすべて正答。統合後の[全問HDS再実行1](https://github.com/gatchimuchio/nano-dora/actions/runs/50465536471)・[再実行2](https://github.com/gatchimuchio/nano-dora/actions/runs/50465562709)で全問集計と出力SHA-256を完全再現。全問満点は未達。
 
 ### 情報理論・通信路・有限符号の追加分
 
@@ -219,3 +219,7 @@ gh run view <run-id> --log
 ```
 
 workflowは完走済みコア基準run `50313039467` の暗号化checkpointを固定参照する。解読には既存の `MMLU_CORE_AES_KEY` Actions secretを使う。推論用ユーザーから採点データとチェックポイントを読めないことを先に確認する。reportの基準一致検証が失敗した場合や、入力hashが一致しない場合はスコアを確定しない。
+
+### 未処理能力の集計と試作の不採用
+
+[設問のみを用いた能力不足の集計](../../docs/github-actions-evidence/reports/50470999239/semantic-gap.json)で、未提案10,257問のうち選択肢が過半数数値形式のものは2,723問、その他は7,534問だった。重複する分野キーワードによる診断であり、正誤や厳密な分野分類ではない。[遺伝計算の試作](../../docs/github-actions-evidence/reports/50471114479/mendelian-rejection.json)では既存1,775件の根拠は一致したが新規提案0件だったため、mainに実装を採用していない。

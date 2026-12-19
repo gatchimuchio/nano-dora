@@ -1,0 +1,95 @@
+{
+  "method": "Predeclared overlapping question-only curriculum keywords; no answer text, question IDs or row-level output. Counts estimate coverage gaps, not correctness.",
+  "overlapping_families": {
+    "accounting_finance": {
+      "total": 392,
+      "unhandled": 321
+    },
+    "algebra": {
+      "total": 284,
+      "unhandled": 193
+    },
+    "anatomy": {
+      "total": 129,
+      "unhandled": 128
+    },
+    "calculus": {
+      "total": 118,
+      "unhandled": 95
+    },
+    "cell_biology": {
+      "total": 181,
+      "unhandled": 178
+    },
+    "chemistry_equilibrium": {
+      "total": 324,
+      "unhandled": 295
+    },
+    "chemistry_structure": {
+      "total": 237,
+      "unhandled": 203
+    },
+    "computation": {
+      "total": 173,
+      "unhandled": 154
+    },
+    "ecology": {
+      "total": 188,
+      "unhandled": 180
+    },
+    "economics": {
+      "total": 542,
+      "unhandled": 421
+    },
+    "genetics": {
+      "total": 142,
+      "unhandled": 142
+    },
+    "history_society": {
+      "total": 331,
+      "unhandled": 312
+    },
+    "law": {
+      "total": 703,
+      "unhandled": 702
+    },
+    "logic": {
+      "total": 238,
+      "unhandled": 175
+    },
+    "mechanics": {
+      "total": 524,
+      "unhandled": 433
+    },
+    "organization": {
+      "total": 182,
+      "unhandled": 176
+    },
+    "outside_taxonomy": {
+      "total": 6459,
+      "unhandled": 5467
+    },
+    "psychology": {
+      "total": 306,
+      "unhandled": 303
+    },
+    "statistics": {
+      "total": 439,
+      "unhandled": 313
+    },
+    "thermodynamics": {
+      "total": 976,
+      "unhandled": 896
+    },
+    "waves_fields": {
+      "total": 687,
+      "unhandled": 560
+    }
+  },
+  "rows": 12032,
+  "unhandled": 10257,
+  "unhandled_choice_forms": {
+    "non_numeric_majority": 7534,
+    "numeric_majority": 2723
+  }
+}
