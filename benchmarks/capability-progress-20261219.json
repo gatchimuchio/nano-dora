@@ -711,13 +711,8 @@
         "quantum_spin_magnitude": 2,
         "quantum_mass_invariant": 1
       },
-      "note": "Local all-row proof comparison and separate paired HDS delta score; independent CI pending.",
+      "note": "Local all-row proof comparison and separate paired HDS delta score; independent CI confirmed.",
       "unit_tests_passed": 1293
-    },
-    "reproduction_pending": {
-      "run_id": 50511310001,
-      "source_commit": "b73d53dad37592efedeb7d5dc8fddf3eb05bc1ec",
-      "scope": "Full paired HDS reproduction of population-genetics integrated results; not yet scored"
     },
     "previous_delta_run": {
       "delta_run_id": 50512583852,
@@ -762,11 +757,6 @@
         "prior_proofs_exact": 1777
       }
     ],
-    "delta_ci_pending": {
-      "run_id": 50515783809,
-      "source_commit": "f3f78c26f8d1c501ce993efc0a12364a07dba8ac",
-      "scope": "spin angular momentum and invariant mass"
-    },
     "prior_pending_delta": {
       "local_delta_evidence": {
         "baseline_proof_sha256": "47ec5a8cf813109e51e7afc7e51078e2297be5f7bd0d245f021217df7327aac1",
@@ -794,6 +784,29 @@
         "report_path": "docs/github-actions-evidence/reports/50514862562/laplace-graph-report.json",
         "unit_tests_passed": 1291
       }
+    },
+    "population_genetics_independent_full_reproduction": {
+      "run_id": 50511310001,
+      "source_commit": "e05ddd2b81e22fa795632400d1c139598c0f9279",
+      "status": "success",
+      "mode": "all_rows",
+      "rows": 12032,
+      "correct": 1756,
+      "wrong": 21,
+      "suspended": 10255,
+      "output_sha256": "ee3e63d5822a1e9d68b89823a8910eeb8888dc08770a267cc680df4bc2bf0465",
+      "impact_output_sha256": "cb2eec624aa67e27128fd7a392e5ddf65e55136be216f339dd93999d40b22693"
+    },
+    "quantum_independent_delta_reproduction": {
+      "run_id": 50515783809,
+      "source_commit": "f3f78c26f8d1c501ce993efc0a12364a07dba8ac",
+      "scope": "spin angular momentum and invariant mass",
+      "status": "success",
+      "rows": 12032,
+      "prior_proofs_exact": 1787,
+      "new_hds_correct": 4,
+      "new_hds_wrong": 0,
+      "unit_tests_passed": 1293
     }
   },
   "official_score": null,

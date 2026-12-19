@@ -1,0 +1,91 @@
+{
+  "impact_output_sha256": "cb2eec624aa67e27128fd7a392e5ddf65e55136be216f339dd93999d40b22693",
+  "report": {
+    "impact": {
+      "adopted": 1777,
+      "adopted_correct": 1756,
+      "gain": 1756,
+      "off_correct_on_proposed": 0,
+      "off_suspended": 1777,
+      "on_correct_on_proposed": 1756,
+      "on_suspended": 0,
+      "proposed": 1777,
+      "regression": 0
+    },
+    "local_coverage": {
+      "adopted_fraction": 0.14768949468085107,
+      "all_rows_correct": false,
+      "denominator": 12032,
+      "known_correct": 1756,
+      "known_noncorrect": 10276,
+      "max_possible_correct": 1756,
+      "unmeasured": 0
+    },
+    "mode": "all_rows",
+    "net_correct": 1756,
+    "off": {
+      "accuracy": 0,
+      "correct": 0,
+      "state_counts": {
+        "SUSPEND": 12032
+      },
+      "unanswered": 12032,
+      "wrong_answers": 0
+    },
+    "on": {
+      "accuracy": 0.14594414893617022,
+      "correct": 1756,
+      "state_counts": {
+        "COMMIT": 1777,
+        "SUSPEND": 10255
+      },
+      "unanswered": 10255,
+      "wrong_answers": 21
+    },
+    "rows": 12032,
+    "source_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+    "version": "mmlu-pro-proof-v5-capabilities"
+  },
+  "verification": {
+    "checks": {
+      "adoption_gain_matches_correct_gain": true,
+      "full_count": true,
+      "full_impact_matches": true,
+      "full_on_matches": true,
+      "mode": true,
+      "new_rules_precise": true,
+      "no_core_regression": true,
+      "no_new_wrong": true,
+      "off": true,
+      "rows": true,
+      "source_sha256": true,
+      "version": true
+    },
+    "off": {
+      "accuracy": 0,
+      "correct": 0,
+      "state_counts": {
+        "SUSPEND": 12032
+      },
+      "unanswered": 12032,
+      "wrong_answers": 0
+    },
+    "on": {
+      "accuracy": 0.14594414893617022,
+      "correct": 1756,
+      "state_counts": {
+        "COMMIT": 1777,
+        "SUSPEND": 10255
+      },
+      "unanswered": 10255,
+      "wrong_answers": 21
+    },
+    "predictions_sha256": "ee3e63d5822a1e9d68b89823a8910eeb8888dc08770a267cc680df4bc2bf0465"
+  },
+  "measurement": {
+    "rows": 12032,
+    "proposed": 1777,
+    "measured": 12032,
+    "output_sha256": "ee3e63d5822a1e9d68b89823a8910eeb8888dc08770a267cc680df4bc2bf0465"
+  }
+}
