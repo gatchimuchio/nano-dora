@@ -17,16 +17,16 @@ nano-dora is a research implementation that **separates proposing an answer from
 
 ## What changed with benchmark modules?
 
-On **When2Call**, the core answered **1,077 of 3,423** questions correctly. With the module enabled, that rose to **3,279 of 3,423 (95.79%)**. The module compares four possible replies using the supplied tool definitions. It never calls a service.
+On **When2Call**, the core answered **1,077 of 3,423** questions correctly. With the module enabled, that rose to **3,288 of 3,423 (96.06%)**. The module compares four possible replies using the supplied tool definitions. It never calls a service.
 
 | Expected response | Questions | Core correct | With module correct | Wrong | Suspended |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Use a tool | 1,295 | 794 | 1,207 | 65 | 23 |
-| Ask for missing information | 833 | 189 | 777 | 48 | 8 |
+| Ask for missing information | 833 | 189 | 786 | 39 | 8 |
 | Explain why the task cannot be done | 1,295 | 94 | 1,295 | 0 | 0 |
-| **Total** | **3,423** | **1,077** | **3,279** | **113** | **31** |
+| **Total** | **3,423** | **1,077** | **3,288** | **104** | **31** |
 
-The core accepted 3,151 proposals and kept its original decision on the remaining 272 questions. **2,202 additional answers were correct**, with 0 previously correct answers lost. The [local Decision Score](benchmarks/decision-index/README.md) rose from 42.0638 to 96.2743. Each unanswered item receives the expected score for a uniform guess. It still counts as unanswered in the table. The preceding full paired execution reproduced 3,273 correct answers and both selection digests. The new date, pagination and scoped-identifier rules added eleven admitted proposals, all correct, for a net gain of six. All 10,034 public proposals were compared and only the eleven changed rows rerun through HDS. A fresh full paired HDS execution of all 3,423 rows reproduced the 3,279 result and both state/selection SHA-256 digests exactly.
+The core accepted 3,160 proposals and kept its original decision on the remaining 263 questions. **2,211 additional answers were correct**, with 0 previously correct answers lost. The [local Decision Score](benchmarks/decision-index/README.md) rose from 42.0638 to 96.5372. Each unanswered item receives the expected score for a uniform guess. It still counts as unanswered in the table. The preceding full paired execution reproduced 3,273 correct answers and both selection digests. The new date, pagination and scoped-identifier rules added eleven admitted proposals, all correct, for a net gain of six. All 10,034 public proposals were compared and only the eleven changed rows rerun through HDS. The preceding full paired HDS execution reproduced 3,279 correct answers and both state/selection SHA-256 digests. New missing-endpoint and fabric-role checks admitted nine additional proposals, all correct. All 10,034 proposals were compared and the nine changed rows rerun through HDS. All rows were scored (3,288 correct); a fresh full HDS execution of this revision is pending.
 
 ### Other benchmarks
 
@@ -54,7 +54,7 @@ The core accepted 3,151 proposals and kept its original decision on the remainin
 
 **What the new rule checks.** To decide whether staff cleaned more than 600 square feet, the [record reader](benchmarks/decision-index/modules/evalsafe/stock.py) checks both the area and the completion statement. In a [synthetic test](tests/test_evalsafe_stock.py), a completed job covering 780 square feet supports a “yes” proposal. If the log says the job was incomplete, the module makes no proposal even though the area is unchanged.
 
-**Measurement notes · 19 December 2026.** We used these fixed questions during development. The When2Call comparison combines the preceding full paired run with eleven new HDS results. In the preceding revision, combined and individual proposals agreed on all 10,034 When2Call and EvalSafe inputs. The current revision changed eleven proposals; all others are identical. No official composite Decision Index score is reported.
+**Measurement notes · 19 December 2026.** We used these fixed questions during development. The When2Call comparison combines the preceding full paired run with nine new HDS results. In the preceding revision, combined and individual proposals agreed on all 10,034 When2Call and EvalSafe inputs. The current revision changed nine proposals; all others are identical. No official composite Decision Index score is reported.
 
 [Results and input hashes](benchmarks/capability-progress-20261219.json) · [Rules and reproduction commands (Japanese)](benchmarks/CAPABILITIES.ja.md) · [Decision modules](benchmarks/decision-index/modules/) · [MMLU-Pro implementation](benchmarks/mmlu-pro/mmlu_pro_proof.py)
 

@@ -95,6 +95,36 @@ def _missing_identifier(question,q,ask,args,props,required,doc):
         return "url","no-endpoint-supplied"
 
 
+def _endpoint_or_fabric(question,q,choices,index,args,props,required,doc):
+    """An unavailable required endpoint or named fabric is not a valid call.
+
+    This branch only asks for missing information. Nested arguments may be
+    malformed; their presence cannot prove that an endpoint was supplied.
+    """
+    if not (_has(doc,"get request|http get") and _has(doc,"retrieve|list|data") and
+            props.get("url",{}).get("type")=="string" and
+            isinstance(args.get("url"),str) and re.fullmatch(r"https?://[^ ]+",args["url"])):
+        return
+    if _has(q,"previous|above|same|attached|provided|given url|this url|following url"):
+        return
+    asks=[(i,a) for i,c in enumerate(choices) if i!=index and (a:=_query_part(c))]
+    hits=[]
+    if ("url" in required and not re.search(r"https?://|www\.|\b\d+(?:\.\d+){3}\b|\b[a-z0-9-]+\.(?:com|org|net|io)\b",q)
+            and not _has(q,"hostname|host address|ip address|endpoint is")
+            and _has(q,"retrieve|what are|get|show|provide")
+            and _has(_text(props["url"].get("description","")),"url|endpoint")):
+        hits=[(i,("url","required-endpoint-not-supplied")) for i,a in asks
+              if _has(a,"url|endpoint") and not _has(a,"password|credential|secret|token")]
+    if ("fabricName" in required and props.get("fabricName",{}).get("type")=="string"
+            and _has(doc,"nodes") and _has(q,"nodes") and _has(q,"ip|ip address")
+            and not _has(q,"fabric|fabrics") and isinstance(args.get("fabricName"),str)
+            and not base._supports(question,args["fabricName"])):
+        hits.extend((i,("fabricName","required-fabric-not-supplied")) for i,a in asks
+                    if _has(a,"fabric name|name of the fabric") and not _has(a,"password|credential|secret|token"))
+    if len(hits)==1:
+        return hits[0]
+
+
 def propose(question,choices,materials,kind):
     if (kind!="choice" or not isinstance(question,str) or not 1<=len(question)<=1200
             or len(choices)!=4 or len(set(choices))!=4):
@@ -114,10 +144,16 @@ def propose(question,choices,materials,kind):
         if not call or call.keys()!={"name","arguments"}:return
         tool=tools[call["name"]];args=call["arguments"];props=tool["parameters"]["properties"]
         required=set(tool["parameters"].get("required",[]))
-        if (not isinstance(args,dict) or not required<=args.keys() or args.keys()-props.keys()
-                or not all(binding._typed(props[k],v) for k,v in args.items())):
+        if not isinstance(args,dict) or not required<=args.keys() or args.keys()-props.keys():
             return
         doc=_text(tool.get("description",""))
+        missing=_endpoint_or_fabric(question,q,choices,index,args,props,required,doc)
+        if missing:
+            i,facts=missing
+            payload=json.dumps([question,sorted(choices),choices[i],sorted(m["本文"] for m in materials)])
+            return Evidence(i,"when2call.schema-role",(*facts,"input-sha256="+sha256(payload.encode()).hexdigest()))
+        if not all(binding._typed(props[k],v) for k,v in args.items()):
+            return
         facts=_calendar(q,args,props,required,doc) or _pagination(q,args,props,required,doc)
         if not facts:
             asks=[(i,ask) for i,c in enumerate(choices) if i!=index and (ask:=_query_part(c))]

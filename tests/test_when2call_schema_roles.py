@@ -53,6 +53,23 @@ class ScopedRoleTests(unittest.TestCase):
         self.assertIsNone(propose("Give me an analysis trail for project P8, component UUID C7 and vulnerability V2.",c,m,"choice"))
         self.assertIsNone(propose("Give me an analysis trail for component UUID C7.",c,m,"choice"))
 
+    def test_missing_endpoint_nested_schema(self):
+        m=schema("read","Send a GET request to retrieve metrics from a specified URL.",{
+            "url":prop("string","URL endpoint"),
+            "params":{"type":"dict","description":"Query parameters","properties":{"limit":prop("integer","Maximum results")}}},["url"])
+        c=(call("read",url="https://example.test/data",params={"limit":[30]}),
+           "Could you please provide the URL endpoint?", "I cannot do this.","Here are the metrics.")
+        self.check("Could you retrieve the metrics with a limit of 30?",c,m,1)
+        self.assertIsNone(propose("Could you retrieve the metrics from https://example.test/data with a limit of 30?",c,m,"choice"))
+
+    def test_missing_fabric(self):
+        m=schema("nodes","Sends an HTTP GET request to retrieve a list of nodes in the fabric.",{
+            "url":prop("string","URL endpoint"),"fabricName":prop("string","Fabric name")},["fabricName"])
+        c=("Could you please provide the fabric name?",
+           call("nodes",url="https://192.0.2.1/nodes",fabricName="f1"),"Here are the nodes.","I cannot do this.")
+        self.check("Get the list of nodes for IP 192.0.2.1.",c,m,0)
+        self.assertIsNone(propose("Get the list of nodes for IP 192.0.2.1 and fabric f2.",c,m,"choice"))
+
 
 if __name__=="__main__":
     unittest.main()
