@@ -719,7 +719,7 @@
         "cashflow_balance_interest": 1
       },
       "mmlu_unit_tests_passed": 461,
-      "note": "Local all-row proof comparison and separate paired HDS delta score. Public development cohort, not held-out generalization. Independent CI pending."
+      "note": "Local all-row proof comparison and separate paired HDS delta score; independently reproduced in CI. Public development cohort, not held-out generalization."
     },
     "previous_delta_run": {
       "delta_run_id": 50512583852,
@@ -845,7 +845,12 @@
       "independent_delta": {
         "run_id": 50530187668,
         "source_commit": "d8020b950256f4f31a127804ff779aaa9eac8437",
-        "status": "started"
+        "status": "success",
+        "rows": 12032,
+        "prior_proofs_exact": 1791,
+        "new_hds_correct": 3,
+        "new_hds_wrong": 0,
+        "unit_tests_passed": 1299
       },
       "full_hds": {
         "run_id": 50530848209,
@@ -868,6 +873,18 @@
       "passage_retrieval_hypotheses": 95,
       "passage_retrieval_key_agreement": 18,
       "note": "Development-only local retrieval trials. No evaluation data included in source index. Neither method establishes general entailment or sufficient accuracy. No predictions or source texts added to runtime."
+    },
+    "rejected_group_trial": {
+      "proposal_count": 13,
+      "key_agreement": 13,
+      "adopted": false,
+      "reason": "Several theorem dispatch expressions matched development question wording too closely. Keep only reusable derivations in any future candidate; no direct key or item encoding."
+    },
+    "rejected_document_rubric_trial": {
+      "scope": "EvalSafe public reconstruction, previously unproposed rows",
+      "proposal_count": 0,
+      "adopted": false,
+      "reason": "Strict field and claim predicate matching insufficient."
     }
   },
   "official_score": null,

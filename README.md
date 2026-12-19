@@ -363,4 +363,4 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/tes
 
 **量子・相対論追加後**　全12,032問で既存1,787根拠完全一致。スピン角運動量の固有値と相対論的エネルギー・運動量不変量による新規4件のHDS判断は全件正答。差分集計1,770正答、21誤答、10,241保留。[独立CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50515783809)は成功（全12,032問の比較・新規4件正答を再現）。
 
-**保存則・キャッシュフロー追加後**　全12,032問で既存1,791根拠完全一致。新規HDS判断3件（物質組成2、利息計算1）は全件正答。差分集計1,773正答、21誤答、10,238保留。MMLU関連461試験合格。[本体CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50530067937)成功。[独立差分CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50530187668)・[当構成の全問HDS再実行](https://github.com/gatchimuchio/nano-dora/actions/runs/50530848209)は開始済み、結果未確定。公開開発母集団の結果であり、未知問題への汎化性能ではない。
+**保存則・キャッシュフロー追加後**　全12,032問で既存1,791根拠完全一致。新規HDS判断3件（物質組成2、利息計算1）は全件正答。差分集計1,773正答、21誤答、10,238保留。MMLU関連461試験合格。[本体CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50530067937)成功。[独立差分CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50530187668)成功（1,791根拠一致、新規3件正答、全1,299試験合格）。[当構成の全問HDS再実行](https://github.com/gatchimuchio/nano-dora/actions/runs/50530848209)は実行中、結果未確定。公開開発母集団の結果であり、未知問題への汎化性能ではない。

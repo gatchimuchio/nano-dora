@@ -1,0 +1,29 @@
+{
+  "by_rule": {
+    "cashflow_balance_interest": {
+      "adopted": 1,
+      "correct": 1,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 1,
+      "wrong": 0
+    },
+    "stoichiometry_composition": {
+      "adopted": 2,
+      "correct": 2,
+      "off_answered": 0,
+      "off_correct": 0,
+      "proposed": 2,
+      "wrong": 0
+    }
+  },
+  "scope": "new HDS decisions only; all 12032 prior proof digests compared",
+  "totals": {
+    "adopted": 3,
+    "correct": 3,
+    "off_answered": 0,
+    "off_correct": 0,
+    "proposed": 3,
+    "wrong": 0
+  }
+}
