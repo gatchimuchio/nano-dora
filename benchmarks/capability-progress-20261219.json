@@ -82,56 +82,36 @@
   ],
   "mmlu_pro": {
     "added_by_domain": {
-      "accounting": {
-        "adopted": 37,
-        "adopted_correct": 37
-      },
-      "atoms": {
-        "adopted": 26,
-        "adopted_correct": 26
-      },
-      "design": {
-        "adopted": 39,
-        "adopted_correct": 38
-      },
-      "discourse": {
-        "adopted": 23,
-        "adopted_correct": 23
-      },
-      "electrical": {
-        "adopted": 36,
-        "adopted_correct": 36
-      },
-      "motion": {
-        "adopted": 68,
-        "adopted_correct": 68
+      "thermofluid": {
+        "adopted": 11,
+        "adopted_correct": 11
       }
     },
-    "baseline": "Local without reference materials. All 12,032 decisions joined by input digest. Separate from the LIVE v13 baseline.",
+    "baseline": "Local without reference materials. Reconstructed prior adoption and full-result records matched both committed SHA-256 hashes exactly. Every prior proof recomputed; new proposals received paired HDS evaluation. All 12,032 rows scored. Separate from LIVE v13.",
     "impact": {
-      "adopted": 1613,
-      "adopted_correct": 1595,
-      "gain": 1595,
+      "adopted": 1624,
+      "adopted_correct": 1606,
+      "gain": 1606,
       "off_correct_on_proposed": 0,
-      "off_suspended": 1613,
-      "on_correct_on_proposed": 1595,
+      "off_suspended": 1624,
+      "on_correct_on_proposed": 1606,
       "on_suspended": 0,
-      "proposed": 1613,
+      "proposed": 1624,
       "regression": 0
     },
-    "impact_output_sha256": "ba8cdde3c022175bbf96a2f4a4a2cb5eb8af7e7a171c847e90accc8072a749d8",
+    "impact_output_sha256": "7126e669a2dc90142373d56dd9b53d4d89fb982234098ac22310483835e8d05b",
     "local_coverage": {
-      "adopted_fraction": 0.1340591755319149,
+      "adopted_fraction": 0.13497340425531915,
       "all_rows_correct": false,
       "denominator": 12032,
-      "known_correct": 1595,
-      "known_noncorrect": 10437,
-      "max_possible_correct": 1595,
+      "known_correct": 1606,
+      "known_noncorrect": 10426,
+      "max_possible_correct": 1606,
       "unmeasured": 0
     },
     "local_input_sha256": "ea816b252d4ebddc824c2cda22346a54fa17dcc84fc2de5b58a06fec1c57c431",
     "mode": "all_rows",
-    "net_correct": 1595,
+    "net_correct": 1606,
     "off": {
       "accuracy": 0.0,
       "correct": 0,
@@ -142,17 +122,17 @@
       "wrong_answers": 0
     },
     "on": {
-      "accuracy": 0.13256316489361702,
-      "correct": 1595,
+      "accuracy": 0.13347739361702127,
+      "correct": 1606,
       "state_counts": {
-        "COMMIT": 1613,
-        "SUSPEND": 10419
+        "COMMIT": 1624,
+        "SUSPEND": 10408
       },
-      "unanswered": 10419,
+      "unanswered": 10408,
       "wrong_answers": 18
     },
-    "output_sha256": "c19280217c00dc934be528f330daf12f5cab424fe2b65978b9d9016420e35977",
-    "previous_commit": "5f7840c287aadc1712c9585504ff744a598745e9",
+    "output_sha256": "4e22e0c3a19682d94e597999c5650e90ded9a7eb800e8e8b416a44f69122888a",
+    "previous_commit": "bc4e6fcd567b773b2745fc6723b141340d4376f6",
     "rows": 12032,
     "source_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
     "version": "mmlu-pro-proof-v5-capabilities"

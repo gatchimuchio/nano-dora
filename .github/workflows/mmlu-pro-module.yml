@@ -124,7 +124,7 @@ jobs:
           source env.sh
           export PYTHONPATH="$GITHUB_WORKSPACE/python:$GITHUB_WORKSPACE/benchmarks/mmlu-pro:$PYTHONPATH"
           python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p 'test_mmlu_pro_module.py' -v
-          for suite in accounting algebra applied atoms circuits commerce counting design discourse discrete economics electrical geometry graph inference interest language linear logic markets mechanics motion numeric optics physics probability series stats targets thermal; do
+          for suite in accounting algebra applied atoms circuits commerce counting design discourse discrete economics electrical geometry graph inference interest language linear logic markets mechanics motion numeric optics physics probability series stats targets thermal thermofluid; do
             python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p "test_mmlu_${suite}.py" -v
           done
           python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p 'test_mmlu_pro_hds.py' -v
@@ -188,6 +188,7 @@ jobs:
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_discourse.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_electrical.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_motion.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_thermofluid.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_graph.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_interest.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_language.py" \

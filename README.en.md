@@ -32,13 +32,15 @@ The core accepted 3,140 proposals and kept its original decision on the remainin
 
 | Benchmark | Scope and results |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,595 answers were correct (13.26%), 18 were wrong and 10,419 remained suspended. |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | Without reference material the core suspended all 12,032 decisions. With the modules, 1,606 answers were correct (13.35%), 18 were wrong and 10,408 remained suspended. |
 | [MMLU-Pro (earlier LIVE run)](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | In a separate run using the LIVE v13 baseline, the core scored 1,027/12,032 and v3 scored 1,033/12,032. |
 | [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 624 of 626 accepted proposals matched the key. The core already had 313 of these correct, so the net gain was 311. The candidate limit blocked 25 questions. This comparison left 5,960 unmeasured. The 6,611 public inputs exceed the official count by 29. The full score is pending. |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | The core left all 509 questions unanswered in an approximate format. The new module has no full result yet. |
 | AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry | [Integration tests](tests/test_capability_integration.py) use synthetic examples. The complete official inputs were unavailable. |
 
 **MMLU-Pro changes.** [Six additions covering mechanics, electricity, accounting, statistics, chemistry and logic](benchmarks/mmlu-pro/README.md) resolved 229 previously unanswered questions. The key agreed with 228 answers and disagreed with 1. All previously accepted choices and their supporting calculations stayed the same.
+
+**Thermal, fluid and wave calculations.** [An additional module](benchmarks/mmlu-pro/mmlu_thermofluid.py) resolved 11 more questions, all correct. All 1,613 earlier proofs were reproduced. The core was rerun for changed proposals.
 
 **What the new rule checks.** To decide whether staff cleaned more than 600 square feet, the [record reader](benchmarks/decision-index/modules/evalsafe/stock.py) checks both the area and the completion statement. In a [synthetic test](tests/test_evalsafe_stock.py), a completed job covering 780 square feet supports a “yes” proposal. If the log says the job was incomplete, the module makes no proposal even though the area is unchanged.
 
