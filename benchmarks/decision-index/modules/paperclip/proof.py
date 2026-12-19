@@ -158,6 +158,66 @@ def _ledger(document):
     return ledger, received, due, paid
 
 
+
+def _invoice_items(choices, document, field):
+    """Recalculate a complete, explicitly delimited USD invoice table.
+
+    Require all rows to be recognized, a declared subtotal, tax and total,
+    and reconcile each extension with integer-cent arithmetic. No implicit
+    taxes, percentage discounts, currency conversions or partial tables.
+    """
+    rows = [_flat(line) for line in document.splitlines() if line.strip()]
+    if len(rows) < 6 or rows[0] != "invoice" or rows[1] != "item | quantity | unit price | amount":
+        return None
+    end = next((i for i in range(2, len(rows)) if rows[i] == "end items"), None)
+    if end is None or not 2 < end <= 1002:
+        return None
+    items = {}
+    for row in rows[2:end]:
+        parts = [v.strip() for v in row.split("|")]
+        if len(parts) != 4:
+            return None
+        name, count, unit, amount = parts
+        if (not re.fullmatch(r"[a-z0-9][a-z0-9 ._-]{0,79}", name)
+                or name in items or not re.fullmatch(r"[1-9][0-9]{0,5}", count)):
+            return None
+        unit_price, extension = re.fullmatch(_USD, unit), re.fullmatch(_USD, amount)
+        if not unit_price or not extension:
+            return None
+        q, u, e = int(count), _cents(unit_price[1]), _cents(extension[1])
+        if q * u != e:
+            return None
+        items[name] = (q, u, e)
+    fields = {}
+    for row in rows[end + 1:]:
+        entry = re.fullmatch(r"(subtotal|sales tax|discount|shipping|total): " + _USD, row)
+        if not entry or entry[1] in fields:
+            return None
+        fields[entry[1]] = _cents(entry[2])
+    if not {"subtotal", "sales tax", "total"} <= fields.keys():
+        return None
+    subtotal = sum(v[2] for v in items.values())
+    discount = fields.get("discount", 0)
+    if discount > subtotal or subtotal != fields["subtotal"]:
+        return None
+    total = subtotal - discount + fields["sales tax"] + fields.get("shipping", 0)
+    if total != fields["total"] or field not in fields:
+        return None
+    amounts = []
+    for c in choices:
+        amount = re.fullmatch(_USD, _flat(c))
+        if not amount:
+            return None
+        amounts.append(_cents(amount[1]))
+    target = fields[field]
+    if amounts.count(target) != 1:
+        return None
+    return Evidence(amounts.index(target), "paperclip.invoice_extensions",
+                    (f"extensions={tuple(items.values())}", f"subtotal={subtotal}",
+                     f"discount={discount}", f"tax={fields['sales tax']}",
+                     f"shipping={fields.get('shipping', 0)}", f"total={total}",
+                     f"field={field}", f"USD_cents={target}"))
+
 def _payment_amount(choices, document, field):
     parsed = _ledger(document)
     if parsed is None:
@@ -465,6 +525,12 @@ def _read(question, choices, sources, kind):
             return _terms(choices, document, paid[1])
     amount = re.fullmatch(r"what (?:is|was) the (total|subtotal|sales tax|amount paid|balance due|"
                           r"change|shipping|tip|service fee|discount)\?", q)
+    if re.search(r"(?mi)^\s*item \| quantity \| unit price \| amount\s*$", document):
+        # A recognized item table must reconcile; never fall through to a
+        # copied subtotal or total if its arithmetic is inconsistent.
+        if amount and not form and "guide" not in sources:
+            return _invoice_items(choices, document, amount[1])
+        return None
     if amount and re.search(
             r"(?mi)^\s*(?:balance due|amount paid|paid|card|cash|visa|mastercard|payment|unpaid|"
             r"apple pay|google pay|ach|bank transfer|direct debit|debit card|credit card|amex|eft|"
