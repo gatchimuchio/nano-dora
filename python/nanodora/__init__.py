@@ -73,9 +73,24 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
         from minidora.計算実行器 import 計算実行器
         セッション = 観測セッション(支援, 問い) if 支援.参照供給器 is not None else None
         コア = HDS駆動コア(HDSコンパイラ=構文化器, 最大作用回数=40)
+        from minidora.能力状態差循環 import 標準能力模型核
+        from .quantity_support import 観測演算器, 数量等価作用, _EXPRESSION
+        束 = 構文化器.問題コンパイル束(問い, 候補群)
+        演算 = (支援.演算器 if 支援.演算器 is not None else 計算実行器()) if 支援.計算 else None
+        模型 = None
+        if 演算 is not None and _EXPRESSION.fullmatch(問い) is not None:
+            try:
+                計画 = 構文化器.計算降下(束)
+            except (ValueError, TypeError):
+                計画 = None
+            if 計画 is not None:
+                演算 = 観測演算器(演算)
+                標準 = 標準能力模型核()
+                模型 = type(標準)(標準.関係群, 形成済み関係群=標準.形成済み関係群,
+                                能力作用群=(*標準.能力作用群, 数量等価作用(演算, 計画, 問い, 束.数量計算契約)))
         実行 = コア.選択実行(
             問い, 候補群, 初期参照=参照群, 参照供給器=セッション,
-            計算実行器_=(支援.演算器 if 支援.演算器 is not None else 計算実行器()) if 支援.計算 else None,
+            計算実行器_=演算, 模型核=模型, カーネル正本=束,
             最大回復回数=支援.最大回復回数,
         )
     elif _実行構成 is None:

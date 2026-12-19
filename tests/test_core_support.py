@@ -56,3 +56,31 @@ class CoreSupport(unittest.TestCase):
             判断(self.request, 科学モジュール=True, 支援=支援設定())
         with self.assertRaises(入力不正):
             判断(self.request, 支援=支援設定(), _実行構成=lambda *a: None)
+
+    def test_core_computes_and_binds_quantity(self):
+        from minidora.計算実行器 import 計算実行器
+        class Observed(計算実行器):
+            def __init__(self):
+                super().__init__()
+                self.calls = 0
+            def 計算実行(self, ir, state):
+                self.calls += 1
+                return super().計算実行(ir, state)
+        for q, choices, expected in [
+            ("Calculate 3 + 5.", ["7", "8"], "8"),
+            ("Calculate 4 - 9.", ["-5", "5"], "-5"),
+            ("Calculate 3 / 5.", ["0.5", "0.6"], "0.6"),
+            ("Calculate 3 + 5.", ["8", "8.0"], None),
+            ("Calculate (3 + 5) * 2.", ["8", "16"], None),
+        ]:
+            executor = Observed()
+            result = 判断({"問い": q, "候補": choices}, 支援=支援設定(演算器=executor))
+            self.assertEqual(executor.calls, 1)
+            self.assertEqual((result["採用"] or {}).get("本文"), expected)
+            self.assertTrue(any(r["識別子"].startswith("compute:") for r in result["支援観測"]["参照"]))
+
+    def test_network_permission_is_explicit(self):
+        from nanodora import 公開参照供給器
+        source = 公開参照供給器()
+        with self.assertRaises(ValueError):
+            支援設定(source)

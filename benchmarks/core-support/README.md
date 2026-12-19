@@ -4,7 +4,11 @@ The frozen MINIDORA HDS compiler and judgment core own the question,
 observation requests, typed computation plan, repeated evaluation, candidate
 selection and terminal state. A provider returns reference records with
 provenance, not a selected candidate. Calculation executes HDS calculation IR
-and returns an observation. The API creates an isolated judgment session.
+and returns an observation. A numeric relation capability verifies closed scalar
+expressions independently with exact rational arithmetic and compares the
+core-issued observation to each numerical candidate. Mismatched lowering,
+ambiguous equivalence, units and unsupported expressions produce no such
+relation; the existing model owns acceptance. The API creates an isolated judgment session.
 
 - `provided`: supplied documents and tool schemas only; no network, no tools
   invoked.

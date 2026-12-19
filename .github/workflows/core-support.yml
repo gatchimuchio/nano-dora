@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'python/nanodora/support.py'
+      - 'python/nanodora/quantity_support.py'
       - 'python/nanodora/__init__.py'
       - 'benchmarks/core-support/**'
       - '.github/workflows/core-support.yml'
@@ -12,6 +13,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: core-supported-cohort-main
+  cancel-in-progress: true
 
 jobs:
   measure:
@@ -88,7 +93,10 @@ jobs:
           for repo, rev in BOOKS.items():
               path=Path("/tmp/core-books")/repo
               subprocess.run(["git","init","-q",str(path)],check=True)
-              subprocess.run(["git","-C",str(path),"fetch","--depth=1","https://github.com/cnx-user-books/"+repo+".git",rev],check=True)
+              subprocess.run(["git","-C",str(path),"sparse-checkout","init","--cone"],check=True)
+              subprocess.run(["git","-C",str(path),"sparse-checkout","set","modules","collections"],check=True)
+              subprocess.run(["git","-C",str(path),"remote","add","origin","https://github.com/cnx-user-books/"+repo+".git"],check=True)
+              subprocess.run(["git","-C",str(path),"fetch","--depth=1","--filter=blob:none","origin",rev],check=True)
               subprocess.run(["git","-C",str(path),"checkout","--detach","FETCH_HEAD"],check=True)
           PY
           /tmp/core-support-venv/bin/python benchmarks/core-support/textbooks.py --books /tmp/core-books --output /tmp/core-corpus.jsonl
