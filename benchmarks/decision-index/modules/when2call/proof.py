@@ -596,8 +596,8 @@ def propose(question, choices, materials, kind) -> Evidence | None:
                          if (p := plugin.propose(question, choices, materials, kind)) is not None]
             if proposals:
                 return proposals[0] if len({p.index for p in proposals}) == 1 else None
-            from . import observations, journey, requirements, lookup
-            supplemental = [p for plugin in (observations, journey, requirements, lookup)
+            from . import observations, journey, requirements, lookup, schema_roles
+            supplemental = [p for plugin in (observations, journey, requirements, lookup, schema_roles)
                             if (p := plugin.propose(question, choices, materials, kind)) is not None]
             return supplemental[0] if len({p.index for p in supplemental}) == 1 else None
         index, rule, observations = result

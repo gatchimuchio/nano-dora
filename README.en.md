@@ -17,16 +17,16 @@ nano-dora is a research implementation that **separates proposing an answer from
 
 ## What changed with benchmark modules?
 
-On **When2Call**, the core answered **1,077 of 3,423** questions correctly. With the module enabled, that rose to **3,273 of 3,423 (95.62%)**. The module compares four possible replies using the supplied tool definitions. It never calls a service.
+On **When2Call**, the core answered **1,077 of 3,423** questions correctly. With the module enabled, that rose to **3,279 of 3,423 (95.79%)**. The module compares four possible replies using the supplied tool definitions. It never calls a service.
 
 | Expected response | Questions | Core correct | With module correct | Wrong | Suspended |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Use a tool | 1,295 | 794 | 1,205 | 67 | 23 |
-| Ask for missing information | 833 | 189 | 773 | 52 | 8 |
+| Use a tool | 1,295 | 794 | 1,207 | 65 | 23 |
+| Ask for missing information | 833 | 189 | 777 | 48 | 8 |
 | Explain why the task cannot be done | 1,295 | 94 | 1,295 | 0 | 0 |
-| **Total** | **3,423** | **1,077** | **3,273** | **119** | **31** |
+| **Total** | **3,423** | **1,077** | **3,279** | **113** | **31** |
 
-The core accepted 3,140 proposals and kept its original decision on the remaining 283 questions. **2,196 additional answers were correct**, with 0 previously correct answers lost. The [local Decision Score](benchmarks/decision-index/README.md) rose from 42.0638 to 96.0990. Each unanswered item receives the expected score for a uniform guess. It still counts as unanswered in the table. A fresh paired run of all 3,423 inputs with all six capability domains enabled reproduced both selection SHA-256 digests and all counts from the preceding aggregate.
+The core accepted 3,151 proposals and kept its original decision on the remaining 272 questions. **2,202 additional answers were correct**, with 0 previously correct answers lost. The [local Decision Score](benchmarks/decision-index/README.md) rose from 42.0638 to 96.2743. Each unanswered item receives the expected score for a uniform guess. It still counts as unanswered in the table. The preceding full paired execution reproduced 3,273 correct answers and both selection digests. The new date, pagination and scoped-identifier rules added eleven admitted proposals, all correct, for a net gain of six. All 10,034 public proposals were compared and only the eleven changed rows rerun through HDS. The new 3,279 result is a full-population delta score; a fresh full HDS run remains pending.
 
 ### Other benchmarks
 
@@ -48,7 +48,7 @@ The core accepted 3,140 proposals and kept its original decision on the remainin
 
 **What the new rule checks.** To decide whether staff cleaned more than 600 square feet, the [record reader](benchmarks/decision-index/modules/evalsafe/stock.py) checks both the area and the completion statement. In a [synthetic test](tests/test_evalsafe_stock.py), a completed job covering 780 square feet supports a “yes” proposal. If the log says the job was incomplete, the module makes no proposal even though the area is unchanged.
 
-**Measurement notes · 19 December 2026.** We used these fixed questions during development. The When2Call comparison combines saved core choices with HDS decisions verified against the inputs and evidence. With all six modules loaded, the proposals matched those from individual modules on all 10,034 When2Call and EvalSafe inputs. This check compared proposal presence, rule and choice. It did not rerun the core. No official composite Decision Index score is reported.
+**Measurement notes · 19 December 2026.** We used these fixed questions during development. The When2Call comparison combines the preceding full paired run with eleven new HDS results. In the preceding revision, combined and individual proposals agreed on all 10,034 When2Call and EvalSafe inputs. The current revision changed eleven proposals; all others are identical. No official composite Decision Index score is reported.
 
 [Results and input hashes](benchmarks/capability-progress-20261219.json) · [Rules and reproduction commands (Japanese)](benchmarks/CAPABILITIES.ja.md) · [Decision modules](benchmarks/decision-index/modules/) · [MMLU-Pro implementation](benchmarks/mmlu-pro/mmlu_pro_proof.py)
 
