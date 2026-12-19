@@ -144,7 +144,9 @@
     "configuration": "combined",
     "delta_adopted": 11,
     "delta_correct": 6,
+    "delta_output_sha256": "ea5343f3235d0dcf9f5cddde5d9b751b6316c61ad178e0d29f3bdddbf779684a",
     "delta_previous_commit": "9e139f2f6cdc9705849b74affbfcb541723f5880",
+    "full_run_commit": "7bd0548e0a1905f489f1ea46ad479d92c61f3ebd",
     "impact": {
       "adopted": 3151,
       "adopted_correct": 3151,
@@ -166,7 +168,7 @@
       "max_possible_correct": 3279,
       "unmeasured": 0
     },
-    "mode": "all_composed",
+    "mode": "all",
     "net_correct": 2202,
     "off": {
       "accuracy": 0.31463628396143734,
@@ -355,7 +357,7 @@
       },
       "verified_current_commit": "cb523e88b2e6cb08fc91a852df588b42952a7ee3"
     },
-    "protocol": "Previous full combined paired run, then all 10,034 public inputs rechecked for exact proposal equality. Eleven newly proposed rows rerun through HDS. All 3,423 When2Call rows scored; new all-row HDS run remains pending.",
+    "protocol": "Full paired execution of all 3,423 canonical public rows, all six capability domains enabled. Both state/selection SHA-256 digests exactly reproduce the preceding delta score. Every runner source digest verified again at current main.",
     "rows": 3423,
     "source_sha256": {
       "modules/capability.py": "75220b7a8ee9cae9e159b98bb3fe64083788039dc00cc59ec621454bb3a524cd",
@@ -423,6 +425,7 @@
       "modules/when2call/venue.py": "08cf13da75a21c0f9b310f0662298aa5d10e099a93a05150b679de140e1a5152",
       "run_capabilities.py": "dc76a79c892bfdfb18eb43a8aa99753d0acb4047db331c31aa646db1ca257db5"
     },
-    "targets_sha256": "37a98f20ec76e15b64db4911673a36de07e19c09934c74f93c1fda95fa9ffc01"
+    "targets_sha256": "37a98f20ec76e15b64db4911673a36de07e19c09934c74f93c1fda95fa9ffc01",
+    "verified_current_commit": "6f9800c8277ce3468f00a7391c44fcda7e80215c"
   }
 }
