@@ -10,6 +10,26 @@ core-issued observation to each numerical candidate. Mismatched lowering,
 ambiguous equivalence, units and unsupported expressions produce no such
 relation; the existing model owns acceptance. The API creates an isolated judgment session.
 
+Additional capabilities:
+- Retrieved records are not passed through the old lexical co-occurrence
+  scoring action. The adapter binds explicit relation witnesses, distinguishes
+  polarity and condition scope, and checks original acquired records even if
+  the core evaluates a narrowed view. Conflicting supported hypotheses do not
+  produce an external relation. This grammar remains limited.
+- Finite physics-law operators compute dimensioned values from the question
+  before comparing candidates; the earlier proof route remains separately
+  available for regression testing.
+- A closed, supplied tool inventory is parsed as declarations, not evidence
+  prose or executable instructions. Operation and argument relations use the
+  declared schema and request, including explicit mappings, type constraints,
+  directional slots and limited missing-field detection. Legacy lexical and
+  auxiliary fallback are disabled for this structured-input type. Absence of
+  a matching term does not prove inability. The tool is never executed.
+- The returned support observations include the positive capability relations
+  in the adopted core model, not a separate answer-producing route.
+- The full-cohort workflow keeps runs associated with their source commit
+  rather than cancelling a complete measurement just because main advances.
+
 - `provided`: supplied documents and tool schemas only; no network, no tools
   invoked.
 - `corpus`: indexed independent document records (JSONL with id, title, text,

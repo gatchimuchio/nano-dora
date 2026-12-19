@@ -84,3 +84,79 @@ class CoreSupport(unittest.TestCase):
         source = 公開参照供給器()
         with self.assertRaises(ValueError):
             支援設定(source)
+
+    def test_external_claim_scope_polarity_and_identity(self):
+        q = {"問い": "What is the capital of France?", "候補": ["Paris", "Berlin"]}
+        controls = [
+            ("Paris is the capital of France.", "Paris"),
+            ("The capital of France is Paris.", "Paris"),
+            ("Paris and Berlin are cities in France.", None),
+            ("If Paris is the capital of France, the claim follows.", None),
+            ("Paris is not the capital of France.", None),
+            ("Paris is the capital of France. Paris is not the capital of France.", None),
+            ("Paris is the capital of France. Berlin is the capital of France.", None),
+        ]
+        for i, (body, expected) in enumerate(controls):
+            with self.subTest(body=body):
+                doc = 参照記録(f"doc:{i}", "France", body, "fixture", "fixture")
+                result = 判断(q, 支援=支援設定(文書参照供給器([doc]), 最大回復回数=1))
+                self.assertEqual((result["採用"] or {}).get("本文"), expected)
+
+    def test_external_reference_identity_collision(self):
+        session = 観測セッション(支援設定(文書参照供給器([self.record])),
+                                "question", [self.record.識別子])
+        refs, diagnostic = session.検索診断("Mars")
+        self.assertEqual(refs, ())
+        self.assertEqual(diagnostic.状態, "失敗")
+
+    def test_candidate_independent_physical_calculation(self):
+        q = {"問い": "An ohmic resistor has a voltage drop of 12 V and resistance of 2 kΩ. Find the current through the resistor.",
+             "候補": ["6 mA", "12 mA", "24 mA"]}
+        result = 判断(q, 支援=支援設定())
+        self.assertEqual((result["採用"] or {}).get("本文"), "6 mA")
+        self.assertTrue(any(a["関係"]=="参照関係寄与:専門数量"
+                            for a in result["支援観測"]["能力根拠"]))
+        q["候補"] = ["0.006 A", "6 mA", "12 mA"]
+        self.assertIsNone(判断(q, 支援=支援設定())["採用"])
+
+    def test_tool_declaration_binding_without_execution(self):
+        import json
+        schema = {"name": "list_repair_shops", "description": "Retrieve repair shops by district and service.",
+                  "parameters": {"type":"object","properties":{
+                      "district":{"type":"string"},
+                      "service_id":{"type":"integer","description":"1 corresponds to welding, 2 to machining."}},
+                      "required":["district","service_id"]}}
+        q = {"問い":"Find welding repair shops in Kawasaki.",
+             "候補":[json.dumps({"name":schema["name"],"arguments":{"district":"Kawasaki","service_id":1}}),
+                    json.dumps({"name":schema["name"],"arguments":{"district":"Kawasaki","service_id":2}}),
+                    "I cannot search."],
+             "資料":[{"識別子":"schema","本文":json.dumps(schema)}]}
+        result = 判断(q, 支援=支援設定())
+        self.assertEqual((result["採用"] or {}).get("ラベル"),"A")
+        self.assertTrue(any(a["関係"]=="参照関係寄与:宣言ツール適合"
+                            for a in result["支援観測"]["能力根拠"]))
+        q["候補"].reverse()
+        self.assertEqual(判断(q, 支援=支援設定())["採用"]["ラベル"],"C")
+        q["問い"] = "Find repair shops in Kawasaki."
+        self.assertIsNone(判断(q, 支援=支援設定())["採用"])
+
+    def test_tool_role_type_and_missing_controls(self):
+        import json
+        schema={"name":"plan_transport","description":"Plan transport between cities.",
+                "parameters":{"type":"object","properties":{
+                    "origin":{"type":"string"},"destination":{"type":"string"},
+                    "transport_type":{"type":"string","enum":["bus","train"]}},
+                    "required":["origin","destination","transport_type"]}}
+        opts=[json.dumps({"name":"plan_transport","arguments":{
+            "origin":"Osaka","destination":"Tokyo","transport_type":"train"}}),
+            json.dumps({"name":"plan_transport","arguments":{
+            "destination":"Osaka","origin":"Tokyo","transport_type":"train"}}),
+            "Which transport type do you prefer?"]
+        q={"問い":"Plan transport from Osaka to Tokyo by train.","候補":opts,
+           "資料":[{"識別子":"tool","本文":json.dumps(schema)}]}
+        self.assertEqual(判断(q,支援=支援設定())["採用"]["ラベル"],"A")
+        q["問い"]="Plan transport from Osaka to Tokyo."
+        self.assertEqual(判断(q,支援=支援設定())["採用"]["ラベル"],"C")
+        q["候補"]=[opts[0],opts[0],opts[1]]
+        q["問い"]="Plan transport from Osaka to Tokyo by train."
+        self.assertIsNone(判断(q,支援=支援設定())["採用"])

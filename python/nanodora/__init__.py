@@ -71,13 +71,30 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
         if 科学モジュール or _実行構成 is not None:
             raise 入力不正("コア主体の支援は旧専用実行経路と混合しない")
         from minidora.計算実行器 import 計算実行器
-        セッション = 観測セッション(支援, 問い) if 支援.参照供給器 is not None else None
+        セッション = 観測セッション(支援, 問い, (r.識別子 for r in 参照群)) if 支援.参照供給器 is not None else None
         コア = HDS駆動コア(HDSコンパイラ=構文化器, 最大作用回数=40)
         from minidora.能力状態差循環 import 標準能力模型核
         from .quantity_support import 観測演算器, 数量等価作用, _EXPRESSION
         束 = 構文化器.問題コンパイル束(問い, 候補群)
         演算 = (支援.演算器 if 支援.演算器 is not None else 計算実行器()) if 支援.計算 else None
-        模型 = None
+        from .relationship_support import 外部関係作用, 提供資料共同作用, 提供資料関係作用, 専門数量作用, 関係採用証明
+        from minidora.模型 import 候補共同参照作用, 参照関係寄与作用
+        from .tool_support import observe_tools, ツール関係作用
+        標準 = 標準能力模型核()
+        能力群 = list(標準.能力作用群)
+        if セッション is not None:
+            能力群 = [提供資料共同作用(セッション) if isinstance(a, 候補共同参照作用)
+                        else 提供資料関係作用(セッション) if isinstance(a, 参照関係寄与作用)
+                        else a for a in 能力群]
+            能力群.append(外部関係作用(セッション, 候補群))
+        宣言群 = observe_tools(問い, tuple((r.識別子, r.内容) for r in 参照群))
+        if 宣言群:
+            # JSON function declarations are not natural-language evidence
+            # passages. Do not score the frequency of field names as proof.
+            能力群 = [a for a in 能力群 if not isinstance(a, (候補共同参照作用, 提供資料共同作用, 参照関係寄与作用, 提供資料関係作用))]
+            能力群.append(ツール関係作用(問い, 宣言群, 候補群))
+        if 支援.計算:
+            能力群.append(専門数量作用(束, 問い))
         if 演算 is not None and _EXPRESSION.fullmatch(問い) is not None:
             try:
                 計画 = 構文化器.計算降下(束)
@@ -85,13 +102,14 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
                 計画 = None
             if 計画 is not None:
                 演算 = 観測演算器(演算)
-                標準 = 標準能力模型核()
-                模型 = type(標準)(標準.関係群, 形成済み関係群=標準.形成済み関係群,
-                                能力作用群=(*標準.能力作用群, 数量等価作用(演算, 計画, 問い, 束.数量計算契約)))
+                能力群.append(数量等価作用(演算, 計画, 問い, 束.数量計算契約))
+        模型 = type(標準)(標準.関係群, 形成済み関係群=標準.形成済み関係群, 能力作用群=tuple(能力群))
         実行 = コア.選択実行(
             問い, 候補群, 初期参照=参照群, 参照供給器=セッション,
             計算実行器_=演算, 模型核=模型, カーネル正本=束,
+            既存能力継承=not bool(宣言群),
             最大回復回数=支援.最大回復回数,
+            拡張採用証明=関係採用証明 if セッション is not None else None,
         )
     elif _実行構成 is None:
         型 = HDS駆動コア
@@ -121,7 +139,14 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
         "残差": sorted(実行.状態.残差),
     }
     if 支援 is not None:
+        模型結果 = getattr(現行, "MINIDORA模型結果", None)
+        支援根拠 = []
+        for row in getattr(模型結果, "候補差", ()):
+            if 採用 is not None and row.候補ID == 採用["ラベル"]:
+                支援根拠 = [{"関係": item.関係名, "差": item.差, "根拠": list(item.根拠)}
+                            for item in row.寄与 if item.関係名.startswith("参照関係寄与:") and item.差 > 0]
         応答["支援観測"] = {
+            "能力根拠": 支援根拠,
             "検索実行回数": セッション.calls if セッション is not None else 0,
             "検索状態": dict(セッション.events) if セッション is not None else {},
             "参照": [{"識別子": r.識別子, "由来": r.由来, "供給器": r.供給器}

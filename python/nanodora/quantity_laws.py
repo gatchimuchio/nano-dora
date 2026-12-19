@@ -305,7 +305,10 @@ def _candidates(choices, target, default_unit, spec):
         unit = _unit_value(m["unit"]) if m["unit"] else default_unit
         if unit is None or unit.dimensions != spec.dimensions:
             continue
-        number, rounding = _number(m["number"])
+        try:
+            number, rounding = _number(m["number"])
+        except (ArithmeticError, ValueError):
+            continue
         candidate = number * unit.scale + unit.offset
         # Digits determine rounding tolerance, capped at 2% once in the
         # requested dimension. A nearby incompatible quantity is not support.
@@ -344,7 +347,26 @@ def _isolate_power(value, exponent):
         return Fraction((Decimal(radicand.numerator)/Decimal(radicand.denominator)).sqrt()), "45-digit sqrt"
 
 
-def _finite_law_entries(kernel, q, choices):
+@dataclass(frozen=True)
+class QuantityObservation:
+    law: str
+    value: Fraction
+    target: Role
+    display_unit: Unit | None
+    trace: tuple[str, ...]
+
+
+def quantity_observations(kernel, question: str) -> tuple[QuantityObservation, ...]:
+    """Compute a physical value from the bound question, without any choices."""
+    if len(question) > 4096 or getattr(getattr(kernel, "意味IR", None), "原文", None) != question:
+        return ()
+    try:
+        return _finite_law_observations(kernel, question)
+    except (ValueError, ArithmeticError):
+        return ()
+
+
+def _finite_law_observations(kernel, q):
     # One-to-one substitutions preserve original character offsets.
     surface = q.replace("’", "'").replace("\n", " ").replace("\r", " ").replace("\u00a0", " ")
     questions = tuple(_ASK.finditer(surface))
@@ -353,7 +375,6 @@ def _finite_law_entries(kernel, q, choices):
     ask = questions[0]
     text = surface[:ask.start()].rstrip(" .?!;,:\t")
     request = surface[ask.end():].strip(" .?!\r\n\t")
-    results = []
     for family in _FAMILIES:
         givens = _given(text, family)
         desired = _target(request, family) if givens else None
@@ -379,21 +400,26 @@ def _finite_law_entries(kernel, q, choices):
             hit.append((actual, law, sorted(needed), check))
         if inconsistent or not hit or any(abs(value / hit[0][0] - 1) > Fraction(1, 200) for value, _, _, _ in hit):
             continue
+        results = []
         for actual, law, needed, check in hit:
-            matches = _candidates(choices, actual, unit, family.roles[wanted])
-            if len(matches) != 1:
-                break
             trace = tuple(f"{name}={givens[name][0]} {family.roles[name].si}@{givens[name][2][0]}:{givens[name][2][1]}"
                           + _ir_ids(kernel, givens[name][1]) for name in needed)
-            results.append((matches[0], law, float(actual), family.roles[wanted].si,
+            results.append(QuantityObservation(law, actual, family.roles[wanted], unit,
                             (*trace, f"solved={wanted}", f"inverse_substitution={check}")))
-        else:
-            # Every independently calculable relation must support the same
-            # choice. At most one subject grammar matches the setup.
-            if results and len({r[0] for r in results}) == 1:
-                return tuple(results)
-        results.clear()
+        return tuple(results)
     return ()
+
+
+def _finite_law_entries(kernel, q, choices):
+    # Legacy compatibility adapter. The mathematical operation above never
+    # sees choices; matching is a separate relation.
+    results = []
+    for obs in quantity_observations(kernel, q):
+        matches = _candidates(choices, obs.value, obs.display_unit, obs.target)
+        if len(matches) != 1:
+            return ()
+        results.append((matches[0], obs.law, float(obs.value), obs.target.si, obs.trace))
+    return tuple(results) if results and len({r[0] for r in results}) == 1 else ()
 
 
 def find_quantity_laws(kernel, question: str, choices: tuple[str, ...]) -> tuple[tuple[int, str, float, str | None, tuple[str, ...]], ...]:

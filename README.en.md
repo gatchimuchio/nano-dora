@@ -21,7 +21,11 @@ The judgment core structures the question, requests observations, reevaluates
 retrieved evidence and computation results, and owns the final decision and
 stopping condition. External knowledge is acquired as needed rather than
 embedded in modules. Document retrieval, network reference sources, and typed
-computation supply observations, not selected candidates. See the
+computation supply observations, not selected candidates. Retrieved passages
+are checked for explicit relational support, scope, polarity and conflicts.
+Physical quantities are computed without candidates; declared tool schemas
+provide operation, type, required-slot and value-binding relations. The core
+retains the decision and stopping authority. See the
 [common capability route](benchmarks/core-support/README.md).
 
 The results below are historical benchmark-specific proof-route measurements,

@@ -6,6 +6,10 @@ on:
     paths:
       - 'python/nanodora/support.py'
       - 'python/nanodora/quantity_support.py'
+      - 'python/nanodora/quantity_laws.py'
+      - 'python/nanodora/relationship_support.py'
+      - 'python/nanodora/tool_support.py'
+      - 'tests/test_core_support.py'
       - 'python/nanodora/__init__.py'
       - 'benchmarks/core-support/**'
       - '.github/workflows/core-support.yml'
@@ -15,8 +19,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: core-supported-cohort-main
-  cancel-in-progress: true
+  group: core-supported-cohort-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   measure:

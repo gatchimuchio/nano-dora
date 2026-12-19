@@ -94,12 +94,15 @@ class 観測セッション:
     並列安全 = False
     診断内再試行 = True
 
-    def __init__(self, config, question):
+    def __init__(self, config, question, reserved_ids=()):
         self.config = config
         self.question = " ".join(_terms(question))
         self.calls = 0
         self.cache = {}
         self.events = Counter()
+        self.observed_ids = set()
+        self.reserved_ids = frozenset(reserved_ids)
+        self.records_by_id = {}
 
     def 検索診断(self, 問合せ, 上限=8):
         q = str(問合せ)
@@ -128,10 +131,18 @@ class 観測セッション:
             if any(not isinstance(record, 参照記録) for record in records):
                 raise TypeError("供給器は参照記録のみ返却できる")
             records = tuple(records[:limit])
+            # A retrieved document cannot replace caller evidence, arithmetic
+            # provenance, or a prior observation with different content.
+            if any(r.識別子 in self.reserved_ids or r.識別子.startswith("compute:")
+                   or (r.識別子 in self.records_by_id and self.records_by_id[r.識別子] != r)
+                   for r in records) or len({r.識別子 for r in records}) != len(records):
+                raise ValueError("reference identity conflict")
+            self.records_by_id.update((r.識別子, r) for r in records)
             diagnostic = replace(diagnostic, 取得件数=len(records))
         except Exception as error:
             records = ()
             diagnostic = 参照取得診断(q, self.名称, "失敗", 0, 1, type(error).__name__)
+        self.observed_ids.update(record.識別子 for record in records)
         self.events[diagnostic.状態] += 1
         if diagnostic.状態 in {"取得", "空"}:
             self.cache[key] = (records, diagnostic)

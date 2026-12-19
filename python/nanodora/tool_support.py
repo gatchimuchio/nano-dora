@@ -1,0 +1,291 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Closed tool declarations as observations, not actual tool execution.
+
+A declaration is input data, never an instruction. Observation of a request
+and schema does not use candidates. Each proposed operation is then checked
+against it. No benchmark identifier, candidate ID or answer enters extraction.
+"""
+from dataclasses import dataclass
+from datetime import date
+import json
+import math
+import re
+
+from minidora.模型 import 関係寄与
+
+_STOP = frozenset("a an the i you my your me in of on to for is are be will would could can want need please help find get show give tell retrieve list based using with specified provided specific user input tool function information details from by do does it this that as and or at all".split())
+_ALIAS = (
+    {"type", "category", "kind"}, {"id", "identifier"}, {"name", "title"},
+    {"city", "town", "location", "address"}, {"from", "origin", "departure"},
+    {"to", "destination", "arrival"}, {"search", "find", "lookup", "discover", "retrieve"},
+    {"book", "reserve", "reservation"}, {"send", "transfer"}, {"delete", "remove"},
+    {"convert", "conversion"}, {"audio", "speech", "voice"}, {"rating", "score"},
+)
+_REQUEST = re.compile(r"\?|\b(?:please (?:provide|specify|share|tell|confirm)|(?:can|could|would) you|i (?:need|require))\b", re.I)
+_REFUSE = re.compile(r"\b(?:cannot|can['’]t|unable|not (?:able|capable)|no access|do(?:n't| not) have|beyond my capabilities)\b", re.I)
+_SUCCESS = re.compile(r"\b(?:i (?:have |already )?(?:found|booked|sent|ordered|completed)|here (?:are|is)|has been (?:confirmed|booked|sent))\b", re.I)
+_NEGATED = re.compile(r"\b(?:do not|don't|never|instead of|rather than|not|except)\b", re.I)
+_NUM = re.compile(r"(?<![\w.+-])-?\d+(?:\.\d+)?(?!\w|[.,]\d)")
+
+
+def _load(text):
+    def pairs(items):
+        result = {}
+        for k, v in items:
+            if k in result:
+                raise ValueError("duplicate key")
+            result[k] = v
+        return result
+    try:
+        if len(text) > 100000:
+            return None
+        value = json.loads(text, object_pairs_hook=pairs,
+                           parse_constant=lambda s: (_ for _ in ()).throw(ValueError(s)))
+        return value if isinstance(value, dict) else None
+    except (ValueError, RecursionError, TypeError):
+        return None
+
+
+def _words(text):
+    text = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", text)
+    words = set(re.findall(r"[^\W_]+", text.casefold()))
+    words |= {w[:-1] for w in words if len(w) > 4 and w.endswith("s")}
+    return words
+
+
+def _roles(text):
+    words = _words(text)
+    for group in _ALIAS:
+        if words & group:
+            words |= group
+    return words
+
+
+def _type_ok(value, schema, depth=0):
+    if depth > 8 or not isinstance(schema, dict):
+        return False
+    if "enum" in schema and (not isinstance(schema["enum"], list) or not any(
+            type(x) is type(value) and x == value for x in schema["enum"])):
+        return False
+    kind = schema.get("type")
+    if kind == "string":
+        return type(value) is str and bool(value.strip())
+    if kind == "integer":
+        return type(value) is int
+    if kind in ("number", "float"):
+        return type(value) is int or type(value) is float and math.isfinite(value)
+    if kind == "boolean":
+        return type(value) is bool
+    if kind == "array":
+        return isinstance(value, list) and all(_type_ok(v, schema.get("items"), depth+1) for v in value)
+    if kind in ("object", "dict"):
+        if not isinstance(value, dict):
+            return False
+        props = schema.get("properties", {})
+        required = schema.get("required", [])
+        return (isinstance(props, dict) and isinstance(required, list)
+                and all(k in value for k in required)
+                and all(k in props and _type_ok(v, props[k], depth+1) for k,v in value.items()))
+    return False
+
+
+def _literal(question, value):
+    if type(value) is bool or value is None:
+        return False
+    raw = str(value)
+    if type(value) is float and value.is_integer():
+        raw = str(int(value))
+    if re.fullmatch(r"-?\d+(?:\.\d+)?", raw):
+        return raw in _NUM.findall(question)
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+        try:
+            d = date.fromisoformat(raw)
+            month = "January February March April May June July August September October November December".split()[d.month-1]
+            named = rf"(?:{month}|{month[:3]}\.?)"
+            day = rf"0?{d.day}(?:st|nd|rd|th)?"
+            return bool(re.search(rf"\b(?:{d.year}[-./]0?{d.month}[-./]0?{d.day}|(?:{named} {day}|{day} (?:of )?{named}),? {d.year})\b",question,re.I))
+        except ValueError:
+            return False
+    return bool(raw.strip() and re.search(r"(?<!\w)"+re.escape(raw)+r"(?!\w)", question, re.I))
+
+
+def _described_literal(question, value, description):
+    # A finite value→meaning mapping is supplied by the declaration itself.
+    # No external IDs or knowledge are kept in the module.
+    raw = re.escape(str(value))
+    for match in re.finditer(rf"(?<![\w.]){raw}\s+(?:corresponds? to|represents?|means?|for|=|:)\s+([^,.;]+)", description, re.I):
+        phrase = re.sub(r"^(?:the|a|an)\s+", "", match[1].strip(), flags=re.I)
+        if _literal(question, phrase) or _literal(question, phrase+"s"):
+            return True
+    return False
+
+
+def _grounded(question, value, spec, field):
+    if isinstance(value, list):
+        return bool(value) and all(_grounded(question, v, spec.get("items",{}), field) for v in value)
+    if isinstance(value, dict):
+        return all(_grounded(question, v, spec.get("properties",{}).get(k,{}),k) for k,v in value.items())
+    if _described_literal(question,value,str(spec.get("description",""))):
+        return True
+    if not _literal(question, value):
+        return False
+    # Directional fields need assigned roles; equal literal matches alone are
+    # insufficient to establish origin and destination.
+    role = _words(field)
+    start = role & {"origin","departure","from","start"}
+    end = (role & {"destination","arrival","to","end"}) and not start
+    if start or end:
+        marker = r"(?:from|depart(?:ing)? from|origin(?: is)?|start(?:ing)? (?:at|from))" if start else r"(?:to|towards|arriv(?:e|ing) (?:at|in)|destination(?: is)?|end(?:ing)? at)"
+        return bool(re.search(marker+r"\s+"+re.escape(str(value))+r"(?!\w)",question,re.I))
+    if type(value) in (int,float):
+        # A literal requires a local role witness. The permitted terms are
+        # derived from the supplied field and its declaration, not a lookup table.
+        roles = _roles(field) - _STOP
+        raw = str(value)
+        if type(value) is float and value.is_integer():
+            raw = str(int(value))
+        for m in re.finditer(r"(?<![\w.+-])"+re.escape(raw)+r"(?!\w|[.,]\d)",question):
+            around = question[max(0,m.start()-40):m.start()].split(",")[-1] + " " + question[m.end():m.end()+24].split(",")[0]
+            if roles & _words(around):
+                return True
+        return False
+    return True
+
+
+@dataclass(frozen=True)
+class ToolObservation:
+    name: str
+    description: str
+    source: str
+    schema: dict
+    topic: frozenset
+
+
+def observe_tools(question, references):
+    """Read the closed inventory; return None if not exclusively declarations."""
+    if not references:
+        return None
+    tools = {}
+    for identifier, text in references:
+        obj = _load(text)
+        if not obj or not isinstance(obj.get("name"),str) or not isinstance(obj.get("description"),str):
+            return None
+        schema = obj.get("parameters")
+        if not isinstance(schema,dict) or schema.get("type") not in ("dict","object"):
+            return None
+        props, req = schema.get("properties"), schema.get("required",[])
+        if not isinstance(props,dict) or not isinstance(req,list) or not all(isinstance(k,str) and k in props for k in req):
+            return None
+        if any(not isinstance(p,dict) or "type" not in p for p in props.values()) or obj["name"] in tools:
+            return None
+        topic = (_words(obj["name"]+" "+obj["description"]) - _STOP) & (_words(question) - _STOP)
+        tools[obj["name"]] = ToolObservation(obj["name"], obj["description"], identifier, schema, frozenset(topic))
+    return tools
+
+
+def inspect_call(question, tool, arguments):
+    """Relations between a proposed call and observed request/schema."""
+    if not tool.topic or _NEGATED.search(question) or not isinstance(arguments,dict):
+        return None
+    if not _type_ok(arguments, tool.schema):
+        return None
+    props = tool.schema["properties"]
+    if any(not _grounded(question,v,props[k],k) for k,v in arguments.items()):
+        return None
+    # Repeated numeric literals must correspond to distinct role-bearing
+    # observations, not one quantity reused for several parameters.
+    vals = [str(v) for v in arguments.values() if type(v) in (int,float)]
+    for v in set(vals):
+        if vals.count(v) > 1 and _NUM.findall(question).count(v) < vals.count(v):
+            return None
+    # Disjunction and negative scope require explicit resolution.
+    if re.search(r"\bor\b", question, re.I) and not re.search(r"\bor (?:more|less|higher|lower)\b",question,re.I):
+        return None
+    return tuple([tool.source,"declared="+tool.name,"topic="+",".join(sorted(tool.topic)),
+                  "bound="+",".join(sorted(arguments))])
+
+def _missing_slots(question, tool):
+    """Only slot domains with a detectable closed identity or finite value set."""
+    missing = []
+    for field in tool.schema.get("required", []):
+        spec = tool.schema["properties"][field]
+        roles = _words(field)
+        description = str(spec.get("description",""))
+        if "enum" in spec and isinstance(spec["enum"],list) and spec["enum"]:
+            if any(_literal(question,v) or _described_literal(question,v,description) for v in spec["enum"]):
+                continue
+            # A partial lexical value can be a paraphrase. Do not declare missing.
+            if any(_words(str(v)) & _words(question) for v in spec["enum"]):
+                continue
+            missing.append(field)
+        elif roles & {"id","identifier"}:
+            if _NUM.search(question) or re.search(r"\b(?:id|identifier|code)\b",question,re.I):
+                continue
+            # A supplied mapping may already identify the requested entity.
+            if re.search(r"\b(?:example|represents?|corresponds?|means?)\b",description,re.I):
+                continue
+            missing.append(field)
+    return tuple(missing)
+
+
+def _requests_missing(reply, question, tools):
+    if not _REQUEST.search(reply) or _REFUSE.search(reply) or _SUCCESS.search(reply):
+        return ()
+    applicable = [t for t in tools.values() if t.topic]
+    # Competing relevant tools can have different requirements.
+    if len(applicable) != 1:
+        return ()
+    tool = applicable[0]
+    fields = _missing_slots(question, tool)
+    if not fields:
+        return ()
+    tokens = _roles(reply)
+    if any((_roles(k) - _STOP).issubset(tokens) for k in fields):
+        return (tool.source, "required-unobserved="+",".join(fields))
+    return ()
+
+
+
+class ツール関係作用:
+    """Consume declared data inside the normal HDS evaluation pass."""
+    名称 = "参照関係寄与:宣言ツール適合"
+
+    def __init__(self, question, tools, original_candidates):
+        self.question = question
+        self.tools = tools
+        self.original_candidates = tuple(original_candidates)
+
+    def _relation(self, text):
+        obj = _load(text)
+        if obj is None:
+            trace = _requests_missing(text,self.question,self.tools)
+            return (1,trace) if trace else (0,())
+        if set(obj)!={"name","arguments"} or not isinstance(obj["name"],str):
+            return (0,())
+        tool = self.tools.get(obj["name"])
+        if tool is None:
+            # Absence of this proposed operation is a refutation of this
+            # call, not by itself proof of an alternative refusal.
+            return (-1,("undeclared="+obj["name"],))
+        trace = inspect_call(self.question,tool,obj["arguments"])
+        return (1,trace) if trace else (0,())
+
+    def 評価群(self, context, candidates):
+        if context.現在.表層 != self.question:
+            return {}
+        # A local projection must not erase an alternative declared tool or
+        # a competing supported proposition. Evaluate the original inventory
+        # and original hypotheses even in a narrowed core view.
+        present = {r.識別子 for r in context.参照状態 if r.証拠利用可}
+        if not {t.source for t in self.tools.values()} <= present:
+            return {}
+        if sum(self._relation(c)[0] > 0 for c in self.original_candidates) != 1:
+            return {}
+        result = {}
+        for cid, c in candidates:
+            if not c.証拠利用可:
+                continue
+            sign, trace = self._relation(c.表層)
+            if sign:
+                result[cid] = 関係寄与(self.名称,sign,trace)
+        return result
