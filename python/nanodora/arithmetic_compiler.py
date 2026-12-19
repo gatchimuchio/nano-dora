@@ -70,6 +70,7 @@ class 能力HDSコンパイラ(公開HDSコンパイラ):
         from .formula_support import read_request
         from .support import _terms
         formula = read_request(question)
+        self.formula_request = formula
         self.formula_query = None
         requests = []
         entire = " ".join(_terms(question))

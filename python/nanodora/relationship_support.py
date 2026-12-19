@@ -253,7 +253,7 @@ def 関係採用証明(before, after):
     supported = []
     for row in model.候補差:
         if any(item.差 > 0 and item.関係名 in {
-            外部関係作用.名称, 事実結合作用.名称, "参照関係寄与:空所実証", 専門数量作用.名称, "参照関係寄与:数量等価", "参照関係寄与:参照式演算"
+            外部関係作用.名称, 事実結合作用.名称, "参照関係寄与:空所実証", 専門数量作用.名称, "参照関係寄与:数量等価", "参照関係寄与:参照式演算", "参照関係寄与:論理記憶"
         } for item in row.寄与):
             supported.append(row.候補ID)
     return supported == [after.回答ラベル]

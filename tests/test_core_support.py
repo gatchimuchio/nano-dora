@@ -364,3 +364,85 @@ class CoreSupport(unittest.TestCase):
         m.observe([参照記録("c","Sensors","No sensors are devices.","fixture","fixture")])
         self.assertTrue(m.prove(target).contradicted)
         self.assertEqual(m.snapshot()["revision"],3)
+
+    def test_equation_memory_chain_and_scope(self):
+        q={"問い":"Given input length = 5 m and correction length = 2 m. Calculate result length in m.",
+           "候補":["13 m","17 m"],"資料":[
+               {"識別子":"one","本文":"x = 3*v\nx: intermediate length [m]\nv: input length [m]"},
+               {"識別子":"two","本文":"u = z - w\nu: result length [m]\nz: intermediate length [m]\nw: correction length [m]"}]}
+        result=判断(q,支援=支援設定())
+        self.assertEqual(result["採用"]["本文"],"13 m")
+        trace=result["支援観測"]["能力根拠"][0]["根拠"]
+        self.assertTrue(any("intermediate length = 15" in t for t in trace))
+        q["候補"].reverse()
+        self.assertEqual(判断(q,支援=支援設定())["採用"]["ラベル"],"B")
+        q["資料"][1]["本文"]=q["資料"][1]["本文"].replace("intermediate length [m]","intermediate length [s]")
+        self.assertIsNone(判断(q,支援=支援設定())["採用"])
+
+    def test_equation_memory_simultaneous_and_conflict(self):
+        from nanodora.equation_memory import compute_network
+        from nanodora.formula_support import read_equations,read_request
+        source="x + y = u\nx - y = v\nx: result length [m]\ny: remaining length [m]\nu: total length [m]\nv: difference length [m]"
+        request=read_request("Given total length = 10 m and difference length = 4 m. Calculate result length in m.")
+        equations=read_equations("source",source)
+        self.assertEqual(compute_network(equations,request).value,7)
+        self.assertIsNone(compute_network(equations[:1],request))
+        other=read_equations("other",source.replace("x - y = v","x - y = 2*v"))
+        self.assertIsNone(compute_network(equations+other,request))
+        self.assertIsNone(compute_network(read_equations("source",source.replace("x - y = v","2*x + 2*y = v")),request))
+
+    def test_logic_memory_multistep_conjunction_and_refutation(self):
+        q={"問い":"A-1 is active. A-1 is connected. If A-1 is active and A-1 is connected, then A-1 is ready. If A-1 is ready, then B-2 is enabled. Which statement follows?",
+           "候補":["B-2 is disabled","B-2 is enabled"]}
+        result=判断(q,支援=支援設定())
+        self.assertEqual(result["採用"]["本文"],"B-2 is enabled")
+        trace=result["支援観測"]["能力根拠"][0]["根拠"]
+        self.assertEqual(len(trace),4)
+        missing=dict(q,問い=q["問い"].replace("A-1 is connected. ",""))
+        self.assertIsNone(判断(missing,支援=支援設定())["採用"])
+        conflict=dict(q,問い=q["問い"].replace("Which statement","A-1 is not ready. Which statement"))
+        self.assertIsNone(判断(conflict,支援=支援設定())["採用"])
+        q["候補"].reverse()
+        self.assertEqual(判断(q,支援=支援設定())["採用"]["ラベル"],"A")
+
+    def test_logic_memory_source_rule_and_negative_closure(self):
+        from nanodora.logic_memory import LogicMemory,parse_text,literal
+        a,ar=parse_text("a","A-1 is not open. B-2 is active.")
+        b,br=parse_text("b","If A-1 is not open or C-3 is ready, then B-2 is safe.")
+        result=LogicMemory(a+b,ar+br).close()
+        self.assertTrue(result.get(literal("B-2 is safe")))
+        self.assertFalse(result.get(literal("C-3 is ready")))
+        self.assertFalse(result.get(literal("B-2 is not safe")))
+        self.assertFalse(result.get(literal("A-1 is open")))
+        self.assertEqual({r.source for r in result[literal("B-2 is safe")]},{"a","b"})
+        # Disjunction's independent alternative remains valid after original
+        # antecedent contradiction, unlike an AND rule.
+        c,cr=parse_text("c","A-1 is open. C-3 is ready.")
+        result=LogicMemory(a+b+c,ar+br+cr).close()
+        self.assertEqual({r.source for r in result[literal("B-2 is safe")]},{"b","c"})
+        self.assertEqual(parse_text("q","Hypothetical example. A-1 is open."),((),()))
+
+    def test_logic_memory_acquires_rule_as_original_reference(self):
+        q={"問い":"A-1 is active. Which statement follows?",
+           "候補":["A-1 is ready","A-1 is locked"]}
+        record=参照記録("rule","Rule","If A-1 is active, then A-1 is ready.","fixture","fixture")
+        r=判断(q,支援=支援設定(文書参照供給器([record]),最大回復回数=1))
+        self.assertEqual(r["採用"]["本文"],"A-1 is ready")
+        self.assertTrue(any(x["関係"]=="参照関係寄与:論理記憶" for x in r["支援観測"]["能力根拠"]))
+
+    def test_equation_memory_retrieves_missing_equation(self):
+        from nanodora import Web検索供給器
+        queries=[]
+        def search(q,n):
+            queries.append(q)
+            if q.startswith("result length"):
+                return [{"url":"https://example.org/result","title":"Result","text":"u = z - w\nu: result length [m]\nz: intermediate length [m]\nw: correction length [m]"}]
+            if q.startswith("intermediate length"):
+                return [{"url":"https://example.org/intermediate","title":"Intermediate","text":"x = 3*v\nx: intermediate length [m]\nv: input length [m]"}]
+            return []
+        req={"問い":"Given input length = 5 m and correction length = 2 m. Calculate result length in m.","候補":["13 m","17 m"]}
+        r=判断(req,支援=支援設定(Web検索供給器(search),外部通信=True,最大回復回数=2))
+        self.assertEqual(r["採用"]["本文"],"13 m")
+        self.assertEqual(len(queries),2)
+        self.assertEqual(r["支援観測"]["検索状態"]["MISSING_EQUATION_QUERY"],1)
+        self.assertFalse(any(any(c.isdigit() for c in q) for q in queries))

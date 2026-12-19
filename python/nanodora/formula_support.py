@@ -242,17 +242,22 @@ class 参照式演算作用:
         refs=dict(self.supplied)
         if self.session is not None:
             refs.update(self.session.records_by_id)
-        observations=[]
+        from .equation_memory import compute_network
+        equations=[]
         for rid,r in refs.items():
             if r.時点 or r.範囲 or any(not k.startswith("hds_") and k not in {"wikipedia_detail","publication_date"} for k,_ in r.条件):
                 continue
             key=(rid,r.内容)
             if key not in self.cache:
-                self.cache[key]=tuple(x for eq in read_equations(rid,r.内容)
-                                      if (x:=compute(eq,self.request)) is not None)
-            observations.extend(self.cache[key])
-        if not observations or len({(o.value,o.role.dimensions) for o in observations})!=1:
+                self.cache[key]=read_equations(rid,r.内容)
+            equations.extend(self.cache[key])
+        signature=tuple(equations)
+        if signature!=getattr(self,"network_signature",None):
+            self.network_signature=signature
+            self.network_observation=compute_network(signature,self.request)
+        if self.network_observation is None:
             return {}
+        observations=(self.network_observation,)
         matches=lambda c: all(_candidates((c,),o.value,o.display,o.role) for o in observations)
         if sum(matches(c) for c in self.choices)!=1:
             return {}

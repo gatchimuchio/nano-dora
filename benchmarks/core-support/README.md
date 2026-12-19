@@ -120,3 +120,18 @@ used. This is a finite relation grammar (not general language understanding).
 各判断に独立した作業記憶を持たせ、観測関係・中間証明・不足前提の検索を保持する。
 新規観測によって証明を無効化し再評価する。コアが予定した観測内で不足前提を
 検索し、原資料を返す。設問間で記憶を共有しない。有限の関係文法に限定する。
+
+Equation memory binds source-local symbols by explicit semantic names and
+coherent SI units. It retains intermediate results, loads missing equations
+using semantic-role queries, and solves connected finite equation networks
+by inverse operations or exact simultaneous linear elimination. All selected
+equations must be satisfied, with no contradictory, underdetermined or
+dimensionally invalid network accepted. The finite ground propositional
+memory binds whole premises, supports AND/OR antecedents and multi-step
+conclusions, retaining all source spans, and audits conflicts across the
+complete derivation. Unobserved premises are not interpreted as false.
+
+式の作業記憶は原式・中間量・不足した式を保持し、連立演算と原式代入を検証する。
+命題記憶は明示的な条件関係の論理積・論理和を処理し、多段の証明に利用する。
+どちらも各判断に閉じ、候補や正答を演算の入力にしない。一般自然言語理解の
+完成を意味しない。

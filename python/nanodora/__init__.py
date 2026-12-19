@@ -83,6 +83,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
         仮説群 = tuple(proposition(問い,c) for c in 候補群)
         セッション = 観測セッション(支援, 問い, (r.識別子 for r in 参照群),
                     formula_query=getattr(構文化器,"formula_query",None),
+                    formula_request=getattr(構文化器,"formula_request",None),
                     hypotheses=仮説群 if all(仮説群) else ()) if 支援.参照供給器 is not None else None
         演算 = (支援.演算器 if 支援.演算器 is not None else 計算実行器()) if 支援.計算 else None
         from .relationship_support import 外部関係作用, 事実結合作用, 提供資料共同作用, 提供資料関係作用, 専門数量作用, 関係採用証明
@@ -105,14 +106,16 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
         from .formula_support import 参照式演算作用
         式作用 = 参照式演算作用(問い, 候補群, 参照群, セッション) if 支援.計算 else None
         式適用 = 式作用 is not None and 式作用.request is not None
+        from .logic_memory import 論理記憶作用
+        論理作用 = 論理記憶作用(問い, 候補群, 参照群, セッション)
         文書作用 = 文書項目作用(問い, 候補群, 参照群)
         空所作用 = 空所関係作用(問い, 候補群, 参照群, セッション)
         グラフ適用 = all(仮説群)
-        if 宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 式適用:
+        if 宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 論理作用.applicable or 式適用:
             # Typed declarations and explicit propositions require their own
             # relational observations, not lexical co-occurrence scoring.
             能力群 = [a for a in 能力群 if not isinstance(a, (候補共同参照作用, 提供資料共同作用, 参照関係寄与作用, 提供資料関係作用))]
-            if グラフ適用 or 空所作用.applicable or 文書作用.applicable or 式適用:
+            if グラフ適用 or 空所作用.applicable or 文書作用.applicable or 論理作用.applicable or 式適用:
                 能力群 = [a for a in 能力群 if not isinstance(a, 外部関係作用)]
             if 宣言適用:
                 能力群.append(ツール関係作用(問い, 宣言群, 候補群))
@@ -122,6 +125,8 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
                 能力群.append(空所作用)
             if 文書作用.applicable:
                 能力群.append(文書作用)
+            if 論理作用.applicable:
+                能力群.append(論理作用)
         if 式適用 and not 宣言適用:
             能力群.append(式作用)
         elif 支援.計算:
@@ -138,7 +143,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
         実行 = コア.選択実行(
             問い, 候補群, 初期参照=参照群, 参照供給器=セッション,
             計算実行器_=演算, 模型核=模型, カーネル正本=束,
-            既存能力継承=not (宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 式適用),
+            既存能力継承=not (宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 論理作用.applicable or 式適用),
             最大回復回数=支援.最大回復回数,
             拡張採用証明=関係採用証明 if セッション is not None else None,
         )

@@ -146,7 +146,7 @@ class 観測セッション:
     並列安全 = False
     診断内再試行 = True
 
-    def __init__(self, config, question, reserved_ids=(), *, formula_query=None, hypotheses=()):
+    def __init__(self, config, question, reserved_ids=(), *, formula_query=None, formula_request=None, hypotheses=()):
         self.config = config
         self.question = " ".join(_terms(question))
         self.calls = 0
@@ -156,6 +156,9 @@ class 観測セッション:
         self.reserved_ids = frozenset(reserved_ids)
         self.records_by_id = {}
         self.formula_query = formula_query
+        self.formula_request = formula_request
+        self.formula_asked = set()
+        self.formula_records = {}
         from .reasoning_memory import 推論作業記憶
         self.memory = 推論作業記憶(hypotheses)
 
@@ -164,10 +167,23 @@ class 観測セッション:
         # primary; a grounded missing premise may use one remaining search.
         records, diagnostic = self._検索診断(問合せ, 上限)
         remaining = min(上限, self.config.一検索上限) - len(records)
-        if self.formula_query is None and remaining > 0 and self.calls < self.config.最大検索回数:
-            query = self.memory.missing_query()
+        if remaining > 0 and self.calls < self.config.最大検索回数:
+            if self.formula_query is not None and self.formula_request is not None:
+                from .formula_support import read_equations
+                from .equation_memory import missing_equation_queries
+                from .reasoning_memory import unscoped
+                for rid,record in self.records_by_id.items():
+                    if rid not in self.formula_records:
+                        self.formula_records[rid]=read_equations(rid,record.内容) if unscoped(record) else ()
+                queries=missing_equation_queries(tuple(e for fs in self.formula_records.values() for e in fs),self.formula_request)
+                query=next((q for q in queries if q not in self.formula_asked),None)
+                if query:
+                    self.formula_asked.add(query)
+                    self.events["MISSING_EQUATION_QUERY"]+=1
+            else:
+                query = self.memory.missing_query()
             if query is not None:
-                extra, extra_diag = self._検索診断(query, remaining)
+                extra, extra_diag = self._検索診断(query, remaining, projected_law=bool(self.formula_query))
                 if extra:
                     merged = tuple({r.識別子:r for r in (*records,*extra)}.values())
                     return merged, replace(diagnostic, 状態="取得", エラー=None,
@@ -175,7 +191,7 @@ class 観測セッション:
                 return records, replace(diagnostic, 子診断=(*diagnostic.子診断,extra_diag))
         return records, diagnostic
 
-    def _検索診断(self, 問合せ, 上限=8):
+    def _検索診断(self, 問合せ, 上限=8, *, projected_law=False):
         q = str(問合せ)
         limit = min(上限, self.config.一検索上限)
         def denied(reason):
@@ -191,7 +207,7 @@ class 観測セッション:
         # Compiler-projected law request: the core may issue additional
         # candidate-matching observations, but numeric choices and original
         # problem values are not legitimate search terms for a law lookup.
-        if self.config.外部通信 and self.formula_query is not None:
+        if self.config.外部通信 and self.formula_query is not None and not projected_law:
             q = self.formula_query
         key = (q, limit)
         if key in self.cache:

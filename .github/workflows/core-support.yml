@@ -10,6 +10,8 @@ on:
       - 'python/nanodora/relationship_support.py'
       - 'python/nanodora/fact_graph.py'
       - 'python/nanodora/reasoning_memory.py'
+      - 'python/nanodora/equation_memory.py'
+      - 'python/nanodora/logic_memory.py'
       - 'python/nanodora/formula_support.py'
       - 'python/nanodora/arithmetic_compiler.py'
       - 'python/nanodora/document_support.py'
