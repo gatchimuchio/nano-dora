@@ -5,11 +5,11 @@ from string import ascii_uppercase
 
 from minidora.HDS構文化器_v1 import 公開HDSコンパイラ
 from minidora.HDS選択継承循環 import 入力残差影成果名, 回答成果名, 現行結果成果名, 参照成果名
-from .support import 支援設定, 観測セッション, 文書参照供給器, 公開参照供給器
+from .support import 支援設定, 観測セッション, 文書参照供給器, 公開参照供給器, Web検索供給器
 from minidora.HDS駆動コア import HDS駆動コア
 from minidora.参照 import 参照記録
 
-__all__ = ["入力不正", "判断", "支援設定", "文書参照供給器", "公開参照供給器"]
+__all__ = ["入力不正", "判断", "支援設定", "文書参照供給器", "公開参照供給器", "Web検索供給器"]
 
 
 class 入力不正(ValueError):
@@ -74,12 +74,16 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
             raise 入力不正("コア主体の支援は旧専用実行経路と混合しない")
         from minidora.計算実行器 import 計算実行器
         from .arithmetic_compiler import 能力HDSコンパイラ
-        構文化器 = 能力HDSコンパイラ()
-        セッション = 観測セッション(支援, 問い, (r.識別子 for r in 参照群)) if 支援.参照供給器 is not None else None
+        構文化器 = 能力HDSコンパイラ(web=支援.外部通信)
         コア = HDS駆動コア(HDSコンパイラ=構文化器, 最大作用回数=40)
         from minidora.能力状態差循環 import 標準能力模型核
         from .quantity_support import 観測演算器, 数量等価作用, _EXPRESSION
         束 = 構文化器.問題コンパイル束(問い, 候補群)
+        from .fact_graph import proposition
+        仮説群 = tuple(proposition(問い,c) for c in 候補群)
+        セッション = 観測セッション(支援, 問い, (r.識別子 for r in 参照群),
+                    formula_query=getattr(構文化器,"formula_query",None),
+                    hypotheses=仮説群 if all(仮説群) else ()) if 支援.参照供給器 is not None else None
         演算 = (支援.演算器 if 支援.演算器 is not None else 計算実行器()) if 支援.計算 else None
         from .relationship_support import 外部関係作用, 事実結合作用, 提供資料共同作用, 提供資料関係作用, 専門数量作用, 関係採用証明
         from minidora.模型 import 候補共同参照作用, 参照関係寄与作用
@@ -96,17 +100,19 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
         # a structured call question. An absent materials field is not.
         宣言適用 = bool(宣言群) or (宣言群 == {} and "資料" in 要求 and any(
             isinstance(_load(c),dict) and set(_load(c))=={"name","arguments"} for c in 候補群))
-        from .fact_graph import proposition
         from .clause_support import 空所関係作用
         from .document_support import 文書項目作用
+        from .formula_support import 参照式演算作用
+        式作用 = 参照式演算作用(問い, 候補群, 参照群, セッション) if 支援.計算 else None
+        式適用 = 式作用 is not None and 式作用.request is not None
         文書作用 = 文書項目作用(問い, 候補群, 参照群)
         空所作用 = 空所関係作用(問い, 候補群, 参照群, セッション)
-        グラフ適用 = all(proposition(問い, c) is not None for c in 候補群)
-        if 宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable:
+        グラフ適用 = all(仮説群)
+        if 宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 式適用:
             # Typed declarations and explicit propositions require their own
             # relational observations, not lexical co-occurrence scoring.
             能力群 = [a for a in 能力群 if not isinstance(a, (候補共同参照作用, 提供資料共同作用, 参照関係寄与作用, 提供資料関係作用))]
-            if グラフ適用 or 空所作用.applicable or 文書作用.applicable:
+            if グラフ適用 or 空所作用.applicable or 文書作用.applicable or 式適用:
                 能力群 = [a for a in 能力群 if not isinstance(a, 外部関係作用)]
             if 宣言適用:
                 能力群.append(ツール関係作用(問い, 宣言群, 候補群))
@@ -116,7 +122,9 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
                 能力群.append(空所作用)
             if 文書作用.applicable:
                 能力群.append(文書作用)
-        if 支援.計算:
+        if 式適用 and not 宣言適用:
+            能力群.append(式作用)
+        elif 支援.計算:
             能力群.append(専門数量作用(束, 問い))
         if 演算 is not None and _EXPRESSION.fullmatch(問い) is not None:
             try:
@@ -130,7 +138,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
         実行 = コア.選択実行(
             問い, 候補群, 初期参照=参照群, 参照供給器=セッション,
             計算実行器_=演算, 模型核=模型, カーネル正本=束,
-            既存能力継承=not (宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable),
+            既存能力継承=not (宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 式適用),
             最大回復回数=支援.最大回復回数,
             拡張採用証明=関係採用証明 if セッション is not None else None,
         )
@@ -172,6 +180,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
             "能力根拠": 支援根拠,
             "検索実行回数": セッション.calls if セッション is not None else 0,
             "検索状態": dict(セッション.events) if セッション is not None else {},
+            "推論作業記憶": セッション.memory.snapshot() if セッション is not None else {},
             "参照": [{"識別子": r.識別子, "由来": r.由来, "供給器": r.供給器}
                     for r in 成果.get(参照成果名, ())],
         }

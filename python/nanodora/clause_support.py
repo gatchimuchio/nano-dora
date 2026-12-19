@@ -8,11 +8,9 @@ membership) is required.
 """
 import re
 import unicodedata
-from dataclasses import dataclass
 from minidora.模型 import 関係寄与
 
 _BLANK=re.compile(r"_{3,}|\[blank\]",re.I)
-_WORD=re.compile(r"[\w]+(?:[-'][\w]+)*",re.UNICODE)
 _SCOPE=re.compile(r"\b(?:if|unless|when|while|suppose|may|might|could|would|should|usually|sometimes|"
                   r"historically|formerly|possibly|according to|hypothetical|example|"
                   r"not|never|except|incorrect|false|least)\b",re.I)
@@ -76,7 +74,7 @@ class 空所関係作用:
         active={r.識別子 for r in context.参照状態 if r.証拠利用可}
         results={}
         for rid,r in refs.items():
-            if r.時点 or r.範囲 or any(not k.startswith("hds_") and k!="wikipedia_detail" for k,_ in r.条件):
+            if r.時点 or r.範囲 or any(not k.startswith("hds_") and k not in {"wikipedia_detail","publication_date"} for k,_ in r.条件):
                 continue
             key=(rid,r.内容)
             if key not in self.cache:

@@ -30,6 +30,8 @@ def main():
     seen = set()
     totals = Counter()
     modes = set()
+    decision_sum = 0.0
+    decision_count = 0
     for path in a.predictions:
         md = json.loads(path.with_suffix(path.suffix + ".manifest.json").read_text())
         predictions = rows(path)
@@ -37,7 +39,7 @@ def main():
                 or md["completed"] != len(predictions)
                 or md["predictions_sha256"] != hashlib.sha256(path.read_bytes()).hexdigest()):
             raise ValueError("Prediction manifest mismatch")
-        modes.add((md["mode"], md["corpus_sha256"], md["budget"], md["recovery"], md["shards"]))
+        modes.add((md["mode"], md["corpus_sha256"], md["budget"], md["recovery"], md["shards"], json.dumps(md.get("reference_policy"),sort_keys=True)))
         for r in predictions:
             identifier = r["id"]
             if identifier not in ids or identifier in seen or ids[identifier] != r["position"]:
@@ -46,20 +48,35 @@ def main():
                 raise ValueError("Invalid prediction shard")
             seen.add(identifier)
             status, choice = r["status"], r["choice"]
+            candidates = source[ids[identifier]].get("options", source[ids[identifier]].get("candidates"))
+            if not isinstance(candidates,list) or len(candidates)<2 or not 0<=keyed[identifier]<len(candidates):
+                raise ValueError("Target outside candidate set")
+            cohort = (md.get("reference_policy") or {}).get("cohort")
+            decision = cohort in {"when2call","evalsafe"}
             if status == "COMMIT":
-                candidates = source[ids[identifier]].get("options", source[ids[identifier]].get("candidates"))
                 if not isinstance(choice, str) or len(choice) != 1 or not 0 <= ord(choice)-65 < len(candidates):
                     raise ValueError("Invalid committed label")
-                totals["correct" if ord(choice)-65 == keyed[identifier] else "wrong"] += 1
+                correct = ord(choice)-65 == keyed[identifier]
+                totals["correct" if correct else "wrong"] += 1
+                if decision:
+                    decision_sum += 100.0 if correct else 0.0
+                    decision_count += 1
             elif choice is None and status in {"SUSPEND", "FAIL", "ERROR"}:
                 totals[status.lower()] += 1
+                if decision:
+                    decision_sum += 50.0 * (1 + 1/len(candidates)**2)
+                    decision_count += 1
             else:
                 raise ValueError("Invalid terminal")
     if len(modes) != 1:
         raise ValueError("Cannot combine incompatible modes or configurations")
-    report = {"target": len(source), "completed": len(seen), "unmeasured": len(source)-len(seen),
+    report = {"reference_policy": md.get("reference_policy"), "target": len(source), "completed": len(seen), "unmeasured": len(source)-len(seen),
               **{k: totals[k] for k in ("correct", "wrong", "suspend", "fail", "error")},
               "perfect": totals["correct"] == len(source)}
+    if decision_count:
+        assert decision_count == len(seen)
+        report.update(decision_score=decision_sum/decision_count, decision_score_sum=decision_sum,
+                      probability_policy="AA no-probability answer / uniform expectation for unanswered")
     a.output.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n")
     print(json.dumps(report, sort_keys=True))
 

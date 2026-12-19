@@ -9,6 +9,8 @@ on:
       - 'python/nanodora/quantity_laws.py'
       - 'python/nanodora/relationship_support.py'
       - 'python/nanodora/fact_graph.py'
+      - 'python/nanodora/reasoning_memory.py'
+      - 'python/nanodora/formula_support.py'
       - 'python/nanodora/arithmetic_compiler.py'
       - 'python/nanodora/document_support.py'
       - 'python/nanodora/clause_support.py'
@@ -160,6 +162,7 @@ jobs:
           sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-support
           sudo install -d -o nano-support -g nogroup -m 700 /tmp/core-support-output
           sudo install -m 444 benchmarks/core-support/run.py /tmp/core-support-infer.py
+          sudo install -m 444 benchmarks/core-support/reference_policy.py /tmp/reference_policy.py
           sudo chmod -R a+rX /tmp/core-support-venv
           sudo -u nano-support test ! -r "$NANO_DORA_DI_ROOT"
           mode=(--mode provided)
@@ -169,7 +172,7 @@ jobs:
           cd /tmp
           sudo -u nano-support -- env PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 \
             /tmp/core-support-venv/bin/python /tmp/core-support-infer.py --input /tmp/core-input.jsonl \
-            --output /tmp/core-support-output/predictions.jsonl "${mode[@]}" \
+            --output /tmp/core-support-output/predictions.jsonl --cohort "$COHORT" "${mode[@]}" \
             --shards "$SHARDS" --shard "$SHARD" --workers 4
       - name: Score sealed predictions after inference exits
         run: |
@@ -215,6 +218,7 @@ jobs:
           for name,count,n in (("mmlu",8,12032),("evalsafe",8,6611),("when2call",4,3423)):
               totals=Counter()
               config=set()
+              decision_sum=0.0
               for shard in range(count):
                   p=Path("reports")/f"core-support-{name}-{shard}"
                   m=json.loads((p/"manifest.json").read_text())
@@ -223,11 +227,15 @@ jobs:
                   assert m["target"]==s["target"]==n and m["shards"]==count and m["shard"]==shard
                   assert m["completed"]==s["completed"]==expected
                   assert sum(s[k] for k in ("correct","wrong","suspend","fail","error"))==expected
-                  config.add((m["mode"],m["input_sha256"],m["corpus_sha256"],m["budget"],m["recovery"]))
+                  config.add((m["mode"],m["input_sha256"],m["corpus_sha256"],m["budget"],m["recovery"],json.dumps(m["reference_policy"],sort_keys=True)))
+                  assert s["reference_policy"]==m["reference_policy"]
+                  decision_sum+=s.get("decision_score_sum",0.0)
                   totals.update({k:s[k] for k in ("correct","wrong","suspend","fail","error","completed")})
               assert len(config)==1 and totals["completed"]==n
-              all_reports[name]={"target":n,**dict(totals),"perfect":totals["correct"]==n,
+              all_reports[name]={"reference_policy":m["reference_policy"],"target":n,**dict(totals),"perfect":totals["correct"]==n,
                 "scope":"public reconstruction; official 29-row difference" if name=="evalsafe" else "fixed cohort"}
+              if name!="mmlu":
+                  all_reports[name]["decision_score"]=decision_sum/n
           out={"route":"core-owned capabilities","reports":all_reports,"official_all_perfect":False,
                "unmeasured_official":["AA-Paperclip","AA-Omniscience-Decision","HLE-MultiChoice","AA-Symmetry","EvalSafe exact official cohort"]}
           print(json.dumps(out,indent=2))

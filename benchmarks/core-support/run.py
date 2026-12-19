@@ -15,6 +15,8 @@ import time
 from minidora.参照 import 参照記録
 from nanodora import 判断, 支援設定, 文書参照供給器, 公開参照供給器
 
+from reference_policy import PROFILES, validate
+
 CONFIG = None
 
 
@@ -59,6 +61,8 @@ def main():
     p.add_argument("--input", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--mode", choices=["provided", "corpus", "live"], required=True)
+    p.add_argument("--cohort", choices=tuple(PROFILES), required=True)
+    p.add_argument("--open-web-diagnostic", action="store_true")
     p.add_argument("--corpus", type=Path)
     p.add_argument("--budget", type=int, default=12)
     p.add_argument("--recovery", type=int, default=2)
@@ -70,6 +74,10 @@ def main():
         p.error("invalid shard or worker count")
     if (a.mode == "corpus") != (a.corpus is not None):
         p.error("corpus mode requires independent corpus JSONL")
+    try:
+        policy = validate(a.cohort, a.mode, open_web_diagnostic=a.open_web_diagnostic)
+    except ValueError as exc:
+        p.error(str(exc))
     rows = list(read_rows(a.input))
     # Validate all rows before any inference and never send IDs to the worker.
     payloads = [(i, r.get("question_id", r.get("request_id", i)), request(r))
@@ -88,7 +96,7 @@ def main():
             out.write(json.dumps({"position": i, "id": identifier, **result}, ensure_ascii=False) + "\n")
             if sum(counters.values()) % 100 == 0:
                 print(sum(counters.values()), "/", len(jobs), dict(counters), flush=True)
-    metadata = {"mode": a.mode, "target": len(rows), "shard": a.shard, "shards": a.shards,
+    metadata = {"reference_policy": policy, "mode": a.mode, "target": len(rows), "shard": a.shard, "shards": a.shards,
                 "completed": sum(counters.values()), "statuses": dict(counters),
                 "input_sha256": hashlib.sha256(a.input.read_bytes()).hexdigest(),
                 "corpus_sha256": hashlib.sha256(a.corpus.read_bytes()).hexdigest() if a.corpus else None,

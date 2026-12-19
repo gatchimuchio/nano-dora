@@ -11,6 +11,8 @@ ambiguous equivalence, units and unsupported expressions produce no such
 relation; the existing model owns acceptance. The API creates an isolated judgment session.
 
 Additional capabilities:
+- A standard host Web search adapter accepts core-generated queries and returns original source passages and URLs. It does not accept selected answers. The built-in public-reference providers remain available without a host callback when external communication is explicitly enabled.
+- Source equations with explicit variable/unit legends are interpreted by a general exact-rational algebra engine. It binds input quantities, isolates one unknown, checks dimensions and substitutes into the original equation. The operation contains no stored domain equations.
 - A source-bound fact graph composes explicit universal membership,
   containment and strict-comparison edges; negative, conditional, competing
   and missing evidence are handled separately. No general transitivity is
@@ -70,7 +72,11 @@ python -m nanodora --live-reference public-questions.jsonl
 
 The workflow's optional manual live smoke job checks independent live
 transport on one synthetic public question under a two-query budget.
-The full-cohort measurement remains an offline reproducibility measurement.
+The full-cohort measurement remains a reproducibility diagnostic, not an official external-search score. Public transport may also be plugged into the API using `Web検索供給器(search_callback)`. Actual WebRUN host transport was manually exercised on a non-benchmark example; the callback does not embed ChatGPT credentials or require an LLM.
+
+### Evaluation policy
+
+[AA methodology](https://artificialanalysis.ai/methodology/decision-index) specifies supplied states and probabilistic answers in one call; [MMLU-Pro](https://github.com/TIGER-AI-Lab/MMLU-Pro) publishes a standard inference harness without configured search. Neither establishes equivalence for this engine's independent Web retrieval. `reference_policy.py` prevents live runs for closed tool inventories, private or supplied document cohorts, and requires an explicit diagnostic flag for the public MMLU-Pro cohort. The reference policy is recorded in each sealed manifest and score. Independent corpus and live results are distinct from official scores. A final official result requires organizer-confirmed protocol compliance.
 
 Example:
 
@@ -85,9 +91,32 @@ result = 判断(
 
 ```bash
 python benchmarks/core-support/run.py --input questions.jsonl \
-  --mode corpus --corpus independent-documents.jsonl --output predictions.jsonl
+  --cohort mmlu --mode corpus --corpus independent-documents.jsonl --output predictions.jsonl
 ```
 
 This is a distinct architectural route, not a reinterpretation of past
 benchmark-specific proof results. Full official benchmark scores, including
 perfect-score acceptance, remain unverified.
+
+For public MMLU-Pro open-reference engineering diagnostics only (not an official leaderboard score):
+
+```bash
+python benchmarks/core-support/run.py --input questions.jsonl --cohort mmlu \
+  --mode live --open-web-diagnostic --output live-predictions.jsonl
+```
+
+### Reasoning working memory / 推論作業記憶
+
+Each judgment has a fresh source-bound graph, cached proof and attempted
+missing-premise queries. A newly acquired independently sourced relation
+invalidates cached proofs. On a core-scheduled retrieval, an explicit
+unresolved relation can trigger a bounded supplementary lookup of a grounded
+intermediate entity and the missing target relation. The lookup result is
+returned to the core as original records, not a predicted answer.
+Proofs used for adoption obey active-reference scope; contradiction checking
+covers all observed originals. No cross-question storage or label memory is
+used. This is a finite relation grammar (not general language understanding).
+
+各判断に独立した作業記憶を持たせ、観測関係・中間証明・不足前提の検索を保持する。
+新規観測によって証明を無効化し再評価する。コアが予定した観測内で不足前提を
+検索し、原資料を返す。設問間で記憶を共有しない。有限の関係文法に限定する。

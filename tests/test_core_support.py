@@ -236,3 +236,131 @@ class CoreSupport(unittest.TestCase):
         self.assertEqual(判断(req,支援=支援設定())["採用"]["ラベル"],"B")
         req["資料"][0]["本文"]+="\nInspection pressure: 20 MPa"
         self.assertIsNone(判断(req,支援=支援設定())["採用"])
+
+    def test_web_standard_provider_and_transport_boundary(self):
+        from nanodora import Web検索供給器
+        self.assertIsNotNone(支援設定(外部通信=True).参照供給器)
+        queries=[]
+        def host(q,n):
+            queries.append(q)
+            return [{"url":"https://example.org/record","title":"Moons",
+                     "text":"Mars has two moons, Phobos and Deimos."}]
+        provider=Web検索供給器(host)
+        with self.assertRaises(ValueError):
+            支援設定(provider)
+        request=dict(self.request,候補=self.request["候補"][::-1])
+        result=判断(request,支援=支援設定(provider,外部通信=True,最大回復回数=1))
+        self.assertEqual(result["採用"]["ラベル"],"B")
+        self.assertGreater(len(queries),0)
+        self.assertTrue(all("Which planet has the moons" not in q for q in queries))
+        self.assertTrue(any(r["由来"]=="https://example.org/record" for r in result["支援観測"]["参照"]))
+        bad=Web検索供給器(lambda q,n:[{"url":"https://example.org/record","title":"x","text":"x","answer":"A"}])
+        refs,diagnostic=観測セッション(支援設定(bad,外部通信=True),"unrelated").検索診断("term")
+        self.assertEqual(refs,())
+        self.assertEqual(diagnostic.状態,"失敗")
+
+    def test_acquired_formula_and_no_answer_values_in_web_search(self):
+        from nanodora import Web検索供給器
+        # Arbitrary synthetic relation, not a hardcoded physical formula.
+        equation="u = 3 * v - w\nu: result length [m]\nv: input length [m]\nw: correction length [m]"
+        q={"問い":"Given input length = 5 m and correction length = 200 cm. Calculate result length in m.",
+           "候補":["13 m","17 m"]}
+        queries=[]
+        def host(query,n):
+            queries.append(query)
+            return [{"url":"https://example.org/formula","title":"equation","text":equation}]
+        config=支援設定(Web検索供給器(host),外部通信=True,最大回復回数=1)
+        result=判断(q,支援=config)
+        self.assertEqual(result["採用"]["本文"],"13 m")
+        self.assertEqual(queries,["result length input length correction length equation units"])
+        self.assertTrue(any(x["関係"]=="参照関係寄与:参照式演算" for x in result["支援観測"]["能力根拠"]))
+        q["候補"].reverse()
+        self.assertEqual(判断(q,支援=config)["採用"]["ラベル"],"B")
+
+    def test_formula_dimension_inverse_and_conflict(self):
+        from nanodora.formula_support import read_equations, read_request, compute
+        source="x = 2 * a + b\nx: total distance [m]\na: first distance [m]\nb: second distance [m]"
+        equation=read_equations("source",source)[0]
+        q="Given total distance = 14 m and second distance = 4 m. Find first distance in m."
+        self.assertEqual(compute(equation,read_request(q)).value,5)
+        self.assertIsNone(compute(equation,read_request(q.replace("4 m","4 s"))))
+        req={"問い":q,"候補":["5 m","10 m"],"資料":[{"識別子":"one","本文":source}]}
+        self.assertEqual(判断(req,支援=支援設定())["採用"]["本文"],"5 m")
+        req["資料"].append({"識別子":"two","本文":source.replace("2 *","1 *")})
+        self.assertIsNone(判断(req,支援=支援設定())["採用"])
+
+    def test_evaluation_reference_policy(self):
+        import sys
+        from pathlib import Path
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"benchmarks/core-support"))
+        try:
+            from reference_policy import validate
+            for cohort in ("when2call","evalsafe","paperclip","omni","hle","symmetry"):
+                with self.assertRaises(ValueError):
+                    validate(cohort,"live",open_web_diagnostic=True)
+            with self.assertRaises(ValueError):
+                validate("mmlu","live")
+            report=validate("mmlu","live",open_web_diagnostic=True)
+            self.assertEqual(report["measurement_class"],"external-reference-diagnostic")
+            self.assertFalse(report["official_web_authorization"])
+        finally:
+            sys.path.pop(0)
+
+    def test_scope_metadata_not_erased(self):
+        from nanodora import Web検索供給器
+        row={"url":"https://example.org/scoped","title":"Fictional world",
+             "text":"Mars has two moons, Phobos and Deimos."}
+        provider=Web検索供給器(lambda q,n:[dict(row,scope="fictional scenario")])
+        result=判断(self.request,支援=支援設定(provider,外部通信=True,最大回復回数=1))
+        self.assertIsNone(result["採用"])
+        provider=Web検索供給器(lambda q,n:[dict(row,published="2020-01-01")])
+        result=判断(self.request,支援=支援設定(provider,外部通信=True,最大回復回数=1))
+        self.assertEqual(result["採用"]["本文"],"Mars")
+
+    def test_formula_decimal_literals_are_exact(self):
+        from fractions import Fraction
+        from nanodora.formula_support import _parse,_eval
+        value,_=_eval(_parse("0.1234567890123456789"),{}, {})
+        self.assertEqual(value,Fraction("0.1234567890123456789"))
+        with self.assertRaises(ValueError):
+            _parse("1e9000000000")
+
+    def test_working_memory_drives_missing_premise_search(self):
+        from nanodora import Web検索供給器
+        queries=[]
+        def web(q,n):
+            queries.append(q)
+            if q=="sensor device classification":
+                return [{"url":"https://example.org/classes","title":"Classes","text":"All sensors are devices."}]
+            if q=="a 1":
+                return [{"url":"https://example.org/object","title":"A-1","text":"A-1 is a sensor."}]
+            return []
+        config=支援設定(Web検索供給器(web),外部通信=True,最大回復回数=3)
+        request={"問い":"Which object is a device?","候補":["A-1","B-2"]}
+        result=判断(request,支援=config)
+        self.assertEqual(result["採用"]["本文"],"A-1")
+        self.assertIn("sensor device classification",queries)
+        self.assertGreater(result["支援観測"]["推論作業記憶"]["proof_reuse"],0)
+        self.assertEqual(result["支援観測"]["推論作業記憶"]["missing_premise_requests"],1)
+        self.assertGreaterEqual(len(result["支援観測"]["能力根拠"][0]["根拠"]),2)
+        # A subsequent judgment using the same provider must not inherit
+        # cached answer, proof or retrieved state.
+        config.参照供給器.search=lambda q,n:[]
+        next_result=判断(request,支援=config)
+        self.assertIsNone(next_result["採用"])
+        self.assertEqual(next_result["支援観測"]["推論作業記憶"]["sources"],0)
+
+    def test_working_memory_invalidates_proofs_on_new_evidence(self):
+        from nanodora.reasoning_memory import 推論作業記憶
+        from nanodora.fact_graph import Proposition
+        target=Proposition("a-1","member","device")
+        m=推論作業記憶((target,))
+        m.observe([参照記録("a","A-1","A-1 is a sensor.","fixture","fixture")])
+        self.assertFalse(m.prove(target).supported)
+        self.assertEqual(m.missing_query(),"sensor device classification")
+        m.observe([参照記録("b","Sensors","All sensors are devices.","fixture","fixture")])
+        self.assertTrue(m.prove(target).supported)
+        self.assertFalse(m.prove(target,{"a"}).supported)
+        m.observe([参照記録("c","Sensors","No sensors are devices.","fixture","fixture")])
+        self.assertTrue(m.prove(target).contradicted)
+        self.assertEqual(m.snapshot()["revision"],3)

@@ -8,6 +8,7 @@ import ast
 from dataclasses import replace
 
 from minidora.HDS構文化器_v1 import 公開HDSコンパイラ
+from minidora.HDS候補検証契約 import HDS候補検証契約群
 from minidora.計算中間表現 import 計算命令, 計算作用, 計算値
 from .quantity_support import _NUMBER, _EXPRESSION, _number, _exact_expression
 
@@ -58,6 +59,53 @@ def arithmetic_instructions(question):
 
 
 class 能力HDSコンパイラ(公開HDSコンパイラ):
+    def __init__(self, *args, web=False, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.web = web
+
+    def 問題コンパイル束(self, question, choices):
+        bundle = super().問題コンパイル束(question, choices)
+        if not self.web:
+            return bundle
+        from .formula_support import read_request
+        from .support import _terms
+        formula = read_request(question)
+        self.formula_query = None
+        requests = []
+        entire = " ".join(_terms(question))
+        for request in bundle.参照観測要求:
+            if formula is not None:
+                wanted, _, values = formula
+                # Formula search does not contain the input values or options.
+                query = " ".join((wanted, *values.keys(), "equation", "units"))
+                self.formula_query = query
+            else:
+                # Query projection is part of the Compiler contract, not
+                # rewriting by the transport or an answer-selection module.
+                # Only previously formed semantic context anchors are used.
+                parts = list(request.外部文脈アンカー)
+                parts += list(request.既知端点)
+                if request.候補表層 is not None:
+                    parts.append(request.候補表層)
+                out = []
+                for part in parts:
+                    normalized = " ".join(_terms(part))
+                    if not normalized or len(normalized)>180 or entire and entire in normalized:
+                        continue
+                    if len(normalized.split())>20:
+                        continue
+                    if normalized not in out:
+                        out.append(normalized)
+                query = " ".join(dict.fromkeys(" ".join(out).split()))[:240].strip()
+                if not query or entire and entire in query:
+                    # Leave an unprojectable request to the full-input guard.
+                    query = request.外部検索表層
+            requests.append(replace(request, 外部検索表層=query,
+                                     provenance=(*request.provenance,"capability:web-query-projection")))
+        requests = tuple(requests)
+        return replace(bundle, 参照観測要求=requests,
+                       候補検証契約=HDS候補検証契約群(bundle.意味IR,requests))
+
     def 計算降下(self,bundle):
         plan=super().計算降下(bundle)
         # No lowering from candidates, or incomplete quantity contracts.

@@ -1,0 +1,92 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Per-judgment working memory: observation, derivation, missing premise.
+
+Nothing stored here is an answer or durable benchmark state. A new source
+invalidates cached proofs. A missing edge is a retrieval request, not a fact.
+"""
+from collections import Counter, deque
+from .fact_graph import FactGraph, Proposition, parse_facts
+
+
+def unscoped(record):
+    return record is not None and not (record.時点 or record.範囲 or any(
+        k not in {"wikipedia_detail", "publication_date"} and not k.startswith("hds_")
+        for k,_ in record.条件))
+
+
+class 推論作業記憶:
+    def __init__(self, hypotheses=()):
+        self.hypotheses = tuple(p for p in hypotheses if p is not None)
+        self.records = {}
+        self.facts = {}
+        self.revision = 0
+        self._graphs = {}
+        self._proofs = {}
+        self._asked = set()
+        self.metrics = Counter()
+
+    def observe(self, records):
+        for record in records:
+            key = record.識別子
+            if key in self.records:
+                if self.records[key] != record:
+                    raise ValueError("working memory identity conflict")
+                continue
+            self.records[key] = record
+            self.facts[key] = tuple(parse_facts(key,record.内容)) if unscoped(record) else ()
+            self.revision += 1
+            self._graphs.clear()
+            self._proofs.clear()
+            self.metrics["observations"] += 1
+
+    def graph(self, allowed=None):
+        key = None if allowed is None else frozenset(allowed).intersection(self.facts)
+        if key not in self._graphs:
+            self._graphs[key] = FactGraph(f for k,fs in self.facts.items()
+                                         if key is None or k in key for f in fs)
+        return self._graphs[key]
+
+    def prove(self, p, allowed=None):
+        scope = None if allowed is None else frozenset(allowed).intersection(self.facts)
+        key = (p,scope)
+        if key in self._proofs:
+            self.metrics["proof_reuse"] += 1
+        else:
+            self._proofs[key] = self.graph(scope).prove(p)
+            self.metrics["proof_evaluations"] += 1
+        return self._proofs[key]
+
+    def missing_query(self):
+        """Bounded forward chaining; use grounded intermediate entities only."""
+        graph = self.graph()
+        for p in self.hypotheses:
+            if p.relation not in {"member","subclass","inside","greater than"}:
+                continue
+            proof = self.prove(p)
+            if proof.supported or proof.contradicted:
+                continue
+            walk = deque([(p.subject, p.relation, 0)])
+            visited = {p.subject}
+            while walk and len(visited) <= 128:
+                current, relation, depth = walk.popleft()
+                if depth >= 5:
+                    continue
+                for f in graph.out.get((current,relation),()):
+                    if not f.positive or f.object in visited or graph.index.get((current,relation,f.object,False)):
+                        continue
+                    next_relation = "subclass" if p.relation == "member" else p.relation
+                    visited.add(f.object)
+                    walk.append((f.object,next_relation,depth+1))
+                    if f.object == p.object:
+                        continue
+                    query = " ".join((f.object,p.object,{"subclass":"classification","inside":"location","greater than":"comparison"}[next_relation]))
+                    if query in self._asked or len(query)>240:
+                        continue
+                    self._asked.add(query)
+                    self.metrics["missing_premise_requests"] += 1
+                    return query
+        return None
+
+    def snapshot(self):
+        return {"sources":len(self.records), "facts":sum(map(len,self.facts.values())),
+                "revision":self.revision, **dict(self.metrics)}

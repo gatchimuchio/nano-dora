@@ -73,6 +73,9 @@ def _clause_witness(question, candidate, reference):
     return frozenset(supports)
 
 
+from .reasoning_memory import unscoped as _unscoped
+
+
 class 外部関係作用:
     名称 = "参照関係寄与:外部明示関係"
 
@@ -82,7 +85,8 @@ class 外部関係作用:
 
     def 評価群(self, context, candidates):
         refs = tuple(ref for ref in context.参照状態
-                     if ref.証拠利用可 and ref.識別子 in self.session.observed_ids)
+                     if ref.証拠利用可 and ref.識別子 in self.session.observed_ids
+                     and _unscoped(self.session.records_by_id.get(ref.識別子)))
         if not refs:
             return {}
         reverse = "選択意図=反転" in context.条件
@@ -95,6 +99,7 @@ class 外部関係作用:
         if atomic:
             signs_by_text = {
                 candidate: frozenset(sign for record in self.session.records_by_id.values()
+                                     if _unscoped(record)
                                      for sign in _clause_witness(context.現在.表層, candidate, record.内容))
                 for candidate in self.original_candidates
             }
@@ -147,45 +152,33 @@ class 事実結合作用:
     def __init__(self, question, original_candidates, supplied_records, session=None):
         self.question = question
         self.original_candidates = tuple(original_candidates)
-        self.supplied = {r.識別子:r for r in supplied_records}
         self.session = session
-        self.cache = {}
+        from .reasoning_memory import 推論作業記憶
+        self.memory = session.memory if session is not None else 推論作業記憶()
+        self.memory.observe(supplied_records)
 
     def 評価群(self, context, candidates):
-        from .fact_graph import FactGraph, parse_facts, proposition
+        from .fact_graph import proposition
         if context.現在.表層 != self.question:
             return {}
         hypotheses = [proposition(self.question,c) for c in self.original_candidates]
         if not all(hypotheses):
             return {}
-        refs = dict(self.supplied)
-        if self.session is not None:
-            refs.update(self.session.records_by_id)
-        # Every proposition is parsed against all observed originals rather
-        # than fragments selected by lexical overlap. Respect source scopes.
+        # Reuse intermediate proofs until observations change. Contradiction
+        # checks see all originals; candidate evidence still respects the core
+        # active-reference boundary.
         allowed = {r.識別子 for r in context.参照状態 if r.証拠利用可}
-        facts = []
-        for key, record in refs.items():
-            # A record-scoped condition or time may not be erased into a fact.
-            if record.時点 or record.範囲 or any(k not in {"wikipedia_detail"} and not k.startswith("hds_") for k,_ in record.条件):
-                continue
-            signature=(key,record.内容)
-            if signature not in self.cache:
-                self.cache[signature] = tuple(parse_facts(key,record.内容))
-            facts.extend(self.cache[signature])
-        all_graph=FactGraph(facts)
-        proofs=[all_graph.prove(p) for p in hypotheses]
+        proofs=[self.memory.prove(p) for p in hypotheses]
         # Unresolved contradictions and ambiguous supported alternatives
         # remain open. Every element of a proof carries original provenance.
         if any(p.supported and p.contradicted for p in proofs) or sum(bool(p.supported) for p in proofs)!=1:
             return {}
-        graph=FactGraph(f for f in facts if f.source in allowed)
         result={}
         for cid, candidate in candidates:
             p=proposition(self.question,candidate.表層)
             if p is None or not candidate.証拠利用可:
                 continue
-            proof=graph.prove(p)
+            proof=self.memory.prove(p,allowed)
             if proof.supported:
                 result[cid]=関係寄与(self.名称,1,tuple(f"{f.source}: {f.span}" for f in proof.supported))
             elif proof.contradicted:
@@ -260,7 +253,7 @@ def 関係採用証明(before, after):
     supported = []
     for row in model.候補差:
         if any(item.差 > 0 and item.関係名 in {
-            外部関係作用.名称, 事実結合作用.名称, "参照関係寄与:空所実証", 専門数量作用.名称, "参照関係寄与:数量等価"
+            外部関係作用.名称, 事実結合作用.名称, "参照関係寄与:空所実証", 専門数量作用.名称, "参照関係寄与:数量等価", "参照関係寄与:参照式演算"
         } for item in row.寄与):
             supported.append(row.候補ID)
     return supported == [after.回答ラベル]

@@ -30,7 +30,11 @@ source-bound class, containment and comparison relations, bind complete
 cloze propositions and document fields, and preserve parentheses in arithmetic
 IR lowering. The CLI exposes `--capabilities`, `--corpus` and
 `--live-reference` as explicit modes. See the
-[common capability route](benchmarks/core-support/README.md).
+[common capability route](benchmarks/core-support/README.md). Per-judgment reasoning memory retains source-bound relations, intermediate proofs and missing premises, adding bounded premise searches to core-scheduled observations. New evidence invalidates cached proofs; no state is shared between evaluation rows. The standard Web
+retrieval adapter also accepts a host search callback with explicit network
+permission. Retrieved equations and variable/unit legends support exact
+algebraic binding and verification. External-reference measurements without
+confirmed official protocol equivalence are labelled engineering diagnostics.
 
 The results below are historical benchmark-specific proof-route measurements,
 not measurements of the new route. Perfect official scores remain unverified.

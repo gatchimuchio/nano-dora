@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from hashlib import sha256
 from math import log
+from urllib.parse import urlsplit
 import re
 import unicodedata
 
@@ -60,6 +61,47 @@ class 文書参照供給器:
         return tuple(self.records[i] for i in sorted(scores, key=lambda i: (-scores[i], i))[:上限])
 
 
+class Web検索供給器:
+    """Host WebRUN-like callback: receives only core-generated search queries.
+
+    The host returns published source passages, not an answer or generated
+    reasoning. No authentication is implemented here; the host owns transport.
+    """
+    名称 = "nanoDoraWebSearch"
+    nanoDora外部通信 = True
+    並列安全 = False
+
+    def __init__(self, search):
+        if not callable(search):
+            raise TypeError("Web検索には検索関数が必要")
+        self.search = search
+
+    def 検索(self, 問合せ, 上限=8):
+        rows = self.search(str(問合せ), int(上限))
+        records = {}
+        for row in rows:
+            if not isinstance(row, dict) or not {"url", "title", "text"} <= row.keys():
+                raise ValueError("Web検索は出典URL・題名・原文を返す必要がある")
+            if set(row) - {"url", "title", "text", "published", "scope"}:
+                raise ValueError("Web検索の未定義項目")
+            if any(not isinstance(row[k], str) or not row[k].strip() for k in ("url", "title", "text")):
+                raise ValueError("Web参照が空または不正")
+            url = urlsplit(row["url"])
+            if url.scheme not in ("http", "https") or not url.hostname or url.username or url.password:
+                raise ValueError("Web参照のURLが不正")
+            if len(row["text"]) > 32000:
+                raise ValueError("Web参照の本文上限")
+            if any(k in row and not isinstance(row[k],str) for k in ("published","scope")):
+                raise ValueError("Web参照の条件が不正")
+            identity = "web:" + sha256((row["url"] + "\x1f" + row["text"] + "\x1f"
+                + str(row.get("published")) + "\x1f" + str(row.get("scope"))).encode()).hexdigest()
+            records[identity] = 参照記録(identity, row["title"], row["text"], row["url"], self.名称,
+                                          範囲=row.get("scope"), 条件=(("publication_date",row["published"]),) if "published" in row else ())
+            if len(records) >= 上限:
+                break
+        return tuple(records.values())
+
+
 def 公開参照供給器(*, timeout=8.0):
     """Explicitly enabled network retrieval from independent publications."""
     from minidora.標準参照 import 一般知識参照供給器
@@ -88,6 +130,8 @@ class 支援設定:
         for value, max_value in ((self.最大検索回数, 256), (self.一検索上限, 16), (self.最大回復回数, 6)):
             if type(value) is not int or not 1 <= value <= max_value:
                 raise ValueError("支援設定の範囲外")
+        if self.外部通信 and self.参照供給器 is None:
+            object.__setattr__(self, "参照供給器", 公開参照供給器())
         if self.参照供給器 is not None and not callable(getattr(self.参照供給器, "検索", None)):
             raise TypeError("参照供給器には検索作用が必要")
         if getattr(self.参照供給器, "nanoDora外部通信", False) and not self.外部通信:
@@ -102,7 +146,7 @@ class 観測セッション:
     並列安全 = False
     診断内再試行 = True
 
-    def __init__(self, config, question, reserved_ids=()):
+    def __init__(self, config, question, reserved_ids=(), *, formula_query=None, hypotheses=()):
         self.config = config
         self.question = " ".join(_terms(question))
         self.calls = 0
@@ -111,21 +155,45 @@ class 観測セッション:
         self.observed_ids = set()
         self.reserved_ids = frozenset(reserved_ids)
         self.records_by_id = {}
+        self.formula_query = formula_query
+        from .reasoning_memory import 推論作業記憶
+        self.memory = 推論作業記憶(hypotheses)
 
     def 検索診断(self, 問合せ, 上限=8):
+        # Only on a core-scheduled observation. The original request remains
+        # primary; a grounded missing premise may use one remaining search.
+        records, diagnostic = self._検索診断(問合せ, 上限)
+        remaining = min(上限, self.config.一検索上限) - len(records)
+        if self.formula_query is None and remaining > 0 and self.calls < self.config.最大検索回数:
+            query = self.memory.missing_query()
+            if query is not None:
+                extra, extra_diag = self._検索診断(query, remaining)
+                if extra:
+                    merged = tuple({r.識別子:r for r in (*records,*extra)}.values())
+                    return merged, replace(diagnostic, 状態="取得", エラー=None,
+                                           取得件数=len(merged), 子診断=(diagnostic,extra_diag))
+                return records, replace(diagnostic, 子診断=(*diagnostic.子診断,extra_diag))
+        return records, diagnostic
+
+    def _検索診断(self, 問合せ, 上限=8):
         q = str(問合せ)
         limit = min(上限, self.config.一検索上限)
-        key = (q, limit)
         def denied(reason):
             self.events[reason] += 1
             return (), 参照取得診断(q, self.名称, "失敗", 0, 1, reason)
 
         # In network mode no unmodified full question may leave the process.
         # Callers must still authorize sending derived relation queries.
-        if self.config.外部通信 and self.question and (
+        if self.config.外部通信 and self.formula_query is None and self.question and (
             f" {self.question} " in f" {' '.join(_terms(q))} "
         ):
             return denied("FULL_QUESTION_BLOCKED")
+        # Compiler-projected law request: the core may issue additional
+        # candidate-matching observations, but numeric choices and original
+        # problem values are not legitimate search terms for a law lookup.
+        if self.config.外部通信 and self.formula_query is not None:
+            q = self.formula_query
+        key = (q, limit)
         if key in self.cache:
             self.events["CACHE"] += 1
             return self.cache[key]
@@ -149,6 +217,7 @@ class 観測セッション:
                    or (r.識別子 in self.records_by_id and self.records_by_id[r.識別子] != r)
                    for r in records) or len({r.識別子 for r in records}) != len(records):
                 raise ValueError("reference identity conflict")
+            self.memory.observe(records)
             self.records_by_id.update((r.識別子, r) for r in records)
             diagnostic = replace(diagnostic, 取得件数=len(records))
         except Exception as error:
