@@ -197,6 +197,7 @@ jobs:
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_ode.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_solution.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_laplace.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_electronics.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_graph.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_interest.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_language.py" \
