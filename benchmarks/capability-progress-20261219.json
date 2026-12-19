@@ -512,7 +512,28 @@
       "conclusion": "score counts and format-balanced accuracy match; comparison failed because row accuracy field compared to format-balanced accuracy and extra fields",
       "off_format_balanced_accuracy": 0.3252500451453326,
       "on_format_balanced_accuracy": 0.3682531492857875,
-      "official_population_matches": false
+      "official_population_matches": false,
+      "normalized_checks": {
+        "off.correct": true,
+        "off.decision_score": true,
+        "off.answer_rate": true,
+        "off.state_counts": true,
+        "off.unanswered": true,
+        "off.wrong_answers": true,
+        "off.by_kind": true,
+        "off.row_accuracy": true,
+        "off.format_balanced_accuracy": true,
+        "on.correct": true,
+        "on.decision_score": true,
+        "on.answer_rate": true,
+        "on.state_counts": true,
+        "on.unanswered": true,
+        "on.wrong_answers": true,
+        "on.by_kind": true,
+        "on.row_accuracy": true,
+        "on.format_balanced_accuracy": true
+      },
+      "normalized_conclusion": "All row counts, decision scores, three format-specific results, row accuracy and format-balanced accuracy reproduced exactly after explicit schema mapping. Original CI failure preserved."
     }
   },
   "gpqa_changed": false,
