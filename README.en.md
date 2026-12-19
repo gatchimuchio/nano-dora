@@ -26,7 +26,7 @@ On **When2Call**, the core answered **1,077 of 3,423** questions correctly. With
 | Explain why the task cannot be done | 1,295 | 94 | 1,295 | 0 | 0 |
 | **Total** | **3,423** | **1,077** | **3,273** | **119** | **31** |
 
-The core accepted 3,140 proposals and kept its original decision on the remaining 283 questions. **2,196 additional answers were correct**, with 0 previously correct answers lost. The [local Decision Score](benchmarks/decision-index/README.md) rose from 42.0638 to 96.0990. Each unanswered item receives the expected score for a uniform guess. It still counts as unanswered in the table.
+The core accepted 3,140 proposals and kept its original decision on the remaining 283 questions. **2,196 additional answers were correct**, with 0 previously correct answers lost. The [local Decision Score](benchmarks/decision-index/README.md) rose from 42.0638 to 96.0990. Each unanswered item receives the expected score for a uniform guess. It still counts as unanswered in the table. A fresh paired run of all 3,423 inputs with all six capability domains enabled reproduced both selection SHA-256 digests and all counts from the preceding aggregate.
 
 ### Other benchmarks
 
