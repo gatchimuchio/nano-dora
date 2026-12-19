@@ -59,6 +59,9 @@ class 推論作業記憶:
         self.records = {}
         self.facts = {}
         self._semantic = {}
+        self._predicate_auxiliary = {}
+        self.semantic_hypotheses = ()
+        self._predicate_asked = set()
         self._modules = {}
         self._module_memory = {}
         self.revision = 0
@@ -138,6 +141,25 @@ class 推論作業記憶:
         else:
             self.metrics["semantic_reuse"]+=1
         return self._semantic[key]
+
+    def predicate_auxiliary(self,key):
+        from .predicate_memory import parse_auxiliary
+        if key not in self._predicate_auxiliary:
+            r=self.records[key]
+            self._predicate_auxiliary[key]=parse_auxiliary(key,r.内容) if unscoped(r) else ((),())
+            self.metrics["predicate_parses"]+=1
+        else:
+            self.metrics["predicate_reuse"]+=1
+        return self._predicate_auxiliary[key]
+
+    def missing_predicate_query(self):
+        from .predicate_memory import missing_queries
+        for q in missing_queries(self.semantic_hypotheses,self.records,self):
+            if q not in self._predicate_asked and len(self._predicate_asked)<16:
+                self._predicate_asked.add(q)
+                self.metrics["predicate_missing_premise_requests"]+=1
+                return q
+        return None
 
     def module_memory(self,key):
         if key not in self._module_memory:

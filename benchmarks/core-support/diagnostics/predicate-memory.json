@@ -1,0 +1,29 @@
+{
+  "version": "1",
+  "synthetic": {
+    "tests": 5,
+    "two_stage_query": "general predicate then missing membership",
+    "actual_hds_commit": true,
+    "source_witnesses": 2
+  },
+  "public_reference_smoke": {
+    "classification": "non-benchmark diagnostic; WebRUN actual source passage, replay through host callback",
+    "source": "https://www.eia.gov/energyexplained/renewable-sources/",
+    "query_count": 3,
+    "state": "COMMIT",
+    "evidence_relation": "参照関係寄与:事実結合",
+    "source_witness_count": 1
+  },
+  "mmlu_corpus_applicability": {
+    "population": 12032,
+    "unresolved_population_basis": "previous specialist proof scan; no answer keys used",
+    "semantic_grammar_with_query": 72,
+    "fact_graph_grammar_with_query": 9,
+    "search_top_k": 8,
+    "new_proposals": 0,
+    "scope": "proposal detection, not HDS full measurement",
+    "corpus": "five pinned independent OpenStax books"
+  },
+  "official_perfect": false,
+  "integration_regression_tests": 49
+}

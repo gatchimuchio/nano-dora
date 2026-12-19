@@ -131,7 +131,7 @@ memory binds whole premises, supports AND/OR antecedents and multi-step
 conclusions, retaining all source spans, and audits conflicts across the
 complete derivation. Unobserved premises are not interpreted as false.
 
-A source-clause memory uses a bounded grammar and the original MINIDORA language projection to bind full endpoints, tense and polarity, retain source spans and audit contradictions. Candidate-neutral semantic anchors may be searched on a core-scheduled observation; grammar coverage is not a claim of general natural-language entailment.
+A source-clause memory uses a bounded grammar and the original MINIDORA language projection to bind full endpoints, tense and polarity, retain source spans and audit contradictions. Candidate-neutral semantic anchors may be searched on a core-scheduled observation; grammar coverage is not a claim of general natural-language entailment. Explicit universal predicate rules are composed only with independently established individual membership; direct and inherited conflicts are audited. Grounded missing premises can trigger additional bounded searches. Nominal role assertions and explicit top-level classification lists are supported, but nested list items are not automatically elevated to class membership. Diagnostic manifests bind the predicate-memory version.
 
 資料文の意味関係記憶は、有限文法と旧MINIDORAの言語射影を用いて主語・述語・目的語・時制・極性を束縛し、根拠文と矛盾を保持する。コアの観測要求時に候補非依存の意味検索語を使用できる。未対応文法は未解のままとする。
 

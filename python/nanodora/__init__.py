@@ -127,8 +127,12 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
         from .semantic_memory import 意味関係記憶作用, semantic_query
         意味作用 = 意味関係記憶作用(問い, 候補群, 参照群, セッション)
         意味適用 = 意味作用.applicable and not (宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 論理作用.applicable or 式適用)
+        if グラフ適用 and セッション is not None and not 式適用:
+            from .fact_graph import graph_query
+            セッション.semantic_query = graph_query(仮説群)
         if 意味適用 and セッション is not None:
             セッション.semantic_query = semantic_query(意味作用.hypotheses)
+            セッション.memory.semantic_hypotheses = 意味作用.hypotheses
         if 宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 論理作用.applicable or 式適用 or 意味適用:
             # Typed declarations and explicit propositions require their own
             # relational observations, not lexical co-occurrence scoring.

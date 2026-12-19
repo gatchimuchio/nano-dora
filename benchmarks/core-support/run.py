@@ -118,7 +118,8 @@ def main():
         from specialist_module import SpecialistCalculations
     if a.supplied_state:
         from document_module import SuppliedStateReasoning
-    metadata = {"wide_judgment_version": "1" if a.supplied_state else None,
+    metadata = {"predicate_memory_version": "1",
+                "wide_judgment_version": "1" if a.supplied_state else None,
                 "source_memory_version": "1" if a.supplied_state else None,
                 "supplied_state_version": SuppliedStateReasoning.版 if a.supplied_state else None,
                 "specialist_version": SpecialistCalculations.版 if a.specialist_calculations else None,

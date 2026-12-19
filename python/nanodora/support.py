@@ -195,6 +195,13 @@ class 観測セッション:
             records, diagnostic = self._検索診断(self.semantic_query, 上限)
             if records:
                 return records,diagnostic
+        if self.semantic_asked and self.calls < self.config.最大検索回数:
+            query=self.memory.missing_predicate_query()
+            if query is not None:
+                self.events["MISSING_PREDICATE_QUERY"]+=1
+                records,diagnostic=self._検索診断(query,上限)
+                if records:
+                    return records,diagnostic
         records, diagnostic = self._検索診断(問合せ, 上限)
         remaining = min(上限, self.config.一検索上限) - len(records)
         if remaining > 0 and self.calls < self.config.最大検索回数:

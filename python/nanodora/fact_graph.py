@@ -65,6 +65,8 @@ def parse_facts(source, text):
     if any(c in text for c in ('“', '”', '"')):
         # Quotation scope is not reconstructed by this finite grammar.
         return
+    from .enumeration_memory import parse_enumeration
+    yield from parse_enumeration(source,text)
     for sentence in _sentences(text):
         if len(sentence)>250 or _SCOPE.search(sentence) or any(c in sentence for c in ('"', '“', '”', ';', ':', '(', ')')):
             continue
@@ -175,7 +177,7 @@ class FactGraph:
 def proposition(question, candidate):
     """Bind an explicit requested hole; never manufacture a missing premise."""
     q=question.strip().rstrip("?").strip()
-    if _SCOPE.search(q):
+    if _SCOPE.search(q) or re.search(r"\b(?:not|never|least|false|incorrect|except)\b",q,re.I):
         return None
     patterns=(
         (r"which [\w -]+? (?:is|are) (?:a|an) ([\w -]+)", "member", True,False),
@@ -203,4 +205,19 @@ def proposition(question, candidate):
         relation="inside"
     if m and _atom(_norm(m[1])) and _atom(_norm(m[2])):
         return Proposition(_norm(m[1]),relation,_class(m[2]) if relation=="member" else _norm(m[2]),answer[1].casefold() in ("true","yes"))
+    return None
+
+
+def graph_query(hypotheses):
+    if len(hypotheses)<2 or len(set(hypotheses))!=len(hypotheses):
+        return None
+    relations={p.relation for p in hypotheses}
+    if len(relations)!=1 or not all(p.positive for p in hypotheses):return None
+    rel=next(iter(relations))
+    label={"member":"classification","subclass":"classification","inside":"location","greater than":"comparison","name":"name"}.get(rel)
+    if not label:return None
+    for endpoint in ("object","subject"):
+        values={getattr(p,endpoint) for p in hypotheses}
+        if len(values)==1:
+            return next(iter(values))+" "+label
     return None

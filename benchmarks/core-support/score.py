@@ -39,7 +39,7 @@ def main():
                 or md["completed"] != len(predictions)
                 or md["predictions_sha256"] != hashlib.sha256(path.read_bytes()).hexdigest()):
             raise ValueError("Prediction manifest mismatch")
-        modes.add((md["mode"], md["corpus_sha256"], md["budget"], md["recovery"], md["shards"], md.get("specialist_calculations",False), md.get("specialist_version"), md.get("supplied_state_version"), md.get("source_memory_version"), md.get("wide_judgment_version"), json.dumps(md.get("reference_policy"),sort_keys=True)))
+        modes.add((md["mode"], md["corpus_sha256"], md["budget"], md["recovery"], md["shards"], md.get("specialist_calculations",False), md.get("specialist_version"), md.get("supplied_state_version"), md.get("source_memory_version"), md.get("wide_judgment_version"), md.get("predicate_memory_version"), json.dumps(md.get("reference_policy"),sort_keys=True)))
         for r in predictions:
             identifier = r["id"]
             if identifier not in ids or identifier in seen or ids[identifier] != r["position"]:

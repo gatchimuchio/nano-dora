@@ -254,6 +254,9 @@ def hypotheses(question,choices):
     q=question.strip().rstrip("?")
     if len(q)>350 or re.search(r"[.!?;\n]",q):
         return ()
+    from .predicate_memory import nominal_question
+    if nominal:=nominal_question(q,choices):
+        return nominal
     if m:=_DECLARE.fullmatch(q):
         reverse=bool(_REVERSE.search(q))
         ps=tuple(parse_clause(c) for c in choices)
@@ -264,6 +267,8 @@ def hypotheses(question,choices):
             if not topic or any(p.subject!=topic and p.object!=topic for p in ps):
                 return ()
         return tuple(p.complement() if reverse else p for p in ps)
+    if re.search(r"\b(?:not|never|except|least|false|incorrect)\b",q,re.I):
+        return ()
     if m:=_A_DESC.fullmatch(q):
         if not _noun(m[1]):
             return ()
@@ -278,7 +283,7 @@ def semantic_query(ps):
     if len(ps)<2 or len(set(ps))!=len(ps):
         return None
     if len({(p.subject,p.predicate,p.tense) for p in ps})==1:
-        return " ".join((ps[0].subject,ps[0].predicate))
+        return " ".join((ps[0].subject,ps[0].predicate.removeprefix("nominal:")))
     if len({(p.object,p.predicate,p.tense) for p in ps})==1:
         return " ".join((ps[0].predicate,ps[0].object))
     return None
@@ -294,6 +299,8 @@ class 意味関係記憶作用:
         self.session=session
         self.index=defaultdict(list)
         self.seen=set()
+        self.auxiliary={}
+        self.graph_cache={}
 
     @property
     def applicable(self):
@@ -314,15 +321,36 @@ class 意味関係記憶作用:
                     ws = self.session.memory.semantic(key) if self.session and key in self.session.memory.records else parse_text(key,r.内容)
                     for w in ws:
                         self.index[w.clause].append(w)
+                    from .predicate_memory import parse_auxiliary
+                    from .fact_graph import parse_facts
+                    nominal,rules=(self.session.memory.predicate_auxiliary(key)
+                                   if self.session and key in self.session.memory.records else parse_auxiliary(key,r.内容))
+                    facts=(self.session.memory.facts[key] if self.session and key in self.session.memory.facts
+                           else tuple(parse_facts(key,r.内容)))
+                    self.auxiliary[key]=(nominal,rules,facts)
+                    for w in nominal:
+                        self.index[w.clause].append(w)
+                    self.graph_cache.clear()
         # All original records are audited, including those outside a narrowed
         # active view; the actual supporting witness must remain active.
-        def evidence(p):
-            result=list(self.index[p])
+        from .predicate_memory import PredicateGraph
+        def graph(scope=None):
+            key=None if scope is None else frozenset(scope)
+            if key not in self.graph_cache:
+                rows=[v for k,v in self.auxiliary.items() if key is None or k in key]
+                self.graph_cache[key]=PredicateGraph(
+                    (w for ws in self.index.values() for w in ws if key is None or w.source in key),
+                    (r for _,rules,_ in rows for r in rules),
+                    (f for _,_,fs in rows for f in fs))
+            return self.graph_cache[key]
+        def evidence(p,scope=None):
+            result=list(graph(scope).prove(p).supported)
             # "What is the capital of X?" permits explicit definite
             # identification in either direction, not an indefinite type.
             m=_IDENT_WH.fullmatch(self.question.strip().rstrip("?"))
             if p.predicate=="be" and m and m[2].lower().startswith("the "):
-                result.extend(self.index[Clause(p.object,"be",p.subject,p.tense,p.positive)])
+                result.extend(w for w in self.index[Clause(p.object,"be",p.subject,p.tense,p.positive)]
+                              if scope is None or w.source in scope)
             return result
         pairs=[(evidence(p),evidence(p.complement())) for p in self.hypotheses]
         if any(y and n for y,n in pairs) or sum(bool(y) for y,n in pairs)!=1:
@@ -333,7 +361,7 @@ class 意味関係記憶作用:
             if not c.証拠利用可 or c.表層 not in self.choices:
                 continue
             p=self.hypotheses[self.choices.index(c.表層)]
-            witnesses=tuple(f"{w.source}: {w.span}" for w in evidence(p) if w.source in active)
+            witnesses=tuple(f"{w.source}: {w.span}" for w in evidence(p,active))
             if witnesses:
                 found[cid]=関係寄与(self.名称,1,witnesses)
         return found
