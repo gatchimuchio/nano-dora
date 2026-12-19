@@ -57,6 +57,7 @@ from mmlu_molecular import infer as infer_molecular
 from mmlu_decay import infer as infer_decay
 from mmlu_information import infer as infer_information
 from mmlu_microeconomics import infer as infer_microeconomics
+from mmlu_event_algebra import infer as infer_event_algebra
 from mmlu_discrete import infer as infer_discrete
 from mmlu_logic import infer as infer_logic
 from mmlu_language import infer as infer_language
@@ -1100,7 +1101,12 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
     # when both derivations identify the same candidate.
     alternate = infer_algebra(question, normalized_choices)
     if alternate is None:
-        return primary
+        if primary is not None:
+            return primary
+        extra = infer_event_algebra(question, normalized_choices)
+        if extra is None:
+            return None
+        return MMLUProof(*extra, _json_digest(question), _json_digest(normalized_choices))
     index, rule, expression, value = alternate
     if type(index) is not int or not 0 <= index < len(normalized_choices):
         return None
