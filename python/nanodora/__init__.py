@@ -4,11 +4,12 @@
 from string import ascii_uppercase
 
 from minidora.HDS構文化器_v1 import 公開HDSコンパイラ
-from minidora.HDS選択継承循環 import 入力残差影成果名, 回答成果名, 現行結果成果名
+from minidora.HDS選択継承循環 import 入力残差影成果名, 回答成果名, 現行結果成果名, 参照成果名
+from .support import 支援設定, 観測セッション, 文書参照供給器, 公開参照供給器
 from minidora.HDS駆動コア import HDS駆動コア
 from minidora.参照 import 参照記録
 
-__all__ = ["入力不正", "判断"]
+__all__ = ["入力不正", "判断", "支援設定", "文書参照供給器", "公開参照供給器"]
 
 
 class 入力不正(ValueError):
@@ -50,7 +51,7 @@ def _参照群(資料群):
     return tuple(結果)
 
 
-def 判断(要求: dict, *, 科学モジュール: bool = False, _実行構成=None) -> dict:
+def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援設定 | None = None, _実行構成=None) -> dict:
     """原文・候補・資料を一件独立で処理し、最終採否と理由を返す。"""
     _対象(要求, {"問い", "候補"}, {"資料"}, "要求")
     問い = _文字列(要求["問い"], "問い")
@@ -63,7 +64,21 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, _実行構成=N
     if type(科学モジュール) is not bool:
         raise 入力不正("科学モジュールは真偽値")
     構文化器 = 公開HDSコンパイラ()
-    if _実行構成 is None:
+    セッション = None
+    if 支援 is not None:
+        if not isinstance(支援, 支援設定):
+            raise 入力不正("支援には支援設定が必要")
+        if 科学モジュール or _実行構成 is not None:
+            raise 入力不正("コア主体の支援は旧専用実行経路と混合しない")
+        from minidora.計算実行器 import 計算実行器
+        セッション = 観測セッション(支援, 問い) if 支援.参照供給器 is not None else None
+        コア = HDS駆動コア(HDSコンパイラ=構文化器, 最大作用回数=40)
+        実行 = コア.選択実行(
+            問い, 候補群, 初期参照=参照群, 参照供給器=セッション,
+            計算実行器_=(支援.演算器 if 支援.演算器 is not None else 計算実行器()) if 支援.計算 else None,
+            最大回復回数=支援.最大回復回数,
+        )
+    elif _実行構成 is None:
         型 = HDS駆動コア
         if 科学モジュール:
             from .scientific import ScientificCore
@@ -90,6 +105,13 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, _実行構成=N
         "理由": list(dict.fromkeys((*実行.理由, *getattr(現行, "理由", ())))),
         "残差": sorted(実行.状態.残差),
     }
+    if 支援 is not None:
+        応答["支援観測"] = {
+            "検索実行回数": セッション.calls if セッション is not None else 0,
+            "検索状態": dict(セッション.events) if セッション is not None else {},
+            "参照": [{"識別子": r.識別子, "由来": r.由来, "供給器": r.供給器}
+                    for r in 成果.get(参照成果名, ())],
+        }
     if 科学モジュール:
         from .scientific import PROOF
         応答["科学計算根拠"] = 成果.get(PROOF) if 状態 == "COMMIT" else None

@@ -1,0 +1,193 @@
+name: Core-owned capability full-cohort measurement
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'python/nanodora/support.py'
+      - 'python/nanodora/__init__.py'
+      - 'benchmarks/core-support/**'
+      - '.github/workflows/core-support.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {cohort: mmlu, shards: 8, shard: 0}
+          - {cohort: mmlu, shards: 8, shard: 1}
+          - {cohort: mmlu, shards: 8, shard: 2}
+          - {cohort: mmlu, shards: 8, shard: 3}
+          - {cohort: mmlu, shards: 8, shard: 4}
+          - {cohort: mmlu, shards: 8, shard: 5}
+          - {cohort: mmlu, shards: 8, shard: 6}
+          - {cohort: mmlu, shards: 8, shard: 7}
+          - {cohort: evalsafe, shards: 8, shard: 0}
+          - {cohort: evalsafe, shards: 8, shard: 1}
+          - {cohort: evalsafe, shards: 8, shard: 2}
+          - {cohort: evalsafe, shards: 8, shard: 3}
+          - {cohort: evalsafe, shards: 8, shard: 4}
+          - {cohort: evalsafe, shards: 8, shard: 5}
+          - {cohort: evalsafe, shards: 8, shard: 6}
+          - {cohort: evalsafe, shards: 8, shard: 7}
+          - {cohort: when2call, shards: 4, shard: 0}
+          - {cohort: when2call, shards: 4, shard: 1}
+          - {cohort: when2call, shards: 4, shard: 2}
+          - {cohort: when2call, shards: 4, shard: 3}
+    env:
+      NANO_DORA_DI_ROOT: /tmp/core-score-private
+      COHORT: ${{ matrix.cohort }}
+      SHARDS: ${{ matrix.shards }}
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install fixed core and test integration
+        run: |
+          python -m venv /tmp/core-support-venv
+          /tmp/core-support-venv/bin/python -m pip install . pyarrow==20.0.0
+          /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_core_support.py
+      - name: Prepare MMLU-Pro question-only input and independent corpus
+        if: matrix.cohort == 'mmlu'
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$NANO_DORA_DI_ROOT"
+          curl --fail --location --retry 4 --max-time 300 \
+            'https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet' \
+            -o "$NANO_DORA_DI_ROOT/test.parquet"
+          /tmp/core-support-venv/bin/python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          import pyarrow.parquet as pq
+          p=Path(os.environ["NANO_DORA_DI_ROOT"])/"test.parquet"
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"
+          rows=pq.read_table(p,columns=["question","options"]).to_pylist()
+          assert len(rows)==12032
+          with open("/tmp/core-input.jsonl","w",encoding="utf-8") as f:
+              for r in rows:
+                  f.write(json.dumps(r,ensure_ascii=False)+"\n")
+          PY
+          mkdir /tmp/core-books
+          /tmp/core-support-venv/bin/python - <<'PY'
+          import sys,subprocess
+          from pathlib import Path
+          sys.path.insert(0,"benchmarks/core-support")
+          from textbooks import BOOKS
+          for repo, rev in BOOKS.items():
+              path=Path("/tmp/core-books")/repo
+              subprocess.run(["git","init","-q",str(path)],check=True)
+              subprocess.run(["git","-C",str(path),"fetch","--depth=1","https://github.com/cnx-user-books/"+repo+".git",rev],check=True)
+              subprocess.run(["git","-C",str(path),"checkout","--detach","FETCH_HEAD"],check=True)
+          PY
+          /tmp/core-support-venv/bin/python benchmarks/core-support/textbooks.py --books /tmp/core-books --output /tmp/core-corpus.jsonl
+          chmod 444 /tmp/core-corpus.jsonl
+      - name: Prepare exact public decision inputs
+        if: matrix.cohort != 'mmlu'
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$NANO_DORA_DI_ROOT/source/evalsafe-onet"
+          PYTHONPATH=benchmarks/decision-index /tmp/core-support-venv/bin/python benchmarks/core-support/prepare_public_cohorts.py
+          case "$COHORT" in
+            evalsafe) source=evalsafe-public-agreement-6611;;
+            when2call) source=when2call-filtered-3423;;
+          esac
+          cp "$NANO_DORA_DI_ROOT/inputs/$source.jsonl" /tmp/core-input.jsonl
+          cp "$NANO_DORA_DI_ROOT/targets/$source.jsonl" "$NANO_DORA_DI_ROOT/targets.jsonl"
+      - name: Run core judgments in isolation from labels
+        run: |
+          set -euo pipefail
+          chmod 700 "$NANO_DORA_DI_ROOT"
+          chmod 444 /tmp/core-input.jsonl
+          sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-support
+          sudo install -d -o nano-support -g nogroup -m 700 /tmp/core-support-output
+          sudo install -m 444 benchmarks/core-support/run.py /tmp/core-support-infer.py
+          sudo chmod -R a+rX /tmp/core-support-venv
+          sudo -u nano-support test ! -r "$NANO_DORA_DI_ROOT"
+          mode=(--mode provided)
+          if [ "$COHORT" = mmlu ]; then
+            mode=(--mode corpus --corpus /tmp/core-corpus.jsonl)
+          fi
+          cd /tmp
+          sudo -u nano-support -- env PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 \
+            /tmp/core-support-venv/bin/python /tmp/core-support-infer.py --input /tmp/core-input.jsonl \
+            --output /tmp/core-support-output/predictions.jsonl "${mode[@]}" \
+            --shards "$SHARDS" --shard "$SHARD" --workers 4
+      - name: Score sealed predictions after inference exits
+        run: |
+          set -euo pipefail
+          sudo chown -R "$USER":"$USER" /tmp/core-support-output
+          if [ "$COHORT" = mmlu ]; then
+            /tmp/core-support-venv/bin/python - <<'PY'
+          import pyarrow.parquet as pq,json,os
+          from pathlib import Path
+          root=Path(os.environ["NANO_DORA_DI_ROOT"])
+          rows=pq.read_table(root/"test.parquet",columns=["answer_index"]).to_pylist()
+          with (root/"targets.jsonl").open("w") as f:
+              for r in rows:
+                  f.write(json.dumps(r)+"\n")
+          PY
+          fi
+          mkdir -p "$RUNNER_TEMP/reports"
+          /tmp/core-support-venv/bin/python benchmarks/core-support/score.py \
+            --input /tmp/core-input.jsonl --predictions /tmp/core-support-output/predictions.jsonl \
+            --targets "$NANO_DORA_DI_ROOT/targets.jsonl" --output "$RUNNER_TEMP/reports/score.json"
+          cp /tmp/core-support-output/predictions.jsonl.manifest.json "$RUNNER_TEMP/reports/manifest.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: core-support-${{ matrix.cohort }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/reports
+          retention-days: 30
+
+  summarize:
+    needs: measure
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: core-support-*
+          path: reports
+      - name: Check all shards and aggregate exact raw accuracy
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          from collections import Counter
+          all_reports={}
+          for name,count,n in (("mmlu",8,12032),("evalsafe",8,6611),("when2call",4,3423)):
+              totals=Counter()
+              config=set()
+              for shard in range(count):
+                  p=Path("reports")/f"core-support-{name}-{shard}"
+                  m=json.loads((p/"manifest.json").read_text())
+                  s=json.loads((p/"score.json").read_text())
+                  expected=len(range(shard,n,count))
+                  assert m["target"]==s["target"]==n and m["shards"]==count and m["shard"]==shard
+                  assert m["completed"]==s["completed"]==expected
+                  assert sum(s[k] for k in ("correct","wrong","suspend","fail","error"))==expected
+                  config.add((m["mode"],m["input_sha256"],m["corpus_sha256"],m["budget"],m["recovery"]))
+                  totals.update({k:s[k] for k in ("correct","wrong","suspend","fail","error","completed")})
+              assert len(config)==1 and totals["completed"]==n
+              all_reports[name]={"target":n,**dict(totals),"perfect":totals["correct"]==n,
+                "scope":"public reconstruction; official 29-row difference" if name=="evalsafe" else "fixed cohort"}
+          out={"route":"core-owned capabilities","reports":all_reports,"official_all_perfect":False,
+               "unmeasured_official":["AA-Paperclip","AA-Omniscience-Decision","HLE-MultiChoice","AA-Symmetry","EvalSafe exact official cohort"]}
+          print(json.dumps(out,indent=2))
+          Path("summary.json").write_text(json.dumps(out,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: core-support-full-summary
+          path: summary.json

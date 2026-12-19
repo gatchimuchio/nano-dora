@@ -9,13 +9,25 @@
 
 **If the calculation gives 49.234419648 L, should the system select 49.2 L?** In the [included example](examples/ideal-gas.jsonl), nano-dora does. Change another choice from 54 L to 49.23 L and the system abstains. The calculation still works, but now two answers are consistent with the result at their respective precisions.
 
-nano-dora is a research implementation that **separates proposing an answer from accepting it**. Domain modules use calculations, document fields or tool definitions to propose a candidate with evidence. The same MINIDORA hierarchical decision structure (HDS) checks that evidence and decides whether to accept the candidate. These computations run on a CPU without neural networks or an external LLM.
+nano-dora is a research implementation that **separates proposing an answer from accepting it**. The MINIDORA hierarchical decision structure (HDS) owns question structuring, observation requests, evidence evaluation and acceptance. Capability modules provide retrieved records or specialized computation. The older candidate-proposal route is retained separately. These computations run on a CPU without neural networks or an external LLM.
 
 **[GPQA Diamond results](#gpqa)** · Across development runs, Python nano-dora answered **196/196 (100%)** of the questions in scope correctly at least once after [two exclusions](benchmarks/gpqa/README.en.md#exclusions), or **196/198 (98.99%)** of the original set. In a paired comparison on all 198 questions, enabling scientific calculation raised the correct count **from 32 to 180**.
 
 <a name="benchmarks"></a>
 
-## What changed with benchmark modules?
+## Core-owned capability integration
+
+The judgment core structures the question, requests observations, reevaluates
+retrieved evidence and computation results, and owns the final decision and
+stopping condition. External knowledge is acquired as needed rather than
+embedded in modules. Document retrieval, network reference sources, and typed
+computation supply observations, not selected candidates. See the
+[common capability route](benchmarks/core-support/README.md).
+
+The results below are historical benchmark-specific proof-route measurements,
+not measurements of the new route. Perfect official scores remain unverified.
+
+## Historical benchmark-module measurements
 
 On **When2Call**, the core answered **1,077 of 3,423** questions correctly. With the module enabled, that rose to **3,288 of 3,423 (96.06%)**. The module compares four possible replies using the supplied tool definitions. It never calls a service.
 
