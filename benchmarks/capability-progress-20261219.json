@@ -603,33 +603,37 @@
       "cashflows": {
         "adopted": 1,
         "adopted_correct": 1
+      },
+      "ode_model": {
+        "adopted": 8,
+        "adopted_correct": 8
       }
     },
-    "baseline": "All 12,032 proof rows compared locally; 1,791 prior proofs identical, three new HDS decisions correct. Previous quantum delta independently reproduced.",
+    "baseline": "All 12,032 proof rows compared locally; all 1,794 prior proofs identical, eight new paired HDS decisions correct. Previous conservation delta independently reproduced.",
     "impact": {
-      "adopted": 1794,
-      "adopted_correct": 1773,
-      "gain": 1773,
+      "adopted": 1802,
+      "adopted_correct": 1781,
+      "gain": 1781,
       "off_correct_on_proposed": 0,
-      "off_suspended": 1794,
-      "on_correct_on_proposed": 1773,
+      "off_suspended": 1802,
+      "on_correct_on_proposed": 1781,
       "on_suspended": 0,
-      "proposed": 1794,
+      "proposed": 1802,
       "regression": 0
     },
     "impact_output_sha256": null,
     "local_coverage": {
-      "adopted_fraction": 0.14910239361702127,
+      "adopted_fraction": 0.14976728723404256,
       "all_rows_correct": false,
       "denominator": 12032,
-      "known_correct": 1773,
-      "known_noncorrect": 10259,
-      "max_possible_correct": 1773,
+      "known_correct": 1781,
+      "known_noncorrect": 10251,
+      "max_possible_correct": 1781,
       "unmeasured": 0
     },
     "local_input_sha256": "ea816b252d4ebddc824c2cda22346a54fa17dcc84fc2de5b58a06fec1c57c431",
     "mode": "all_rows_proof_comparison_plus_delta_hds",
-    "net_correct": 1773,
+    "net_correct": 1781,
     "off": {
       "accuracy": 0,
       "correct": 0,
@@ -640,17 +644,17 @@
       "wrong_answers": 0
     },
     "on": {
-      "accuracy": 0.1473570478723404,
-      "correct": 1773,
+      "accuracy": 0.1480219414893617,
+      "correct": 1781,
       "state_counts": {
-        "COMMIT": 1794,
-        "SUSPEND": 10238
+        "COMMIT": 1802,
+        "SUSPEND": 10230
       },
-      "unanswered": 10238,
+      "unanswered": 10230,
       "wrong_answers": 21
     },
     "output_sha256": null,
-    "previous_commit": "a180b49df2bf554b3e9329e26d5e9bffbf43dd47",
+    "previous_commit": "bfa620f1b0b6bb691a76bdcaf5f4978596779495",
     "rows": 12032,
     "source_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
     "version": "mmlu-pro-proof-v5-capabilities",
@@ -707,19 +711,24 @@
       "adopted": false
     },
     "local_delta_evidence": {
-      "baseline_proof_sha256": "38a2de6c4deed059251eefe6e69be26e5f92dc7a12a906c961102b0d4a3d32e3",
-      "current_proof_sha256": "4be1cae61a97072bbca93051ed03921fba81207304431d0cdc51bf18247202d3",
-      "delta_results_sha256": "d425a8933155ff7494ad958d338e8d1954b95c6fe24784497b42341b377d4395",
-      "prior_proofs_exact": 1791,
-      "new_proofs": 3,
-      "correct": 3,
+      "baseline_proof_sha256": "4be1cae61a97072bbca93051ed03921fba81207304431d0cdc51bf18247202d3",
+      "current_proof_sha256": "1950a5fd98b5c556957b10e45568c6f9bb4052dbbd669265154b41b1fd4587e9",
+      "delta_results_sha256": "b9c9f452b33c9e1cc537d3e86a9a86202d75fab831b353c1cae9fedfa266fa33",
+      "prior_proofs_exact": 1794,
+      "new_proofs": 8,
+      "correct": 8,
       "wrong": 0,
       "by_rule": {
-        "stoichiometry_composition": 2,
-        "cashflow_balance_interest": 1
+        "ode_model_last_threshold_crossing": 2,
+        "ode_model_separable_logistic": 2,
+        "ode_model_impulse_peak_amplitude": 1,
+        "ode_model_saddle_minimum_boundary": 1,
+        "ode_model_damped_period": 1,
+        "ode_model_first_threshold_crossing": 1
       },
-      "mmlu_unit_tests_passed": 461,
-      "note": "Local all-row proof comparison and separate paired HDS delta score; independently reproduced in CI. Public development cohort, not held-out generalization."
+      "note": "All-row proof comparison and separate paired HDS delta score. Public development cohort, not held-out generalization.",
+      "unit_tests_passed": 1305,
+      "mmlu_unit_tests_passed": 467
     },
     "previous_delta_run": {
       "delta_run_id": 50512583852,
@@ -837,27 +846,6 @@
       "scope": "previous 1770-correct configuration",
       "status": "started"
     },
-    "current_ci": {
-      "research_checks": {
-        "run_id": 50530067937,
-        "status": "success"
-      },
-      "independent_delta": {
-        "run_id": 50530187668,
-        "source_commit": "d8020b950256f4f31a127804ff779aaa9eac8437",
-        "status": "success",
-        "rows": 12032,
-        "prior_proofs_exact": 1791,
-        "new_hds_correct": 3,
-        "new_hds_wrong": 0,
-        "unit_tests_passed": 1299
-      },
-      "full_hds": {
-        "run_id": 50530848209,
-        "source_commit": "4028bd7169fa687fcb12364e652d5c55ce8aaa42",
-        "status": "started"
-      }
-    },
     "knowledge_retrieval_trial": {
       "adopted": false,
       "source_revisions": {
@@ -892,6 +880,65 @@
       "key_agreement": 3,
       "adopted": false,
       "reason": "Small coverage; optional symbolic algebra dependency and unverified general integration/resource bounds. Does not meet broad capability expansion objective."
+    },
+    "previous_conservation_local_delta": {
+      "baseline_proof_sha256": "38a2de6c4deed059251eefe6e69be26e5f92dc7a12a906c961102b0d4a3d32e3",
+      "current_proof_sha256": "4be1cae61a97072bbca93051ed03921fba81207304431d0cdc51bf18247202d3",
+      "delta_results_sha256": "d425a8933155ff7494ad958d338e8d1954b95c6fe24784497b42341b377d4395",
+      "prior_proofs_exact": 1791,
+      "new_proofs": 3,
+      "correct": 3,
+      "wrong": 0,
+      "by_rule": {
+        "stoichiometry_composition": 2,
+        "cashflow_balance_interest": 1
+      },
+      "mmlu_unit_tests_passed": 461,
+      "note": "Local all-row proof comparison and separate paired HDS delta score; independently reproduced in CI. Public development cohort, not held-out generalization."
+    },
+    "previous_conservation_ci": {
+      "research_checks": {
+        "run_id": 50530067937,
+        "status": "success"
+      },
+      "independent_delta": {
+        "run_id": 50530187668,
+        "source_commit": "d8020b950256f4f31a127804ff779aaa9eac8437",
+        "status": "success",
+        "rows": 12032,
+        "prior_proofs_exact": 1791,
+        "new_hds_correct": 3,
+        "new_hds_wrong": 0,
+        "unit_tests_passed": 1299
+      },
+      "full_hds": {
+        "run_id": 50530848209,
+        "source_commit": "4028bd7169fa687fcb12364e652d5c55ce8aaa42",
+        "status": "started"
+      }
+    },
+    "current_ci": {
+      "research_checks": {
+        "status": "pending"
+      },
+      "independent_delta": {
+        "status": "pending"
+      },
+      "full_hds": {
+        "status": "not_yet_run"
+      }
+    },
+    "rejected_nested_schema_trial": {
+      "scope": "Previously unproposed When2Call rows",
+      "proposal_count": 0,
+      "adopted": false,
+      "reason": "Strict type and explicit argument binding not sufficient."
+    },
+    "rejected_document_numeric_trial": {
+      "scope": "EvalSafe public reconstruction previously unproposed rows",
+      "proposal_count": 0,
+      "adopted": false,
+      "reason": "No unique fully bound candidate from typed document comparisons."
     }
   },
   "official_score": null,

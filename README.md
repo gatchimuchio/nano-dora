@@ -32,7 +32,7 @@ nano-dora は、**候補を出すことと、その候補を採用すること�
 
 | 項目 | 測定範囲と結果 |
 | --- | --- |
-| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 参照資料なしの全12,032問で、コア単体は全問保留。追加後は1,773問正答（14.74%）、21問誤答、10,238問保留（全問根拠比較・差分HDS採点）です。 |
+| [MMLU-Pro](benchmarks/mmlu-pro/README.md) | 参照資料なしの全12,032問で、コア単体は全問保留。追加後は1,781問正答（14.80%）、21問誤答、10,230問保留（全問根拠比較・差分HDS採点）です。 |
 | [MMLU-Pro（過去のLIVE測定）](https://github.com/gatchimuchio/nano-dora/actions/runs/50362252291) | LIVE第13版を使った別の測定では、全12,032問中、コア単体が1,027問、v3が1,033問正答しました。 |
 | [EvalSafe-O*NET-AA](benchmarks/decision-index/README.md) | 公開再構成6,611問の全問実行および差分HDS採点。コア2,625正答、追加後2,940正答、3,365誤答、281保留、25入力エラー（未測定0問）。採用631件中629件正答、うちコアでも314件正答（純増315件）。形式均等Accuracy 36.84%、Decision Score 47.2547。直近2件は独立CIでも差分再現済み。公式より29問多いため公式成績は未確定です。 |
 | [HLE-MultiChoice](benchmarks/decision-index/hle-core-baseline.json) | 近似形式で測定したコア単体は509問すべて未回答。有向グラフのウォーク数・線形合同式の追加規則は[合成試験と公開10,034問の提案退行検証](https://github.com/gatchimuchio/nano-dora/actions/runs/50459554503)を通過しました。新モジュールのHLE全問成績は未確定です。 |
@@ -364,3 +364,5 @@ cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude src/nano_dora.c tests/tes
 **量子・相対論追加後**　全12,032問で既存1,787根拠完全一致。スピン角運動量の固有値と相対論的エネルギー・運動量不変量による新規4件のHDS判断は全件正答。差分集計1,770正答、21誤答、10,241保留。[独立CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50515783809)は成功（全12,032問の比較・新規4件正答を再現）。
 
 **保存則・キャッシュフロー追加後**　全12,032問で既存1,791根拠完全一致。新規HDS判断3件（物質組成2、利息計算1）は全件正答。差分集計1,773正答、21誤答、10,238保留。MMLU関連461試験合格。[本体CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50530067937)成功。[独立差分CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50530187668)成功（1,791根拠一致、新規3件正答、全1,299試験合格）。[当構成の全問HDS再実行](https://github.com/gatchimuchio/nano-dora/actions/runs/50530848209)は実行中、結果未確定。公開開発母集団の結果であり、未知問題への汎化性能ではない。
+
+**常微分方程式の軌道モデル追加後**　定数係数の二階方程式・振動系の閾値通過・変数分離ロジスティック方程式・インパルス応答・実根系の境界を解析解から計算する。公開開発母集団12,032問で既存1,794根拠は完全一致、新規HDS判断8件は全件正答。差分集計1,781正答、21誤答、10,230保留。当構成の独立CIと全問HDS再実行は未確定。未知問題への汎化性能ではない。
