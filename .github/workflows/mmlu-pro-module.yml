@@ -191,6 +191,7 @@ jobs:
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_thermofluid.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_waves.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_finance.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_emfield.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_graph.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_interest.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_language.py" \
