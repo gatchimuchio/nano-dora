@@ -544,7 +544,7 @@
     "milestone_delta": {
       "run_id": 50513981082,
       "commit": "f6c6ad79eadf56dea179bd9ab5fd4ea9f0f13f63",
-      "status": "local_verified_ci_pending",
+      "status": "independent_ci_verified",
       "prior_evalsafe_proofs_exact": 629,
       "when2call_rows_unchanged": 3423,
       "proposed": 2,

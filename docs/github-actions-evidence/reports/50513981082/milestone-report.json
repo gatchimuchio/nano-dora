@@ -1,0 +1,12 @@
+{
+  "evalsafe_rows": 6611,
+  "prior_proofs_exact": 629,
+  "totals": {
+    "adopted": 2,
+    "correct": 2,
+    "off_commit": 2,
+    "off_correct": 0,
+    "proposed": 2
+  },
+  "when2call_rows": 3423
+}

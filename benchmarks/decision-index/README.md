@@ -224,4 +224,4 @@ NANO_DORA_DI_RESULTS="$MODULE_RESULTS" "$PY" \
 
 **Omniscience extension (synthetic tests):** Distinguish absolute temperatures from temperature differences and verify Celsius, Fahrenheit and Kelvin conversions. [CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50470050259) passed 1,275 Python tests and confirmed unchanged proposals over all 10,034 public rows. The official Omniscience cohort remains unavailable and unscored.
 
-調達工程の明示日付照合を追加。公開再構成6,611問の既存629提案を維持し、契約予定日と質問締切・回答公開日の2件を新規HDS採用（両方正答、従来誤答から改善）。When2Call全3,423問の提案は完全一致。差分集計2,940正答、3,365誤答、281保留、25入力エラー、D01 47.2547、形式均等D03 36.84%。[独立CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50513981082)は実行中。公式6,582問とは区別する。
+調達工程の明示日付照合を追加。公開再構成6,611問の既存629提案を維持し、契約予定日と質問締切・回答公開日の2件を新規HDS採用（両方正答、従来誤答から改善）。When2Call全3,423問の提案は完全一致。差分集計2,940正答、3,365誤答、281保留、25入力エラー、D01 47.2547、形式均等D03 36.84%。[独立CI](https://github.com/gatchimuchio/nano-dora/actions/runs/50513981082)は成功し同一結果を再現。公式6,582問とは区別する。
