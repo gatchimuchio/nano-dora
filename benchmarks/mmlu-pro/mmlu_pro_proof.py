@@ -42,6 +42,7 @@ from mmlu_electrical import infer as infer_electrical
 from mmlu_motion import infer as infer_motion
 from mmlu_thermofluid import infer as infer_thermofluid
 from mmlu_waves import infer as infer_waves
+from mmlu_finance import infer as infer_finance
 from mmlu_discrete import infer as infer_discrete
 from mmlu_logic import infer as infer_logic
 from mmlu_language import infer as infer_language
@@ -1055,7 +1056,7 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
                   infer_economics, infer_thermal, infer_optics, infer_commerce, infer_numeric, infer_markets, infer_geometry,
                   infer_series, infer_sampling, infer_linear,
                   infer_accounting, infer_atoms, infer_design, infer_discourse, infer_electrical, infer_motion,
-                  infer_thermofluid, infer_waves):
+                  infer_thermofluid, infer_waves, infer_finance):
         match = infer(question, normalized_choices)
         if match is not None:
             index, rule, expression, value = match
