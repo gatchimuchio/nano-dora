@@ -1,0 +1,32 @@
+{
+  "counts": {
+    "handled": 3160,
+    "total": 3423,
+    "unhandled": 263
+  },
+  "features": {
+    "declarations_with_default": 624,
+    "declarations_with_enum": 477,
+    "literal_json_candidate": 263,
+    "multiple_tools": 186,
+    "question_disjunction": 18,
+    "question_location": 201,
+    "question_negative": 11,
+    "question_numeric": 141,
+    "question_quantity": 53,
+    "question_quoted": 64,
+    "question_reference": 51,
+    "question_temporal": 25,
+    "zero_tools": 0
+  },
+  "property_types": {
+    "any": 4,
+    "array": 39,
+    "boolean": 249,
+    "dict": 31,
+    "float": 69,
+    "integer": 325,
+    "string": 808
+  },
+  "scope": "question/choice/schema-only; no target access or HDS scoring"
+}
