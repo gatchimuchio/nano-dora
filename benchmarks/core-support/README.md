@@ -206,6 +206,12 @@ not a controlled memory-only effect. Three meaning losses, two unresolved
 state transitions and one ambiguous candidate projection remain.
 The scorer and CI aggregation reject mixing adapter versions.
 
+Version 3 adds exact rate/quantity and price-relation ledgers. A question-only
+scan of 12,032 inputs identified five new, non-overlapping proposals; each
+was independently recomputed and replayed through HDS (5 correct, 0 wrong,
+0 suspended). This is selected scope, not a full score.
+[Sealed diagnostics](diagnostics/rate-ledger-when2call-full.json).
+
 ### Supplied-state capability / 登録資料能力
 
 Install `支援設定(登録資料能力=(module,))` separately from the calculation
@@ -243,6 +249,12 @@ An answer-blind selected integration smoke on the first 32 eligible
 When2Call inputs and 16 shortest eligible EvalSafe documents completed
 32/32 and 16/16 correct respectively. [Sealed score and selection scope](diagnostics/supplied-state-smoke.json).
 These are deliberately selected integration tests, not full-cohort scores.
+
+The version 2 supplied-state reader and verified-role binding completed a
+separate full 3,423-item When2Call reconstruction: 3,135 correct, zero
+wrong, 288 suspended. The original full-route baseline had 3,136 correct,
+23 wrong and 264 suspended. The new route must resolve its suspensions; it
+has not established a perfect score. [Full run and transition audit](diagnostics/rate-ledger-when2call-full.json).
 
 
 ### Source-only compilation memory and full-candidate comparison

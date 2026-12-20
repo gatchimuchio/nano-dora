@@ -9,7 +9,7 @@ from nanodora import 命題観測
 
 class SpecialistCalculations:
     名前="structured-specialist-calculations"
-    版="2"
+    版="3"
 
     def 観測(self,question,choices):
         from mmlu_pro_proof import find_proof,verify_proof

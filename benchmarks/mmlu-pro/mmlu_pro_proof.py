@@ -28,6 +28,7 @@ from mmlu_circuits import infer as infer_circuits
 from mmlu_thermal import infer as infer_thermal
 from mmlu_optics import infer as infer_optics
 from mmlu_commerce import infer as infer_commerce
+from mmlu_rate_ledger import infer as infer_rate_ledger
 from mmlu_numeric import infer as infer_numeric
 from mmlu_markets import infer as infer_markets
 from mmlu_geometry import infer as infer_geometry
@@ -1108,6 +1109,8 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
     # representation (e.g. a coefficient tuple). Preserve the first proof
     # when both derivations identify the same candidate.
     alternate = infer_algebra(question, normalized_choices)
+    if alternate is None:
+        alternate = infer_rate_ledger(question, normalized_choices)
     if alternate is None:
         return primary
     index, rule, expression, value = alternate

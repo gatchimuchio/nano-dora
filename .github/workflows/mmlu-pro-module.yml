@@ -124,7 +124,7 @@ jobs:
           source env.sh
           export PYTHONPATH="$GITHUB_WORKSPACE/python:$GITHUB_WORKSPACE/benchmarks/mmlu-pro:$PYTHONPATH"
           python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p 'test_mmlu_pro_module.py' -v
-          for suite in accounting algebra applied atoms circuits commerce counting design discourse discrete economics electrical geometry graph inference interest language linear logic markets mechanics motion numeric optics physics probability series stats targets thermal thermofluid waves finance emfield computing number_theory ode solution laplace electronics radix random_variables polynomial_roots molecular decay information microeconomics; do
+          for suite in rate_ledger accounting algebra applied atoms circuits commerce counting design discourse discrete economics electrical geometry graph inference interest language linear logic markets mechanics motion numeric optics physics probability series stats targets thermal thermofluid waves finance emfield computing number_theory ode solution laplace electronics radix random_variables polynomial_roots molecular decay information microeconomics; do
             python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p "test_mmlu_${suite}.py" -v
           done
           python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p 'test_mmlu_pro_hds.py' -v

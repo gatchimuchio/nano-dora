@@ -14,6 +14,7 @@ on:
       - 'python/nanodora/predicate_memory.py'
       - 'python/nanodora/enumeration_memory.py'
       - 'tests/test_predicate_memory.py'
+      - 'tests/test_mmlu_rate_ledger.py'
       - 'python/nanodora/module_contract.py'
       - 'python/nanodora/source_memory.py'
       - 'benchmarks/mmlu-pro/mmlu_*.py'
@@ -115,6 +116,7 @@ jobs:
           /tmp/core-support-venv/bin/python -m pip install . pyarrow==20.0.0
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_core_support.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_predicate_memory.py
+          /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_mmlu_rate_ledger.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p 'test_when2call*.py'
       - name: Prepare MMLU-Pro question-only input and independent corpus
         if: matrix.cohort == 'mmlu'
