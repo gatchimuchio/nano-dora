@@ -1,0 +1,78 @@
+{
+  "gold_used_only_after_sealed_hds_predictions": true,
+  "independent_full_proof_digest_ci": ".github/workflows/mmlu-distribution-model-audit.yml",
+  "limits": [
+    "Strict displayed precision, no nearest-candidate fallback",
+    "Ambiguous exponential parameter conventions not inferred",
+    "Do not infer official web authorization from open data",
+    "Existing full cohort still incomplete"
+  ],
+  "manifest": {
+    "budget": 12,
+    "checkpoint_block_size": 4,
+    "checkpoint_version": "1",
+    "completed": 4,
+    "corpus_sha256": null,
+    "definition_memory_version": "1",
+    "implementation_sha256": "3ac0a13afc7a0a864b79f078bdb595e7ef327e4fccc813815c5a38fab591b573",
+    "input_sha256": "b6a22528cffee56dba80fa6a6e9035abe18ff7a698ea17526b578633cb2510bf",
+    "mode": "provided",
+    "predicate_memory_version": "1",
+    "predictions_sha256": "560bfb32bc48ef11fa5c34364e37ad95632a2519e270b180ecc86b3b67875a6f",
+    "recovery": 2,
+    "reference_policy": {
+      "cohort": "mmlu",
+      "live_eligibility": "unconfirmed",
+      "measurement_class": "supplied-state-reconstruction",
+      "official_scope": "question and options; published inference harness",
+      "official_web_authorization": false,
+      "protocol": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+      "reference_mode": "provided"
+    },
+    "response_task_version": null,
+    "seconds": 19.80549766799959,
+    "shard": 0,
+    "shards": 1,
+    "source_memory_version": null,
+    "specialist_calculations": true,
+    "specialist_version": "3",
+    "statuses": {
+      "COMMIT": 4
+    },
+    "supplied_state_version": null,
+    "target": 4,
+    "wide_judgment_version": null
+  },
+  "mmlu_regression_tests": {
+    "errors": 0,
+    "failed": 0,
+    "run": 480
+  },
+  "new_hds_score": {
+    "completed": 4,
+    "correct": 4,
+    "error": 0,
+    "fail": 0,
+    "perfect": true,
+    "reference_policy": {
+      "cohort": "mmlu",
+      "live_eligibility": "unconfirmed",
+      "measurement_class": "supplied-state-reconstruction",
+      "official_scope": "question and options; published inference harness",
+      "official_web_authorization": false,
+      "protocol": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+      "reference_mode": "provided"
+    },
+    "suspend": 0,
+    "target": 4,
+    "unmeasured": 0,
+    "wrong": 0
+  },
+  "new_module_proposals": 4,
+  "parent_commit": "c30da9cdd9fe4fe09a625d541076075e2bec180d",
+  "parent_proof_overlap": 0,
+  "proof_recomputation_and_reverse_order_verified": 4,
+  "question_only_population": 12032,
+  "scope": "public MMLU-Pro development cohort; question-only applicability scan, all newly applicable tasks replayed through common HDS; not an official score or full-cohort end-to-end measurement",
+  "unchanged_outside_applicability": "all pre-existing calculation source bytes unchanged except fallback import and conditional insertion in mmlu_pro_proof; new module returned no proposal for other 12028 questions"
+}

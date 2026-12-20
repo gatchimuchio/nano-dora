@@ -72,6 +72,7 @@ from mmlu_logic import infer as infer_logic
 from mmlu_language import infer as infer_language
 from mmlu_mechanics import infer as infer_mechanics
 from mmlu_stats import infer as infer_stats
+from mmlu_distribution_model import infer as infer_distribution_model
 from mmlu_probability import infer as infer_probability
 
 
@@ -1088,6 +1089,13 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
                 return None
             derived.append(MMLUProof(index, rule, expression, value,
                                      _json_digest(question), _json_digest(normalized_choices)))
+    # A further distribution model is evaluated only when existing domain
+    # witnesses have not already established a result. Their legacy numerical
+    # representations are preserved rather than conflating rounded floats.
+    if not derived:
+        match = infer_distribution_model(question, normalized_choices)
+        if match is not None:
+            derived.append(MMLUProof(*match, _json_digest(question), _json_digest(normalized_choices)))
     if derived:
         if len({(p.index, p.value) for p in derived}) != 1:
             return None

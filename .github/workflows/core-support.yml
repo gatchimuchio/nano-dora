@@ -18,6 +18,7 @@ on:
       - 'python/nanodora/enumeration_memory.py'
       - 'tests/test_predicate_memory.py'
       - 'tests/test_mmlu_rate_ledger.py'
+      - 'tests/test_mmlu_distribution_model.py'
       - 'python/nanodora/module_contract.py'
       - 'python/nanodora/source_memory.py'
       - 'benchmarks/mmlu-pro/mmlu_*.py'
@@ -126,6 +127,7 @@ jobs:
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_evidence_gate.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_response_task.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_mmlu_rate_ledger.py
+          /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_mmlu_distribution_model.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p 'test_when2call*.py'
       - name: Prepare MMLU-Pro question-only input and independent corpus
         if: matrix.cohort == 'mmlu'

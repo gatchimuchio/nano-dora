@@ -124,7 +124,7 @@ jobs:
           source env.sh
           export PYTHONPATH="$GITHUB_WORKSPACE/python:$GITHUB_WORKSPACE/benchmarks/mmlu-pro:$PYTHONPATH"
           python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p 'test_mmlu_pro_module.py' -v
-          for suite in rate_ledger accounting algebra applied atoms circuits commerce counting design discourse discrete economics electrical geometry graph inference interest language linear logic markets mechanics motion numeric optics physics probability series stats targets thermal thermofluid waves finance emfield computing number_theory ode solution laplace electronics radix random_variables polynomial_roots molecular decay information microeconomics; do
+          for suite in distribution_model population_genetics phase_equilibrium work laplace_extended monochromatic quantum_spin conservation_cashflows ode_models rate_ledger accounting algebra applied atoms circuits commerce counting design discourse discrete economics electrical geometry graph inference interest language linear logic markets mechanics motion numeric optics physics probability series stats targets thermal thermofluid waves finance emfield computing number_theory ode solution laplace electronics radix random_variables polynomial_roots molecular decay information microeconomics; do
             python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p "test_mmlu_${suite}.py" -v
           done
           python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -p 'test_mmlu_pro_hds.py' -v
@@ -210,6 +210,17 @@ jobs:
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_language.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_logic.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_mechanics.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_distribution_model.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_rate_ledger.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_population_genetics.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_phase_equilibrium.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_work.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_laplace_extended.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_monochromatic.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_quantum_spin.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_stoichiometric.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_cashflows.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_ode_model.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_stats.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_probability.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_pro_hds.py" \

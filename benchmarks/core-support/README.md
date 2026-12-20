@@ -374,3 +374,9 @@ is required. Live source mode is excluded because source content may change.
 The digest covers Python source, not a malicious host or native binaries;
 worker ordering may change reuse counters. See
 [interruption and exact replay tests](diagnostics/checkpoint-replay.json).
+
+### Distribution and sampling models / 分布・標本演算
+
+The fallback specialist model computes interval intersection, conditional Gaussian mass, independent standard-normal square sums, weighted symmetric independent limits, sample location estimates, minimum sample size for two-sided zero-correlation tests, and exponential order expectations. It abstains for unresolved variable identity, incompatible sample counts, unspecified rate/scale conventions, and unmatched displayed precision. The existing specialist route, per-session proof memory and core adoption remain in place. The [four-case diagnostic](diagnostics/distribution-model.json) is separate from full-cohort validation.
+
+明示された分布・変数・条件から演算し、数値候補の表示精度に一致する根拠のみ共通コアに返す。旧専門演算の根拠を保持し、公式の満点とは区別する。
