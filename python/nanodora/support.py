@@ -36,7 +36,9 @@ class 文書参照供給器:
     名称 = "nanoDora文書参照"
     並列安全 = True
 
-    def __init__(self, records):
+    def __init__(self, records, *, 構造索引=False):
+        if type(構造索引) is not bool:
+            raise TypeError("構造索引 must be boolean")
         self.records = tuple(records)
         if any(not isinstance(r, 参照記録) for r in self.records):
             raise TypeError("参照記録が必要")
@@ -54,8 +56,18 @@ class 文書参照供給器:
         self._norms = tuple(1.2 * (.25 + .75 * length / self.avg) for length in self.lengths)
         self._weights = {token: log(1 + (len(self.records) - len(postings) + .5) / (len(postings) + .5))
                          for token, postings in self.postings.items()}
+        self._structure = None
+        if 構造索引:
+            from .structured_retrieval import 構造参照索引
+            self._structure = 構造参照索引(self.records)
 
     def 検索(self, 問合せ, 上限=8):
+        return self._rank(問合せ, 上限, False)
+
+    def 構造検索(self, 問合せ, 上限=8):
+        return self._rank(問合せ, 上限, True)
+
+    def _rank(self, 問合せ, 上限, structured):
         scores = defaultdict(float)
         for token in sorted(set(_index_terms(問合せ))):
             postings = self.postings.get(token, ())
@@ -72,6 +84,12 @@ class 文書参照供給器:
             ordered = sorted(scores, key=rank)[:上限]
         else:
             ordered = nsmallest(上限, scores, key=rank)
+            if structured and self._structure is not None:
+                exact = self._structure.positions(問合せ,上限)
+                if exact:
+                    # Keep every exact witness, including contradictory ones;
+                    # fill only the remaining slots by the original BM25 rank.
+                    ordered = list(dict.fromkeys((*sorted(exact,key=lambda i:(-scores.get(i,0),i)),*ordered)))[:上限]
         return tuple(self.records[i] for i in ordered)
 
 
@@ -207,7 +225,7 @@ class 観測セッション:
         if self.semantic_query and not self.semantic_asked:
             self.semantic_asked=True
             self.events["SEMANTIC_QUERY"]+=1
-            records, diagnostic = self._検索診断(self.semantic_query, 上限)
+            records, diagnostic = self._検索診断(self.semantic_query, 上限, structured=True)
             if records:
                 return records,diagnostic
         if self.semantic_asked and self.calls < self.config.最大検索回数:
@@ -243,7 +261,7 @@ class 観測セッション:
                 return records, replace(diagnostic, 子診断=(*diagnostic.子診断,extra_diag))
         return records, diagnostic
 
-    def _検索診断(self, 問合せ, 上限=8, *, projected_law=False):
+    def _検索診断(self, 問合せ, 上限=8, *, projected_law=False, structured=False):
         q = str(問合せ)
         limit = min(上限, self.config.一検索上限)
         def denied(reason):
@@ -261,6 +279,7 @@ class 観測セッション:
         # problem values are not legitimate search terms for a law lookup.
         if self.config.外部通信 and self.formula_query is not None and not projected_law:
             q = self.formula_query
+        structured = (structured and not self.config.外部通信 and type(self.config.参照供給器) is 文書参照供給器 and self.config.参照供給器._structure is not None)
         key = (q, limit)
         if key in self.cache:
             self.events["CACHE"] += 1
@@ -269,9 +288,13 @@ class 観測セッション:
             return denied("SEARCH_BUDGET_EXHAUSTED")
         self.calls += 1
         try:
-            records, diagnostic = 参照検索を診断(
-                self.config.参照供給器, q, limit, 最大試行=1,
-            )
+            if structured:
+                records = self.config.参照供給器.構造検索(q,limit)
+                diagnostic = 参照取得診断(q,self.config.参照供給器.名称,"取得" if records else "空",len(records))
+            else:
+                records, diagnostic = 参照検索を診断(
+                    self.config.参照供給器, q, limit, 最大試行=1,
+                )
             if any(not isinstance(record, 参照記録) for record in records):
                 raise TypeError("供給器は参照記録のみ返却できる")
             records = tuple(records[:limit])

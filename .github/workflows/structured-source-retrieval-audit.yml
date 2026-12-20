@@ -1,0 +1,181 @@
+name: Structured source retrieval validation
+on:
+  push:
+    branches: [audit/structured-source-retrieval]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Validate synthetic and regression contracts
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/retrieval-venv
+          /tmp/retrieval-venv/bin/python -m pip install . pyarrow==20.0.0
+          /tmp/retrieval-venv/bin/python -m unittest discover -s tests -p 'test_*retrieval*.py'
+          /tmp/retrieval-venv/bin/python -m unittest discover -s tests
+      - name: Stage pinned question-only and independent source corpus
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/private-score"
+          curl --fail --location --retry 4 --max-time 300 \
+            'https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet' \
+            -o "$RUNNER_TEMP/private-score/test.parquet"
+          /tmp/retrieval-venv/bin/python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          import pyarrow.parquet as pq
+          p=Path(os.environ["RUNNER_TEMP"])/"private-score/test.parquet"
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"
+          rows=pq.read_table(p,columns=["question","options"]).to_pylist()
+          assert len(rows)==12032
+          with open("/tmp/retrieval-questions.jsonl","w",encoding="utf-8") as f:
+              for r in rows:f.write(json.dumps(r,ensure_ascii=False)+"\n")
+          PY
+          mkdir /tmp/retrieval-books
+          /tmp/retrieval-venv/bin/python - <<'PY'
+          import sys,subprocess
+          from pathlib import Path
+          sys.path.insert(0,"benchmarks/core-support")
+          from textbooks import BOOKS
+          for repo,rev in BOOKS.items():
+              path=Path("/tmp/retrieval-books")/repo
+              subprocess.run(["git","init","-q",str(path)],check=True)
+              subprocess.run(["git","-C",str(path),"sparse-checkout","init","--cone"],check=True)
+              subprocess.run(["git","-C",str(path),"sparse-checkout","set","modules","collections"],check=True)
+              subprocess.run(["git","-C",str(path),"remote","add","origin","https://github.com/cnx-user-books/"+repo+".git"],check=True)
+              subprocess.run(["git","-C",str(path),"fetch","--depth=1","--filter=blob:none","origin",rev],check=True)
+              subprocess.run(["git","-C",str(path),"checkout","--detach","FETCH_HEAD"],check=True)
+          PY
+          /tmp/retrieval-venv/bin/python benchmarks/core-support/textbooks.py --books /tmp/retrieval-books --output /tmp/retrieval-corpus.jsonl
+          sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-retrieval
+          sudo install -d -o nano-retrieval -g nogroup -m 700 /tmp/retrieval-out
+          sudo install -d -o root -g root -m 755 /tmp/retrieval-old /tmp/retrieval-new
+          git archive 7abc6cb351dadd5f1ed0c39eba9603abf0ec02a2 python/nanodora | sudo tar -x -C /tmp/retrieval-old
+          sudo mkdir /tmp/retrieval-new/python
+          sudo cp -r python/nanodora /tmp/retrieval-new/python/
+          sudo chmod -R a+rX /tmp/retrieval-venv /tmp/retrieval-old /tmp/retrieval-new
+          sudo chmod 444 /tmp/retrieval-questions.jsonl /tmp/retrieval-corpus.jsonl
+          sudo -u nano-retrieval test ! -r "$RUNNER_TEMP/private-score/test.parquet"
+          install -d -m 755 /tmp/retrieval-specialist
+          python - <<'PY'
+          import ast,pathlib,shutil
+          root=pathlib.Path("benchmarks/mmlu-pro")
+          dest=pathlib.Path("/tmp/retrieval-specialist")
+          pending=["mmlu_pro_proof"];seen=set()
+          shutil.copyfile("benchmarks/core-support/specialist_module.py",dest/"specialist_module.py")
+          while pending:
+              name=pending.pop()
+              if name in seen:continue
+              seen.add(name)
+              path=root/(name+".py")
+              shutil.copyfile(path,dest/path.name)
+              for node in ast.walk(ast.parse(path.read_text())):
+                  if isinstance(node,ast.ImportFrom) and node.module and node.module.startswith("mmlu_"):
+                      pending.append(node.module)
+                  elif isinstance(node,ast.Import):
+                      pending.extend(x.name for x in node.names if x.name.startswith("mmlu_"))
+          PY
+          chmod -R a+rX /tmp/retrieval-specialist
+      - name: Identify all inputs whose core-projected retrieval may change
+        run: |
+          set -euo pipefail
+          cat >/tmp/scan_retrieval.py <<'PY'
+          import json
+          from pathlib import Path
+          from minidora.参照 import 参照記録
+          from nanodora import 文書参照供給器
+          from nanodora.definition_memory import request
+          from nanodora.semantic_memory import hypotheses,semantic_query
+          from nanodora.fact_graph import proposition,graph_query
+          rows=list(map(json.loads,Path("/tmp/retrieval-questions.jsonl").open()))
+          corpus=list(map(json.loads,Path("/tmp/retrieval-corpus.jsonl").open()))
+          provider=文書参照供給器((参照記録(r["id"],r["title"],r["text"],r["source"],"independent corpus") for r in corpus),構造索引=True)
+          affected=[]
+          projected=0
+          for i,row in enumerate(rows):
+              q,c=row["question"],row["options"]
+              definition=request(q,c)
+              ps=tuple(proposition(q,x) for x in c)
+              queries={definition.query if definition else None,
+                       semantic_query(hypotheses(q,c)),
+                       graph_query(ps) if all(ps) else None}-{None}
+              projected+=bool(queries)
+              if any(provider.検索(query,limit)!=provider.構造検索(query,limit) for query in queries for limit in range(1,5) if provider._structure.positions(query,limit)):
+                  affected.append(i)
+          summary={"inputs":len(rows),"corpus_records":len(corpus),"projected":projected,"changed":len(affected),"scope":"superset of first core-projected search queries; exact witness retrieval, no labels"}
+          print(json.dumps(summary))
+          Path("/tmp/retrieval-out/summary.json").write_text(json.dumps(summary))
+          Path("/tmp/retrieval-out/delta.jsonl").write_text("".join(json.dumps({"question_id":str(i),**rows[i]},ensure_ascii=False)+"\n" for i in affected))
+          PY
+          sudo chmod 444 /tmp/scan_retrieval.py
+          cd /tmp
+          sudo -u nano-retrieval -- env PYTHONPATH=/tmp/retrieval-new/python PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 /tmp/retrieval-venv/bin/python /tmp/scan_retrieval.py
+      - name: Compare core judgments on all affected inputs
+        run: |
+          set -euo pipefail
+          cat >/tmp/retrieval_infer.py <<'PY'
+          import json,sys
+          from pathlib import Path
+          from concurrent.futures import ProcessPoolExecutor
+          from minidora.参照 import 参照記録
+          from nanodora import 判断,支援設定,文書参照供給器,資料構文化記憶
+          from specialist_module import SpecialistCalculations
+          def setup():
+              global config
+              corpus=list(map(json.loads,Path("/tmp/retrieval-corpus.jsonl").open()))
+              records=tuple(参照記録(r["id"],r["title"],r["text"],r["source"],"independent corpus") for r in corpus)
+              provider=文書参照供給器(records,構造索引=True) if sys.argv[1]=="new" else 文書参照供給器(records)
+              config=支援設定(provider,登録能力=(SpecialistCalculations(),),資料構文化メモリ=資料構文化記憶(32),最大検索回数=12,最大回復回数=2)
+          def infer(payload):
+              result=判断({"問い":payload["question"],"候補":payload["options"]},支援=config)
+              answer=result["採用"]
+              return {"status":result["状態"],"index":ord(answer["ラベル"])-65 if answer else None,"queries":result["支援観測"]["検索実行回数"]}
+          if __name__=="__main__":
+              rows=list(map(json.loads,Path("/tmp/retrieval-out/delta.jsonl").open()))
+              with ProcessPoolExecutor(max_workers=4,initializer=setup) as pool:
+                  for row,result in zip(rows,pool.map(infer,({"question":r["question"],"options":r["options"]} for r in rows)),strict=True):
+                      print(json.dumps({"id":row["question_id"],**result}),flush=True)
+          PY
+          sudo chmod 444 /tmp/retrieval_infer.py
+          cd /tmp
+          for tag in old new; do
+            sudo -u nano-retrieval -- env PYTHONPATH="/tmp/retrieval-$tag/python:/tmp/retrieval-specialist" PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 /tmp/retrieval-venv/bin/python /tmp/retrieval_infer.py "$tag" > "/tmp/$tag-retrieval-predictions.jsonl"
+          done
+          sudo chown -R "$USER":"$USER" /tmp/retrieval-out
+      - name: Score only after inference
+        run: |
+          set -euo pipefail
+          /tmp/retrieval-venv/bin/python - <<'PY'
+          import json,os
+          from pathlib import Path
+          import pyarrow.parquet as pq
+          key=pq.read_table(Path(os.environ["RUNNER_TEMP"])/"private-score/test.parquet",columns=["answer_index"]).to_pylist()
+          summary=json.loads(Path("/tmp/retrieval-out/summary.json").read_text())
+          a,b=[list(map(json.loads,Path("/tmp/"+tag+"-retrieval-predictions.jsonl").open())) for tag in ("old","new")]
+          assert len(a)==len(b)==summary["changed"]
+          assert [r["id"] for r in a]==[r["id"] for r in b]
+          def correct(r):return r["status"]=="COMMIT" and r["index"]==key[int(r["id"])]["answer_index"]
+          summary.update(before_correct=sum(map(correct,a)),after_correct=sum(map(correct,b)),new_wrong=sum(y["status"]=="COMMIT" and not correct(y) and (x["status"],x["index"])!=(y["status"],y["index"]) for x,y in zip(a,b,strict=True)),regressions=sum(correct(x) and not correct(y) for x,y in zip(a,b,strict=True)))
+          summary["measurement_class"]="independent-corpus diagnostic; not official full-cohort"
+          print(json.dumps(summary,sort_keys=True))
+          Path(os.environ["RUNNER_TEMP"],"retrieval-delta-report.json").write_text(json.dumps(summary,indent=2)+"\n")
+          assert summary["regressions"]==0 and summary["new_wrong"]==0 and summary["after_correct"]>summary["before_correct"]
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: retrieval-delta-report
+          path: ${{ runner.temp }}/retrieval-delta-report.json
+          if-no-files-found: ignore
