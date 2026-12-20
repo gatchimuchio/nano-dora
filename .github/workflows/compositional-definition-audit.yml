@@ -1,0 +1,162 @@
+name: Compositional definition memory validation
+on:
+  push:
+    branches: [audit/compositional-definition-memory]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Validate synthetic and regression contracts
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/definition-venv
+          /tmp/definition-venv/bin/python -m pip install . pyarrow==20.0.0
+          /tmp/definition-venv/bin/python -m unittest discover -s tests -p 'test_*definition*.py'
+          /tmp/definition-venv/bin/python -m unittest discover -s tests
+      - name: Stage pinned question-only and independent source corpus
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/private-score"
+          curl --fail --location --retry 4 --max-time 300 \
+            'https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet' \
+            -o "$RUNNER_TEMP/private-score/test.parquet"
+          /tmp/definition-venv/bin/python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          import pyarrow.parquet as pq
+          p=Path(os.environ["RUNNER_TEMP"])/"private-score/test.parquet"
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=="0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"
+          rows=pq.read_table(p,columns=["question","options"]).to_pylist()
+          assert len(rows)==12032
+          with open("/tmp/definition-questions.jsonl","w",encoding="utf-8") as f:
+              for r in rows:f.write(json.dumps(r,ensure_ascii=False)+"\n")
+          PY
+          mkdir /tmp/definition-books
+          /tmp/definition-venv/bin/python - <<'PY'
+          import sys,subprocess
+          from pathlib import Path
+          sys.path.insert(0,"benchmarks/core-support")
+          from textbooks import BOOKS
+          for repo,rev in BOOKS.items():
+              path=Path("/tmp/definition-books")/repo
+              subprocess.run(["git","init","-q",str(path)],check=True)
+              subprocess.run(["git","-C",str(path),"sparse-checkout","init","--cone"],check=True)
+              subprocess.run(["git","-C",str(path),"sparse-checkout","set","modules","collections"],check=True)
+              subprocess.run(["git","-C",str(path),"remote","add","origin","https://github.com/cnx-user-books/"+repo+".git"],check=True)
+              subprocess.run(["git","-C",str(path),"fetch","--depth=1","--filter=blob:none","origin",rev],check=True)
+              subprocess.run(["git","-C",str(path),"checkout","--detach","FETCH_HEAD"],check=True)
+          PY
+          /tmp/definition-venv/bin/python benchmarks/core-support/textbooks.py --books /tmp/definition-books --output /tmp/definition-corpus.jsonl
+          sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-definition
+          sudo install -d -o nano-definition -g nogroup -m 700 /tmp/definition-out
+          sudo install -d -o root -g root -m 755 /tmp/definition-old /tmp/definition-new
+          git archive 7abc6cb351dadd5f1ed0c39eba9603abf0ec02a2 python/nanodora | sudo tar -x -C /tmp/definition-old
+          sudo mkdir /tmp/definition-new/python
+          sudo cp -r python/nanodora /tmp/definition-new/python/
+          sudo cp /tmp/definition-old/python/nanodora/definition_memory.py /tmp/old_definition_memory.py
+          sudo chmod -R a+rX /tmp/definition-venv /tmp/definition-old /tmp/definition-new
+          sudo chmod 444 /tmp/definition-questions.jsonl /tmp/definition-corpus.jsonl /tmp/old_definition_memory.py
+          sudo -u nano-definition test ! -r "$RUNNER_TEMP/private-score/test.parquet"
+      - name: Scan all inputs and compare source-bound definition witnesses
+        run: |
+          set -euo pipefail
+          cat >/tmp/scan_definition.py <<'PY'
+          import json,importlib.util,sys,dataclasses
+          from pathlib import Path
+          from nanodora import definition_memory as new
+          spec=importlib.util.spec_from_file_location("old_definition_memory","/tmp/old_definition_memory.py")
+          old=importlib.util.module_from_spec(spec)
+          sys.modules[spec.name]=old
+          spec.loader.exec_module(old)
+          rows=list(map(json.loads,Path("/tmp/definition-questions.jsonl").open()))
+          corpus=list(map(json.loads,Path("/tmp/definition-corpus.jsonl").open()))
+          graphs=[m.DefinitionGraph(d for r in corpus for d in m.parse_definitions(r["id"],r["text"])) for m in (old,new)]
+          def proposal(m,g,q,c):
+              r=m.request(q,c)
+              if r is None:return None
+              matches=g.evidence(r,c)
+              matches={k:v for k,v in matches.items() if v}
+              if len(matches)!=1:return None
+              key=next(iter(matches))
+              return c.index(key)
+          changed=[];prior=0;current=0;lost=0;request_changes=0;witness_changes=0
+          for i,row in enumerate(rows):
+              q,c=row["question"],row["options"]
+              a,b=[proposal(m,g,q,c) for m,g in zip((old,new),graphs)]
+              prior+=a is not None
+              current+=b is not None
+              r0,r1=[m.request(q,c) for m in (old,new)]
+              different_request=(dataclasses.asdict(r0) if r0 else None)!=(dataclasses.asdict(r1) if r1 else None)
+              request_changes+=different_request
+              witness_changes+=a!=b
+              if a!=b or different_request:changed.append(i)
+              if a is not None and a!=b:lost+=1
+          summary={"inputs":len(rows),"corpus_records":len(corpus),"prior_witnesses":prior,"current_witnesses":current,"changed":len(changed),"request_changes":request_changes,"witness_changes":witness_changes,"changed_existing":lost,"note":"whole-corpus witness discovery only; HDS uses core-scheduled retrieval"}
+          print(json.dumps(summary))
+          Path("/tmp/definition-out/summary.json").write_text(json.dumps(summary,sort_keys=True))
+          Path("/tmp/definition-out/delta.jsonl").write_text("".join(json.dumps({"question_id":str(i),**rows[i]},ensure_ascii=False)+"\n" for i in changed))
+          PY
+          sudo chmod 444 /tmp/scan_definition.py
+          cd /tmp
+          sudo -u nano-definition -- env PYTHONPATH=/tmp/definition-new/python PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 /tmp/definition-venv/bin/python /tmp/scan_definition.py
+      - name: Compare HDS on independently discovered changed witnesses
+        run: |
+          set -euo pipefail
+          cat >/tmp/definition_infer.py <<'PY'
+          import json
+          from pathlib import Path
+          from nanodora import 判断, 支援設定, 文書参照供給器, 資料構文化記憶
+          from minidora.参照 import 参照記録
+          corpus=list(map(json.loads,Path("/tmp/definition-corpus.jsonl").open()))
+          provider=文書参照供給器(参照記録(r["id"],r["title"],r["text"],r["source"],"independent corpus") for r in corpus)
+          config=支援設定(provider,資料構文化メモリ=資料構文化記憶(32))
+          for line in Path("/tmp/definition-out/delta.jsonl").open():
+              row=json.loads(line)
+              result=判断({"問い":row["question"],"候補":row["options"]},支援=config)
+              answer=result["採用"]
+              print(json.dumps({"id":row["question_id"],"status":result["状態"],"index":ord(answer["ラベル"])-65 if answer else None},ensure_ascii=False),flush=True)
+          PY
+          sudo chmod 444 /tmp/definition_infer.py
+          cd /tmp
+          for tag in old new; do
+            sudo -u nano-definition -- env PYTHONPATH="/tmp/definition-$tag/python" PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 /tmp/definition-venv/bin/python /tmp/definition_infer.py > "/tmp/$tag-definition-predictions.jsonl"
+          done
+          sudo chown -R "$USER":"$USER" /tmp/definition-out
+      - name: Score only after inference process exits
+        run: |
+          set -euo pipefail
+          /tmp/definition-venv/bin/python - <<'PY'
+          import json,os
+          from pathlib import Path
+          import pyarrow.parquet as pq
+          key=pq.read_table(Path(os.environ["RUNNER_TEMP"])/"private-score/test.parquet",columns=["answer_index"]).to_pylist()
+          summary=json.loads(Path("/tmp/definition-out/summary.json").read_text())
+          a,b=[list(map(json.loads,Path("/tmp/"+tag+"-definition-predictions.jsonl").open())) for tag in ("old","new")]
+          assert len(a)==len(b)==summary["changed"]
+          assert [r["id"] for r in a]==[r["id"] for r in b]
+          def correct(r):return r["status"]=="COMMIT" and r["index"]==key[int(r["id"])]["answer_index"]
+          summary.update(before_correct=sum(map(correct,a)),after_correct=sum(map(correct,b)),wrong=sum(r["status"]=="COMMIT" and not correct(r) for r in b),new_wrong=sum(y["status"]=="COMMIT" and not correct(y) and (x["status"],x["index"])!=(y["status"],y["index"]) for x,y in zip(a,b,strict=True)),regressions=sum(correct(x) and not correct(y) for x,y in zip(a,b,strict=True)))
+          summary["scope"]="independent corpus diagnostics, not official full-cohort score"
+          print(json.dumps(summary,sort_keys=True))
+          Path(os.environ["RUNNER_TEMP"],"definition-delta-report.json").write_text(json.dumps(summary,indent=2)+"\n")
+          assert summary["changed_existing"]==0 and summary["regressions"]==0 and summary["new_wrong"]==0 and summary["after_correct"]>summary["before_correct"]
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: definition-delta-report
+          path: ${{ runner.temp }}/definition-delta-report.json
+          if-no-files-found: ignore
+          retention-days: 30

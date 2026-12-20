@@ -46,10 +46,52 @@ class Description:
     relation:str
     fields:tuple[str,...]
 
+# Explicit relational descriptions. These are semantic operators, never
+# domain facts. Operational endpoint order and grouping remain significant.
+_BINARY = (
+    (r"(?:the )?difference between (.+?) and (.+)", "difference"),
+    (r"(?:the )?sum of (.+?) and (.+)", "sum"),
+    (r"(?:the )?product of (.+?) and (.+)", "product"),
+    (r"(?:the )?ratio of (.+?) to (.+)", "ratio"),
+    (r"(.+?) divided by (.+)", "ratio"),
+    (r"(.+?) minus (.+)", "subtraction"),
+    (r"(.+?) plus (.+)", "sum"),
+    (r"(.+?) multiplied by (.+)", "product"),
+)
+
+def _operand(text):
+    s = re.sub(r"^(?:the|a|an) ", "", _norm(text))
+    if not re.fullmatch(r"[\w][\w '-]{0,100}", s):
+        return None
+    if _SCOPE.search(s) or re.search(
+        r"\b(?:from|to|and|or|with|by|over|under|when|while|where|before|after|"
+        r"if|unless|that|which|who|is|are|its|their|this|those|divided|minus|"
+        r"plus|multiplied|difference|sum|ratio|product)\b", s
+    ):
+        return None
+    return s
+
+def _composition(text):
+    for pattern, operation in _BINARY:
+        m = re.fullmatch(pattern, text)
+        if not m:
+            continue
+        a, b = map(_operand, m.groups())
+        if a and b:
+            # Only sum/product are commutative. Ratios, differences and subtraction
+            # never interchange the operands. "Difference between" is
+            # not silently identified with signed subtraction.
+            if operation in {"sum", "product"}:
+                a, b = sorted((a, b))
+            return Description(operation, (a, b))
+    return None
+
 def describe(text):
     s=_norm(text)
     if not 1<=len(s)<=350 or _SCOPE.search(s) or re.search(r"[?!;:\n]|[\"“”]",s):
         return None
+    if d:=_composition(s):
+        return d
     if m:=re.fullmatch(_GENERIC+_CHANGE+r" (?:of )?(?:from )?(.+?) (?:into|to) (.+)",s):
         a,b=map(_endpoint,m.groups())
         if a and b and a!=b:return Description("change",(a,b))
@@ -88,7 +130,7 @@ def parse_definitions(source,text):
             pairs.append((m[1],m[2],True))
         if m:=re.fullmatch(r"("+_TERM+r")\s+(?:is|are)\s+(not\s+)?(?:defined as\s+)?(.+)",s,re.I):
             typed=describe(m[3])
-            if re.search(r"\b(?:is|are)\s+(?:not\s+)?defined as\b",s,re.I) or (typed is not None and typed.relation in {"change","transfer"}):
+            if re.search(r"\b(?:is|are)\s+(?:not\s+)?defined as\b",s,re.I) or (typed is not None and typed.relation in {"change","transfer","difference","sum","ratio","product","subtraction"}):
                 pairs.append((m[1],m[3],not bool(m[2])))
         if m:=re.fullmatch(r"(.+?)\s+(?:is|are)\s+(not\s+)?"+_DEF+r"\s+("+_TERM+r")",s,re.I):
             pairs.append((m[3],m[1],not bool(m[2])))
@@ -107,6 +149,21 @@ class DefinitionRequest:
     description:Description|None
     query:str
 
+def _description_choices(term, choices):
+    """Strip an identical explicit subject only if every option binds it.
+
+    No inferred pronouns or aliases. An unbound subject remains an
+    ordinary descriptive string; never erase one option's contrary subject.
+    """
+    raw = tuple(_norm(c) for c in choices)
+    matches = tuple(re.fullmatch(re.escape(term)+r" (?:is|are|means|refers to) (.+)", c)
+                    for c in raw)
+    if all(matches):
+        return tuple(describe(m[1]) for m in matches)
+    if any(matches):
+        return ()
+    return tuple(describe(c) for c in choices)
+
 def request(question,choices):
     s=question.strip().strip(".?: ")
     if len(s)>380 or not s or _SCOPE.search(s) or re.search(r"\b(?:if|unless|assuming|suppose|imagine)\b",s):return None
@@ -122,7 +179,7 @@ def request(question,choices):
             # A leading 'when' is allowed solely for a complete change
             # event, never for a conditional assertion in sourced prose.
             d=describe(desc)
-            if not d or not all(_term(c) for c in choices) or len(set(map(_term,choices)))!=len(choices):return None
+            if not d or (re.match(r"when\s+",s,re.I) and d.relation in {"difference","sum","ratio","product","subtraction"}) or not all(_term(c) for c in choices) or len(set(map(_term,choices)))!=len(choices):return None
             if d.relation=="change":
                 # Retrieval expansion only: preserve explicit endpoint order.
                 # Adjectival variants aid the source index, not proof.
@@ -130,6 +187,8 @@ def request(question,choices):
                 q=f"change from {a} to {b}"
             elif d.relation=="transfer":
                 q=f"transfer {d.fields[0]} from {d.fields[1]} to {d.fields[2]}"
+            elif d.relation in {"difference","sum","ratio","product","subtraction"}:
+                q=f"{d.relation} {d.fields[0]} {d.fields[1]} definition"
             else:
                 q=" ".join(d.fields)+" definition"
             return DefinitionRequest("name",None,d,q)
@@ -142,8 +201,8 @@ def request(question,choices):
     ):
         if m:=re.fullmatch(p,s,re.I):
             t=_term(m[1])
-            ds=tuple(describe(c) for c in choices)
-            if t and all(ds) and len(set(ds))==len(ds) and (not p.startswith("what (?:is|are)") or all(d.relation!="definition" for d in ds)):
+            ds=_description_choices(t,choices) if t else ()
+            if t and ds and all(ds) and len(set(ds))==len(ds) and (not p.startswith("what (?:is|are)") or all(d.relation!="definition" for d in ds) or all(re.fullmatch(re.escape(t)+r" (?:is|are|means|refers to) (.+)",_norm(c)) for c in choices)):
                 return DefinitionRequest("description",t,None,t+" definition")
     return None
 
@@ -154,8 +213,10 @@ class DefinitionGraph:
             self.data[d.term,d.description].append(d)
     def evidence(self,r,choices,active=None):
         witnessed={}
-        for c in choices:
-            k=(_term(c),r.description) if r.mode=="name" else (r.term,describe(c))
+        descriptions=_description_choices(r.term,choices) if r.mode=="description" else (None,)*len(choices)
+        if len(descriptions)!=len(choices):return {}
+        for c,desc in zip(choices,descriptions):
+            k=(_term(c),r.description) if r.mode=="name" else (r.term,desc)
             ds=self.data.get(k,())
             yes=[d for d in ds if d.positive]
             no=[d for d in ds if not d.positive]
