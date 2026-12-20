@@ -1,0 +1,59 @@
+{
+  "discarded_prototypes": {
+    "complete_collection_equality": {
+      "population": 12032,
+      "proposals": 0,
+      "reason": "no applicable benchmark input under strict count, role and scope grammar"
+    },
+    "existing_direct_predicate_matching": {
+      "population": 12032,
+      "proposals": 0,
+      "reason": "no matching direct semantic or fact witnesses in the expanded source scan; no change adopted"
+    }
+  },
+  "full_cohort_end_to_end": "pending",
+  "integration_tests": {
+    "passed": 51,
+    "total": 51
+  },
+  "memory": {
+    "judgment_reason_residual_evidence_identical": true,
+    "live_cache_enabled": false,
+    "scope": "independent fixed corpus, exact context-free source compiler output only; no question/candidate/decision/proof reuse",
+    "synthetic_test_count": 2,
+    "synthetic_tests_passed": 2
+  },
+  "parent_commit": "9e55277815b80986b2845bc16278f38460c4ec9a",
+  "real_input_partial_pair": {
+    "changed": 0,
+    "compiled": 84,
+    "matched": 8,
+    "reused": 1712,
+    "scope": "first sealed prefix only, earlier fixed corpus, original specialist sources except distribution fallback with no proposal at these positions"
+  },
+  "reference_corpus": {
+    "book_count": 12,
+    "new_records": 47646,
+    "previous_records": 25137,
+    "records_by_repository": {
+      "cnxbook-business-ethics": 19,
+      "cnxbook-introduction-to-business": 2506,
+      "derived-from-osbooks-anatomy-physiology": 6412,
+      "derived-from-osbooks-biology-bundle": 10828,
+      "derived-from-osbooks-chemistry-bundle": 3159,
+      "derived-from-osbooks-college-physics-bundle": 4201,
+      "derived-from-osbooks-introduction-sociology": 3586,
+      "derived-from-osbooks-microbiology": 2486,
+      "derived-from-osbooks-principles-economics-bundle": 3549,
+      "derived-from-osbooks-principles-of-management-bundle": 3299,
+      "derived-from-osbooks-psychology": 4329,
+      "derived-from-osbooks-us-history": 3272
+    },
+    "sha256": "c1993a2e6eacd88c9622d060275b8033a48ea7cac0b7eb930e26bdfd4a1f266c"
+  },
+  "score_increase_verified": false,
+  "source_tests": {
+    "passed": 2,
+    "total": 2
+  }
+}

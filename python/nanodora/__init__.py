@@ -94,7 +94,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
         セッション = 観測セッション(支援, 問い, (r.識別子 for r in 参照群),
                     formula_query=getattr(構文化器,"formula_query",None),
                     formula_request=getattr(構文化器,"formula_request",None),
-                    hypotheses=仮説群 if all(仮説群) else ()) if 支援.参照供給器 is not None else None
+                    hypotheses=仮説群 if all(仮説群) else (), compiler=構文化器) if 支援.参照供給器 is not None else None
         from .reasoning_memory import 推論作業記憶
         作業記憶 = セッション.memory if セッション is not None else 推論作業記憶()
         作業記憶.observe(参照群)

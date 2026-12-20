@@ -64,17 +64,27 @@ class 能力HDSコンパイラ(公開HDSコンパイラ):
         self.web = web
         self._source_memory = None
         self._source_texts = frozenset()
+        self._excluded_texts = frozenset()
         self.source_compilations = 0
         self.source_reuse = 0
 
     def 資料記憶接続(self, records, question, choices, memory):
         if memory is not None and not self.web:
-            from minidora.hds入力参照境界 import HDS入力資料本文
             from .source_memory import 資料構文化記憶
             if not isinstance(memory,資料構文化記憶):
                 raise TypeError("source-only compilation memory required")
             self._source_memory=memory
-            self._source_texts=frozenset(HDS入力資料本文(r) for r in records)-{question,*choices}
+            self._excluded_texts=frozenset((question,*choices))
+            self.資料記憶追加(records)
+
+    def 資料記憶追加(self, records):
+        # Called only for accepted original source records, not search
+        # queries, candidate projections, generated reasoning or results.
+        if self._source_memory is not None and not self.web:
+            from minidora.hds入力参照境界 import HDS入力資料本文
+            from .reasoning_memory import unscoped
+            self._source_texts |= frozenset(HDS入力資料本文(r) for r in records
+                                          if unscoped(r))-self._excluded_texts
 
     def _意味束(self, 入力, *, 前回結果=None, HDS履歴=(), 文脈=None):
         from minidora.HDS適合器 import HDS文脈

@@ -130,8 +130,8 @@ class 支援設定:
     def __post_init__(self):
         if self.資料構文化メモリ is not None:
             from .source_memory import 資料構文化記憶
-            if not isinstance(self.資料構文化メモリ,資料構文化記憶) or self.外部通信 or self.参照供給器 is not None:
-                raise ValueError("資料構文化メモリは固定提供資料に限定")
+            if not isinstance(self.資料構文化メモリ,資料構文化記憶) or self.外部通信 or (self.参照供給器 is not None and type(self.参照供給器) is not 文書参照供給器):
+                raise ValueError("資料構文化メモリは固定資料または固定文書供給器に限定")
         if not isinstance(self.登録能力,tuple) or not isinstance(self.登録資料能力,tuple):
             raise TypeError("登録能力は不変tuple")
         names=[]
@@ -168,8 +168,9 @@ class 観測セッション:
     並列安全 = False
     診断内再試行 = True
 
-    def __init__(self, config, question, reserved_ids=(), *, formula_query=None, formula_request=None, hypotheses=()):
+    def __init__(self, config, question, reserved_ids=(), *, formula_query=None, formula_request=None, hypotheses=(), compiler=None):
         self.config = config
+        self.compiler = compiler
         self.question = " ".join(_terms(question))
         self.calls = 0
         self.cache = {}
@@ -271,6 +272,8 @@ class 観測セッション:
                    for r in records) or len({r.識別子 for r in records}) != len(records):
                 raise ValueError("reference identity conflict")
             self.memory.observe(records)
+            if self.compiler is not None:
+                self.compiler.資料記憶追加(records)
             self.records_by_id.update((r.識別子, r) for r in records)
             diagnostic = replace(diagnostic, 取得件数=len(records))
         except Exception as error:

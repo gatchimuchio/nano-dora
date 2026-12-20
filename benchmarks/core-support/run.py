@@ -96,7 +96,7 @@ def initialize(mode, corpus, budget, recovery, specialist=False, documents=False
         from document_module import SuppliedStateReasoning
         document_modules=(SuppliedStateReasoning(),)
     CONFIG = 支援設定(provider, 外部通信=mode == "live", 登録能力=modules, 登録資料能力=document_modules,
-                    資料構文化メモリ=資料構文化記憶() if documents and mode=="provided" else None,
+                    資料構文化メモリ=資料構文化記憶(32) if mode=="corpus" else 資料構文化記憶() if documents and mode=="provided" else None,
                     最大検索回数=budget, 最大回復回数=recovery)
 
 
@@ -261,7 +261,7 @@ def main():
                 "definition_memory_version": "1",
                 "wide_judgment_version": "1" if a.supplied_state else None,
                 "response_task_version": "1" if a.supplied_state else None,
-                "source_memory_version": "1" if a.supplied_state else None,
+                "source_memory_version": "2" if a.mode=="corpus" else "1" if a.supplied_state else None,
                 "supplied_state_version": supplied_state_version,
                 "specialist_version": specialist_version,
                 "reference_policy": policy, "mode": a.mode, "target": len(rows), "shard": a.shard, "shards": a.shards,

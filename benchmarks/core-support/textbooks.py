@@ -13,6 +13,13 @@ BOOKS = {
     "derived-from-osbooks-principles-economics-bundle": "782d7abd99d81f6ebd6fbfbf5b397b744ad46b1e",
     "derived-from-osbooks-us-history": "7a5b9af9bd7aead37add90e5b74d755819d4c90d",
     "derived-from-osbooks-psychology": "8cf5d39a7e16d02f3098cd2b594c50b85ce6985b",
+    "cnxbook-business-ethics": "662611523dfd1ce62818d7fdf8e0bae2cbfa86eb",
+    "cnxbook-introduction-to-business": "aca82d39e0a19d67527e85ccef978a49e87e06c0",
+    "derived-from-osbooks-principles-of-management-bundle": "e20833e395d6d37a23b8966140a01076a8c90117",
+    "derived-from-osbooks-introduction-sociology": "efa0d87810d5415f3ff87cf04e285e9b294a8b5e",
+    "derived-from-osbooks-anatomy-physiology": "bd0b6a920dea45a6226347dd0cd86174b1c25e37",
+    "derived-from-osbooks-microbiology": "e388040b1f36239719ff2c1df971cff3f8cdc5dc",
+    "derived-from-osbooks-college-physics-bundle": "c5db0dc8dc6a8f4c4d14c51a8e2913e3608de9a4",
 }
 
 
@@ -45,6 +52,8 @@ def passages(root, repo, rev):
                 return
             if kind in {"para", "meaning"}:
                 text = " ".join("".join(node.itertext()).split())
+                if re.search(r"\bwhich of the following\b|_{3,}",text,re.I):
+                    return
                 if 12 <= len(text.split()) <= 220:
                     digest = hashlib.sha256(text.encode()).hexdigest()
                     yield {"id": f"{repo}/{path.parent.name}/{digest}", "title": title, "text": text,

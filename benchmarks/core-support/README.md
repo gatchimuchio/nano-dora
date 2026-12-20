@@ -380,3 +380,7 @@ worker ordering may change reuse counters. See
 The fallback specialist model computes interval intersection, conditional Gaussian mass, independent standard-normal square sums, weighted symmetric independent limits, sample location estimates, minimum sample size for two-sided zero-correlation tests, and exponential order expectations. It abstains for unresolved variable identity, incompatible sample counts, unspecified rate/scale conventions, and unmatched displayed precision. The existing specialist route, per-session proof memory and core adoption remain in place. The [four-case diagnostic](diagnostics/distribution-model.json) is separate from full-cohort validation.
 
 明示された分布・変数・条件から演算し、数値候補の表示精度に一致する根拠のみ共通コアに返す。旧専門演算の根拠を保持し、公式の満点とは区別する。
+
+### Retrieved-source compilation memory / 取得資料構文化メモリ
+
+Fixed independent-corpus retrieval may now reuse exact context-free source compilation. The cache is bounded, host-owned and excludes the question, candidates, scoped records, derived observations and live sources. The independent corpus is built from twelve pinned textbooks (47,646 records); the extraction excludes structured exercises, solutions, examples and explicit malformed question cues. It is rebuilt from external sources rather than embedded in the runtime. No accuracy gain is asserted; see [diagnostic](diagnostics/retrieved-source-memory.json).
