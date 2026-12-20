@@ -10,6 +10,8 @@ from concurrent.futures import ProcessPoolExecutor
 import hashlib
 import importlib.util
 import json
+import os
+import tempfile
 from pathlib import Path
 import time
 
@@ -124,6 +126,84 @@ def run(payload):
         return {"status": "ERROR", "choice": None, "error": type(error).__name__}
 
 
+
+def checkpoint_read(directory, contract, expected):
+    """A segment is reusable only if its exact identity, data and ordering
+    match the present run. Prior predictions never enter inference workers."""
+    descriptor=json.loads((directory/"manifest.json").read_text(encoding="utf-8"))
+    file=directory/"predictions.jsonl"
+    if (descriptor.get("contract")!=contract
+            or descriptor.get("sha256")!=file_digest(file)
+            or descriptor.get("completed")!=len(expected)):
+        raise ValueError("Incompatible or damaged sealed checkpoint")
+    predictions=list(read_rows(file))
+    if len(predictions)!=len(expected):
+        raise ValueError("Incomplete checkpoint")
+    for row,(position,identifier,_) in zip(predictions,expected):
+        if (row.get("position"),row.get("id"))!=(position,identifier):
+            raise ValueError("Checkpoint input identity/order mismatch")
+        if row.get("status") not in ("COMMIT","SUSPEND","FAIL","ERROR"):
+            raise ValueError("Invalid checkpoint terminal")
+    return predictions
+
+
+def checkpoint_write(root, directory, contract, predictions):
+    """Publish a complete segment as a single directory rename. A killed
+    process can leave a staging directory, never an accepted partial segment.
+    """
+    with tempfile.TemporaryDirectory(prefix=".staging-",dir=root) as temp:
+        stage=Path(temp)/"sealed"
+        stage.mkdir()
+        f=stage/"predictions.jsonl"
+        with f.open("x",encoding="utf-8",newline="\n") as output:
+            for row in predictions:
+                output.write(json.dumps(row,ensure_ascii=False)+"\n")
+            output.flush()
+            os.fsync(output.fileno())
+        descriptor={"contract":contract,"completed":len(predictions),"sha256":file_digest(f)}
+        with (stage/"manifest.json").open("x",encoding="utf-8") as output:
+            json.dump(descriptor,output,ensure_ascii=False,sort_keys=True)
+            output.flush()
+            os.fsync(output.fileno())
+        # Existing nonempty segment must not be overwritten. A competing
+        # run is allowed to compute independently, but reuse is explicit.
+        os.rename(stage,directory)
+
+
+def checkpointed(jobs, contract, root, count, infer, ensure_unchanged):
+    root.mkdir(parents=True,exist_ok=True)
+    # The run contract fixes block shape; a different input, source or
+    # configuration cannot silently create a mixed run in this directory.
+    plan=root/"contract.json"
+    if plan.exists():
+        if json.loads(plan.read_text(encoding="utf-8"))!=contract:
+            raise ValueError("Checkpoint run contract mismatch")
+    else:
+        with tempfile.TemporaryDirectory(prefix=".contract-",dir=root) as temp:
+            f=Path(temp)/"contract.json"
+            with f.open("x",encoding="utf-8") as file:
+                json.dump(contract,file,ensure_ascii=False,sort_keys=True)
+                file.flush()
+                os.fsync(file.fileno())
+            os.link(f,plan)
+    expected_names={f"block-{index:06d}" for index in range((len(jobs)+count-1)//count)}
+    if any(p.name.startswith("block-") and p.name not in expected_names for p in root.iterdir()):
+        raise ValueError("Unexpected checkpoint block")
+    for index,offset in enumerate(range(0,len(jobs),count)):
+        block=jobs[offset:offset+count]
+        directory=root/f"block-{index:06d}"
+        ensure_unchanged()
+        if directory.exists():
+            predictions=checkpoint_read(directory,contract,block)
+        else:
+            predictions=[{"position":i,"id":identifier,**result}
+                         for (i,identifier,_),result in zip(block,infer(p[2] for p in block),strict=True)]
+            ensure_unchanged()
+            checkpoint_write(root,directory,contract,predictions)
+            predictions=checkpoint_read(directory,contract,block)
+        print("sealed block",index+1,"/",len(expected_names),flush=True)
+        yield from predictions
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--input", type=Path, required=True)
@@ -139,9 +219,12 @@ def main():
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--shards", type=int, default=1)
     p.add_argument("--shard", type=int, default=0)
+    p.add_argument("--checkpoint-every",type=int,default=0,help="Seal offline inference blocks and resume from verified blocks after interruption")
     a = p.parse_args()
     if not 0 <= a.shard < a.shards or a.workers < 1:
         p.error("invalid shard or worker count")
+    if a.checkpoint_every<0 or (a.checkpoint_every and a.mode=="live"):
+        p.error("checkpointing requires a nonnegative block size and offline sources")
     if a.supplied_state and a.mode != "provided":
         p.error("supplied-state readers require provided-only mode")
     if (a.mode == "corpus") != (a.corpus is not None):
@@ -173,18 +256,6 @@ def main():
     else:
         supplied_state_version=None
     code_digest = implementation_digest(a.specialist_calculations, a.supplied_state)
-    started = time.monotonic()
-    with a.output.open("x", encoding="utf-8", buffering=1) as out, ProcessPoolExecutor(
-        max_workers=a.workers, initializer=initialize,
-        initargs=(a.mode, a.corpus, a.budget, a.recovery, a.specialist_calculations, a.supplied_state),
-    ) as pool:
-        for (i, identifier, _), result in zip(jobs, pool.map(run, (x[2] for x in jobs), chunksize=1)):
-            counters[result["status"]] += 1
-            out.write(json.dumps({"position": i, "id": identifier, **result}, ensure_ascii=False) + "\n")
-            if sum(counters.values()) % 100 == 0:
-                print(sum(counters.values()), "/", len(jobs), dict(counters), flush=True)
-    require_unchanged((code_digest,input_digest,corpus_digest),
-                      (implementation_digest(a.specialist_calculations, a.supplied_state),file_digest(a.input),file_digest(a.corpus)))
     metadata = {"implementation_sha256": code_digest,
                 "predicate_memory_version": "1",
                 "definition_memory_version": "1",
@@ -194,13 +265,70 @@ def main():
                 "supplied_state_version": supplied_state_version,
                 "specialist_version": specialist_version,
                 "reference_policy": policy, "mode": a.mode, "target": len(rows), "shard": a.shard, "shards": a.shards,
-                "completed": sum(counters.values()), "statuses": dict(counters),
-                "input_sha256": input_digest,
-                "corpus_sha256": corpus_digest,
-                "predictions_sha256": hashlib.sha256(a.output.read_bytes()).hexdigest(),
-                "budget": a.budget, "recovery": a.recovery, "specialist_calculations":a.specialist_calculations,
-                "seconds": time.monotonic() - started}
-    a.output.with_suffix(a.output.suffix + ".manifest.json").write_text(json.dumps(metadata, indent=2))
+                "input_sha256": input_digest, "corpus_sha256": corpus_digest,
+                "budget": a.budget, "recovery": a.recovery, "specialist_calculations":a.specialist_calculations}
+    def ensure_unchanged():
+        require_unchanged((code_digest,input_digest,corpus_digest),
+                          (implementation_digest(a.specialist_calculations, a.supplied_state),file_digest(a.input),file_digest(a.corpus)))
+    started = time.monotonic()
+    # Do not reuse or overwrite a previously published final file. Following
+    # an interrupted checkpointed run only the atomic segment directories
+    # are reused; the final output isn't created until all segments exist.
+    manifest=a.output.with_suffix(a.output.suffix+".manifest.json")
+    if manifest.exists() or (a.output.exists() and not a.checkpoint_every):
+        p.error("Final output or manifest already exists")
+    with ProcessPoolExecutor(max_workers=a.workers, initializer=initialize,
+            initargs=(a.mode, a.corpus, a.budget, a.recovery, a.specialist_calculations, a.supplied_state)) as pool:
+        def infer(payloads):
+            return pool.map(run,payloads,chunksize=1)
+        if a.checkpoint_every:
+            contract={**metadata,"checkpoint_version":"1","block_size":a.checkpoint_every}
+            root=a.output.with_suffix(a.output.suffix+".checkpoints")
+            # Gather sealed segments first: no incomplete final file can
+            # conceal a usable prefix or be mistaken for a scored cohort.
+            predictions=list(checkpointed(jobs,contract,root,a.checkpoint_every,infer,ensure_unchanged))
+            iterator=iter(predictions)
+            metadata.update(checkpoint_version="1",checkpoint_block_size=a.checkpoint_every)
+        else:
+            iterator=({"position":i,"id":identifier,**result}
+                      for (i,identifier,_),result in zip(jobs,infer(x[2] for x in jobs),strict=True))
+        def emit(out):
+            for result in iterator:
+                counters[result["status"]]+=1
+                out.write(json.dumps(result,ensure_ascii=False)+"\n")
+                if sum(counters.values())%100==0:
+                    print(sum(counters.values()),"/",len(jobs),dict(counters),flush=True)
+        if a.checkpoint_every:
+            with tempfile.TemporaryDirectory(prefix=".final-",dir=a.output.parent) as temp:
+                f=Path(temp)/"predictions.jsonl"
+                with f.open("x",encoding="utf-8",newline="\n") as out:
+                    emit(out)
+                    out.flush()
+                    os.fsync(out.fileno())
+                ensure_unchanged()
+                # Publishing via a hard link is exclusive and atomic. If
+                # interruption happened between file and manifest publication,
+                # resume only when the rebuilt complete file is identical.
+                if a.output.exists():
+                    if file_digest(f)!=file_digest(a.output):
+                        raise ValueError("Unsealed final output differs from complete checkpoints")
+                else:
+                    os.link(f,a.output)
+        else:
+            with a.output.open("x",encoding="utf-8",buffering=1) as out:
+                emit(out)
+    ensure_unchanged()
+    if sum(counters.values())!=len(jobs):
+        raise RuntimeError("Incomplete shard; predictions remain unsealed")
+    metadata.update(completed=sum(counters.values()),statuses=dict(counters),
+                    predictions_sha256=file_digest(a.output),seconds=time.monotonic()-started)
+    with tempfile.TemporaryDirectory(prefix=".manifest-",dir=manifest.parent) as temp:
+        f=Path(temp)/"manifest.json"
+        with f.open("x",encoding="utf-8") as out:
+            json.dump(metadata,out,indent=2)
+            out.flush()
+            os.fsync(out.fileno())
+        os.link(f,manifest)
     print(json.dumps(metadata), flush=True)
 
 

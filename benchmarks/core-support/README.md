@@ -356,3 +356,21 @@ No generic semantic-loss exception, external source, answer lookup or
 candidate substitution is permitted. The trace stores the original,
 reversible framing, digest and initial residuals; the scorer checks them.
 [Paired diagnostic](diagnostics/response-task.json).
+
+
+### Restartable offline full-cohort inference
+
+Use the same input, fixed Python implementation, corpus, mode, budgets,
+shard and block size on every invocation, with e.g. `--checkpoint-every 32`.
+Each block is committed as a complete directory containing its predictions
+and manifest; the original task identities and ordering are checked on
+resume. A partial staging directory or old unsealed output is not accepted
+as proof of a completed block. A mismatched source/input/corpus digest,
+configuration or corrupted block causes rejection. Predictions and targets
+never enter a task worker. The final manifest is created only after the
+whole shard is complete; if interrupted between final output creation and
+manifest publication, an identical reconstruction from all sealed segments
+is required. Live source mode is excluded because source content may change.
+The digest covers Python source, not a malicious host or native binaries;
+worker ordering may change reuse counters. See
+[interruption and exact replay tests](diagnostics/checkpoint-replay.json).

@@ -230,7 +230,7 @@ jobs:
           chmod -R a+rX /tmp/specialist-calculations
           sudo chmod -R a+rX /tmp/core-support-venv
           sudo -u nano-support test ! -r "$NANO_DORA_DI_ROOT"
-          mode=(--mode provided --supplied-state --specialist-calculations)
+          mode=(--mode provided --supplied-state)
           if [ "$COHORT" = mmlu ]; then
             mode=(--mode corpus --corpus /tmp/core-corpus.jsonl --specialist-calculations)
           fi
@@ -292,7 +292,7 @@ jobs:
                   assert m["target"]==s["target"]==n and m["shards"]==count and m["shard"]==shard
                   assert m["completed"]==s["completed"]==expected
                   assert sum(s[k] for k in ("correct","wrong","suspend","fail","error"))==expected
-                  config.add((m["mode"],m["input_sha256"],m["corpus_sha256"],m["budget"],m["recovery"],m.get("specialist_calculations",False),m.get("specialist_version"),m.get("supplied_state_version"),m.get("source_memory_version"),m.get("wide_judgment_version"),m.get("predicate_memory_version"),m.get("definition_memory_version"),m.get("implementation_sha256"),json.dumps(m["reference_policy"],sort_keys=True)))
+                  config.add((m["mode"],m["input_sha256"],m["corpus_sha256"],m["budget"],m["recovery"],m.get("specialist_calculations",False),m.get("specialist_version"),m.get("supplied_state_version"),m.get("source_memory_version"),m.get("wide_judgment_version"),m.get("response_task_version"),m.get("predicate_memory_version"),m.get("definition_memory_version"),m.get("implementation_sha256"),json.dumps(m["reference_policy"],sort_keys=True)))
                   assert s["reference_policy"]==m["reference_policy"]
                   decision_sum+=s.get("decision_score_sum",0.0)
                   totals.update({k:s[k] for k in ("correct","wrong","suspend","fail","error","completed")})

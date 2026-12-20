@@ -1,0 +1,113 @@
+{
+  "parent_commit": "b7b236d68b54c4548f64ef23be7f1cdfd14a0eca",
+  "method": "atomic complete offline blocks with source/input/corpus digest and exact ordered identity checks",
+  "replay": {
+    "score": {
+      "completed": 28,
+      "correct": 28,
+      "decision_score": 100.0,
+      "decision_score_sum": 2800.0,
+      "error": 0,
+      "fail": 0,
+      "perfect": true,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "when2call",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided conversation and declared tool inventory",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 0,
+      "target": 28,
+      "unmeasured": 0,
+      "wrong": 0
+    },
+    "manifest": {
+      "implementation_sha256": "d87328672d4d6f35e685c7f49cb34817d98d957b737d7877f6a0cfe1b0480657",
+      "predicate_memory_version": "1",
+      "definition_memory_version": "1",
+      "wide_judgment_version": "1",
+      "response_task_version": "1",
+      "source_memory_version": "1",
+      "supplied_state_version": "3",
+      "specialist_version": null,
+      "reference_policy": {
+        "cohort": "when2call",
+        "reference_mode": "provided",
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "official_scope": "provided conversation and declared tool inventory",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_web_authorization": false
+      },
+      "mode": "provided",
+      "target": 28,
+      "shard": 0,
+      "shards": 1,
+      "input_sha256": "f04a568bd4cdf1c5ca5157f24d6076a628688071870b365609abd3591264079c",
+      "corpus_sha256": null,
+      "budget": 12,
+      "recovery": 2,
+      "specialist_calculations": false,
+      "checkpoint_version": "1",
+      "checkpoint_block_size": 4,
+      "completed": 28,
+      "statuses": {
+        "COMMIT": 28
+      },
+      "predictions_sha256": "777de8311279a9d2e0860e068862d577ae8912c84317c55036d1e1db8dcb8bc9",
+      "seconds": 51.13514117500017
+    },
+    "resumed_manifest": {
+      "implementation_sha256": "d87328672d4d6f35e685c7f49cb34817d98d957b737d7877f6a0cfe1b0480657",
+      "predicate_memory_version": "1",
+      "definition_memory_version": "1",
+      "wide_judgment_version": "1",
+      "response_task_version": "1",
+      "source_memory_version": "1",
+      "supplied_state_version": "3",
+      "specialist_version": null,
+      "reference_policy": {
+        "cohort": "when2call",
+        "reference_mode": "provided",
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "official_scope": "provided conversation and declared tool inventory",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_web_authorization": false
+      },
+      "mode": "provided",
+      "target": 28,
+      "shard": 0,
+      "shards": 1,
+      "input_sha256": "f04a568bd4cdf1c5ca5157f24d6076a628688071870b365609abd3591264079c",
+      "corpus_sha256": null,
+      "budget": 12,
+      "recovery": 2,
+      "specialist_calculations": false,
+      "checkpoint_version": "1",
+      "checkpoint_block_size": 4,
+      "completed": 28,
+      "statuses": {
+        "COMMIT": 28
+      },
+      "predictions_sha256": "777de8311279a9d2e0860e068862d577ae8912c84317c55036d1e1db8dcb8bc9",
+      "seconds": 0.4137064040005498
+    },
+    "byte_identical": true,
+    "previous_terminal_and_choice_identical": 28,
+    "previous_evidence_and_residual_identical": 28,
+    "source_compile_counter_difference": 1
+  },
+  "tests": {
+    "manifest_tests": 2,
+    "interrupted_segment_recomputed": true,
+    "corrupt_segment_rejected": true,
+    "changed_contract_rejected": true
+  },
+  "limits": "No new benchmark capability or score improvement. Checkpoint integrity does not authenticate a malicious host or native dependencies; live retrieval cannot be resumed. Full cohorts remain unfinished. Previous interrupted unsealed output is not retroactively accepted.",
+  "ci_change": "Remove unrelated specialist adapter from supplied-state runs to match original documented/local provided-only configuration; include response-task version in aggregate equivalence checks."
+}
