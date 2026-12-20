@@ -30,6 +30,7 @@ on:
       - 'python/nanodora/__main__.py'
       - 'python/nanodora/tool_support.py'
       - 'tests/test_core_support.py'
+      - 'tests/test_evidence_gate.py'
       - 'tests/test_when2call*.py'
       - 'python/nanodora/__init__.py'
       - 'benchmarks/core-support/**'
@@ -121,6 +122,7 @@ jobs:
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_predicate_memory.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_definition_memory.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_core_support_manifest.py
+          /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_evidence_gate.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_mmlu_rate_ledger.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p 'test_when2call*.py'
       - name: Prepare MMLU-Pro question-only input and independent corpus

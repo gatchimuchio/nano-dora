@@ -322,3 +322,20 @@ a measurement of current main. The runner captures runtime Python-source
 and input/corpus hashes at startup, rechecks them before sealing, and
 the scorer rejects shard combinations with inconsistent implementation
 digests. This does not certify the native runtime or host environment.
+
+### Evidence admission before conflict aggregation
+
+Coarse native tool suggestions concerning missing arguments and unavailable
+operations are hypotheses, not independent documentary evidence. When the
+registered supplied-state contract is active, remove their positive
+contributions **before** aggregation; exact call evidence, explicit
+refutations, and conflicts between verified observations still govern.
+All 10,034 public reconstruction inputs were scanned: 211 had a unique
+weak native tool relation. All 211 were rerun, yielding 194 correct,
+zero wrong and 17 suspended. Compared to the older full route, 182 existing
+choices remained identical and 12 suspensions became correct. The same 28
+historically suspended inputs were rerun on the immediate parent (28
+suspended) and revision (12 correct, 16 suspended). The 16 still exhibit
+question-projection semantic loss; no semantic-loss boundary was relaxed.
+The full current-cohort retest remains pending.
+[Evidence gate and rejected broad reader diagnostics](diagnostics/evidence-gate.json).
