@@ -30,6 +30,19 @@ def passages(root, repo, rev):
             kind = node.tag.rsplit("}", 1)[-1]
             if kind in {"exercise", "solution", "problem", "example", "figure", "table", "note", "metadata", "list"}:
                 return
+            if kind == "definition":
+                term=node.find("{*}term")
+                if term is None:
+                    return
+                name=" ".join("".join(term.itertext()).split())
+                for meaning in node.findall("{*}meaning"):
+                    description=" ".join("".join(meaning.itertext()).split())
+                    if name and 3<=len(description.split())<=220:
+                        text=f"{name}: {description}"
+                        digest=hashlib.sha256(text.encode()).hexdigest()
+                        yield {"id":f"{repo}/{path.parent.name}/{digest}","title":title,
+                               "text":text,"source":f"https://github.com/cnx-user-books/{repo}/blob/{rev}/{path.relative_to(root)}"}
+                return
             if kind in {"para", "meaning"}:
                 text = " ".join("".join(node.itertext()).split())
                 if 12 <= len(text.split()) <= 220:

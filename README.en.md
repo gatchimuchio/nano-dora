@@ -36,6 +36,8 @@ permission. Retrieved equations and variable/unit legends support exact
 algebraic binding and verification. External-reference measurements without
 confirmed official protocol equivalence are labelled engineering diagnostics.
 
+**Source-bound definition memory.** Typed definitions retain action, object, origin, destination and original source evidence for core judgment. Applicability scan of all 12,032 questions found 34 of 10,230 residual inputs and one overlap with 1,802 previous specialist proofs (terminal and choice preserved). One newly supported selected item was correct using 25,137 independent textbook records. This external-reference diagnostic does not increment an official full-cohort score. The historical integrated EvalSafe public reconstruction completed 6,611 items: 629 correct, 2 wrong, 5,980 suspended, a severe regression in coverage from the legacy route. Its late-captured manifest version disagrees with the committed traces; it is not a current-main measurement. The runner now refuses to seal if loaded Python source, input or corpus changes between start and finish. [Diagnostic and provenance](benchmarks/core-support/diagnostics/definition-memory-evalsafe-full.json).
+
 The results below are historical benchmark-specific proof-route measurements,
 not measurements of the new route. Perfect official scores remain unverified.
 

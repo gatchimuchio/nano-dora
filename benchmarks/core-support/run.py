@@ -8,6 +8,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import time
@@ -23,6 +24,56 @@ CONFIG = None
 def read_rows(path):
     with path.open(encoding="utf-8") as file:
         yield from (json.loads(line) for line in file if line.strip())
+
+
+def implementation_digest(specialist=False, documents=False):
+    """Hash actual import locations, including the isolated CI layout.
+
+    Logical names, not absolute paths, make independently staged shards
+    comparable. The digest covers Python sources, not the host interpreter,
+    dependency binaries, or the operating system.
+    """
+    def module_file(name):
+        spec=importlib.util.find_spec(name)
+        if spec is None or spec.origin is None:
+            raise RuntimeError("Missing implementation source: "+name)
+        return Path(spec.origin)
+    files={"runner.py":Path(__file__), "reference_policy.py":module_file("reference_policy")}
+    for package in ("nanodora", "minidora") + (("modules",) if documents else ()):
+        root=module_file(package).parent
+        for path in root.rglob("*.py"):
+            if "rejected" not in path.name:
+                files[package+"/"+path.relative_to(root).as_posix()]=path
+    if documents:
+        files["document_module.py"]=module_file("document_module")
+    if specialist:
+        import ast
+        files["specialist_module.py"]=module_file("specialist_module")
+        pending=["mmlu_pro_proof"]
+        while pending:
+            name=pending.pop()
+            key="specialist/"+name+".py"
+            if key in files:
+                continue
+            path=module_file(name)
+            files[key]=path
+            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+                if isinstance(node,ast.ImportFrom) and node.module and node.module.startswith("mmlu_"):
+                    pending.append(node.module)
+                elif isinstance(node,ast.Import):
+                    pending.extend(x.name for x in node.names if x.name.startswith("mmlu_"))
+    return hashlib.sha256(json.dumps(
+        [(name,hashlib.sha256(path.read_bytes()).hexdigest()) for name,path in sorted(files.items())],
+        separators=(",",":")).encode()).hexdigest()
+
+
+def file_digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path else None
+
+
+def require_unchanged(before,after):
+    if before != after:
+        raise RuntimeError("Inference inputs or implementation changed; predictions remain unsealed")
 
 
 def initialize(mode, corpus, budget, recovery, specialist=False, documents=False):
@@ -96,6 +147,8 @@ def main():
         policy = validate(a.cohort, a.mode, open_web_diagnostic=a.open_web_diagnostic)
     except ValueError as exc:
         p.error(str(exc))
+    input_digest = file_digest(a.input)
+    corpus_digest = file_digest(a.corpus)
     rows = list(read_rows(a.input))
     # Validate all rows before any inference and never send IDs to the worker.
     payloads = [(i, r.get("question_id", r.get("request_id", i)), request(r))
@@ -104,6 +157,19 @@ def main():
         p.error("provided documents/tool schemas must not be sent to live sources")
     jobs = [x for x in payloads if x[0] % a.shards == a.shard]
     counters = Counter()
+    # Capture adapter versions before creating workers, not after a long
+    # measurement when the host checkout might already have changed.
+    if a.specialist_calculations:
+        from specialist_module import SpecialistCalculations
+        specialist_version=SpecialistCalculations.版
+    else:
+        specialist_version=None
+    if a.supplied_state:
+        from document_module import SuppliedStateReasoning
+        supplied_state_version=SuppliedStateReasoning.版
+    else:
+        supplied_state_version=None
+    code_digest = implementation_digest(a.specialist_calculations, a.supplied_state)
     started = time.monotonic()
     with a.output.open("x", encoding="utf-8", buffering=1) as out, ProcessPoolExecutor(
         max_workers=a.workers, initializer=initialize,
@@ -114,19 +180,19 @@ def main():
             out.write(json.dumps({"position": i, "id": identifier, **result}, ensure_ascii=False) + "\n")
             if sum(counters.values()) % 100 == 0:
                 print(sum(counters.values()), "/", len(jobs), dict(counters), flush=True)
-    if a.specialist_calculations:
-        from specialist_module import SpecialistCalculations
-    if a.supplied_state:
-        from document_module import SuppliedStateReasoning
-    metadata = {"predicate_memory_version": "1",
+    require_unchanged((code_digest,input_digest,corpus_digest),
+                      (implementation_digest(a.specialist_calculations, a.supplied_state),file_digest(a.input),file_digest(a.corpus)))
+    metadata = {"implementation_sha256": code_digest,
+                "predicate_memory_version": "1",
+                "definition_memory_version": "1",
                 "wide_judgment_version": "1" if a.supplied_state else None,
                 "source_memory_version": "1" if a.supplied_state else None,
-                "supplied_state_version": SuppliedStateReasoning.版 if a.supplied_state else None,
-                "specialist_version": SpecialistCalculations.版 if a.specialist_calculations else None,
+                "supplied_state_version": supplied_state_version,
+                "specialist_version": specialist_version,
                 "reference_policy": policy, "mode": a.mode, "target": len(rows), "shard": a.shard, "shards": a.shards,
                 "completed": sum(counters.values()), "statuses": dict(counters),
-                "input_sha256": hashlib.sha256(a.input.read_bytes()).hexdigest(),
-                "corpus_sha256": hashlib.sha256(a.corpus.read_bytes()).hexdigest() if a.corpus else None,
+                "input_sha256": input_digest,
+                "corpus_sha256": corpus_digest,
                 "predictions_sha256": hashlib.sha256(a.output.read_bytes()).hexdigest(),
                 "budget": a.budget, "recovery": a.recovery, "specialist_calculations":a.specialist_calculations,
                 "seconds": time.monotonic() - started}

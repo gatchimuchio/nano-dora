@@ -59,6 +59,7 @@ class 推論作業記憶:
         self.records = {}
         self.facts = {}
         self._semantic = {}
+        self._definitions = {}
         self._predicate_auxiliary = {}
         self.semantic_hypotheses = ()
         self._predicate_asked = set()
@@ -131,6 +132,16 @@ class 推論作業記憶:
                     self.metrics["missing_premise_requests"] += 1
                     return query
         return None
+
+    def definitions(self,key):
+        from .definition_memory import parse_definitions
+        if key not in self._definitions:
+            r=self.records[key]
+            self._definitions[key]=parse_definitions(key,r.内容) if unscoped(r) else ()
+            self.metrics["definition_parses"]+=1
+        else:
+            self.metrics["definition_reuse"]+=1
+        return self._definitions[key]
 
     def semantic(self,key):
         from .semantic_memory import parse_text

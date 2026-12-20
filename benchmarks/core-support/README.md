@@ -298,3 +298,27 @@ every comparison window. The remaining 25 have no verified global proof.
 The identical 16-item EvalSafe memory retest changed no terminal, candidate,
 residual or evidence trace (16/16 correct, 8 compilations, 56 reuse events).
 These are focused diagnostics, not a full-cohort perfect score.
+
+### Source-bound definitions and measurement sealing
+
+The definition reader retains original source spans and explicit transfer or
+change roles, including ordered endpoints, in per-judgment memory. A
+definition must match the complete description or the typed relation;
+a shared noun, reversed endpoint or unverified retrieval match is not a
+proof. The corpus extractor preserves publisher-authored glossary term /
+meaning pairs and excludes exercise content. No benchmark key is loaded.
+[Diagnostic](diagnostics/definition-memory-evalsafe-full.json): 25,137
+independent source records, 34 applicable residual MMLU-Pro questions,
+one newly supported and correct selected item. One existing specialist
+overlap retained its terminal and choice. External-reference diagnostic,
+not an official score.
+
+A separate historical full integrated EvalSafe reconstruction scored
+629 correct, 2 wrong, 5,980 suspended out of 6,611. This is a large
+coverage regression relative to the legacy route. The original manifest's
+late-captured adapter version conflicts with all 631 committed traces;
+the discrepancy is disclosed, not retroactively corrected. This is not
+a measurement of current main. The runner captures runtime Python-source
+and input/corpus hashes at startup, rechecks them before sealing, and
+the scorer rejects shard combinations with inconsistent implementation
+digests. This does not certify the native runtime or host environment.
