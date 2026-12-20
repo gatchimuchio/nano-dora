@@ -211,6 +211,7 @@ jobs:
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_logic.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_mechanics.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_distribution_model.py" \
+            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_integral_geometry.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_rate_ledger.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_population_genetics.py" \
             "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_phase_equilibrium.py" \

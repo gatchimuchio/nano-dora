@@ -421,3 +421,14 @@ proposal regression do not replace full-cohort validation.
 
 資料原文だけから項目・型・位置を構文化して検証し、コアの判断に返す。
 欠落を偽と置換せず、既存の単位境界を保持する。
+
+### Integral geometry / 多変数積分・幾何
+
+The specialist adapter derives oriented path integrals, certified graph areas,
+section volumes, rectangular flux and polynomial disk/ball moments from independently
+bound geometric premises. It retains the operation and source-bound calculation
+through the registered specialist reasoning memory. Only one precision-compatible
+candidate may become an observation; unsupported geometry is not guessed.
+The [diagnostic](diagnostics/integral-geometry.json) covers a complete 12,032-input
+applicability scan and a four-input paired HDS delta (0→4 correct, 4→0 suspend).
+This is not the complete HDS measurement or evidence of official perfection.

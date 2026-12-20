@@ -73,6 +73,7 @@ from mmlu_language import infer as infer_language
 from mmlu_mechanics import infer as infer_mechanics
 from mmlu_stats import infer as infer_stats
 from mmlu_distribution_model import infer as infer_distribution_model
+from mmlu_integral_geometry import infer as infer_integral_geometry
 from mmlu_probability import infer as infer_probability
 
 
@@ -1094,6 +1095,10 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
     # representations are preserved rather than conflating rounded floats.
     if not derived:
         match = infer_distribution_model(question, normalized_choices)
+        if match is not None:
+            derived.append(MMLUProof(*match, _json_digest(question), _json_digest(normalized_choices)))
+    if not derived:
+        match = infer_integral_geometry(question, normalized_choices)
         if match is not None:
             derived.append(MMLUProof(*match, _json_digest(question), _json_digest(normalized_choices)))
     if derived:
