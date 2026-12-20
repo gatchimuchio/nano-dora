@@ -384,3 +384,24 @@ The fallback specialist model computes interval intersection, conditional Gaussi
 ### Retrieved-source compilation memory / 取得資料構文化メモリ
 
 Fixed independent-corpus retrieval may now reuse exact context-free source compilation. The cache is bounded, host-owned and excludes the question, candidates, scoped records, derived observations and live sources. The independent corpus is built from twelve pinned textbooks (47,646 records); the extraction excludes structured exercises, solutions, examples and explicit malformed question cues. It is rebuilt from external sources rather than embedded in the runtime. No accuracy gain is asserted; see [diagnostic](diagnostics/retrieved-source-memory.json).
+
+
+### Fixed corpus retrieval rank and rejected constraint reader
+
+BM25 uses corpus-local immutable normalizers and IDF weights, and a bounded
+top-k heap instead of sorting the complete matching set. The floating-point
+operation order and document-order tie breaker are unchanged. No cached
+question or response enters the provider. The rank regression compares
+original and optimized retrieval, including equal scores, empty matches,
+normalization and boundary limits.
+
+The [audit](diagnostics/retrieval-rank-audit.json) records the frozen earlier
+full When2Call measurement and the rejected schema-constraint reader. All
+22 incorrect trial commitments selected clarification where the evaluation
+key selected a tool call; these differences alone do not establish that the
+key or the clarification was objectively valid. The reader is not installed,
+and no label-dependent override is used. The expanded fixed corpus comparison
+is a diagnostic rather than an official benchmark measurement.
+
+固定コーパスの資料統計量のみを保持し、検索順位を一切変更せず探索負荷を低減。
+確認質問の試作は全差分測定で不適合となり不採用。正答の埋め込みによる補修なし。

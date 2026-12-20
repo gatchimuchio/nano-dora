@@ -7,6 +7,7 @@ bounded observation session; the core owns the query, evaluation and terminal.
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from hashlib import sha256
+from heapq import nsmallest
 from math import log
 from urllib.parse import urlsplit
 import re
@@ -49,16 +50,29 @@ class 文書参照供給器:
             for token, count in Counter(tokens).items():
                 self.postings[token].append((i, count))
         self.avg = sum(self.lengths) / max(1, len(self.records)) or 1
+        # These are immutable corpus statistics, not per-question observations.
+        self._norms = tuple(1.2 * (.25 + .75 * length / self.avg) for length in self.lengths)
+        self._weights = {token: log(1 + (len(self.records) - len(postings) + .5) / (len(postings) + .5))
+                         for token, postings in self.postings.items()}
 
     def 検索(self, 問合せ, 上限=8):
         scores = defaultdict(float)
         for token in sorted(set(_index_terms(問合せ))):
             postings = self.postings.get(token, ())
-            weight = log(1 + (len(self.records) - len(postings) + .5) / (len(postings) + .5))
+            if not postings:
+                continue
+            weight = self._weights[token]
             for i, tf in postings:
-                norm = 1.2 * (.25 + .75 * self.lengths[i] / self.avg)
-                scores[i] += weight * tf * 2.2 / (tf + norm)
-        return tuple(self.records[i] for i in sorted(scores, key=lambda i: (-scores[i], i))[:上限])
+                # Preserve operation order and floating-point ties exactly.
+                scores[i] += weight * tf * 2.2 / (tf + self._norms[i])
+        # A bounded heap preserves the identical deterministic rank (including
+        # document order for ties) without globally sorting a large corpus.
+        rank = lambda i: (-scores[i], i)
+        if 上限 < 0:  # Preserve the original Python slice behavior.
+            ordered = sorted(scores, key=rank)[:上限]
+        else:
+            ordered = nsmallest(上限, scores, key=rank)
+        return tuple(self.records[i] for i in ordered)
 
 
 class Web検索供給器:

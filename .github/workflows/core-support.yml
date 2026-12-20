@@ -15,6 +15,7 @@ on:
       - 'tests/test_definition_memory.py'
       - 'tests/test_core_support_manifest.py'
       - 'tests/test_retrieved_source_memory.py'
+      - 'tests/test_document_retrieval_rank.py'
       - 'tests/test_textbook_sources.py'
       - 'python/nanodora/predicate_memory.py'
       - 'python/nanodora/enumeration_memory.py'
@@ -127,6 +128,7 @@ jobs:
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_definition_memory.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_core_support_manifest.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_retrieved_source_memory.py
+          /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_document_retrieval_rank.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_textbook_sources.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_evidence_gate.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_response_task.py

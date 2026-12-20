@@ -1,0 +1,240 @@
+{
+  "core_support_tests": {
+    "passed": 51,
+    "total": 51
+  },
+  "expanded_corpus_pair": {
+    "choice_changes": 0,
+    "new_manifest": {
+      "budget": 12,
+      "checkpoint_block_size": 8,
+      "checkpoint_version": "1",
+      "completed": 32,
+      "corpus_sha256": "c1993a2e6eacd88c9622d060275b8033a48ea7cac0b7eb930e26bdfd4a1f266c",
+      "definition_memory_version": "1",
+      "implementation_sha256": "96a8d6974880228268b18972f5a00d4ad4dcf42a8c2ffbba82b16bc49428135f",
+      "input_sha256": "54cc1e6514660a5132590c68ff8b4171cb6ec5b55351192bd680ea9c055601f7",
+      "mode": "corpus",
+      "predicate_memory_version": "1",
+      "predictions_sha256": "0caa8d4da3c395ade1478374847743ad24b74e346978c634b6bab3fdfc00479c",
+      "recovery": 2,
+      "reference_policy": {
+        "cohort": "mmlu",
+        "live_eligibility": "unconfirmed",
+        "measurement_class": "external-reference-diagnostic",
+        "official_scope": "question and options; published inference harness",
+        "official_web_authorization": false,
+        "protocol": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+        "reference_mode": "corpus"
+      },
+      "response_task_version": null,
+      "seconds": 406.3127534250016,
+      "shard": 0,
+      "shards": 1,
+      "source_memory_version": "2",
+      "specialist_calculations": true,
+      "specialist_version": "3",
+      "statuses": {
+        "COMMIT": 5,
+        "SUSPEND": 27
+      },
+      "supplied_state_version": null,
+      "target": 32,
+      "wide_judgment_version": null
+    },
+    "old_manifest": {
+      "budget": 12,
+      "checkpoint_block_size": 8,
+      "checkpoint_version": "1",
+      "completed": 32,
+      "corpus_sha256": "73cf7072407bc7bb7c99440e88eff46f01767b04a7d8846699ea8eb7f9a2021d",
+      "definition_memory_version": "1",
+      "implementation_sha256": "96a8d6974880228268b18972f5a00d4ad4dcf42a8c2ffbba82b16bc49428135f",
+      "input_sha256": "54cc1e6514660a5132590c68ff8b4171cb6ec5b55351192bd680ea9c055601f7",
+      "mode": "corpus",
+      "predicate_memory_version": "1",
+      "predictions_sha256": "778876c4979d9e1b6367cbdc1e0c752b87afbb52b49e734fdce925524f44ed9f",
+      "recovery": 2,
+      "reference_policy": {
+        "cohort": "mmlu",
+        "live_eligibility": "unconfirmed",
+        "measurement_class": "external-reference-diagnostic",
+        "official_scope": "question and options; published inference harness",
+        "official_web_authorization": false,
+        "protocol": "https://github.com/TIGER-AI-Lab/MMLU-Pro",
+        "reference_mode": "corpus"
+      },
+      "response_task_version": null,
+      "seconds": 273.790868226999,
+      "shard": 0,
+      "shards": 1,
+      "source_memory_version": "2",
+      "specialist_calculations": true,
+      "specialist_version": "3",
+      "statuses": {
+        "COMMIT": 5,
+        "SUSPEND": 27
+      },
+      "supplied_state_version": null,
+      "target": 32,
+      "wide_judgment_version": null
+    },
+    "reference_changes": 27,
+    "residual_changes": 4,
+    "status_changes": 0,
+    "target": 32
+  },
+  "fixed_corpus_retrieval": {
+    "baseline_seconds": 12.369038147000538,
+    "corpus_sha256": "c1993a2e6eacd88c9622d060275b8033a48ea7cac0b7eb930e26bdfd4a1f266c",
+    "identical_rankings": 96,
+    "input_scope": "first 96 question-only inputs, original BM25 compared to optimized document ranking, top 8",
+    "optimized_seconds": 6.816862553001556,
+    "queries": 96,
+    "records": 47646,
+    "speedup": 1.8144766820264382,
+    "timing_scope": "retrieval only; not end-to-end throughput"
+  },
+  "frozen_earlier_full_when2call": {
+    "manifest": {
+      "budget": 12,
+      "checkpoint_block_size": 32,
+      "checkpoint_version": "1",
+      "completed": 3423,
+      "corpus_sha256": null,
+      "definition_memory_version": "1",
+      "implementation_sha256": "d87328672d4d6f35e685c7f49cb34817d98d957b737d7877f6a0cfe1b0480657",
+      "input_sha256": "744393c3d1c20932507359037ed0edd89e166f8983601f0daebb277e3220860f",
+      "mode": "provided",
+      "predicate_memory_version": "1",
+      "predictions_sha256": "0df1ad82ea7e0907134cf22c01f060d639db86ce238dee24b1e2c1ef03797b38",
+      "recovery": 2,
+      "reference_policy": {
+        "cohort": "when2call",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided conversation and declared tool inventory",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "response_task_version": "1",
+      "seconds": 1753.9450330340005,
+      "shard": 0,
+      "shards": 1,
+      "source_memory_version": "1",
+      "specialist_calculations": false,
+      "specialist_version": null,
+      "statuses": {
+        "COMMIT": 3168,
+        "SUSPEND": 255
+      },
+      "supplied_state_version": "3",
+      "target": 3423,
+      "wide_judgment_version": "1"
+    },
+    "score": {
+      "completed": 3423,
+      "correct": 3168,
+      "decision_score": 96.50799737072744,
+      "decision_score_sum": 330346.875,
+      "error": 0,
+      "fail": 0,
+      "perfect": false,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "when2call",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided conversation and declared tool inventory",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 255,
+      "target": 3423,
+      "unmeasured": 0,
+      "wrong": 0
+    }
+  },
+  "official_all_perfect": false,
+  "parent_commit": "04dd0f40d4d9050c8b7106cd4ec67962556e6990",
+  "proposal_regression_after_rejection": {
+    "changed": 0,
+    "identical": 10034,
+    "sha256": "9b9d3b289a2c183aabb3e58557f6b8592532048664582d7cb3cb927ee3183e47",
+    "total": 10034
+  },
+  "rank_tests": {
+    "includes_ties_empty_and_limits": true,
+    "passed": 1,
+    "rank_combinations": 270
+  },
+  "rejected_constraint_memory": {
+    "adopted": false,
+    "manifest": {
+      "budget": 12,
+      "checkpoint_block_size": 8,
+      "checkpoint_version": "1",
+      "completed": 31,
+      "corpus_sha256": null,
+      "definition_memory_version": "1",
+      "implementation_sha256": "f3f9a7970d717661d281a979b6aa51266ef6ea3379b1c355e7bd10f32a0fbac2",
+      "input_sha256": "32cd68fc3614aee72043e11d4fa174ba08fffd9c4b0a44ce42c527ec29491cd0",
+      "mode": "provided",
+      "predicate_memory_version": "1",
+      "predictions_sha256": "e4450f0639a30a1b3cb76ff28efd96be386bc343168a1cc6f98b6b33e9b44a62",
+      "recovery": 2,
+      "reference_policy": {
+        "cohort": "when2call",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided conversation and declared tool inventory",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "response_task_version": "1",
+      "seconds": 16.314015529002063,
+      "shard": 0,
+      "shards": 1,
+      "source_memory_version": "1",
+      "specialist_calculations": false,
+      "specialist_version": null,
+      "statuses": {
+        "COMMIT": 31
+      },
+      "supplied_state_version": "3",
+      "target": 31,
+      "wide_judgment_version": "1"
+    },
+    "scope": "experimental clarification reader; rejected in full, no label-specific modification",
+    "score": {
+      "completed": 31,
+      "correct": 9,
+      "decision_score": 29.032258064516128,
+      "decision_score_sum": 900.0,
+      "error": 0,
+      "fail": 0,
+      "perfect": false,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "when2call",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided conversation and declared tool inventory",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 0,
+      "target": 31,
+      "unmeasured": 0,
+      "wrong": 22
+    },
+    "wrong_target_categories": {
+      "tool_call": 22
+    }
+  },
+  "score_increase_from_current_change_verified": false
+}
