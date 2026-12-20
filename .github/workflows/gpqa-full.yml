@@ -11,12 +11,14 @@ permissions:
 
 concurrency:
   group: gpqa-diamond-full
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   evaluate:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
+    outputs:
+      report_artifact_id: ${{ steps.report.outputs.artifact-id }}
     env:
       PYTHONHASHSEED: '0'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -28,21 +30,25 @@ jobs:
         with:
           python-version: '3.12'
       - name: Acquire authorized original dataset and verify cohort
-        env:
-          HF_TOKEN: ${{ secrets.GPQA_HF_TOKEN || secrets.HF_TOKEN || secrets.HUGGINGFACE_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
           mkdir /tmp/nano-gpqa-private
           mkdir -p "$RUNNER_TEMP/gpqa-report"
-          if [ -z "$HF_TOKEN" ]; then
-            echo "::error::Configure GPQA_HF_TOKEN (or HF_TOKEN/HUGGINGFACE_TOKEN) for a Hugging Face account with accepted GPQA access terms."
-            exit 1
-          fi
+          # The authors' official repository documents its download archive and password.
+          # Do not publish the dataset or per-question predictions.
           curl --fail --silent --show-error --location --retry 2 --max-time 180 \
-            -H "Authorization: Bearer $HF_TOKEN" \
-            https://huggingface.co/datasets/Idavidrein/gpqa/resolve/main/gpqa_diamond.csv \
-            -o /tmp/nano-gpqa-private/diamond.csv
+            https://raw.githubusercontent.com/idavidrein/gpqa/main/dataset.zip \
+            -o /tmp/nano-gpqa-private/dataset.zip
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path, PurePosixPath
+          root = Path('/tmp/nano-gpqa-private')
+          with zipfile.ZipFile(root/'dataset.zip') as archive:
+              members = [n for n in archive.namelist() if PurePosixPath(n).name == 'gpqa_diamond.csv']
+              assert len(members) == 1, 'Expected exactly one Diamond CSV'
+              (root/'diamond.csv').write_bytes(archive.read(members[0], pwd=b'deserted-untie-orchid'))
+          PY
           echo '41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305  /tmp/nano-gpqa-private/diamond.csv' | sha256sum --check
           sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-gpqa
           sudo install -d -o root -g root -m 755 /tmp/nano-gpqa-run
@@ -214,6 +220,7 @@ jobs:
               for k,v in summary.items(): f.write(f'- **{k}**: {v}\n')
           PY
       - name: Retain aggregate evidence only (no questions, options or answer key)
+        id: report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -233,3 +240,55 @@ jobs:
           assert d['state']=='COMPLETED' and d['completed']==198, 'Full-cohort measurement incomplete'
           assert d['correct']==198, f"Acceptance not met: {d['correct']}/198"
           PY
+
+  record:
+    name: Preserve aggregate report in repository
+    needs: evaluate
+    if: always() && needs.evaluate.outputs.report_artifact_id != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.evaluate.outputs.report_artifact_id }}
+          path: ${{ runner.temp }}/gpqa-evidence
+      - name: Validate lineage and commit only aggregate measurement
+        run: |
+          set -euo pipefail
+          target="docs/github-actions-evidence/reports/$GITHUB_RUN_ID/gpqa-diamond-full-attempt-$GITHUB_RUN_ATTEMPT.json"
+          export REPORT_TARGET="$target"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'gpqa-evidence'
+          reports=list(root.rglob('report.json'))
+          assert len(reports)==1
+          raw=reports[0].read_bytes()
+          d=json.loads(raw)
+          assert d['benchmark']=='GPQA Diamond' and d['requested']==198
+          assert d['source_commit']==os.environ['GITHUB_SHA']
+          assert str(d['run_id'])==os.environ['GITHUB_RUN_ID']
+          assert str(d['run_attempt'])==os.environ['GITHUB_RUN_ATTEMPT']
+          p=Path(os.environ['REPORT_TARGET'])
+          p.parent.mkdir(parents=True,exist_ok=True)
+          if p.exists():
+              assert p.read_bytes()==raw, 'A different report already occupies this run/attempt path'
+          else:
+              p.write_bytes(raw)
+          PY
+          git add -- "$target"
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record GPQA Diamond full cohort run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+          done
+          echo "::error::Aggregate artifact retained, but report commit could not be pushed."
+          exit 1
