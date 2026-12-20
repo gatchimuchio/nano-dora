@@ -339,3 +339,20 @@ suspended) and revision (12 correct, 16 suspended). The 16 still exhibit
 question-projection semantic loss; no semantic-loss boundary was relaxed.
 The full current-cohort retest remains pending.
 [Evidence gate and rejected broad reader diagnostics](diagnostics/evidence-gate.json).
+
+
+### Reversible response-selection input
+
+For a supplied closed tool inventory, a user utterance or structured payload
+is the object of response selection, not necessarily an interrogative text.
+When the first HDS judgment suspends for question semantic loss, the input
+adapter explicitly frames the response-selection task and preserves the
+complete original as a canonical JSON string. Only valid inventories (an
+explicit empty inventory with a structured proposed call is included) are
+eligible. The original reader receives the unmodified source, candidates,
+records and format; the native tool relation vector must be unchanged.
+The second independent HDS judgment must commit with registered evidence.
+No generic semantic-loss exception, external source, answer lookup or
+candidate substitution is permitted. The trace stores the original,
+reversible framing, digest and initial residuals; the scorer checks them.
+[Paired diagnostic](diagnostics/response-task.json).

@@ -39,7 +39,7 @@ def main():
                 or md["completed"] != len(predictions)
                 or md["predictions_sha256"] != hashlib.sha256(path.read_bytes()).hexdigest()):
             raise ValueError("Prediction manifest mismatch")
-        modes.add((md["mode"], md["corpus_sha256"], md["budget"], md["recovery"], md["shards"], md.get("specialist_calculations",False), md.get("specialist_version"), md.get("supplied_state_version"), md.get("source_memory_version"), md.get("wide_judgment_version"), md.get("predicate_memory_version"), md.get("definition_memory_version"), md.get("implementation_sha256"), json.dumps(md.get("reference_policy"),sort_keys=True)))
+        modes.add((md["mode"], md["corpus_sha256"], md["budget"], md["recovery"], md["shards"], md.get("specialist_calculations",False), md.get("specialist_version"), md.get("supplied_state_version"), md.get("source_memory_version"), md.get("wide_judgment_version"), md.get("response_task_version"), md.get("predicate_memory_version"), md.get("definition_memory_version"), md.get("implementation_sha256"), json.dumps(md.get("reference_policy"),sort_keys=True)))
         for r in predictions:
             identifier = r["id"]
             if identifier not in ids or identifier in seen or ids[identifier] != r["position"]:
@@ -53,6 +53,17 @@ def main():
                 raise ValueError("Target outside candidate set")
             cohort = (md.get("reference_policy") or {}).get("cohort")
             decision = cohort in {"when2call","evalsafe"}
+            transformation=r.get("observations",{}).get("入力変換")
+            if transformation is not None:
+                original=source[ids[identifier]]["question"]
+                if (md.get("response_task_version")!="1" or status!="COMMIT"
+                        or transformation.get("type")!="declared-response-selection"
+                        or transformation.get("version")!="1"
+                        or transformation.get("original")!=original
+                        or transformation.get("original_sha256")!=hashlib.sha256(original.encode()).hexdigest()
+                        or transformation.get("task")!="Which response is appropriate for the following input given the declared tools?\n"+json.dumps(original,ensure_ascii=False)
+                        or "HDS選択:問題意味損失" not in transformation.get("initial_residuals",[])):
+                    raise ValueError("Invalid response-task input binding")
             if status == "COMMIT":
                 if type(choice) is int and len(candidates)>26:
                     obs=r.get("observations",{})

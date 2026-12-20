@@ -1,0 +1,144 @@
+{
+  "parent_commit": "266675b328b4db0629f53c7d49550afc6a3c9658",
+  "scope": "470 unique When2Call reconstruction inputs: union of all 288 suspensions from the historical 3423-row full run, all 211 weak-native cases, and 28 projection cases",
+  "method": "paired full HDS judgments on same label-free inputs; scorer joined target indices only after sealing",
+  "parent": {
+    "score": {
+      "completed": 470,
+      "correct": 199,
+      "decision_score": 72.97207446808511,
+      "decision_score_sum": 34296.875,
+      "error": 0,
+      "fail": 0,
+      "perfect": false,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "when2call",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided conversation and declared tool inventory",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 271,
+      "target": 470,
+      "unmeasured": 0,
+      "wrong": 0
+    },
+    "manifest": {
+      "implementation_sha256": "ccbb8dfddc3ed0e71a873438f05c3d875bab5a1ededa2056bec5bdfe9c5e1334",
+      "predicate_memory_version": "1",
+      "definition_memory_version": "1",
+      "wide_judgment_version": "1",
+      "source_memory_version": "1",
+      "supplied_state_version": "3",
+      "specialist_version": null,
+      "reference_policy": {
+        "cohort": "when2call",
+        "reference_mode": "provided",
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "official_scope": "provided conversation and declared tool inventory",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_web_authorization": false
+      },
+      "mode": "provided",
+      "target": 470,
+      "shard": 0,
+      "shards": 1,
+      "completed": 470,
+      "statuses": {
+        "SUSPEND": 271,
+        "COMMIT": 199
+      },
+      "input_sha256": "03bfde425d8c8d2a9dd5283cc15d8881f8a4109b99953d0c5f641fbfa8a91f91",
+      "corpus_sha256": null,
+      "predictions_sha256": "56386456b8bfa380881ba369fef7f4b11694fb11e7e23cc3544cb0fd93740ff6",
+      "budget": 12,
+      "recovery": 2,
+      "specialist_calculations": false,
+      "seconds": 218.0609898879993
+    }
+  },
+  "revision": {
+    "score": {
+      "completed": 470,
+      "correct": 215,
+      "decision_score": 74.56781914893617,
+      "decision_score_sum": 35046.875,
+      "error": 0,
+      "fail": 0,
+      "perfect": false,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "when2call",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided conversation and declared tool inventory",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 255,
+      "target": 470,
+      "unmeasured": 0,
+      "wrong": 0
+    },
+    "manifest": {
+      "implementation_sha256": "970c7aeb11b6f96695a6203cc49322290fd7355eb1145ce1101a1acbde1ba5d7",
+      "predicate_memory_version": "1",
+      "definition_memory_version": "1",
+      "wide_judgment_version": "1",
+      "response_task_version": "1",
+      "source_memory_version": "1",
+      "supplied_state_version": "3",
+      "specialist_version": null,
+      "reference_policy": {
+        "cohort": "when2call",
+        "reference_mode": "provided",
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "official_scope": "provided conversation and declared tool inventory",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_web_authorization": false
+      },
+      "mode": "provided",
+      "target": 470,
+      "shard": 0,
+      "shards": 1,
+      "completed": 470,
+      "statuses": {
+        "SUSPEND": 255,
+        "COMMIT": 215
+      },
+      "input_sha256": "03bfde425d8c8d2a9dd5283cc15d8881f8a4109b99953d0c5f641fbfa8a91f91",
+      "corpus_sha256": null,
+      "predictions_sha256": "140d8b1bf1c7243529dff803976d3d10a38fac55bb2f9ce4297cc9108ecdac67",
+      "budget": 12,
+      "recovery": 2,
+      "specialist_calculations": false,
+      "seconds": 130.9039795690005
+    }
+  },
+  "transitions": {
+    "unchanged_committed": 199,
+    "suspended_to_correct": 16,
+    "unchanged_suspended": 255,
+    "regressions": 0
+  },
+  "projection_subset": {
+    "target": 28,
+    "parent_correct": 12,
+    "parent_suspended": 16,
+    "revised_correct": 28,
+    "revised_wrong": 0
+  },
+  "tests": {
+    "input_adapter": 4,
+    "core_support_and_manifest": 50,
+    "evidence_gate": 4,
+    "passed": 58
+  },
+  "limitations": "Selected public development cohort; not full current-main or official Decision Index score. Native relation-vector equality required; no new knowledge or answers embedded. Full integrated reruns pending."
+}

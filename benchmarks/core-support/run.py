@@ -115,6 +115,9 @@ def run(payload):
                 return judge_wide(payload,CONFIG)
             return {"status":"SUSPEND","choice":None,"residuals":["COMMON_CORE_CANDIDATE_CAPACITY"],"observations":{}}
         result = 判断(payload, 支援=CONFIG)
+        if CONFIG.登録資料能力 and result["状態"]=="SUSPEND":
+            from document_module import repair_response_task
+            result=repair_response_task(payload,CONFIG,result)
         return {"status": result["状態"], "choice": (result["採用"] or {}).get("ラベル"),
                 "observations": result["支援観測"], "residuals": result["残差"]}
     except Exception as error:
@@ -186,6 +189,7 @@ def main():
                 "predicate_memory_version": "1",
                 "definition_memory_version": "1",
                 "wide_judgment_version": "1" if a.supplied_state else None,
+                "response_task_version": "1" if a.supplied_state else None,
                 "source_memory_version": "1" if a.supplied_state else None,
                 "supplied_state_version": supplied_state_version,
                 "specialist_version": specialist_version,
