@@ -432,3 +432,14 @@ candidate may become an observation; unsupported geometry is not guessed.
 The [diagnostic](diagnostics/integral-geometry.json) covers a complete 12,032-input
 applicability scan and a four-input paired HDS delta (0→4 correct, 4→0 suspend).
 This is not the complete HDS measurement or evidence of official perfection.
+
+### Grouped count and allocation ledger / 集計台帳
+
+Bind explicit group headings and category rows, enforce a uniform tally encoding
+and reconcile every declared count with the independent total. For a complete
+option inventory, verify the role allocation and stated share against the total.
+All 10,034 public proposals were compared: nine new, 10,025 unchanged. The paired
+common-core delta went from nine suspensions to nine correct decisions. The
+[diagnostic](diagnostics/group-ledger.json) also records the completed frozen prior
+EvalSafe run (6,611 inputs, 629 correct, 2 wrong, 5,980 suspended). No official
+full-cohort perfection is claimed.

@@ -695,6 +695,9 @@ def propose(question, choices, materials, kind):
                 from . import typed_field_memory
                 result = typed_field_memory.resolve(q, body)
             if result is None:
+                from . import group_ledger
+                result = group_ledger.resolve(q, body)
+            if result is None:
                 return None
             truth, rule, facts = result
             return _seal(question, choices, body, kind, (labels.index(str(truth).lower()), rule, facts))

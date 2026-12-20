@@ -1,0 +1,199 @@
+name: EvalSafe grouped ledger delta audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - benchmarks/decision-index/modules/evalsafe/group_ledger.py
+      - .github/workflows/evalsafe-group-ledger-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gap-map:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      NANO_DORA_DI_ROOT: /tmp/nano-evalsafe-data
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install pinned core and source reader
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/nano-evalsafe-venv
+          /tmp/nano-evalsafe-venv/bin/python -m pip install . pyarrow==20.0.0
+          /tmp/nano-evalsafe-venv/bin/python -m pip check
+          /tmp/nano-evalsafe-venv/bin/python -m unittest discover -s tests
+      - name: Retrieve both fixed public cohorts
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$NANO_DORA_DI_ROOT/source/evalsafe-onet"
+          /tmp/nano-evalsafe-venv/bin/python - <<'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+          root=Path(os.environ["NANO_DORA_DI_ROOT"])/"source/evalsafe-onet"
+          repo="typesafeAI/evalsafe-onet"
+          rev="bda14bdd85be4d93140a842332359f526543b314"
+          url=f"https://huggingface.co/api/datasets/{repo}/revision/{rev}"
+          with urllib.request.urlopen(url,timeout=60) as response:
+              data=json.load(response)
+          assert data["sha"]==rev
+          files=[x["rfilename"] for x in data["siblings"]]
+          for name in ("cases.parquet","questions.parquet"):
+              hits=[x for x in files if x.rsplit("/",1)[-1]==name]
+              if not hits:
+                  stem=name.removesuffix(".parquet")
+                  hits=[x for x in files if x.endswith(".parquet") and stem in x.split("/")[:-1]]
+              if len(hits)!=1:
+                  raise SystemExit(f"could not identify exact single source for {name}")
+              with urllib.request.urlopen(f"https://huggingface.co/datasets/{repo}/resolve/{rev}/{hits[0]}", timeout=120) as r:
+                  (root/name).write_bytes(r.read())
+          repo="nvidia/When2Call"
+          rev="0582f7749df63a96fdc3070932e83e72396ace53"
+          root=Path(os.environ["NANO_DORA_DI_ROOT"])/"source/when2call"
+          root.mkdir(parents=True)
+          url=f"https://huggingface.co/api/datasets/{repo}/revision/{rev}"
+          with urllib.request.urlopen(url,timeout=60) as response:
+              data=json.load(response)
+          assert data["sha"]==rev
+          files=[x["rfilename"] for x in data["siblings"] if x["rfilename"].rsplit("/",1)[-1]=="when2call_test_mcq.jsonl"]
+          assert len(files)==1
+          with urllib.request.urlopen(f"https://huggingface.co/datasets/{repo}/resolve/{rev}/{files[0]}", timeout=120) as r:
+              (root/"when2call_test_mcq.jsonl").write_bytes(r.read())
+          PY
+          PYTHONPATH=benchmarks/decision-index /tmp/nano-evalsafe-venv/bin/python - <<'PY'
+          import json
+          from pathlib import Path
+          from prepare_public import build_evalsafe,build_when2call,fetch_methodology
+          p=build_evalsafe()
+          old=json.loads(Path("benchmarks/capability-progress-20261219.json").read_bytes())["evalsafe"]
+          assert p["reproducible_public_agreement_rows"]==6611
+          assert p["input_sha256"]==old["input_sha256"]
+          assert p["target_sha256"]==old["targets_sha256"]
+          _,ids,meta=fetch_methodology()
+          w=build_when2call(set(ids),meta)
+          old_w=json.loads(Path("benchmarks/capability-progress-20261219.json").read_bytes())["when2call"]
+          assert w["retained_rows"]==3423 and w["input_sha256"]==old_w["input_sha256"] and w["target_sha256"]==old_w["targets_sha256"]
+          print(json.dumps({"evalsafe_rows":6611,"when2call_rows":3423,"exact_input_hash":True,"exact_target_hash":True}))
+          PY
+          sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-evalsafe
+          sudo install -d -o root -g root -m 755 /tmp/nano-evalsafe-modules
+          sudo cp -r benchmarks/decision-index/modules /tmp/nano-evalsafe-modules/
+          sudo cp benchmarks/decision-index/run_capabilities.py /tmp/nano-evalsafe-modules/
+          sudo chown -R root:root /tmp/nano-evalsafe-modules
+          sudo chmod -R a+rX /tmp/nano-evalsafe-modules /tmp/nano-evalsafe-venv
+          sudo install -m 444 "$NANO_DORA_DI_ROOT/inputs/evalsafe-public-agreement-6611.jsonl" /tmp/nano-evalsafe-input.jsonl
+          sudo install -m 444 "$NANO_DORA_DI_ROOT/inputs/when2call-filtered-3423.jsonl" /tmp/nano-when2call-input.jsonl
+          sudo install -d -o nano-evalsafe -g nogroup -m 700 /tmp/nano-evalsafe-out
+          sudo -u nano-evalsafe test ! -r "$NANO_DORA_DI_ROOT/targets/when2call-filtered-3423.jsonl"
+          sudo -u nano-evalsafe test ! -r "$NANO_DORA_DI_ROOT/targets/evalsafe-public-agreement-6611.jsonl"
+          sudo -u nano-evalsafe test ! -r "$NANO_DORA_DI_ROOT/source/evalsafe-onet/questions.parquet"
+      - name: Exact proposal delta on both public populations
+        run: |
+          set -euo pipefail
+          sudo install -d -o root -g root -m 755 /tmp/nano-prior
+          git archive ccd85232a7386a4bb94effe998550bf02d64c2b3 benchmarks/decision-index/modules | sudo tar -x -C /tmp/nano-prior
+          sudo chmod -R a+rX /tmp/nano-prior
+          cat >/tmp/scan_ordinal_delta.py <<'PY'
+          from concurrent.futures import ProcessPoolExecutor
+          from dataclasses import asdict
+          from hashlib import sha256
+          import json,sys
+          from modules.capability import propose,verify
+          def check(row):
+              p=propose("combined",row)
+              if not p:return None
+              assert verify("combined",row,p)
+              return {"rule":p.evidence.rule,"index":p.evidence.index,"digest":sha256(json.dumps(asdict(p),sort_keys=True).encode()).hexdigest()}
+          if __name__=="__main__":
+              for name in ("evalsafe","when2call"):
+                  with open("/tmp/nano-"+name+"-input.jsonl") as f, ProcessPoolExecutor(max_workers=4) as pool:
+                      with open("/tmp/nano-evalsafe-out/"+sys.argv[1]+"-"+name+".jsonl","x") as dest:
+                          for p in pool.map(check,map(json.loads,f),chunksize=12):
+                              dest.write(json.dumps(p,sort_keys=True)+"\n")
+          PY
+          cd /tmp
+          sudo -u nano-evalsafe -- env PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/nano-prior/benchmarks/decision-index /tmp/nano-evalsafe-venv/bin/python /tmp/scan_ordinal_delta.py prior
+          sudo -u nano-evalsafe -- env PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/nano-evalsafe-modules /tmp/nano-evalsafe-venv/bin/python /tmp/scan_ordinal_delta.py current
+          sudo chown -R "$USER":"$USER" /tmp/nano-evalsafe-out
+          /tmp/nano-evalsafe-venv/bin/python - <<'PY'
+          from pathlib import Path
+          import json,os
+          root=Path("/tmp/nano-evalsafe-out")
+          def read(prefix,name):return list(map(json.loads,(root/(prefix+"-"+name+".jsonl")).read_text().splitlines()))
+          w=read("prior","when2call")
+          w2=read("current","when2call")
+          assert len(w)==3423 and w==w2
+          a,b=read("prior","evalsafe"),read("current","evalsafe")
+          assert len(a)==len(b)==6611 and sum(x is not None for x in a)==639
+          assert all(x==y for x,y in zip(a,b) if x is not None)
+          delta=[i for i,(x,y) in enumerate(zip(a,b)) if x is None and y is not None]
+          assert len(delta)==9 and all(b[i]["rule"].startswith(("evalsafe.group_","evalsafe.option_allocation_")) for i in delta)
+          Path("/tmp/group-ledger-delta.json").write_text(json.dumps(delta))
+          print(json.dumps({"when2call_exact":3423,"evalsafe_prior_proofs_exact":639,"new_proposals":len(delta)}))
+          PY
+      - name: Run paired common HDS inference without targets
+        run: |
+          set -euo pipefail
+          sudo cp benchmarks/core-support/{run.py,document_module.py,reference_policy.py} /tmp/nano-evalsafe-modules/
+          sudo chown root:root /tmp/nano-evalsafe-modules/{run.py,document_module.py,reference_policy.py}
+          sudo chmod 444 /tmp/nano-evalsafe-modules/{run.py,document_module.py,reference_policy.py}
+          /tmp/nano-evalsafe-venv/bin/python - <<'PY2'
+          import json
+          from pathlib import Path
+          rows=list(map(json.loads,Path("/tmp/nano-evalsafe-input.jsonl").open()))
+          selected=json.loads(Path("/tmp/group-ledger-delta.json").read_text())
+          Path("/tmp/group-ledger-input.jsonl").write_text("".join(json.dumps(rows[i],ensure_ascii=False)+"\n" for i in selected))
+          PY2
+          sudo chmod 444 /tmp/group-ledger-input.jsonl
+          sudo chown -R nano-evalsafe:nogroup /tmp/nano-evalsafe-out
+          cd /tmp
+          for tag in prior current; do
+            if [ "$tag" = prior ]; then
+              modules=/tmp/nano-prior/benchmarks/decision-index:/tmp/nano-evalsafe-modules
+            else
+              modules=/tmp/nano-evalsafe-modules
+            fi
+            # Python's script directory takes precedence over PYTHONPATH;
+            # execute from an isolated path so the chosen module root wins.
+            sudo -u nano-evalsafe -- env PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 PYTHONPATH="$modules" /tmp/nano-evalsafe-venv/bin/python -m run \
+              --input /tmp/group-ledger-input.jsonl --output "/tmp/nano-evalsafe-out/$tag-hds.jsonl" \
+              --mode provided --cohort evalsafe --supplied-state --workers 4
+          done
+      - name: Score paired HDS outputs after worker exit
+        run: |
+          set -euo pipefail
+          sudo chown -R "$USER":"$USER" /tmp/nano-evalsafe-out
+          /tmp/nano-evalsafe-venv/bin/python - <<'PY2'
+          import json,os
+          from pathlib import Path
+          root=Path(os.environ["NANO_DORA_DI_ROOT"])
+          target={r["request_id"]:r for r in map(json.loads,(root/"targets/evalsafe-public-agreement-6611.jsonl").open())}
+          rows=list(map(json.loads,Path("/tmp/group-ledger-input.jsonl").open()))
+          Path("/tmp/group-ledger-targets.jsonl").write_text("".join(json.dumps(target[r["request_id"]])+"\n" for r in rows))
+          PY2
+          for tag in prior current; do
+            /tmp/nano-evalsafe-venv/bin/python benchmarks/core-support/score.py --input /tmp/group-ledger-input.jsonl --targets /tmp/group-ledger-targets.jsonl --predictions "/tmp/nano-evalsafe-out/$tag-hds.jsonl" --output "/tmp/$tag-score.json"
+          done
+          /tmp/nano-evalsafe-venv/bin/python - <<'PY2'
+          import json,os
+          from pathlib import Path
+          a,b=(json.loads(Path("/tmp/"+tag+"-score.json").read_text()) for tag in ("prior","current"))
+          assert a["suspend"]==9 and b["correct"]==9 and b["wrong"]==0
+          report={"scope":"new HDS decisions; all 10034 public proposal digests compared","before":a,"after":b}
+          Path(os.environ["RUNNER_TEMP"],"group-ledger-report.json").write_text(json.dumps(report,indent=2)+"\n")
+          PY2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: group-ledger-report
+          path: ${{ runner.temp }}/group-ledger-report.json
+          if-no-files-found: ignore
+          retention-days: 30

@@ -1,0 +1,199 @@
+{
+  "frozen_prior_full": {
+    "manifest": {
+      "budget": 12,
+      "checkpoint_block_size": 16,
+      "checkpoint_version": "1",
+      "completed": 6611,
+      "corpus_sha256": null,
+      "definition_memory_version": "1",
+      "implementation_sha256": "d87328672d4d6f35e685c7f49cb34817d98d957b737d7877f6a0cfe1b0480657",
+      "input_sha256": "2f63d77da92b96a6dfceb15bf3fe5a0b92fa20959234c03a964fff0339a786c7",
+      "mode": "provided",
+      "predicate_memory_version": "1",
+      "predictions_sha256": "422f330882d7f65d49d19badd9c2d41fdbeb904ba237162fcb0a7e90f3a2a307",
+      "recovery": 2,
+      "reference_policy": {
+        "cohort": "evalsafe",
+        "live_eligibility": "supplied-state",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided workplace document and questions",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "response_task_version": "1",
+      "seconds": 3236.1077037409996,
+      "shard": 0,
+      "shards": 1,
+      "source_memory_version": "1",
+      "specialist_calculations": false,
+      "specialist_version": null,
+      "statuses": {
+        "COMMIT": 631,
+        "SUSPEND": 5980
+      },
+      "supplied_state_version": "3",
+      "target": 6611,
+      "wide_judgment_version": "1"
+    },
+    "note": "completed frozen instance; no current-main full HDS claim",
+    "score": {
+      "completed": 6611,
+      "correct": 629,
+      "decision_score": 61.895756382168784,
+      "decision_score_sum": 409192.84544251784,
+      "error": 0,
+      "fail": 0,
+      "perfect": false,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "evalsafe",
+        "live_eligibility": "supplied-state",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided workplace document and questions",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 5980,
+      "target": 6611,
+      "unmeasured": 0,
+      "wrong": 2
+    },
+    "source_commit": "c30da9cdd9fe4fe09a625d541076075e2bec180d"
+  },
+  "limitations": [
+    "requires finite, explicitly scoped and reconciled table",
+    "omitted tally crossing stroke only allowed under common encoding across all rows",
+    "not all document rubrics solvable; current full score not established"
+  ],
+  "official_all_perfect": false,
+  "paired_hds": {
+    "after_manifest": {
+      "budget": 12,
+      "completed": 9,
+      "corpus_sha256": null,
+      "definition_memory_version": "1",
+      "implementation_sha256": "f2c74fd0147e6f2e64589f3bb0b14754af3ef42abbd20e893b3a4b3726659554",
+      "input_sha256": "70429bf3fa5fcc01657cac351a005a060d33743852d953d04b95436ac4da7ad0",
+      "mode": "provided",
+      "predicate_memory_version": "1",
+      "predictions_sha256": "9ef0aad3b073e2cc321eb78cd3fced086d28913858607ccd2d5666f69dd707da",
+      "recovery": 2,
+      "reference_policy": {
+        "cohort": "evalsafe",
+        "live_eligibility": "supplied-state",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided workplace document and questions",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "response_task_version": "1",
+      "seconds": 15.047649886000727,
+      "shard": 0,
+      "shards": 1,
+      "source_memory_version": "1",
+      "specialist_calculations": false,
+      "specialist_version": null,
+      "statuses": {
+        "COMMIT": 9
+      },
+      "supplied_state_version": "3",
+      "target": 9,
+      "wide_judgment_version": "1"
+    },
+    "after_score": {
+      "completed": 9,
+      "correct": 9,
+      "decision_score": 100.0,
+      "decision_score_sum": 900.0,
+      "error": 0,
+      "fail": 0,
+      "perfect": true,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "evalsafe",
+        "live_eligibility": "supplied-state",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided workplace document and questions",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 0,
+      "target": 9,
+      "unmeasured": 0,
+      "wrong": 0
+    },
+    "before_manifest": {
+      "budget": 12,
+      "completed": 9,
+      "corpus_sha256": null,
+      "definition_memory_version": "1",
+      "implementation_sha256": "97d35c1b616571a2cce4c72b85edbccdb0de250f617c2a2ef543a3e7e400a9ea",
+      "input_sha256": "70429bf3fa5fcc01657cac351a005a060d33743852d953d04b95436ac4da7ad0",
+      "mode": "provided",
+      "predicate_memory_version": "1",
+      "predictions_sha256": "227e8cd9ca2c843fc82164fa87278a72b9fd9a695c8ee86859da4585e1050b23",
+      "recovery": 2,
+      "reference_policy": {
+        "cohort": "evalsafe",
+        "live_eligibility": "supplied-state",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided workplace document and questions",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "response_task_version": "1",
+      "seconds": 8.058946253004251,
+      "shard": 0,
+      "shards": 1,
+      "source_memory_version": "1",
+      "specialist_calculations": false,
+      "specialist_version": null,
+      "statuses": {
+        "SUSPEND": 9
+      },
+      "supplied_state_version": "3",
+      "target": 9,
+      "wide_judgment_version": "1"
+    },
+    "before_score": {
+      "completed": 9,
+      "correct": 0,
+      "decision_score": 62.5,
+      "decision_score_sum": 562.5,
+      "error": 0,
+      "fail": 0,
+      "perfect": false,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "evalsafe",
+        "live_eligibility": "supplied-state",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided workplace document and questions",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 9,
+      "target": 9,
+      "unmeasured": 0,
+      "wrong": 0
+    }
+  },
+  "proposal_scan": {
+    "new": 9,
+    "rows": 10034,
+    "unchanged": 10025
+  },
+  "regression_tests": {
+    "evalsafe": 190,
+    "failures": 0
+  },
+  "rejected_experiment": "generic exact subject-quantity relation did not resolve any previously unsupported input; not integrated",
+  "scope": "public reconstruction; whole proposal comparison and paired HDS delta"
+}
