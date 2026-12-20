@@ -602,7 +602,11 @@ def propose(question, choices, materials, kind) -> Evidence | None:
                             if (p := plugin.propose(question, choices, materials, kind)) is not None]
             if supplemental:
                 return supplemental[0] if len({p.index for p in supplemental}) == 1 else None
-            return required_slot_memory.propose(question, choices, materials, kind)
+            claim = required_slot_memory.propose(question, choices, materials, kind)
+            if claim is not None:
+                return claim
+            from . import constraint_ledger
+            return constraint_ledger.propose(question, choices, materials, kind)
         index, rule, observations = result
         # Bind the evidence to the exact input without persisting conversations,
         # arguments or credentials. Sorting keeps the binding order-independent.

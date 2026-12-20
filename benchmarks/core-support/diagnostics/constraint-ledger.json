@@ -1,0 +1,108 @@
+{
+  "baseline_commit": "68590544e18d80e4b128039fde1e675311f25c79",
+  "baseline_full_score": {
+    "correct": 3135,
+    "wrong": 0,
+    "suspend": 288,
+    "target": 3423
+  },
+  "proposal_regression": {
+    "when2call-filtered-3423": {
+      "not_applicable": 3408,
+      "same": 10,
+      "new": 5
+    },
+    "evalsafe-public-agreement-6611": {
+      "structurally_excluded": 6541,
+      "not_applicable": 70
+    }
+  },
+  "initial_rejected_candidate_module": {
+    "score": {
+      "completed": 11,
+      "correct": 4,
+      "decision_score": 46.02272727272727,
+      "decision_score_sum": 506.25,
+      "error": 0,
+      "fail": 0,
+      "perfect": false,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "when2call",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided conversation and declared tool inventory",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 2,
+      "target": 11,
+      "unmeasured": 0,
+      "wrong": 5
+    },
+    "scope": "experimental variant; payment branches and port-only clarification not accepted; label/schema divergence not hardcoded"
+  },
+  "final_delta": {
+    "score": {
+      "completed": 7,
+      "correct": 5,
+      "decision_score": 86.60714285714286,
+      "decision_score_sum": 606.25,
+      "error": 0,
+      "fail": 0,
+      "perfect": false,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "when2call",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided conversation and declared tool inventory",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 2,
+      "target": 7,
+      "unmeasured": 0,
+      "wrong": 0
+    },
+    "manifest": {
+      "predicate_memory_version": "1",
+      "wide_judgment_version": "1",
+      "source_memory_version": "1",
+      "supplied_state_version": "3",
+      "specialist_version": null,
+      "reference_policy": {
+        "cohort": "when2call",
+        "reference_mode": "provided",
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "official_scope": "provided conversation and declared tool inventory",
+        "live_eligibility": "closed-inventory",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_web_authorization": false
+      },
+      "mode": "provided",
+      "target": 7,
+      "shard": 0,
+      "shards": 1,
+      "completed": 7,
+      "statuses": {
+        "COMMIT": 5,
+        "SUSPEND": 2
+      },
+      "input_sha256": "9ff21ff787562abb9611a8e598ce433e27f35a29c0454469d996dfff58527370",
+      "corpus_sha256": null,
+      "predictions_sha256": "25fe7ec9f3c468d07084584c43bf63da92babde77969e120e774010c2f6bf88c",
+      "budget": 12,
+      "recovery": 2,
+      "specialist_calculations": false,
+      "seconds": 9.113450901997567
+    },
+    "selection_scope": "prior suspended requests with new independent reader applicability; two already proposed by existing reader",
+    "new_correct": 5,
+    "remaining_suspended": 2
+  },
+  "full_end_to_end_retest_required": true,
+  "official_perfect": false
+}

@@ -256,6 +256,14 @@ wrong, 288 suspended. The original full-route baseline had 3,136 correct,
 23 wrong and 264 suspended. The new route must resolve its suspensions; it
 has not established a perfect score. [Full run and transition audit](diagnostics/rate-ledger-when2call-full.json).
 
+Version 3 adds an independent constraint ledger for explicit roles, exact
+closing lists and pagination obligations. All 10,034 public inputs were
+checked for proposal changes: five new When2Call proposals and zero altered
+existing proposals. The seven selected suspended items replayed through HDS
+with five correct, zero wrong and two suspended. Rejected experimental
+branches and sealed diagnostic hashes are recorded [here](diagnostics/constraint-ledger.json).
+A full end-to-end retest is required.
+
 
 ### Source-only compilation memory and full-candidate comparison
 
