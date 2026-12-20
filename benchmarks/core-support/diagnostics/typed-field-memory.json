@@ -1,0 +1,140 @@
+{
+  "official_all_perfect": false,
+  "paired_hds": {
+    "after_manifest": {
+      "budget": 12,
+      "checkpoint_block_size": 8,
+      "checkpoint_version": "1",
+      "completed": 8,
+      "corpus_sha256": null,
+      "definition_memory_version": "1",
+      "implementation_sha256": "97d35c1b616571a2cce4c72b85edbccdb0de250f617c2a2ef543a3e7e400a9ea",
+      "input_sha256": "911696d5ae8fe901873b34d601fa512a2ed36c2745231634e84f6417df9ee5e4",
+      "mode": "provided",
+      "predicate_memory_version": "1",
+      "predictions_sha256": "a5a5a30cc19f92dbd60729ed9d9be4756fc4df9912808469ab7ef2cdafc5c123",
+      "recovery": 2,
+      "reference_policy": {
+        "cohort": "evalsafe",
+        "live_eligibility": "supplied-state",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided workplace document and questions",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "response_task_version": "1",
+      "seconds": 18.765847957001824,
+      "shard": 0,
+      "shards": 1,
+      "source_memory_version": "1",
+      "specialist_calculations": false,
+      "specialist_version": null,
+      "statuses": {
+        "COMMIT": 8
+      },
+      "supplied_state_version": "3",
+      "target": 8,
+      "wide_judgment_version": "1"
+    },
+    "after_score": {
+      "completed": 8,
+      "correct": 8,
+      "decision_score": 100.0,
+      "decision_score_sum": 800.0,
+      "error": 0,
+      "fail": 0,
+      "perfect": true,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "evalsafe",
+        "live_eligibility": "supplied-state",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided workplace document and questions",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 0,
+      "target": 8,
+      "unmeasured": 0,
+      "wrong": 0
+    },
+    "before_manifest": {
+      "budget": 12,
+      "checkpoint_block_size": 8,
+      "checkpoint_version": "1",
+      "completed": 8,
+      "corpus_sha256": null,
+      "definition_memory_version": "1",
+      "implementation_sha256": "d87328672d4d6f35e685c7f49cb34817d98d957b737d7877f6a0cfe1b0480657",
+      "input_sha256": "911696d5ae8fe901873b34d601fa512a2ed36c2745231634e84f6417df9ee5e4",
+      "mode": "provided",
+      "predicate_memory_version": "1",
+      "predictions_sha256": "9d35cc47044d6deb3957a56a7f7a2d34dd86c9f2a2886b7dbda4c20f4761e638",
+      "recovery": 2,
+      "reference_policy": {
+        "cohort": "evalsafe",
+        "live_eligibility": "supplied-state",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided workplace document and questions",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "response_task_version": "1",
+      "seconds": 13.91148077800608,
+      "shard": 0,
+      "shards": 1,
+      "source_memory_version": "1",
+      "specialist_calculations": false,
+      "specialist_version": null,
+      "statuses": {
+        "SUSPEND": 8
+      },
+      "supplied_state_version": "3",
+      "target": 8,
+      "wide_judgment_version": "1"
+    },
+    "before_score": {
+      "completed": 8,
+      "correct": 0,
+      "decision_score": 62.5,
+      "decision_score_sum": 500.0,
+      "error": 0,
+      "fail": 0,
+      "perfect": false,
+      "probability_policy": "AA no-probability answer / uniform expectation for unanswered",
+      "reference_policy": {
+        "cohort": "evalsafe",
+        "live_eligibility": "supplied-state",
+        "measurement_class": "supplied-state-reconstruction",
+        "official_scope": "provided workplace document and questions",
+        "official_web_authorization": false,
+        "protocol": "https://artificialanalysis.ai/methodology/decision-index",
+        "reference_mode": "provided"
+      },
+      "suspend": 8,
+      "target": 8,
+      "unmeasured": 0,
+      "wrong": 0
+    },
+    "prior_suspensions_now_correct": 8,
+    "scope": "all eight new proposals, official public reconstruction only"
+  },
+  "parent_commit": "074ad4deba7f5ff1c76a266f3a8feeaa97698d3d",
+  "proposal_regression": {
+    "added": 8,
+    "changed_existing": 0,
+    "new_sha256": "f7b1e7bf4f699b4b769c67d55f95f41cd214823999246cf2feadbcd625e2a618",
+    "population": 10034,
+    "previous_sha256": "9b9d3b289a2c183aabb3e58557f6b8592532048664582d7cb3cb927ee3183e47",
+    "unchanged": 10026
+  },
+  "unit_regression": {
+    "final_passed": 186,
+    "final_total": 186,
+    "initial_failed": 1,
+    "repair": "Preserve existing same-unit condition for generic field comparison. Dedicated duration readers remain unchanged."
+  }
+}

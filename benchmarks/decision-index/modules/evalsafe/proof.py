@@ -692,6 +692,9 @@ def propose(question, choices, materials, kind):
             from . import milestones
             result = authentication.resolve(q, body) or milestones.resolve(q, body)
             if result is None:
+                from . import typed_field_memory
+                result = typed_field_memory.resolve(q, body)
+            if result is None:
                 return None
             truth, rule, facts = result
             return _seal(question, choices, body, kind, (labels.index(str(truth).lower()), rule, facts))

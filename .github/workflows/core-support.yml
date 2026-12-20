@@ -37,6 +37,7 @@ on:
       - 'tests/test_evidence_gate.py'
       - 'tests/test_response_task.py'
       - 'tests/test_when2call*.py'
+      - 'tests/test_evalsafe*.py'
       - 'python/nanodora/__init__.py'
       - 'benchmarks/core-support/**'
       - 'benchmarks/decision-index/modules/**/*.py'
@@ -135,6 +136,7 @@ jobs:
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_mmlu_rate_ledger.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_mmlu_distribution_model.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p 'test_when2call*.py'
+          /tmp/core-support-venv/bin/python -m unittest discover -s tests -p 'test_evalsafe*.py'
       - name: Prepare MMLU-Pro question-only input and independent corpus
         if: matrix.cohort == 'mmlu'
         run: |

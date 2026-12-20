@@ -405,3 +405,19 @@ is a diagnostic rather than an official benchmark measurement.
 
 固定コーパスの資料統計量のみを保持し、検索順位を一切変更せず探索負荷を低減。
 確認質問の試作は全差分測定で不適合となり不採用。正答の埋め込みによる補修なし。
+
+
+### Typed document-field memory / 型付き記録メモリ
+
+A bounded supplied-document reader preserves the original role, field value,
+line and column, separates explicit blank fields from unobserved fields, and
+checks compound field presence, calendar intervals, same-unit quantities,
+same-field standard ratios and complete scoped ledgers. Generic cross-unit
+comparison remains excluded under the existing boundary. The registered
+document adapter independently verifies the original and reversed candidate
+orders before HDS evaluates the observation. The [paired eight-item
+diagnostic](diagnostics/typed-field-memory.json) and complete 10,034-input
+proposal regression do not replace full-cohort validation.
+
+資料原文だけから項目・型・位置を構文化して検証し、コアの判断に返す。
+欠落を偽と置換せず、既存の単位境界を保持する。
