@@ -38,7 +38,7 @@ class SequenceComparisonTest(unittest.TestCase):
         self.assertFalse(find("Pathogen-related experiment. "+self.question,self.choices))
 
     def test_core_adopts_only_unique_proof(self):
-        result=判断({"問い":self.question,"候補":list(self.choices)},科学モジュール=True)
+        result=判断({"問い":self.question,"候補":list(self.choices)},科学モジュール=True, 科学プロファイル="development")
         self.assertEqual(result["状態"],"COMMIT")
         self.assertEqual(result["採用"]["本文"],self.choices[1])
         self.assertEqual(result["科学計算根拠"]["law"],"reference_sequence_statistical_comparison")

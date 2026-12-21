@@ -39,10 +39,10 @@ class FrameTest(unittest.TestCase):
 
     def test_verified_and_rechecked(self):
         query = {"問い": self.stem, "候補": list(self.groups)}
-        result = 判断(query, 科学モジュール=True)
+        result = 判断(query, 科学モジュール=True, 科学プロファイル="development")
         self.assertEqual(result["採用"]["本文"], self.groups[0])
         self.assertEqual(result["科学計算根拠"]["law"], "ideal_two_site_point_group")
         with patch("nanodora.scientific._R8", ()):
-            baseline = 判断(query, 科学モジュール=True)
+            baseline = 判断(query, 科学モジュール=True, 科学プロファイル="development")
         self.assertIsNone(baseline.pop("科学計算根拠"))
         self.assertEqual(baseline, 判断(query))

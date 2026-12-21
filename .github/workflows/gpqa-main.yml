@@ -1,5 +1,5 @@
 name: GPQA Main full E2E (448)
-# science-6r16: rerun all 448 unmodified inputs with paced retrieval and verified source-bound relation proofs.
+# science-general-1: replace obsolete development-profile runs with the public general profile.
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: gpqa-main-full
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   evaluate:
@@ -106,7 +106,7 @@ jobs:
           from concurrent.futures import ProcessPoolExecutor, as_completed
           from pathlib import Path
           import nanodora, minidora
-          from nanodora.scientific import VERSION
+          from nanodora.general_science import VERSION
           from run_modules_live import infer, WORKERS
 
           ROOT = Path(__file__).resolve().parent
@@ -123,6 +123,7 @@ jobs:
 
           def one(row):
               result = infer(row['question'], tuple(row['choices']))
+              assert result['science_profile'] == 'general'
               for prefix in ('', 'off_'):
                   state, choice = result[prefix+'status'], result[prefix+'choice']
                   assert state in ('COMMIT', 'SUSPEND')
@@ -213,6 +214,9 @@ jobs:
                                   with_final_references=int(row['final_refs'] > 0)))
               providers.update(row['provider_status'])
               queries.update(row['live_queries'])
+              queries.update(reference_budget_skips=row['reference_budget_skips'],
+                             exact_query_cache_hits=row['query_cache_hits'],
+                             filtered_reference_count=row['filtered_reference_count'])
               if row['module_law']:
                   laws[row['module_law']] += 1
           complete = ledger['state'] == 'SEALED_UNSCORED' and len(rows) == 448 and not ledger['failures_by_row']
@@ -221,7 +225,8 @@ jobs:
                         core_correct=scores['core_correct'], accuracy_percent=100*scores['correct']/448 if complete else None,
                         target_448_correct_reached=bool(complete and scores['correct']==448),
                         module_version=ledger['module_version'], workers=ledger['workers'], shuffle_seed=0,
-                        execution='fresh_direct_e2e', public_entrypoint='nanodora.判断', cpu_only=True, external_ai=False, prior_run_reuse=False,
+                        execution='fresh_direct_e2e', science_profile='general', legacy_dispatch_enabled=False,
+                        historical_cohort_exposed=True, public_entrypoint='nanodora.判断', cpu_only=True, external_ai=False, prior_run_reuse=False,
                         dataset_sha256='acdeeac8f622267f2cd727d7d474202ea08dec80f7d3c3593b3ef8644f19b8e3',
                         diamond_dataset_sha256='41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305',
                         source_commit=os.environ['GITHUB_SHA'], run_id=os.environ['GITHUB_RUN_ID'],

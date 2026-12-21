@@ -13,7 +13,7 @@ class ScientificModulesTest(unittest.TestCase):
     def test_opt_in_and_core_adopts_proof(self):
         request = {"問い": self.ideal, "候補": list(self.choices)}
         off = 判断(request)
-        on = 判断(request, 科学モジュール=True)
+        on = 判断(request, 科学モジュール=True, 科学プロファイル="development")
         self.assertEqual(off["状態"], "SUSPEND")
         self.assertEqual(on["状態"], "COMMIT")
         self.assertEqual(on["採用"]["本文"], "49.2 L")
@@ -40,7 +40,7 @@ class ScientificModulesTest(unittest.TestCase):
             "問い": "Which pump moves water?", "候補": ["Pump A", "Pump B"],
             "資料": [{"識別子": "workshop", "本文": "Pump B moves water."}],
         }
-        off, on = 判断(r), 判断(r, 科学モジュール=True)
+        off, on = 判断(r), 判断(r, 科学モジュール=True, 科学プロファイル="development")
         self.assertIsNone(on.pop("科学計算根拠"))
         self.assertEqual(off, on)
 
@@ -55,7 +55,7 @@ class ScientificModulesTest(unittest.TestCase):
         r = {"問い": self.ideal, "候補": list(self.choices)}
         proof = verified_calculation(self.ideal, self.choices)
         with patch("nanodora.scientific.verified_calculation", side_effect=((proof,), ())):
-            on = 判断(r, 科学モジュール=True)
+            on = 判断(r, 科学モジュール=True, 科学プロファイル="development")
         self.assertIsNone(on.pop("科学計算根拠"))
         self.assertEqual(判断(r), on)
 
@@ -73,7 +73,7 @@ class ScientificModulesTest(unittest.TestCase):
         for question, answers in cases:
             with self.subTest(question=question):
                 self.assertIsNone(verified_calculation(question, answers))
-                on = 判断({"問い": question, "候補": list(answers)}, 科学モジュール=True)
+                on = 判断({"問い": question, "候補": list(answers)}, 科学モジュール=True, 科学プロファイル="development")
                 self.assertIsNone(on["科学計算根拠"])
 
     def test_three_other_laws(self):

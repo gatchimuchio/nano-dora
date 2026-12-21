@@ -518,7 +518,7 @@ class ScientificCore(HDS駆動コア):
         # A verified typed proposition has the same proposal/verification
         # boundary as a computed proof; unlike overlap, it must identify an
         # explicit source witness and survive the candidate-order check.
-        references = tuple(kwargs.get("初期参照", ()))
+        references = tuple(kwargs.get("初期参照", ())) if _同入力基準 is not None else ()
         proposal = self.module_action(kernel, 問合せ, choices, references=references)
         if proposal is not None:
             return self._execute_with_science(問合せ, choices, proposal, kwargs, _同入力基準)

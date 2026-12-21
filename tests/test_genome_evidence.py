@@ -36,6 +36,6 @@ class EvidenceTest(unittest.TestCase):
             self.assertFalse(find(self.question, (*self.options, other)))
 
     def test_verified_api(self):
-        result = 判断({"問い": self.question, "候補": list(self.options)}, 科学モジュール=True)
+        result = 判断({"問い": self.question, "候補": list(self.options)}, 科学モジュール=True, 科学プロファイル="development")
         self.assertEqual(result["採用"]["本文"], "Complementary DNA")
         self.assertEqual(result["科学計算根拠"]["law"], "genome_evidence_class")

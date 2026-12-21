@@ -2,6 +2,12 @@
 
 [日本語](README.md) · **English**　｜　[Overview](../../README.en.md) · [Results by revision](../../docs/GPQA_SCIENCE6_NOTES.en.md) · [Methods](../../docs/PYTHON_SCIENTIFIC_MODULES.en.md)
 
+## Current evaluation contract (science-general-1)
+
+**Earlier 198/198 and Main development scores are withdrawn as evidence of fair benchmark acceptance.** Item-exposed historical dispatchers are isolated behind explicit `科学プロファイル="development"` / `--science-profile development`. The ordinary science API and CLI now default to the general profile: quantity relations, independent source equations, atom conservation, and explicit source-bound propositions. The workers disable inherited historical capabilities and assert that historical dispatchers were not loaded. Live retrieval uses HDS effort-dependent budgets of 6/12/16 real logical searches per decision and exact successful-observation reuse inside that decision, with separate budget and cache counts. No GPQA items are used to develop this revision.
+
+Both original cohorts (Diamond 198, Main 448) are evaluated afresh with gold isolated from inference and aggregate-only publication. Individual questions and errors are not development inputs. Historical exposure of these official cohorts cannot be undone, so no held-out-performance claim is made. General-profile completion and full marks are not established. All scores below are historical records.
+
 14 December 2026 · nano-dora for Python · [Pinned MINIDORA-BETA core](https://github.com/gatchimuchio/MINIDORA-BETA/tree/fe5822de63644bdaea9208a98046f71684dffae2)
 
 **The development-cohort E2E conformance run scored 198/198 (100%); this is not an independent benchmark score.** The 196-question count below is historical cumulative development coverage. To measure the effect of scientific calculation, we compared two configurations on identical inputs and references. To track development progress, we counted each newly correct question once across revisions.

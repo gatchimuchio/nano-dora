@@ -86,6 +86,10 @@ _unit(("GHz",), _FREQUENCY, 10 ** 9)
 _unit(("THz",), _FREQUENCY, 10 ** 12)
 _unit(("PHz",), _FREQUENCY, 10 ** 15)
 _unit(("s",), (0, 0, 1, 0, 0, 0), words=("second", "seconds"))
+_unit(("min",), (0, 0, 1, 0, 0, 0), 60, words=("minute", "minutes"))
+_unit(("h",), (0, 0, 1, 0, 0, 0), 3600, words=("hour", "hours"))
+_unit(("W",), (1, 2, -3, 0, 0, 0), words=("watt", "watts"))
+_unit(("kW",), (1, 2, -3, 0, 0, 0), 1000)
 _unit(("J",), _ENERGY, words=("joule", "joules"))
 _unit(("kJ",), _ENERGY, 1000)
 _unit(("eV",), _ENERGY, "1.602176634e-19", words=("electronvolt", "electronvolts", "electron volt", "electron volts"))
@@ -223,6 +227,23 @@ _FAMILIES = (
             "k":Role(_SPRING_CONSTANT, ("spring constant", "stiffness", "k"), "N/m"),
             "x":Role(_LENGTH, ("extension", "displacement magnitude", "compression", "x"), "m")},
            (("linear_spring_energy", Fraction(1,2), {"e":1,"k":-1,"x":-2}),)),
+    Family(r"(?:(?:an?|the) )?(?:constant mass|constant-mass) (?:object|body|cart|particle)", r"(?:object|body|cart|particle)",
+           {"f":Role(_FORCE, ("net force", "force", "F"), "N"), "m":_OBJECT_MASS, "a":_ACCEL},
+           (("newton_second_law", Fraction(1), {"f":1,"m":-1,"a":-1}),)),
+    Family(r"(?:(?:an?|the) )?(?:steady DC|direct current) (?:circuit|load)", r"(?:circuit|load)",
+           {"p":Role((1,2,-3,0,0,0), ("electric power", "power", "P"), "W"),
+            "u":Role(_VOLTAGE, ("potential difference", "voltage", "U", "V"), "V"),
+            "i":Role(_CURRENT, ("electric current", "current", "I"), "A")},
+           (("steady_electrical_power", Fraction(1), {"p":1,"u":-1,"i":-1}),)),
+    Family(r"(?:(?:an?|the) )?(?:homogeneous|well-mixed) solution", r"(?:(?:homogeneous|well-mixed) )?solution",
+           {"c":Role((0,-3,0,0,1,0), ("molar concentration", "concentration", "C"), "mol/m^3"),
+            "n":Role(_AMOUNT, ("amount of solute", "amount", "moles", "n"), "mol"),
+            "v":Role(_VOLUME, ("solution volume", "volume", "V"), "m^3")},
+           (("molar_concentration_definition", Fraction(1), {"c":1,"v":1,"n":-1}),)),
+    Family(r"(?:(?:an?|the) )?(?:periodic oscillator|periodic signal)", r"(?:oscillator|signal)",
+           {"f":Role(_FREQUENCY, ("frequency", "f"), "Hz"),
+            "t":Role((0,0,1,0,0,0), ("period", "T"), "s")},
+           (("frequency_period_reciprocal", Fraction(1), {"f":1,"t":1}),)),
     Family(r"(?:(?:an?|the) )?(?:monochromatic|sinusoidal) (?:sound )?wave",
            r"(?:(?:monochromatic|sinusoidal|sound) )?wave",
            {"v":Role(_SPEED, ("phase speed", "wave speed", "v"), "m/s"),

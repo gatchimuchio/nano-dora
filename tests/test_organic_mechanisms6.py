@@ -135,7 +135,7 @@ class OrganicMechanisms(unittest.TestCase):
         def module(text):
             return lambda _,choices: ((choices.index(text),text,text,None,("proof",)),)
         with patch("nanodora.scientific._SUPPLEMENTAL",((module("one"),"t"),(module("two"),"t"))):
-            out=判断(r,科学モジュール=True)
+            out=判断(r,科学モジュール=True, 科学プロファイル="development")
             self.assertIsNone(out.pop("科学計算根拠"))
             self.assertEqual(out,判断(r))
 
@@ -144,7 +144,7 @@ class OrganicMechanisms(unittest.TestCase):
         r={"問い":q,"候補":["one","two","three"]}
         unstable=lambda _,c: ((0,"position","x",None,("fixed_position",)),)
         with patch("nanodora.scientific._SUPPLEMENTAL",((unstable,"test"),)):
-            res=判断(r,科学モジュール=True)
+            res=判断(r,科学モジュール=True, 科学プロファイル="development")
             self.assertIsNone(res["科学計算根拠"])
 
 

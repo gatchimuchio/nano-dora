@@ -19,7 +19,7 @@ class BornTest(unittest.TestCase):
         proof = verified_calculation(q, self.choices)
         self.assertEqual(proof.value_kind, "probability")
         self.assertAlmostEqual(proof.value, 2/7)
-        with_module = 判断({"問い": q, "候補": list(self.choices)}, 科学モジュール=True)
+        with_module = 判断({"問い": q, "候補": list(self.choices)}, 科学モジュール=True, 科学プロファイル="development")
         self.assertEqual(with_module["採用"]["本文"], "2/7")
 
     def test_joint_and_scope(self):

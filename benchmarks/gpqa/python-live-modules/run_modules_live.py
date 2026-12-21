@@ -6,13 +6,14 @@ import multiprocessing as mp
 import os
 import platform
 import random
+import sys
 import time
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from pathlib import Path
 
 from nanodora import 判断
-from nanodora.scientific import VERSION
+from nanodora.general_science import VERSION
 from nanodora.live_science import LiveScientificReferences as Live, normalized
 
 ROOT = Path(__file__).resolve().parent
@@ -26,6 +27,10 @@ def infer(question, choices):
     started = time.monotonic()
     judged = 判断({"問い": question, "候補": list(choices)},
                 科学モジュール=True, 科学外部参照=True)
+    assert judged["科学外部参照観測"]["science_profile"] == "general"
+    assert not any(m == "nanodora.scientific" or m == "nanodora.legacy_contract"
+                   or m.startswith("nanodora._legacy80") or m.startswith("minidora.科学専門能力")
+                   for m in sys.modules), "Historical evaluator loaded in the general inference worker"
     proof = judged["科学計算根拠"]
     return {
         "status": judged["状態"],
@@ -52,7 +57,7 @@ def main(resume=None, output=OUT):
     assert len(items) == 198
     started = time.monotonic()
     rows = {}
-    code_sha = hashlib.sha256(Path(__import__("nanodora.scientific", fromlist=["__file__"]).__file__).read_bytes()).hexdigest()
+    code_sha = hashlib.sha256(Path(__import__("nanodora.general_science", fromlist=["__file__"]).__file__).read_bytes()).hexdigest()
     prior_seconds = 0.0
     segments = []
     if resume is not None:

@@ -16,6 +16,7 @@ import multiprocessing
 import os
 from pathlib import Path
 import random
+import sys
 import time
 
 DATASET_SHA="41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305"
@@ -68,6 +69,9 @@ def one(row):
     assert digest(canonical([row["question"],row["choices"]]))==row["input_sha256"]
     assert isinstance(row["choices"],list) and len(row["choices"])==4
     result=判断({"問い":row["question"],"候補":row["choices"]},科学モジュール=True)
+    assert not any(m=="nanodora.scientific" or m=="nanodora.legacy_contract"
+                   or m.startswith("nanodora._legacy80") or m.startswith("minidora.科学専門能力")
+                   for m in sys.modules), "Historical evaluator loaded in the general inference worker"
     state=result["状態"]
     choice=(result["採用"] or {}).get("ラベル")
     assert state in ("COMMIT","SUSPEND")
@@ -78,7 +82,7 @@ def one(row):
 
 
 def predict(inputs,output,workers):
-    from nanodora.scientific import VERSION
+    from nanodora.general_science import VERSION
     assert os.environ.get("PYTHONHASHSEED")=="0"
     assert 1<=workers<=16
     before=sources()
@@ -120,7 +124,8 @@ def score(inputs,key,predictions,output):
             laws[row["law"]]+=1
     assert sum(total.values())==SIZE
     report={
-        "benchmark":"GPQA Diamond","scope":"fresh reference-free CPU-only local scientific-module route",
+        "benchmark":"GPQA Diamond","scope":"fresh reference-free CPU-only general scientific-module route",
+        "science_profile":"general","legacy_dispatch_enabled":False,"historical_cohort_exposed":True,
         "state":"COMPLETED","requested":SIZE,"completed":SIZE,
         **dict(total),"accuracy_percent":100*total["correct"]/SIZE,
         "target_198_correct_reached":total["correct"]==SIZE,

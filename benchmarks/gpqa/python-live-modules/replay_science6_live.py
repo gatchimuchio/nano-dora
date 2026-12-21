@@ -38,7 +38,7 @@ def apply_case(folder, index, question, choices, digest):
         specialist = ScientificCore(HDSコンパイラ=compiler, 最大作用回数=40)
         return specialist.選択実行(text, options, _同入力基準=baseline, 初期参照=references, カーネル正本=kernel)
 
-    response = 判断({"問い": question, "候補": list(choices)}, 科学モジュール=True, _実行構成=run)
+    response = 判断({"問い": question, "候補": list(choices)}, 科学モジュール=True, 科学プロファイル="development", _実行構成=run)
     status = response["状態"]
     label = None if response["採用"] is None else response["採用"]["ラベル"]
     proof = response["科学計算根拠"]

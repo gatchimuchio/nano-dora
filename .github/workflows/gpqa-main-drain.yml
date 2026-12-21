@@ -36,7 +36,11 @@ jobs:
           def version(ref):
               if ref != 'main' and not re.fullmatch(r'[0-9a-f]{40}',ref):
                   raise SystemExit('Invalid commit identity')
-              doc = api(f'repos/{repo}/contents/python/nanodora/scientific.py?ref={ref}')
+              try:
+                  doc = api(f'repos/{repo}/contents/python/nanodora/general_science.py?ref={ref}')
+              except subprocess.CalledProcessError:
+                  # Historical commits predate the general profile.
+                  doc = api(f'repos/{repo}/contents/python/nanodora/scientific.py?ref={ref}')
               source = base64.b64decode(doc['content']).decode()
               matches = re.findall(r'^VERSION = "(science-[A-Za-z0-9.-]+)"\s*$', source, re.M)
               if len(matches) != 1:

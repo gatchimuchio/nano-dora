@@ -29,23 +29,33 @@ def _normal(text):
     return " ".join(re.findall(r"\w+", text.casefold()))
 
 
-def prove_reference_relations(question, choices, references):
-    choices = tuple(choices)
-    if len(choices) != len(set(choices)) or not references or len(references) > 256:
-        return None
+def independent_records(question, references):
+    """Reject evaluation-derived or duplicated/conflicting observations.
+    Never rely on a source that repeats the entire posed question.
+    """
+    if len(references) > 256:
+        return ()
     q = _normal(question)
     records = {}
     for record in references:
-        if not unscoped(record) or not 0 < record.信頼 <= 1 or len(record.内容) > 120000:
+        if not 0 < record.信頼 <= 1 or len(record.内容) > 120000:
             continue
         if _EVAL_SOURCE.search(record.対象 + " " + record.由来 + " " + record.内容):
             continue
         if q and f" {q} " in f" {_normal(record.内容)} ":
             continue
-        previous = records.get(record.識別子)
-        if previous is not None and previous != record:
-            return None
+        old = records.get(record.識別子)
+        if old is not None and old != record:
+            return ()
         records[record.識別子] = record
+    return tuple(records.values())
+
+
+def prove_reference_relations(question, choices, references):
+    choices = tuple(choices)
+    if len(choices) != len(set(choices)) or not references or len(references) > 256:
+        return None
+    records = {r.識別子:r for r in independent_records(question, references) if unscoped(r)}
     if not records:
         return None
     # Preparse the question and options before extracting evidence, preventing

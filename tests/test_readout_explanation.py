@@ -31,7 +31,7 @@ class ReadoutExplanationTest(unittest.TestCase):
             self.assertFalse(find(self.question,(*self.choices[:3],alt)))
 
     def test_core_adopts_conditional_result(self):
-        result=判断({"問い":self.question,"候補":list(self.choices)},科学モジュール=True)
+        result=判断({"問い":self.question,"候補":list(self.choices)},科学モジュール=True, 科学プロファイル="development")
         self.assertEqual(result["状態"],"COMMIT")
         self.assertEqual(result["採用"]["本文"],self.choices[3])
         self.assertEqual(result["科学計算根拠"]["law"],"conditional_readout_explanatory_scope")

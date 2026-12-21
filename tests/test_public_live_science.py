@@ -36,7 +36,7 @@ class PublicLiveScienceTest(unittest.TestCase):
             result = 判断(self.request, 科学モジュール=True, 科学外部参照=True)
             self.assertEqual(result['状態'], 'COMMIT')
             self.assertEqual(result['採用']['本文'], '49.2 L')
-            self.assertEqual(result['科学計算根拠']['law'], 'ideal_gas_volume')
+            self.assertEqual(result['科学計算根拠']['law'], 'ideal_gas_equation')
             self.assertIn('off_choice', result['科学外部参照観測'])
             out = StringIO()
             self.assertEqual(_実行(StringIO(json.dumps(self.request)+'\n'), out,
@@ -65,6 +65,24 @@ class PublicLiveScienceTest(unittest.TestCase):
             self.assertEqual(diag.状態, '失敗')
             self.assertEqual(provider.blocked, 1)
             factory.return_value.検索診断.assert_not_called()
+
+    def test_actual_query_budget_and_cache_are_per_decision(self):
+        with patch('nanodora.live_science.一般知識参照供給器') as factory:
+            factory.return_value._供給器群=[]
+            factory.return_value.検索診断.return_value=((),参照取得診断("topic","mock","空",0,1))
+            provider=LiveScientificReferences("A long unrelated question?")
+            provider.query_limit=2
+            provider.検索診断("topic alpha")
+            provider.検索診断("topic alpha")
+            provider.検索診断("topic beta")
+            value,diag=provider.検索診断("topic gamma")
+            self.assertEqual(factory.return_value.検索診断.call_count,2)
+            self.assertEqual(provider.query_cache_hits,1)
+            self.assertEqual(provider.budget_skips,1)
+            self.assertEqual(diag.状態,"失敗")
+            next_request=LiveScientificReferences("Another long question?")
+            next_request.検索診断("topic alpha")
+            self.assertEqual(factory.return_value.検索診断.call_count,3)
 
 if __name__ == '__main__':
     unittest.main()

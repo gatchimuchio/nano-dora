@@ -78,7 +78,7 @@ class GeneralRelations(unittest.TestCase):
 
     def test_public_api_same_input_order(self):
         q='Three planets have orbital periods of 12, 15, and 18 days. What is the periodicity of a triple transit?'
-        r=判断({'問い':q,'候補':['60 days','180 days','360 days']},科学モジュール=True)
+        r=判断({'問い':q,'候補':['60 days','180 days','360 days']},科学モジュール=True, 科学プロファイル="development")
         self.assertEqual(r['採用']['本文'],'180 days');self.assertEqual(r['科学計算根拠']['law'],'commensurate_orbital_period_recurrence')
 
 if __name__=='__main__':unittest.main()

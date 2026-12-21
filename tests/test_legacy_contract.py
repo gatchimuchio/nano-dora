@@ -18,14 +18,14 @@ class LegacyContractTest(unittest.TestCase):
         old = original.科学専門能力解決(q, choices)
         self.assertEqual((old.index, old.value), (0, "gamma B"))
         self.assertEqual(legacy_result(q, choices)[:4], (0, old.solver, old.value, "legacy-expression"))
-        on = 判断(self.request, 科学モジュール=True)
+        on = 判断(self.request, 科学モジュール=True, 科学プロファイル="development")
         self.assertEqual(on["状態"], "COMMIT")
         self.assertEqual(on["採用"]["本文"], choices[0])
         self.assertIn(f"MINIDORA80:{LEGACY80}", on["科学計算根拠"]["trace"])
 
     def test_supplement_cannot_displace_canonical_decision(self):
         with patch("nanodora.scientific.verified_calculation") as later:
-            result = 判断(self.request, 科学モジュール=True)
+            result = 判断(self.request, 科学モジュール=True, 科学プロファイル="development")
         later.assert_not_called()
         self.assertEqual(result["採用"]["ラベル"], "A")
 
@@ -38,6 +38,6 @@ class LegacyContractTest(unittest.TestCase):
     def test_no_effect_for_unrelated_fallback(self):
         request = {"問い": "Which pump moves water?", "候補": ["Pump A", "Pump B"],
                    "資料": [{"識別子": "workshop", "本文": "Pump B moves water."}]}
-        enabled = 判断(request, 科学モジュール=True)
+        enabled = 判断(request, 科学モジュール=True, 科学プロファイル="development")
         self.assertIsNone(enabled.pop("科学計算根拠"))
         self.assertEqual(enabled, 判断(request))
