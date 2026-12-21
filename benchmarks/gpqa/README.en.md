@@ -4,7 +4,22 @@
 
 14 December 2026 · nano-dora for Python · [Pinned MINIDORA-BETA core](https://github.com/gatchimuchio/MINIDORA-BETA/tree/fe5822de63644bdaea9208a98046f71684dffae2)
 
-**Across development runs, nano-dora answered 196 of 198 questions correctly at least once.** To measure the effect of scientific calculation, we compared two configurations on identical inputs and references. To track development progress, we counted each newly correct question once across revisions.
+**The latest full-cohort E2E run scored 198/198 (100%).** The 196-question count below is historical cumulative development coverage. To measure the effect of scientific calculation, we compared two configurations on identical inputs and references. To track development progress, we counted each newly correct question once across revisions.
+
+<a name="e2e-r9"></a>
+
+## December 21, 2026: science-6r9 perfect full-cohort E2E
+
+[GitHub Actions run](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [Aggregate report](../../docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json). Source commit `a34945f4eb63ee222a631128152dd06972897041`. The run verified the original dataset SHA-256, shuffled choices, isolated answer keys, executed all 198 questions afresh, scored independently, passed the 198/198 gate and committed the aggregate report to main. CPU only, no external AI, no prediction reuse, 12 workers, 2273.205 seconds of inference. No exclusions, incorrect answers, abstentions or execution failures.
+
+| Domain / 分野 | Questions | Core only | E2E |
+| --- | ---: | ---: | ---: |
+| Biology | 19 | 5 | 19 |
+| Chemistry | 93 | 13 | 93 |
+| Physics | 86 | 21 | 86 |
+| Total | **198** | **39** | **198** |
+
+Live retrieval was enabled and 193 questions retained final references. Provider diagnostics recorded 2,119 acquisitions from Europe PMC, 39 from Crossref and 21 from Wikipedia, with 45, 6,525 and 6,346 failures respectively. Successful retrieval was observed after the transport-state repair; this is not a claim that every query succeeded or that external results are time-invariant. This run is separate from the 197/198 offline measurement and historical cumulative coverage.
 
 <a name="paired"></a>
 
@@ -86,10 +101,10 @@ The original, SHA-256-verified Diamond cohort was executed from scratch on a sin
 | Before change (main 7abc6cb) | 195 | 0 | 3 |
 | science-6r9 | **197** | 0 | 1 |
 
-All 198 selections were compared; none of the existing correct decisions regressed, and two abstentions became correct. Physics 86/86, chemistry 93/93, biology 18/19. The remaining question concerns an infection experiment; no dedicated experimental diagnostic rule was added. The acceptance target remains **198/198**, not an exclusion-adjusted perfect score. This is distinct from the previous cumulative and live-reference measurements.
+All 198 selections were compared; none of the existing correct decisions regressed, and two abstentions became correct. Physics 86/86, chemistry 93/93, biology 18/19. The remaining question concerns an infection experiment; no dedicated experimental diagnostic rule was added. The offline-only target of **198/198** was not met; exclusions are not a perfect score. This is distinct from the previous cumulative and live-reference measurements.
 
 [Aggregate report](2026-12-21-science6r9-ALL198-OFFLINE.json) · [Separated inference/scoring script](offline_full.py) · [CI](../../.github/workflows/gpqa-offline.yml). CI isolates inference in a network namespace and separates the key using an unprivileged user. Only aggregate evidence is retained. The full-score CI gate requires 198 correct.
 
 ### Live-reference execution environment defect
 
-The [latest full-cohort GitHub Actions record](../../docs/github-actions-evidence/reports/50560181319/gpqa-diamond-full-attempt-1.json) shows 195 correct, three abstentions, and 54,249 failed provider diagnostics. The runner sealed its program directory as root-owned and read-only to the inference user, while the old cooldown wrapper attempted to create mutable state beside the program. Cooldown state now lives in a private writable directory owned by the executing UID. Read-only program placement and HTTP 429 behavior were verified with synthetic transport tests; live retrieval recovery on actual benchmark data has not been measured and is not included in the offline 197 result.
+The [pre-repair full-cohort GitHub Actions record](../../docs/github-actions-evidence/reports/50560181319/gpqa-diamond-full-attempt-1.json) shows 195 correct, three abstentions, and 54,249 failed provider diagnostics. The runner sealed its program directory as root-owned and read-only to the inference user, while the old cooldown wrapper attempted to create mutable state beside the program. Cooldown state now lives in a private writable directory owned by the executing UID. Read-only program placement and HTTP 429 behavior were verified with synthetic transport tests; the subsequent [full-cohort E2E run](#e2e-r9) measured actual retrieval and scored 198/198, separate from the offline 197 result.

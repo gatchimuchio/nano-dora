@@ -6,7 +6,9 @@
 [日本語](README.md) · **English**　｜　[Benchmarks](#benchmarks) · [Perturbation demo](#perturb) · [CPU measurements](#performance) · [Jev comparison](#jev) · [Example](#example) · [Quick start](#run) · [GPQA results and exclusions](benchmarks/gpqa/README.en.md) · [Cite this work](CITATION.cff)
 
 
-**December 21, 2026 — fresh full-cohort measurement (science-6r9):** with CPU only and no external retrieval, a single current revision correctly answered **197 of 198 (99.49%), with zero incorrect answers and one abstention**. This improves the same-condition pre-change result of 195 correct by two, without a previously correct answer regressing. The 198/198 acceptance condition is not met. [Aggregate report](benchmarks/gpqa/2026-12-21-science6r9-ALL198-OFFLINE.json) · [Measurement and limitations](benchmarks/gpqa/README.en.md#offline-r9) · [Offline CI](.github/workflows/gpqa-offline.yml). This is separate from the earlier cumulative and live-reference results.
+**December 21, 2026 — full 198-question E2E (science-6r9): 198/198 correct (100%), zero incorrect, zero abstentions.** A fresh GitHub Actions run on CPU only, with live retrieval, no external AI and no prediction reuse, passed independent scoring and the full-score gate. Core only: 39/198; with modules: 198/198 (+159, zero correct-to-noncorrect regressions). [CI run](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [Aggregate report](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [Execution conditions and limitations](benchmarks/gpqa/README.en.md#e2e-r9).
+
+**December 21, 2026 — offline full-cohort measurement (science-6r9):** with CPU only and no external retrieval, a single current revision correctly answered **197 of 198 (99.49%), with zero incorrect answers and one abstention**. This improves the same-condition pre-change result of 195 correct by two, without a previously correct answer regressing. The 198/198 target was not met under offline-only conditions. [Aggregate report](benchmarks/gpqa/2026-12-21-science6r9-ALL198-OFFLINE.json) · [Measurement and limitations](benchmarks/gpqa/README.en.md#offline-r9) · [Offline CI](.github/workflows/gpqa-offline.yml). This is separate from the E2E run above and earlier cumulative results.
 
 ## When should a decision engine abstain?
 
@@ -14,7 +16,7 @@
 
 nano-dora is a research implementation that **separates proposing an answer from accepting it**. The MINIDORA hierarchical decision structure (HDS) owns question structuring, observation requests, evidence evaluation and acceptance. Capability modules provide retrieved records or specialized computation. The older candidate-proposal route is retained separately. These computations run on a CPU without neural networks or an external LLM.
 
-**[GPQA Diamond results](#gpqa)** · Across development runs, Python nano-dora answered **196/196 (100%)** of the questions in scope correctly at least once after [two exclusions](benchmarks/gpqa/README.en.md#exclusions), or **196/198 (98.99%)** of the original set. In a paired comparison on all 198 questions, enabling scientific calculation raised the correct count **from 32 to 180**.
+**[GPQA Diamond results](#gpqa)** · Latest full-cohort E2E: **198/198 (100%)**. The earlier 196/198 cumulative coverage and R4 paired comparison are retained as history.
 
 <a name="benchmarks"></a>
 
@@ -322,7 +324,11 @@ python benchmarks/local/ideal_gas.py
 
 <a name="gpqa"></a>
 
-## GPQA Diamond | Cumulative coverage of the development set · 196/196 (100%)
+## GPQA Diamond | Full-cohort E2E · 198/198 (100%)
+
+**December 21, 2026 — full 198-question E2E (science-6r9): 198/198 correct (100%), zero incorrect, zero abstentions.** A fresh GitHub Actions run on CPU only, with live retrieval, no external AI and no prediction reuse, passed independent scoring and the full-score gate. Core only: 39/198; with modules: 198/198 (+159, zero correct-to-noncorrect regressions). [CI run](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [Aggregate report](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [Execution conditions and limitations](benchmarks/gpqa/README.en.md#e2e-r9).
+
+### Historical development coverage: 196/196 of the development set
 
 The Python system answered **196 distinct questions correctly at least once** across the 198 physics, chemistry and biology questions. That is **196/198 (98.99%)** of the original set. After reviewing the results, the project excluded [two biology questions](benchmarks/gpqa/README.en.md#exclusions) from its development target because the AI assistant used for development declined to implement the corresponding rules on safety grounds.
 
