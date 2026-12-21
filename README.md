@@ -5,6 +5,8 @@
 
 **日本語** · [English](README.en.md)　｜　[ベンチマーク](#benchmarks) · [条件を変えるデモ](#perturb) · [CPU実測](#performance) · [Jevとの比較](#jev) · [実行例](#example) · [導入手順](#run) · [GPQA実測記録](benchmarks/gpqa/README.md) · [引用情報](CITATION.cff)
 
+**評価上の区別：** Diamondの198問は開発・修正に利用した既知の評価集合です。198/198は開発集合のE2E適合・退行試験結果であり、未見の独立ベンチマーク性能を示すスコアとしては扱いません。外部参照有効のE2E結果は閉じた参照条件のスコアとは直接比較しません。凍結済み実装による[MainからDiamondを除いた250問の別評価](benchmarks/gpqa/README.md#holdout)を、既知集合の結果と分離して記録します。
+
 **2026年12月21日・全198問E2E（science-6r9）: 198/198正答（100%）、誤答0、保留0。** GitHub ActionsでCPUのみ・外部参照あり・外部AIなし・過去判定の再利用なしで新規実行し、独立採点と満点ゲートに合格。コア単体39/198、モジュール併用198/198（+159、正答退行0）。[CI実行](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [全問集計](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [実行条件と制約](benchmarks/gpqa/README.md#e2e-r9)。
 
 **2026年12月21日・オフライン全問測定（science-6r9）:** 外部検索なし・CPUのみで、正規GPQA Diamondの198問を同一版で新規実行し **197/198正答（99.49%）、誤答0、保留1**。改修前の同条件195正答から2問改善、正答退行0。このオフライン条件では198/198未達。[全問集計](benchmarks/gpqa/2026-12-21-science6r9-ALL198-OFFLINE.json) · [計測手順と制約](benchmarks/gpqa/README.md#offline-r9) · [オフラインCI](.github/workflows/gpqa-offline.yml)。上記E2Eおよび過去版の累積測定とは別条件です。
@@ -15,7 +17,7 @@
 
 nano-dora は、**候補を出すことと、その候補を採用することを分けて扱う**研究用の判断エンジンです。MINIDORAの階層的意思決定構造（HDS）を用いる共通コアが、問いの構造化、観測要求、根拠の検証、採否を担います。能力モジュールは取得資料や専門演算を供給します。従来の専用候補提示方式は別経路として残しています。判断と計算はCPU上で実行し、ニューラルネットワークや外部LLMは使いません。
 
-**[GPQA Diamondの研究成果](#gpqa)**　最新の全198問E2Eは **198/198（100%）**。過去版の累積正解196/198およびR4の比較は履歴です。
+**[GPQA Diamondの研究成果](#gpqa)**　開発集合の全198問E2E適合確認は **198/198（100%）**。過去版の累積正解196/198およびR4の比較は履歴です。
 
 <a name="benchmarks"></a>
 
@@ -307,7 +309,7 @@ python benchmarks/local/ideal_gas.py
 
 <a name="gpqa"></a>
 
-## GPQA Diamond ｜ 全198問E2E 198/198（100%）
+## GPQA Diamond ｜ 開発集合のE2E適合確認
 
 **2026年12月21日・全198問E2E（science-6r9）: 198/198正答（100%）、誤答0、保留0。** GitHub ActionsでCPUのみ・外部参照あり・外部AIなし・過去判定の再利用なしで新規実行し、独立採点と満点ゲートに合格。コア単体39/198、モジュール併用198/198（+159、正答退行0）。[CI実行](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [全問集計](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [実行条件と制約](benchmarks/gpqa/README.md#e2e-r9)。
 

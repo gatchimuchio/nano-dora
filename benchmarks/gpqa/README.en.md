@@ -4,7 +4,15 @@
 
 14 December 2026 · nano-dora for Python · [Pinned MINIDORA-BETA core](https://github.com/gatchimuchio/MINIDORA-BETA/tree/fe5822de63644bdaea9208a98046f71684dffae2)
 
-**The latest full-cohort E2E run scored 198/198 (100%).** The 196-question count below is historical cumulative development coverage. To measure the effect of scientific calculation, we compared two configurations on identical inputs and references. To track development progress, we counted each newly correct question once across revisions.
+**The development-cohort E2E conformance run scored 198/198 (100%); this is not an independent benchmark score.** The 196-question count below is historical cumulative development coverage. To measure the effect of scientific calculation, we compared two configurations on identical inputs and references. To track development progress, we counted each newly correct question once across revisions.
+
+<a name="holdout"></a>
+
+## Frozen implementation assessment: GPQA Main minus Diamond (250 questions)
+
+The Diamond questions were used during development, so 198/198 is a development-set conformance/regression result, not an independent unseen-question performance estimate. The original 448-question Main and 198-question Diamond CSVs are verified by SHA-256. Excluding all normalized question-string hashes shared with Diamond leaves 250 Main questions. Public repository evaluation records contain no identified development run on these 250 questions, but this does not establish absence of all past exposure. This is a custom disjoint assessment and is not an official Diamond score.
+
+The [separate scoring CI](../../.github/workflows/gpqa-holdout.yml) pins implementation commit `a34945f4eb63ee222a631128152dd06972897041`, executes all 250 afresh, and isolates answer keys from inference. There is no minimum-score gate. Live retrieval enabled; no external AI; CPU only. Any changes based on results would invalidate subsequent claims of independent assessment on that same subset. Scores are not directly comparable with evaluations using different retrieval conditions. Not yet scored.
 
 <a name="e2e-r9"></a>
 

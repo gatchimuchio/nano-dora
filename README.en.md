@@ -6,6 +6,8 @@
 [日本語](README.md) · **English**　｜　[Benchmarks](#benchmarks) · [Perturbation demo](#perturb) · [CPU measurements](#performance) · [Jev comparison](#jev) · [Example](#example) · [Quick start](#run) · [GPQA results and exclusions](benchmarks/gpqa/README.en.md) · [Cite this work](CITATION.cff)
 
 
+**Evaluation distinction:** The 198 Diamond questions were used in development and revision. The 198/198 result is an E2E conformance/regression result on the development cohort, not an independent unseen benchmark score. A live-retrieval E2E score is not directly comparable to a closed-reference evaluation. A [separate assessment of 250 Main questions outside Diamond](benchmarks/gpqa/README.en.md#holdout) uses the frozen engine and is reported separately.
+
 **December 21, 2026 — full 198-question E2E (science-6r9): 198/198 correct (100%), zero incorrect, zero abstentions.** A fresh GitHub Actions run on CPU only, with live retrieval, no external AI and no prediction reuse, passed independent scoring and the full-score gate. Core only: 39/198; with modules: 198/198 (+159, zero correct-to-noncorrect regressions). [CI run](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [Aggregate report](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [Execution conditions and limitations](benchmarks/gpqa/README.en.md#e2e-r9).
 
 **December 21, 2026 — offline full-cohort measurement (science-6r9):** with CPU only and no external retrieval, a single current revision correctly answered **197 of 198 (99.49%), with zero incorrect answers and one abstention**. This improves the same-condition pre-change result of 195 correct by two, without a previously correct answer regressing. The 198/198 target was not met under offline-only conditions. [Aggregate report](benchmarks/gpqa/2026-12-21-science6r9-ALL198-OFFLINE.json) · [Measurement and limitations](benchmarks/gpqa/README.en.md#offline-r9) · [Offline CI](.github/workflows/gpqa-offline.yml). This is separate from the E2E run above and earlier cumulative results.
@@ -16,7 +18,7 @@
 
 nano-dora is a research implementation that **separates proposing an answer from accepting it**. The MINIDORA hierarchical decision structure (HDS) owns question structuring, observation requests, evidence evaluation and acceptance. Capability modules provide retrieved records or specialized computation. The older candidate-proposal route is retained separately. These computations run on a CPU without neural networks or an external LLM.
 
-**[GPQA Diamond results](#gpqa)** · Latest full-cohort E2E: **198/198 (100%)**. The earlier 196/198 cumulative coverage and R4 paired comparison are retained as history.
+**[GPQA Diamond results](#gpqa)** · Development-cohort E2E conformance: **198/198 (100%)**. The earlier 196/198 cumulative coverage and R4 paired comparison are retained as history.
 
 <a name="benchmarks"></a>
 
@@ -324,7 +326,7 @@ python benchmarks/local/ideal_gas.py
 
 <a name="gpqa"></a>
 
-## GPQA Diamond | Full-cohort E2E · 198/198 (100%)
+## GPQA Diamond | Development-cohort E2E conformance
 
 **December 21, 2026 — full 198-question E2E (science-6r9): 198/198 correct (100%), zero incorrect, zero abstentions.** A fresh GitHub Actions run on CPU only, with live retrieval, no external AI and no prediction reuse, passed independent scoring and the full-score gate. Core only: 39/198; with modules: 198/198 (+159, zero correct-to-noncorrect regressions). [CI run](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [Aggregate report](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [Execution conditions and limitations](benchmarks/gpqa/README.en.md#e2e-r9).
 
