@@ -3,7 +3,7 @@
 name: GPQA Main revision queue
 on:
   workflow_run:
-    workflows: ['GPQA Main full E2E (448)']
+    workflows: ['GPQA Main full E2E (448)', 'GPQA Diamond full E2E (198)']
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -43,8 +43,9 @@ jobs:
                   raise SystemExit('Cannot establish module revision')
               return matches[0]
           runs = api(workflow + '/runs?branch=main&per_page=100')['workflow_runs']
-          if any(r['status'] != 'completed' for r in runs):
-              print('The full evaluator already has active or pending work; leave it unchanged.')
+          diamond = api(f'repos/{repo}/actions/workflows/gpqa-full.yml/runs?branch=main&per_page=100')['workflow_runs']
+          if any(r['status'] != 'completed' for r in runs + diamond):
+              print('A full evaluator already has active or pending work; leave it unchanged.')
               raise SystemExit(0)
           target = version('main')
           completed = [r for r in runs if r['status']=='completed']

@@ -92,7 +92,7 @@ from .two_body6 import find_two_body6
 from .validation_conventions_r4 import find_validation_conventions_r4
 
 
-VERSION = "science-6r13"
+VERSION = "science-6r14"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}

@@ -1,0 +1,23 @@
+{
+  "baseline": "science-6r13",
+  "baseline_ledger_sha256": "15352b529b01abe7fbedb5d42f31c03af4ab8414965ed7880aab39d100980838",
+  "benchmark": "GPQA Main",
+  "completed": 448,
+  "correct": 248,
+  "diamond_correct": 197,
+  "identical_row_results": true,
+  "incorrect": 2,
+  "non_diamond_correct": 51,
+  "note": "Offline regression only. No live-reference retrieval or performance is claimed. Live transport changes use provider-scoped serialized requests, minimum spacing, Retry-After, Wikipedia maxlag, and per-invocation successful GET JSON reuse; no prediction or cross-question source cache.",
+  "offline": true,
+  "prior_prediction_reuse": false,
+  "requested": 448,
+  "revision": "science-6r14",
+  "revision_ledger_sha256": "1e46bbc2b0c9a8719150f79719a89fa566849832329695bdbb8f164679125d40",
+  "suspended": 198,
+  "transport_source_sha256": {
+    "live_science.py": "78185c345885763f230f718ead2fed7b60598093425ec3c4a7673b7496756cee",
+    "live_transport_backoff.py": "d751f87589e04d5b839c2d7f95d9052cbae538d7ab8a36dc02abd5e02e8f5b8c",
+    "scientific.py": "9d5ccfa0edb8929badfb348dd7f9e3e0eb499b54cc78cb95c31df610dab78f6e"
+  }
+}

@@ -2,6 +2,7 @@
 """Public, input-independent composition of scientific calculation and live reference acquisition."""
 import re
 from collections import Counter
+from threading import Lock
 from minidora.HDS参照 import HDS参照検索
 from minidora.HDS選択継承循環 import 参照成果名, 回答成果名
 from minidora.HDS駆動コア import HDS駆動コア
@@ -26,12 +27,23 @@ class LiveScientificReferences:
             Crossref有効=True, Wikipedia言語=("en",), timeout=8.0,
             最大本文文字数=6000, 並列=True, 最大並列=4,
         )
+        self.transport_stats = Counter()
+        self._transport_lock = Lock()
+        # Counters are diagnostic only, not an input to any decision.
         for leaf in self.base._供給器群:
-            leaf._get_json = wrap(leaf._get_json, leaf.名称)
+            # Use this public project's repository as contact URL; do not
+            # invent a mailto address or transmit a private user identity.
+            leaf.user_agent = "nano-dora/0.2 (https://github.com/gatchimuchio/nano-dora; scientific reference client)"
+            leaf._get_json = wrap(leaf._get_json, leaf.名称,
+                                  lambda event, name=leaf.名称: self._count_transport(name,event))
         self.question = normalized(question)
         self.status = Counter()
         self.children = Counter()
         self.blocked = 0
+
+    def _count_transport(self, provider, event):
+        with self._transport_lock:
+            self.transport_stats[f"{provider}:{event}"] += 1
 
     def 検索診断(self, query, limit=8):
         query = " ".join(str(query).split())
@@ -74,6 +86,10 @@ def execute_live_science(compiler, text, options):
     metrics["off_status"] = final.終端.value
     specialist = ScientificCore(HDSコンパイラ=compiler, 最大作用回数=40)
     result = specialist.選択実行(text, options, _同入力基準=final, 初期参照=references, カーネル正本=kernel)
-    metrics.update(live_queries=dict(provider.status), provider_status=dict(provider.children),
-                   full_question_queries_blocked=provider.blocked)
+    transport = dict(getattr(provider, "transport_stats", {}))
+    providers = dict(provider.children)
+    providers.update({f"transport:{key}": value for key,value in transport.items()})
+    metrics.update(live_queries=dict(provider.status), provider_status=providers,
+                   full_question_queries_blocked=provider.blocked,
+                   transport_activity=transport)
     return result, metrics

@@ -13,7 +13,7 @@ WORKFLOW=Path(__file__).resolve().parents[1]/'.github/workflows/gpqa-main-drain.
 
 
 class MainRevisionQueue(unittest.TestCase):
-    def run_script(self, status, measured, current):
+    def run_script(self, status, measured, current, diamond_status="completed"):
         raw=WORKFLOW.read_text()
         script=re.search(r"^          python - <<'PY'\n(.*?)^          PY$",raw,re.M|re.S)[1]
         script='\n'.join(line[10:] for line in script.splitlines())
@@ -21,7 +21,7 @@ class MainRevisionQueue(unittest.TestCase):
         def gh_response(args, text):
             url=args[-1]
             if '/runs?' in url:
-                return json.dumps({'workflow_runs':[{'status':status,'head_sha':tested}]})
+                return json.dumps({'workflow_runs':[{'status':diamond_status if 'gpqa-full.yml' in url else status,'head_sha':tested}]})
             if '/contents/' in url:
                 revision=current if url.endswith('ref=main') else measured
                 return json.dumps({'content':base64.b64encode(f'VERSION = "{revision}"\n'.encode()).decode()})
@@ -34,6 +34,9 @@ class MainRevisionQueue(unittest.TestCase):
     def test_preserve_queued_and_running(self):
         for status in ('queued','pending','in_progress','waiting'):
             self.assertEqual(self.run_script(status,'science-r1','science-r2'),[])
+
+    def test_preserve_active_diamond(self):
+        self.assertEqual(self.run_script("completed","science-r1","science-r2","in_progress"),[])
 
     def test_do_not_repeat_unchanged(self):
         self.assertEqual(self.run_script('completed','science-r1','science-r1'),[])
