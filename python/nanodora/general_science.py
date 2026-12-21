@@ -21,7 +21,7 @@ from .reference_reasoning import prove_reference_relations, independent_records
 from .reasoning_memory import unscoped
 from .general_chemistry import match as balance_equation
 
-VERSION = "science-general-1"
+VERSION = "science-general-2"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:汎用科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -71,7 +71,7 @@ def _derive(kernel, question, choices, references):
                 return None
             results.append((matches[0], "source_equation_network", str(observation.value), _coherent_unit(observation.role.dimensions),
                             "exact-si", observation.trace))
-    if records and (fact := prove_reference_relations(question, choices, records)) is not None:
+    if (fact := prove_reference_relations(question, choices, records)) is not None:
         results.append((fact.index, fact.law, fact.conclusion, None, "reference", fact.trace))
     # Disagreeing supported consequences cannot be turned into a chosen answer.
     if not results or len({r[0] for r in results}) != 1:
@@ -102,7 +102,10 @@ class GeneralScientificCore(HDS駆動コア):
         kwargs["カーネル正本"] = kernel
         refs = independent_records(問合せ, tuple(kwargs.get("初期参照", ())))
         kwargs["初期参照"] = refs
-        kwargs["既存能力継承"] = False
+        # Retain the frozen ordinary HDS/K3 relation/observation abilities.
+        # Historical *scientific* dispatchers remain excluded and the worker
+        # verifies that none of them were imported.
+        kwargs["既存能力継承"] = True
         proof = proposal(kernel, 問合せ, choices, refs)
         if proof is not None:
             # Exclude residuals tied to real candidate/quantity coordinates.

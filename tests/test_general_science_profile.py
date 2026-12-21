@@ -70,6 +70,22 @@ assert not any(m.startswith('nanodora._legacy80') for m in sys.modules)
         self.assertEqual(r["採用"]["本文"],"12 N")
         self.assertEqual(r["科学計算根拠"]["law"],"source_equation_network")
 
+    def test_composed_request_premises_and_definition_sources(self):
+        q="Copper is a metal. All metals are conductors. Which object is a conductor?"
+        c=["Ceramic","Copper","Cotton","Glass"]
+        r=判断({"問い":q,"候補":c},科学モジュール=True)
+        self.assertEqual(r["採用"]["本文"],"Copper")
+        self.assertTrue(all("current request" in t for t in r["科学計算根拠"]["trace"]))
+        # Unsupported context cannot be silently discarded into a simpler query.
+        r=判断({"問い":"Suppose this is fictional. "+q,"候補":c},科学モジュール=True)
+        self.assertIsNone(r["科学計算根拠"])
+        q="What is the term for the change of liquid into gas?"
+        c=["melting","freezing","vaporization","condensation"]
+        refs=[{"識別子":"independent-source","本文":"Vaporization is the change of liquid into gas."}]
+        r=判断({"問い":q,"候補":c,"資料":refs},科学モジュール=True)
+        self.assertEqual(r["採用"]["本文"],"vaporization")
+        self.assertEqual(r["科学計算根拠"]["law"],"source_explicit_definition_closure")
+
     def test_missing_conditions_and_duplicate_answers_do_not_license_proof(self):
         for q,c in (
             ("A constant-mass body has mass = 7 kg. Calculate the net force.",["21 N","3 N","4 N"]),

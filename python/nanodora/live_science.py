@@ -109,7 +109,7 @@ def execute_live_science(compiler, text, options, *, profile="general"):
     metrics["initial_refs"] = len(initial)
     final = core.選択実行(
         text, options, 初期参照=initial, 初期参照診断=tuple(diagnostics),
-        参照供給器=provider, 計算実行器_=計算実行器(), 既存能力継承=(profile == "development"),
+        参照供給器=provider, 計算実行器_=計算実行器(), 既存能力継承=True,
         最大回復回数=0 if closed is not None else 6, カーネル正本=kernel,
     )
     baseline = final.状態.成果辞書()
