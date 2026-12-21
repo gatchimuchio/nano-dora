@@ -93,7 +93,7 @@ from .two_body6 import find_two_body6
 from .validation_conventions_r4 import find_validation_conventions_r4
 
 
-VERSION = "science-6r15"
+VERSION = "science-6r16"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -462,7 +462,7 @@ def _expansion_proof(question,choices,*, readers=None, verify_order=False):
 class ScientificCore(HDS駆動コア):
     """Add optional proposal and verification actions to the existing selection loop."""
 
-    def module_action(self, kernel, question, choices):
+    def module_action(self, kernel, question, choices, *, references=()):
         ir = kernel.意味IR
         rows = sorted((x for x in ir.座標 if str(x.座標ID).startswith("選択肢:")), key=lambda x:x.座標ID)
         if len(rows) != len(choices):
@@ -481,7 +481,7 @@ class ScientificCore(HDS駆動コア):
             older = _additional_proof(kernel, question, choices)
             if older is not None:
                 return older
-        return (_expansion_proof(question, choices) or
+        computed = (_expansion_proof(question, choices) or
                 _expansion_proof(question, choices, readers=_SUPPLEMENTAL, verify_order=True) or
                 _expansion_proof(question, choices, readers=_FOLLOWUP, verify_order=True) or
                 _expansion_proof(question, choices, readers=_R3, verify_order=True) or
@@ -497,6 +497,16 @@ class ScientificCore(HDS駆動コア):
                 _expansion_proof(question, choices, readers=_R12, verify_order=True) or
                 _expansion_proof(question, choices, readers=_R13, verify_order=True) or
                 _expansion_proof(question, choices, readers=_R15, verify_order=True))
+        if computed is not None or not references:
+            return computed
+        from .reference_reasoning import prove_reference_relations
+        fact = prove_reference_relations(question, choices, references)
+        reverse = prove_reference_relations(question, tuple(reversed(choices)), references)
+        if fact is None or reverse is None or (fact.index, fact.law, fact.conclusion, fact.trace) != (
+                len(choices)-1-reverse.index, reverse.law, reverse.conclusion, reverse.trace):
+            return None
+        return _proof(question, choices, fact.index, fact.law, fact.conclusion,
+                      kind="reference", trace=fact.trace)
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):
         choices = tuple(選択肢)
@@ -505,7 +515,11 @@ class ScientificCore(HDS駆動コア):
             kernel = self.HDSコンパイラ.問題コンパイル束(問合せ, choices)
             kwargs["カーネル正本"] = kernel
         # This closure belongs to one invocation and never mutates the frozen core.
-        proposal = self.module_action(kernel, 問合せ, choices)
+        # A verified typed proposition has the same proposal/verification
+        # boundary as a computed proof; unlike overlap, it must identify an
+        # explicit source witness and survive the candidate-order check.
+        references = tuple(kwargs.get("初期参照", ()))
+        proposal = self.module_action(kernel, 問合せ, choices, references=references)
         if proposal is not None:
             return self._execute_with_science(問合せ, choices, proposal, kwargs, _同入力基準)
         if _同入力基準 is not None:
@@ -531,7 +545,7 @@ class ScientificCore(HDS駆動コア):
 
         def verify(state):
             value = state.成果辞書().get(PROOF)
-            if value != asdict(proof) or self.module_action(kwargs["カーネル正本"], question, choices) != proof:
+            if value != asdict(proof) or self.module_action(kwargs["カーネル正本"], question, choices, references=tuple(kwargs.get("初期参照", ())) if proof.value_kind == "reference" else ()) != proof:
                 return HDS作用結果(HDS作用状態.保留, 理由=("SCIENCE_PROOF_MISMATCH",))
             shadow = frozenset(state.残差) & unresolved
             return HDS作用結果(HDS作用状態.成立,
@@ -541,7 +555,8 @@ class ScientificCore(HDS駆動コア):
                                   (入力残差影成果名, tuple(sorted(shadow)))),
                               理由=("SCIENCE_UNIQUE_PROOF_VERIFIED",))
 
-        # Supplied live references are retained for accounting; acceptance is by calculation proof.
+        # Supplied references are retained; a source proof is recomputed against
+        # the same original records before acceptance.
         from minidora.HDS選択継承循環 import 参照成果名
         candidate = self.実行(
             question, 目的=("選択問題を閉包する",), 要求状態=(選択閉包状態,),

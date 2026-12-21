@@ -1,0 +1,43 @@
+{
+  "baseline": "science-6r15",
+  "benchmark": "GPQA Main",
+  "completed": 448,
+  "cpu_only": true,
+  "dataset_sha256": "acdeeac8f622267f2cd727d7d474202ea08dec80f7d3c3593b3ef8644f19b8e3",
+  "diamond_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "identical_rows": 448,
+  "input_sha256": "163080b9b9eafcd02fc86b2e994a8a66c298888c1ad164c6981ac694a3e1d21f",
+  "ledger_sha256": {
+    "science-6r15": "385866a3935afd9dc3ed49f837fd06b7872ce920abe90ebf494272eb04fff414",
+    "science-6r16": "fcddb1e4b3218a1d10a3f7f9bf603bf2f3b14e3f90dd4048c47ea876294ac3c1"
+  },
+  "live_reference": false,
+  "module_files_sha256": {
+    "python/nanodora/reference_reasoning.py": "aabccdb6ec86a2f2c88512d51a4fbad79b83fdd0b570110ef6a8a1385022b58a",
+    "python/nanodora/scientific.py": "9c4c0040889fde2ec5fdd76a7155c3c0ce00bde431d71cd67841f5092cc20edf"
+  },
+  "note": "Fresh offline public-API decision on all original 448 inputs; no reference records provided. Every decision row identical. Development-exposed cohort; not evidence of live-reference gain, E2E completion or unseen performance.",
+  "prior_prediction_reuse": false,
+  "requested": 448,
+  "revision": "science-6r16",
+  "score": {
+    "diamond": {
+      "correct": 197,
+      "suspend": 1
+    },
+    "main-non-diamond": {
+      "correct": 58,
+      "incorrect": 2,
+      "suspend": 190
+    },
+    "total": {
+      "correct": 255,
+      "incorrect": 2,
+      "suspend": 191
+    }
+  },
+  "wall_seconds": {
+    "science-6r15": 32.825,
+    "science-6r16": 35.038
+  }
+}

@@ -12,6 +12,10 @@ The original 198 questions, dataset SHA-256, shuffle, reference providers, scien
 
 <a name="main-r10"></a>
 
+## Source-bound relation judgments (science-6r16)
+
+Adds typed inference from explicit propositions in current-request source records. All 448 fresh offline decision rows match r15. [Regression evidence](2026-12-21-science6r16-REFERENCE-REGRESSION.json). Live-reference gains and full score not verified.
+
 ## Symbolic computation expansion (science-6r15)
 
 Fresh offline execution of all 448 inputs improved 248 to 255 correct: non-Diamond 58/250, Diamond 197/198, two incorrect, 191 abstentions, zero regressions. Added exact rational Laurent polynomial comparison and physical scaling laws. [Evidence](2026-12-21-science6r15-MAIN448-OFFLINE.json). Development-cohort verification only; live-reference E2E and full score not established.
