@@ -1,0 +1,83 @@
+{
+  "benchmark": "GPQA Main",
+  "completed": 448,
+  "cpu_only": true,
+  "dataset_sha256": "acdeeac8f622267f2cd727d7d474202ea08dec80f7d3c3593b3ef8644f19b8e3",
+  "diamond_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "input_sha256": "163080b9b9eafcd02fc86b2e994a8a66c298888c1ad164c6981ac694a3e1d21f",
+  "ledger_sha256": {
+    "science-6r10": "30d8543d7d89deb6f2f931c0f989cc79ded5e5e8edf848f16bf7a0d18dae479e",
+    "science-6r11": "1264c591549a2e9e8343c35b4c9a5cdba87c160c84263bf3045dd10026270c26"
+  },
+  "live_reference": false,
+  "module_files_sha256": {
+    "physics_relations.py": "391a38fd6b5da2101f826f1a60db96210078a76d6ffa4ebcb87992139b8393cc",
+    "scientific.py": "5fb4b2b36e172dcd95445f5db6fe4321ba6803b57c76ee9ad5603c82771aaffc",
+    "state_relations.py": "b3a77dc4adacf4320365e1093d25ca14be0184231ce1da5a8472a66f6ca4ee5d",
+    "structural_observations.py": "fa7c88900ed2452b2008ab71e2d77502fb27d8d789fef9912ee4666aabe7adb7"
+  },
+  "new_correct_laws": {
+    "adiabatic_box_energy_work_fraction": 1,
+    "aromatic_proton_orbit_constraints": 1,
+    "aromatic_proton_orbit_exclusion": 1,
+    "center_of_momentum_photon_massive_system": 1,
+    "compact_polynomial_momentum_quadratic_form": 1,
+    "inspiral_chirp_mass_distance_ratio": 1,
+    "minimum_asymmetric_acyclic_carbon_tree": 1,
+    "oxygenated_chain_spectral_graph_constraints": 3,
+    "spherical_shell_radial_density": 1,
+    "stationary_bound_tail_current": 1,
+    "three_locus_recombination_intersection": 1
+  },
+  "note": "Both runs evaluated every original Main input using the same public decision API and shuffled candidate order, with offline scientific modules. Gold key used only after each ledger was sealed. Development-exposed cohort; not a held-out evaluation and not a live-reference E2E score. No exclusions or gold corrections.",
+  "paired_changes": {
+    "diamond": {
+      "gain": 0,
+      "regression": 0
+    },
+    "main-non-diamond": {
+      "gain": 13,
+      "regression": 0
+    }
+  },
+  "prior_prediction_reuse": false,
+  "requested": 448,
+  "score": {
+    "science-6r10": {
+      "diamond": {
+        "correct": 197,
+        "suspend": 1
+      },
+      "main-non-diamond": {
+        "correct": 20,
+        "incorrect": 2,
+        "suspend": 228
+      },
+      "total": {
+        "correct": 217,
+        "incorrect": 2,
+        "suspend": 229
+      }
+    },
+    "science-6r11": {
+      "diamond": {
+        "correct": 197,
+        "suspend": 1
+      },
+      "main-non-diamond": {
+        "correct": 33,
+        "incorrect": 2,
+        "suspend": 215
+      },
+      "total": {
+        "correct": 230,
+        "incorrect": 2,
+        "suspend": 216
+      }
+    }
+  },
+  "wall_seconds": {
+    "science-6r10": 32.074,
+    "science-6r11": 33.985
+  }
+}

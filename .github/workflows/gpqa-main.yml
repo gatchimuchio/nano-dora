@@ -1,4 +1,5 @@
 name: GPQA Main full E2E (448)
+# science-6r11: rerun all 448 unmodified inputs through the public API.
 
 on:
   push:

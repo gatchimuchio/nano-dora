@@ -30,6 +30,8 @@ from .stellar_relations import find_stellar_relations
 from .quantum_linear import find_quantum_linear
 from .physics_relations import find_physics_relations
 from .equilibrium_relations import find_equilibrium_relations
+from .state_relations import find_state_relations
+from .structural_observations import find_structural_observations
 from .two_site_symmetry import find_two_site_symmetry
 from .observations_r6 import find_observations_r6
 from .orbits_r6 import find_orbits_r6
@@ -87,7 +89,7 @@ from .two_body6 import find_two_body6
 from .validation_conventions_r4 import find_validation_conventions_r4
 
 
-VERSION = "science-6r10"
+VERSION = "science-6r11"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -393,6 +395,11 @@ _R10 = (
     (find_equilibrium_relations, "explicit-equilibrium-relations"),
 )
 
+_R11 = (
+    (find_state_relations, "parameterized-state-relations"),
+    (find_structural_observations, "forward-structural-observations"),
+)
+
 _R7 = ((find_observation_scope, "conditional-visible-channel"),)
 
 _R6 = (
@@ -472,7 +479,8 @@ class ScientificCore(HDS駆動コア):
                 _expansion_proof(question, choices, readers=_R7, verify_order=True) or
                 _expansion_proof(question, choices, readers=_R8, verify_order=True) or
                 _expansion_proof(question, choices, readers=_R9, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R10, verify_order=True))
+                _expansion_proof(question, choices, readers=_R10, verify_order=True) or
+                _expansion_proof(question, choices, readers=_R11, verify_order=True))
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):
         choices = tuple(選択肢)

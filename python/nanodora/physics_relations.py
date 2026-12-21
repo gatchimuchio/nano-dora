@@ -79,7 +79,7 @@ def polynomial_bump(s,choices):
     norm=2*(1-2/(k+1)+1/(2*k+1)); deriv=2*k*k/(2*k-1);ans=deriv/norm
     hits=[]
     for i,c in enumerate(choices):
-        a=mathtext(c).replace(' ','');m=re.fullmatch(r'(.*?)\*?\(hbar/(\d*)b\)\^\{?2\}?',a)
+        a=mathtext(c).strip().replace(' ','');m=re.fullmatch(r'(.*?)\*?\(hbar/(\d*)b\)\^\{?2\}?',a)
         if not m:continue
         try:z=value(m[1].rstrip('*'))/(float(m[2])**2 if m[2] else 1.)
         except (ValueError,SyntaxError,ArithmeticError):continue

@@ -7,7 +7,9 @@
 
 **評価方法：** 正規GPQA Diamondの全198問を、同一の公開判断APIに入力し、外部参照・科学モジュールを有効にして独立採点する。過去の198/198は既知集合での実測であり、未見問題への性能や閉じた参照条件との直接比較を保証しない。250問の別評価は公式Diamondスコアの代替にしない。通常入口からの新しい全問実測は[同じ公式CI](.github/workflows/gpqa-full.yml)で記録する。
 
-**Main拡張（science-6r10）:** GPQA Main正規448問を新規オフライン実行。197/448から217/448へ改善（Diamond非重複250問で0→20正答、Diamond 197/198維持、正答退行0、誤答2、保留229）。[同条件集計](benchmarks/gpqa/2026-12-21-science6r10-MAIN448-OFFLINE.json) · [全448問E2E CI](.github/workflows/gpqa-main.yml)。外部参照付き結果は別測定、満点は未達。
+**Main拡張（science-6r11）:** 448問の同条件オフライン通し計測で217→230正答（Diamond 197/198、非Diamond 33/250、退行0、誤答2、保留216）。[改修差分記録](benchmarks/gpqa/2026-12-21-science6r11-MAIN448-OFFLINE.json)。開発集合の局所検証であり、外部参照付きE2E・未見問題評価の代替ではない。満点未達。
+
+**前回のMain拡張（science-6r10）:** GPQA Main正規448問を新規オフライン実行。197/448から217/448へ改善（Diamond非重複250問で0→20正答、Diamond 197/198維持、正答退行0、誤答2、保留229）。[同条件集計](benchmarks/gpqa/2026-12-21-science6r10-MAIN448-OFFLINE.json) · [全448問E2E CI](.github/workflows/gpqa-main.yml)。外部参照付き結果は別測定、満点は未達。
 
 **2026年12月21日・全198問E2E（science-6r9）: 198/198正答（100%）、誤答0、保留0。** GitHub ActionsでCPUのみ・外部参照あり・外部AIなし・過去判定の再利用なしで新規実行し、独立採点と満点ゲートに合格。コア単体39/198、モジュール併用198/198（+159、正答退行0）。[CI実行](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [全問集計](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [実行条件と制約](benchmarks/gpqa/README.md#e2e-r9)。
 
