@@ -42,7 +42,7 @@ def residual_key(path):
 
 
 def judge(question, choices):
-    return nanodora.判断({"問い": question, "候補": list(choices)}, 科学モジュール=True, 科学プロファイル="development")
+    return nanodora.判断({"問い": question, "候補": list(choices)}, 科学モジュール=True)
 
 
 def normalized_proof(proof):

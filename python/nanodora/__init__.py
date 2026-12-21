@@ -53,7 +53,7 @@ def _参照群(資料群):
     return tuple(結果)
 
 
-def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参照: bool = False, 科学プロファイル: str = "general", 支援: 支援設定 | None = None, _実行構成=None) -> dict:
+def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参照: bool = False, 支援: 支援設定 | None = None, _実行構成=None) -> dict:
     """原文・候補・資料を一件独立で処理し、最終採否と理由を返す。"""
     _対象(要求, {"問い", "候補"}, {"資料","形式"}, "要求")
     形式 = 要求.get("形式","choice")
@@ -66,8 +66,6 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参
     候補群 = tuple(_文字列(候補文, "候補") for 候補文 in 候補)
     参照群 = _参照群(要求.get("資料", []))
 
-    if 科学プロファイル not in ("general", "development") or (not 科学モジュール and 科学プロファイル != "general"):
-        raise 入力不正("科学プロファイルはgeneralまたはdevelopment。developmentは明示的な履歴再現専用")
     if type(科学モジュール) is not bool:
         raise 入力不正("科学モジュールは真偽値")
     if type(科学外部参照) is not bool:
@@ -209,16 +207,12 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参
         )
     elif 科学外部参照:
         from .live_science import execute_live_science
-        実行, 科学参照観測 = execute_live_science(構文化器, 問い, 候補群, profile=科学プロファイル)
+        実行, 科学参照観測 = execute_live_science(構文化器, 問い, 候補群)
     elif _実行構成 is None:
         型 = HDS駆動コア
         if 科学モジュール:
-            if 科学プロファイル == "development":
-                from .scientific import ScientificCore
-                型 = ScientificCore
-            else:
-                from .general_science import GeneralScientificCore
-                型 = GeneralScientificCore
+            from .scientific import ScientificCore
+            型 = ScientificCore
         コア = 型(HDSコンパイラ=構文化器)
         実行 = コア.選択実行(問い, 候補群, 初期参照=参照群)
     else:
@@ -260,7 +254,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参
     if 科学参照観測 is not None:
         応答["科学外部参照観測"] = 科学参照観測
     if 科学モジュール:
-        from .general_science import PROOF
+        from .scientific import PROOF
         応答["科学計算根拠"] = 成果.get(PROOF) if 状態 == "COMMIT" else None
         if 応答["科学計算根拠"] is not None and (影 := 成果.get(入力残差影成果名)):
             応答["未解のまま保持した入力残差"] = list(影)

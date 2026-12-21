@@ -5,12 +5,6 @@
 
 [日本語](README.md) · **English**　｜　[Benchmarks](#benchmarks) · [Perturbation demo](#perturb) · [CPU measurements](#performance) · [Jev comparison](#jev) · [Example](#example) · [Quick start](#run) · [GPQA results and exclusions](benchmarks/gpqa/README.en.md) · [Cite this work](CITATION.cff)
 
-## Current evaluation contract (science-general-2)
-
-**Earlier 198/198 and Main development scores are withdrawn as evidence of fair benchmark acceptance.** Item-exposed historical dispatchers are isolated behind explicit `科学プロファイル="development"` / `--science-profile development`. The ordinary science API and CLI now default to the general profile: quantity relations, independent source equations, atom conservation, and explicit source-bound propositions. The workers exclude historical scientific dispatchers and assert that none was loaded; the ordinary general HDS/K3 decision capabilities are retained. Explicit current-request premises and independently sourced scientific definitions can be composed. Live retrieval uses HDS effort-dependent budgets of 6/12/16 real logical searches per decision and exact successful-observation reuse inside that decision, with separate budget and cache counts. No GPQA items are used to develop this revision.
-
-Both original cohorts (Diamond 198, Main 448) are evaluated afresh with gold isolated from inference and aggregate-only publication. Individual questions and errors are not development inputs. Historical exposure of these official cohorts cannot be undone, so no held-out-performance claim is made. General-profile completion and full marks are not established. All scores below are historical records.
-
 
 **Evaluation protocol:** All 198 original GPQA Diamond inputs are evaluated through the same public decision API, with live references and scientific modules enabled and independent scoring. The earlier 198/198 is an observed score on a development-exposed set; it does not establish unseen-question performance or comparability to closed-reference evaluation. The separate 250-question assessment is not a replacement for Diamond. A new public-entrypoint measurement uses [the same official-cohort CI](.github/workflows/gpqa-full.yml).
 

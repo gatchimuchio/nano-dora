@@ -10,7 +10,7 @@ class LaterModuleCoreTest(unittest.TestCase):
     choices=['U=-kq^2R/(2*(d^2-R^2))','U=-kq^2R/(d^2-R^2)','U=kq^2R/(2*(d^2-R^2))']
 
     def test_new_evidence_commits_in_real_core(self):
-        out=判断({'問い':self.question,'候補':self.choices},科学モジュール=True, 科学プロファイル="development")
+        out=判断({'問い':self.question,'候補':self.choices},科学モジュール=True)
         self.assertEqual(out['状態'],'COMMIT')
         self.assertEqual(out['採用']['ラベル'],'A')
         self.assertEqual(out['科学計算根拠']['module_version'],VERSION)
@@ -23,6 +23,6 @@ class LaterModuleCoreTest(unittest.TestCase):
         def b(*_):
             return ((2,'example_b','y',None,('b',)),)
         with patch('nanodora.scientific._EXPANSION',((a,'test'),(b,'test'))):
-            out=判断(r,科学モジュール=True, 科学プロファイル="development")
+            out=判断(r,科学モジュール=True)
         self.assertIsNone(out.pop('科学計算根拠'))
         self.assertEqual(out,判断(r))

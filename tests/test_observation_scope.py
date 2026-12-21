@@ -42,7 +42,7 @@ class ObservationScopeTest(unittest.TestCase):
             self.assertFalse(choose(q,self.claims))
 
     def test_verified_api(self):
-        out=判断({"問い": self.stem, "候補": list(self.claims)},科学モジュール=True, 科学プロファイル="development")
+        out=判断({"問い": self.stem, "候補": list(self.claims)},科学モジュール=True)
         self.assertEqual(out["状態"],"COMMIT")
         self.assertEqual(out["採用"]["本文"],self.claims[2])
         self.assertEqual(out["科学計算根拠"]["law"],"first_visible_single_channel_distribution")

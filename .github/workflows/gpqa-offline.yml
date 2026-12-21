@@ -6,9 +6,7 @@ on:
     paths:
       - '.github/workflows/gpqa-offline.yml'
       - 'benchmarks/gpqa/offline_full.py'
-      - 'python/nanodora/general_science.py'
-      - 'python/nanodora/general_chemistry.py'
-      - 'python/nanodora/quantity_laws.py'
+      - 'python/nanodora/scientific.py'
       - 'python/nanodora/sequence_comparison.py'
       - 'python/nanodora/readout_explanation.py'
   workflow_dispatch:

@@ -16,7 +16,7 @@ class TypedCoreTest(unittest.TestCase):
         r = {"問い": "Which result is correct?", "候補": ["first", "second"]}
         out = ((1, "synthetic_symbolic_law", "t^-2", ("Jacobian",)),)
         with patch("nanodora.scientific.find_symbolic_laws", return_value=out):
-            state = 判断(r, 科学モジュール=True, 科学プロファイル="development")
+            state = 判断(r, 科学モジュール=True)
         self.assertEqual(state["状態"], "COMMIT")
         self.assertEqual(state["採用"]["本文"], "second")
         self.assertEqual(state["科学計算根拠"]["value_kind"], "symbolic")
@@ -26,7 +26,7 @@ class TypedCoreTest(unittest.TestCase):
         r = {"問い": "An ideal gas has amount = 3 mol, temperature = 400 K and pressure = 2 atm. Calculate the volume.",
              "候補": ["54 L", "49.2 L", "48 mL", "6 L"]}
         with patch("nanodora.scientific.find_symbolic_laws", return_value=((0, "other", "q", ()),)):
-            state = 判断(r, 科学モジュール=True, 科学プロファイル="development")
+            state = 判断(r, 科学モジュール=True)
         self.assertIsNone(state.pop("科学計算根拠"))
         self.assertEqual(state, 判断(r))
 

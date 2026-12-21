@@ -31,7 +31,7 @@ class CLIRepeatability(unittest.TestCase):
                 if enabled:
                     self.assertEqual(result["状態"], "COMMIT")
                     self.assertEqual(result["採用"], {"ラベル": "B", "本文": "49.2 L"})
-                    self.assertEqual(result["科学計算根拠"]["law"], "ideal_gas_equation")
+                    self.assertEqual(result["科学計算根拠"]["law"], "ideal_gas_volume")
                 else:
                     self.assertEqual(result["状態"], "SUSPEND")
                     self.assertIsNone(result["採用"])

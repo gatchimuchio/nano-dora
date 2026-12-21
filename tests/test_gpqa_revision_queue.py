@@ -43,8 +43,7 @@ class MainRevisionQueue(unittest.TestCase):
 
     def test_dispatch_latest_once(self):
         sent=self.run_script('completed','science-r1','science-r2')
-        self.assertEqual(len(sent),2)
+        self.assertEqual(len(sent),1)
         self.assertEqual(sent[0].args[0],['gh','api','--method','POST','repos/example/repo/actions/workflows/gpqa-main.yml/dispatches','-f','ref=main'])
-        self.assertEqual(sent[1].args[0],['gh','api','--method','POST','repos/example/repo/actions/workflows/gpqa-full.yml/dispatches','-f','ref=main'])
 
 if __name__=='__main__':unittest.main()

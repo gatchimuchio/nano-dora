@@ -4,7 +4,6 @@
 from hashlib import sha256
 from itertools import permutations
 import json
-from fractions import Fraction
 from pathlib import Path
 from string import ascii_uppercase
 import unittest
@@ -55,9 +54,9 @@ class PublicDemoTest(unittest.TestCase):
                     index = order.index(text)
                     self.assertEqual(result["状態"], "COMMIT")
                     self.assertEqual(result["採用"], {"ラベル": ascii_uppercase[index], "本文": text})
-                    self.assertEqual(proof["law"], "ideal_gas_equation")
-                    self.assertEqual(proof["unit"], "m^3")
-                    self.assertAlmostEqual(float(Fraction(proof["value"]))*1000, litres, delta=1e-8)
+                    self.assertEqual(proof["law"], "ideal_gas_volume")
+                    self.assertEqual(proof["unit"], "L")
+                    self.assertAlmostEqual(proof["value"], litres, delta=1e-8)
                     self.assertEqual(proof["question_sha256"], digest(question))
 
                     # Verify the two order-specific fields before comparing the rest.
