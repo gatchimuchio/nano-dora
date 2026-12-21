@@ -1,0 +1,78 @@
+{
+  "benchmark": "GPQA Main",
+  "completed": 448,
+  "cpu_only": true,
+  "dataset_sha256": "acdeeac8f622267f2cd727d7d474202ea08dec80f7d3c3593b3ef8644f19b8e3",
+  "diamond_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "input_sha256": "163080b9b9eafcd02fc86b2e994a8a66c298888c1ad164c6981ac694a3e1d21f",
+  "ledger_sha256": {
+    "science-6r14": "1e46bbc2b0c9a8719150f79719a89fa566849832329695bdbb8f164679125d40",
+    "science-6r15": "385866a3935afd9dc3ed49f837fd06b7872ce920abe90ebf494272eb04fff414"
+  },
+  "live_reference": false,
+  "module_files_sha256": {
+    "formal_laurent.py": "b4c595bea2a632fdd6143ca047c9747bc6c17dc58c515ce34cee416db626a06c",
+    "scaling_models.py": "eb8f3439082bb08ce64e0aa6f720410fe50e3a5a0c70744bd3c5cc916ddaa75d",
+    "scientific.py": "4893223226957ba94467aaf5e48aeea6fa9a644312fcb7cb1e0b10a8b43b855b"
+  },
+  "new_correct_laws": {
+    "axial_ring_potential_binomial_series": 1,
+    "barvainis_graphite_sublimation_radius": 1,
+    "fixed_deflection_encounter_speed_scaling": 1,
+    "hydrostatic_uniform_sphere_pressure_scaling": 1,
+    "quadratic_shell_minimum_density_of_states": 1,
+    "small_planet_transit_velocity_anomaly_ratio": 1,
+    "two_particle_fixed_target_invariant_mass": 1
+  },
+  "note": "Both runs evaluated every original Main input using the same public decision API and shuffled candidate order, with offline scientific modules. Gold key used only after each ledger was sealed. Development-exposed cohort; not a held-out evaluation and not a live-reference E2E score. No exclusions or gold corrections.",
+  "paired_changes": {
+    "diamond": {
+      "gain": 0,
+      "regression": 0
+    },
+    "main-non-diamond": {
+      "gain": 7,
+      "regression": 0
+    }
+  },
+  "prior_prediction_reuse": false,
+  "requested": 448,
+  "score": {
+    "science-6r14": {
+      "diamond": {
+        "correct": 197,
+        "suspend": 1
+      },
+      "main-non-diamond": {
+        "correct": 51,
+        "incorrect": 2,
+        "suspend": 197
+      },
+      "total": {
+        "correct": 248,
+        "incorrect": 2,
+        "suspend": 198
+      }
+    },
+    "science-6r15": {
+      "diamond": {
+        "correct": 197,
+        "suspend": 1
+      },
+      "main-non-diamond": {
+        "correct": 58,
+        "incorrect": 2,
+        "suspend": 190
+      },
+      "total": {
+        "correct": 255,
+        "incorrect": 2,
+        "suspend": 191
+      }
+    }
+  },
+  "wall_seconds": {
+    "science-6r14": 32.109,
+    "science-6r15": 32.825
+  }
+}

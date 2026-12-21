@@ -7,6 +7,8 @@
 
 **評価方法：** 正規GPQA Diamondの全198問を、同一の公開判断APIに入力し、外部参照・科学モジュールを有効にして独立採点する。過去の198/198は既知集合での実測であり、未見問題への性能や閉じた参照条件との直接比較を保証しない。250問の別評価は公式Diamondスコアの代替にしない。通常入口からの新しい全問実測は[同じ公式CI](.github/workflows/gpqa-full.yml)で記録する。
 
+**記号計算拡張（science-6r15）:** 448問の全入力を新規オフライン実行し248→255正答（Diamond 197/198、非Diamond 58/250、誤答2、保留191、退行0）。有理数Laurent多項式の厳密照合と物理スケーリングを追加。[集計](benchmarks/gpqa/2026-12-21-science6r15-MAIN448-OFFLINE.json)。開発集合での局所検証であり外部参照付き通し評価ではない。満点未達。
+
 **外部参照経路の修正（science-6r14）:** Providerごとにワーカー横断直列化、公開Crossref検索の送信間隔1.1秒、Retry-After、Wikipedia maxlag、判断1件内の成功取得JSON再利用を実装。全448問オフライン再実行はr13と全行一致。[退行確認](benchmarks/gpqa/2026-12-21-science6r14-TRANSPORT-REGRESSION.json)。参照付きE2Eの完走・取得改善・満点は未確認。
 
 **Main拡張（science-6r13）:** 448問の同条件オフライン通し計測で239→248正答（Diamond 197/198、非Diamond 51/250、退行0、誤答2、保留198）。[改修差分記録](benchmarks/gpqa/2026-12-21-science6r13-MAIN448-OFFLINE.json)。開発集合の工学的局所検証であり、外部参照付きE2E・未見問題評価の代替ではない。満点未達。

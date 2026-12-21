@@ -12,6 +12,10 @@ The original 198 questions, dataset SHA-256, shuffle, reference providers, scien
 
 <a name="main-r10"></a>
 
+## Symbolic computation expansion (science-6r15)
+
+Fresh offline execution of all 448 inputs improved 248 to 255 correct: non-Diamond 58/250, Diamond 197/198, two incorrect, 191 abstentions, zero regressions. Added exact rational Laurent polynomial comparison and physical scaling laws. [Evidence](2026-12-21-science6r15-MAIN448-OFFLINE.json). Development-cohort verification only; live-reference E2E and full score not established.
+
 ## Expansion to all 448 original GPQA Main questions (science-6r13)
 
 Fresh offline public-API measurement of the identical 448 inputs: nine additional correct, zero regressions, 248/448 overall, two incorrect and 198 abstentions; Diamond 197/198 and non-Diamond 51/250. [Aggregate evidence](2026-12-21-science6r13-MAIN448-OFFLINE.json). Adds astronomical observation, electrochemical activities and descriptive biology models. Development-exposed engineering verification only, not a live-reference E2E or unseen evaluation. Full-score target unmet.
