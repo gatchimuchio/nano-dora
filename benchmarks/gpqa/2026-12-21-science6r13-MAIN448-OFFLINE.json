@@ -1,0 +1,80 @@
+{
+  "benchmark": "GPQA Main",
+  "completed": 448,
+  "cpu_only": true,
+  "dataset_sha256": "acdeeac8f622267f2cd727d7d474202ea08dec80f7d3c3593b3ef8644f19b8e3",
+  "diamond_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "input_sha256": "163080b9b9eafcd02fc86b2e994a8a66c298888c1ad164c6981ac694a3e1d21f",
+  "ledger_sha256": {
+    "science-6r12": "4184bf8e3ee3c48afcbb554111e47936668779eba90b039aea08e8a0352e2af3",
+    "science-6r13": "15352b529b01abe7fbedb5d42f31c03af4ab8414965ed7880aab39d100980838"
+  },
+  "live_reference": false,
+  "module_files_sha256": {
+    "descriptive_biology.py": "9baa0a2964477740be94f92287fe2e505f41d1d5a2f2fbe314ae048a3b98e432",
+    "observation_models.py": "5abd9f6a100e5846aa5211224fe58d7806c93b335617a683eccb074419ced721",
+    "scientific.py": "99c0b7120fe43a3bc4ee8d211227e3b73870e1ba1e192baa54fbd19b524df0fa"
+  },
+  "new_correct_laws": {
+    "activity_correlated_rotation_harmonic_screen": 1,
+    "chromatin_structure_transcriptional_accessibility": 1,
+    "enhancer_chromatin_state_and_interactions": 1,
+    "laplace_dipole_surface_charge_boundary_solution": 1,
+    "minimum_meridian_airmass_from_declination": 1,
+    "one_ligand_conditional_nernst_potential": 1,
+    "plant_sequence_minimum_edit_tree": 1,
+    "redshifted_emission_band_coverage": 1,
+    "statolith_position_to_differential_growth": 1
+  },
+  "note": "Both runs evaluated every original Main input using the same public decision API and shuffled candidate order, with offline scientific modules. Gold key used only after each ledger was sealed. Development-exposed cohort; not a held-out evaluation and not a live-reference E2E score. No exclusions or gold corrections.",
+  "paired_changes": {
+    "diamond": {
+      "gain": 0,
+      "regression": 0
+    },
+    "main-non-diamond": {
+      "gain": 9,
+      "regression": 0
+    }
+  },
+  "prior_prediction_reuse": false,
+  "requested": 448,
+  "score": {
+    "science-6r12": {
+      "diamond": {
+        "correct": 197,
+        "suspend": 1
+      },
+      "main-non-diamond": {
+        "correct": 42,
+        "incorrect": 2,
+        "suspend": 206
+      },
+      "total": {
+        "correct": 239,
+        "incorrect": 2,
+        "suspend": 207
+      }
+    },
+    "science-6r13": {
+      "diamond": {
+        "correct": 197,
+        "suspend": 1
+      },
+      "main-non-diamond": {
+        "correct": 51,
+        "incorrect": 2,
+        "suspend": 197
+      },
+      "total": {
+        "correct": 248,
+        "incorrect": 2,
+        "suspend": 198
+      }
+    }
+  },
+  "wall_seconds": {
+    "science-6r12": 36.841,
+    "science-6r13": 29.805
+  }
+}
