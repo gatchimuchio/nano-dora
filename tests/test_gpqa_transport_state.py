@@ -1,16 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 """Regression: sealed programs are read-only; live state must not be beside code."""
-import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-SCRIPT=Path(__file__).resolve().parents[1]/"benchmarks/gpqa/python-live-modules/live_transport_backoff.py"
-spec=importlib.util.spec_from_file_location("gpqa_transport_under_test",SCRIPT)
-transport=importlib.util.module_from_spec(spec)
-spec.loader.exec_module(transport)
+from nanodora import live_transport_backoff as transport
 
 
 class TransportStateTest(unittest.TestCase):

@@ -6,13 +6,17 @@
 
 **The development-cohort E2E conformance run scored 198/198 (100%); this is not an independent benchmark score.** The 196-question count below is historical cumulative development coverage. To measure the effect of scientific calculation, we compared two configurations on identical inputs and references. To track development progress, we counted each newly correct question once across revisions.
 
+## Official Diamond E2E through the ordinary public entrypoint
+
+The original 198 questions, dataset SHA-256, shuffle, reference providers, scientific decision rules and independent scoring remain unchanged. The composition previously located in the benchmark driver now belongs to the public API `判断(request, 科学モジュール=True, 科学外部参照=True)` and ordinary CLI `nano-dora --scientific-modules --live-reference input.jsonl` (shared live-transport backoff currently supports POSIX). The benchmark driver handles inputs, API calls, scoring and aggregate evidence only. The new score must be observed in [the same full-cohort CI](../../.github/workflows/gpqa-full.yml), not assumed.
+
 <a name="holdout"></a>
 
 ## Frozen implementation assessment: GPQA Main minus Diamond (250 questions)
 
 The Diamond questions were used during development, so 198/198 is a development-set conformance/regression result, not an independent unseen-question performance estimate. The original 448-question Main and 198-question Diamond CSVs are verified by SHA-256. Excluding all normalized question-string hashes shared with Diamond leaves 250 Main questions. Public repository evaluation records contain no identified development run on these 250 questions, but this does not establish absence of all past exposure. This is a custom disjoint assessment and is not an official Diamond score.
 
-The [separate scoring CI](../../.github/workflows/gpqa-holdout.yml) pins implementation commit `a34945f4eb63ee222a631128152dd06972897041`, executes all 250 afresh, and isolates answer keys from inference. There is no minimum-score gate. Live retrieval enabled; no external AI; CPU only. Any changes based on results would invalidate subsequent claims of independent assessment on that same subset. Scores are not directly comparable with evaluations using different retrieval conditions. Not yet scored.
+The [separate scoring CI](../../.github/workflows/gpqa-holdout.yml) pins implementation commit `a34945f4eb63ee222a631128152dd06972897041`, executes all 250 afresh, and isolates answer keys from inference. There is no minimum-score gate. Live retrieval enabled; no external AI; CPU only. Any changes based on results would invalidate subsequent claims of independent assessment on that same subset. Scores are not directly comparable with evaluations using different retrieval conditions. [Separate assessment result](../../docs/github-actions-evidence/reports/50718779793/gpqa-main-minus-diamond-holdout-attempt-1.json): 46/250 (18.4%). This is not a substitute for official Diamond.
 
 <a name="e2e-r9"></a>
 

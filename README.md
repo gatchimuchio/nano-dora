@@ -5,7 +5,7 @@
 
 **日本語** · [English](README.en.md)　｜　[ベンチマーク](#benchmarks) · [条件を変えるデモ](#perturb) · [CPU実測](#performance) · [Jevとの比較](#jev) · [実行例](#example) · [導入手順](#run) · [GPQA実測記録](benchmarks/gpqa/README.md) · [引用情報](CITATION.cff)
 
-**評価上の区別：** Diamondの198問は開発・修正に利用した既知の評価集合です。198/198は開発集合のE2E適合・退行試験結果であり、未見の独立ベンチマーク性能を示すスコアとしては扱いません。外部参照有効のE2E結果は閉じた参照条件のスコアとは直接比較しません。凍結済み実装による[MainからDiamondを除いた250問の別評価](benchmarks/gpqa/README.md#holdout)を、既知集合の結果と分離して記録します。
+**評価方法：** 正規GPQA Diamondの全198問を、同一の公開判断APIに入力し、外部参照・科学モジュールを有効にして独立採点する。過去の198/198は既知集合での実測であり、未見問題への性能や閉じた参照条件との直接比較を保証しない。250問の別評価は公式Diamondスコアの代替にしない。通常入口からの新しい全問実測は[同じ公式CI](.github/workflows/gpqa-full.yml)で記録する。
 
 **2026年12月21日・全198問E2E（science-6r9）: 198/198正答（100%）、誤答0、保留0。** GitHub ActionsでCPUのみ・外部参照あり・外部AIなし・過去判定の再利用なしで新規実行し、独立採点と満点ゲートに合格。コア単体39/198、モジュール併用198/198（+159、正答退行0）。[CI実行](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [全問集計](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [実行条件と制約](benchmarks/gpqa/README.md#e2e-r9)。
 

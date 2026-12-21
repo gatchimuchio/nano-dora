@@ -53,7 +53,7 @@ def _参照群(資料群):
     return tuple(結果)
 
 
-def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援設定 | None = None, _実行構成=None) -> dict:
+def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参照: bool = False, 支援: 支援設定 | None = None, _実行構成=None) -> dict:
     """原文・候補・資料を一件独立で処理し、最終採否と理由を返す。"""
     _対象(要求, {"問い", "候補"}, {"資料","形式"}, "要求")
     形式 = 要求.get("形式","choice")
@@ -68,6 +68,11 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
 
     if type(科学モジュール) is not bool:
         raise 入力不正("科学モジュールは真偽値")
+    if type(科学外部参照) is not bool:
+        raise 入力不正("科学外部参照は真偽値")
+    if 科学外部参照 and (not 科学モジュール or 支援 is not None or _実行構成 is not None or "資料" in 要求):
+        raise 入力不正("科学外部参照は科学モジュールの独立した公開実行設定")
+    科学参照観測 = None
     構文化器 = 公開HDSコンパイラ()
     セッション = None
     登録作用 = None
@@ -200,6 +205,9 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
             最大回復回数=支援.最大回復回数,
             拡張採用証明=関係採用証明 if セッション is not None else None,
         )
+    elif 科学外部参照:
+        from .live_science import execute_live_science
+        実行, 科学参照観測 = execute_live_science(構文化器, 問い, 候補群)
     elif _実行構成 is None:
         型 = HDS駆動コア
         if 科学モジュール:
@@ -243,6 +251,8 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 支援: 支援�
             "参照": [{"識別子": r.識別子, "由来": r.由来, "供給器": r.供給器}
                     for r in 成果.get(参照成果名, ())],
         }
+    if 科学参照観測 is not None:
+        応答["科学外部参照観測"] = 科学参照観測
     if 科学モジュール:
         from .scientific import PROOF
         応答["科学計算根拠"] = 成果.get(PROOF) if 状態 == "COMMIT" else None
