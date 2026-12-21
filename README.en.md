@@ -5,6 +5,9 @@
 
 [日本語](README.md) · **English**　｜　[Benchmarks](#benchmarks) · [Perturbation demo](#perturb) · [CPU measurements](#performance) · [Jev comparison](#jev) · [Example](#example) · [Quick start](#run) · [GPQA results and exclusions](benchmarks/gpqa/README.en.md) · [Cite this work](CITATION.cff)
 
+
+**December 21, 2026 — fresh full-cohort measurement (science-6r9):** with CPU only and no external retrieval, a single current revision correctly answered **197 of 198 (99.49%), with zero incorrect answers and one abstention**. This improves the same-condition pre-change result of 195 correct by two, without a previously correct answer regressing. The 198/198 acceptance condition is not met. [Aggregate report](benchmarks/gpqa/2026-12-21-science6r9-ALL198-OFFLINE.json) · [Measurement and limitations](benchmarks/gpqa/README.en.md#offline-r9) · [Offline CI](.github/workflows/gpqa-offline.yml). This is separate from the earlier cumulative and live-reference results.
+
 ## When should a decision engine abstain?
 
 **If the calculation gives 49.234419648 L, should the system select 49.2 L?** In the [included example](examples/ideal-gas.jsonl), nano-dora does. Change another choice from 54 L to 49.23 L and the system abstains. The calculation still works, but now two answers are consistent with the result at their respective precisions.

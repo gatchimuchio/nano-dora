@@ -24,6 +24,8 @@ from .constraints_r6 import find_constraints_r6
 from .arene_r6 import find_arene_r6
 from .observation_scope import find_observation_scope
 from .genome_evidence import find_genome_evidence
+from .sequence_comparison import find_sequence_comparison
+from .readout_explanation import find_readout_explanation
 from .two_site_symmetry import find_two_site_symmetry
 from .observations_r6 import find_observations_r6
 from .orbits_r6 import find_orbits_r6
@@ -81,7 +83,7 @@ from .two_body6 import find_two_body6
 from .validation_conventions_r4 import find_validation_conventions_r4
 
 
-VERSION = "science-6r8"
+VERSION = "science-6r9"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -375,6 +377,11 @@ _R8 = (
     (find_genome_evidence, "genomic-evidence-type"),
 )
 
+_R9 = (
+    (find_sequence_comparison, "reference-sequence-statistics"),
+    (find_readout_explanation, "conditional-readout-explanation"),
+)
+
 _R7 = ((find_observation_scope, "conditional-visible-channel"),)
 
 _R6 = (
@@ -452,7 +459,8 @@ class ScientificCore(HDS駆動コア):
                 _expansion_proof(question, choices, readers=_R5, verify_order=True) or
                 _expansion_proof(question, choices, readers=_R6, verify_order=True) or
                 _expansion_proof(question, choices, readers=_R7, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R8, verify_order=True))
+                _expansion_proof(question, choices, readers=_R8, verify_order=True) or
+                _expansion_proof(question, choices, readers=_R9, verify_order=True))
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):
         choices = tuple(選択肢)

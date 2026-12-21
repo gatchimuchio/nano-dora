@@ -5,6 +5,8 @@
 
 **日本語** · [English](README.en.md)　｜　[ベンチマーク](#benchmarks) · [条件を変えるデモ](#perturb) · [CPU実測](#performance) · [Jevとの比較](#jev) · [実行例](#example) · [導入手順](#run) · [GPQAの記録と2問の扱い](benchmarks/gpqa/README.md) · [引用情報](CITATION.cff)
 
+**2026年12月21日・新規全問測定（science-6r9）:** 外部検索なし・CPUのみで、正規GPQA Diamondの198問を同一版で新規実行し **197/198正答（99.49%）、誤答0、保留1**。改修前の同条件195正答から2問改善、正答退行0。198/198の完成条件は未達。[全問集計](benchmarks/gpqa/2026-12-21-science6r9-ALL198-OFFLINE.json) · [計測手順と制約](benchmarks/gpqa/README.md#offline-r9) · [オフラインCI](.github/workflows/gpqa-offline.yml)。以下の過去版の累積・外部参照付き測定とは別条件です。
+
 ## 「文章を書かないAI」は、どこで判断を止めるのか
 
 **計算結果が 49.234419648 L なら、選択肢の 49.2 L を採用してよいでしょうか。** [同梱の例](examples/ideal-gas.jsonl)で、nano-dora は 49.2 L を採用します。ところが、別の選択肢を 54 L から 49.23 L に替えると、同じ計算ができても判断を保留します。どちらも表示された桁数に丸めた値として成立するからです。

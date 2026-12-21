@@ -73,3 +73,31 @@ python benchmarks/gpqa/check_coverage.py
 R4・R6では、外部LLMを呼び出さず、Europe PMC、Crossref、英語版Wikipediaから資料を取得しました。推論には正答キーを渡さず、回答を確定してから別プロセスで採点しました。開発者は問題・候補・正誤を見て規則や仮定を調整しており、この記録は既知の設問での開発成果を示します。
 
 [GPQA原論文（Reinほか）](https://arxiv.org/abs/2311.12022) · [データ提供元](https://huggingface.co/datasets/Idavidrein/gpqa) · [研究ソフトウェアの引用情報](../../CITATION.cff)
+
+
+<a name="offline-r9"></a>
+
+## 2026年12月21日：science-6r9 全198問オフライン新規測定
+
+正規DiamondのCSVをSHA-256で照合し、全198問を固定した同一実装で最初から処理した。外部検索・外部AI・過去実行の判定再利用はない。科学能力経路の追加は、参照配列の記号的一致と公表統計の条件付き比較、および既報の非感染性発生観測における選択肢の説明範囲比較。どちらも限定文法の仮説比較であり、実際の実験結果の予測や実験操作を指示する能力ではない。HDSの採否・保留条件は変更しない。
+
+| 同条件全問評価 | 正答 | 誤答 | 保留 |
+| --- | ---: | ---: | ---: |
+| 改修前（main 7abc6cb） | 195 | 0 | 3 |
+| science-6r9 | **197** | 0 | 1 |
+
+全198問の選択結果の比較で、改修前正答の退行は0、2保留を正答に変更。物理86/86、化学93/93、生物18/19。残りは感染実験を扱う問題で、専用の実験診断規則を追加していない。全問満点は未達であり、除外によって満点とは扱わない。過去R4/R6/R8の累積・ライブ参照結果とは別条件である。
+
+[全問集計](2026-12-21-science6r9-ALL198-OFFLINE.json)・[実行/採点分離スクリプト](offline_full.py)・[CI](../../.github/workflows/gpqa-offline.yml)。CIの推論はネットワーク名前空間を分離し、正答キーを読めない別ユーザーで実行する。入力/個票は非公開に維持し、集計だけを保存する。CI合格条件は198/198。
+
+ローカル追試は正規のCSVを用意し、推論用の作業環境に正答キーを渡さず、次のように独立工程を実行する。
+
+```bash
+python benchmarks/gpqa/offline_full.py prepare diamond.csv inputs.private.json key.private.json
+PYTHONHASHSEED=0 python benchmarks/gpqa/offline_full.py predict inputs.private.json ledger.private.json --workers 4
+python benchmarks/gpqa/offline_full.py score inputs.private.json key.private.json ledger.private.json report.json
+```
+
+### ライブ参照の実行環境欠陥
+
+[直近のGitHub Actions全198問記録](../../docs/github-actions-evidence/reports/50560181319/gpqa-diamond-full-attempt-1.json)は195正答、3保留、供給器診断54,249件すべて失敗。実行コードをroot所有の書込不可ディレクトリに固定した一方、旧通信バックオフがその隣に書込状態を作成しようとしていた。状態を実行UID専用の書込可能な一時ディレクトリに切り離し、実行ユーザー所有・非公開のファイルだけを使用するよう修正した。読取専用コード配置とHTTP 429の合成試験で検証した。実データを用いるライブ通信の回復は未測定であり、オフライン197正答には加算しない。

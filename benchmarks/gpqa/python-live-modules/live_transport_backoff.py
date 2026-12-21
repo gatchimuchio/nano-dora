@@ -2,11 +2,20 @@
 from contextlib import contextmanager
 from email.utils import parsedate_to_datetime
 import fcntl
+import os
 from pathlib import Path
+import re
+import stat
+import tempfile
 import time
 from urllib.error import HTTPError
 
-DIRECTORY = Path(__file__).resolve().parent / "live-transport-state"
+# Inference may run from a read-only, root-owned program directory. Keep
+# shared cooldown state outside the code tree, private to the worker uid.
+DIRECTORY = Path(os.environ.get(
+    "NANODORA_GPQA_TRANSPORT_DIR",
+    str(Path(tempfile.gettempdir()) / f"nanodora-gpqa-live-{os.getuid()}"),
+))
 
 
 class ProviderCooldown(Exception):
@@ -15,9 +24,18 @@ class ProviderCooldown(Exception):
 
 @contextmanager
 def _state(provider):
-    DIRECTORY.mkdir(exist_ok=True)
+    if not re.fullmatch(r"[A-Za-z0-9_:-]+", provider):
+        raise ValueError("invalid provider name")
+    DIRECTORY.mkdir(mode=0o700, exist_ok=True)
+    info = DIRECTORY.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        raise PermissionError("cooldown directory must be a private worker-owned directory")
     path = DIRECTORY / (provider.replace(":", "_") + ".until")
-    with path.open("a+", encoding="ascii") as file:
+    fd = os.open(path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "r+", encoding="ascii") as file:
+        info = os.fstat(file.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise PermissionError("cooldown file must be private and worker-owned")
         fcntl.flock(file.fileno(), fcntl.LOCK_EX)
         file.seek(0)
         yield file

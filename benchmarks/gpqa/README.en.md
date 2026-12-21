@@ -73,3 +73,23 @@ The [checker](check_coverage.py) compares the dataset and core identities across
 R4 and R6 queried Europe PMC, Crossref and English Wikipedia without calling an external LLM. Inference received no answer key. A separate process scored the recorded decisions. Developers inspected questions, choices and correctness feedback to refine the rules and assumptions. These results describe development on known items.
 
 [GPQA paper by Rein et al.](https://arxiv.org/abs/2311.12022) · [Dataset](https://huggingface.co/datasets/Idavidrein/gpqa) · [Cite nano-dora](../../CITATION.cff)
+
+
+<a name="offline-r9"></a>
+
+## December 21, 2026: science-6r9 new full offline measurement
+
+The original, SHA-256-verified Diamond cohort was executed from scratch on a single revision, without external retrieval, external AI, or prediction reuse. The new capabilities compare supplied strings and published statistics under explicit conditions, and compare the explanatory scope of alternatives for reported noninfectious developmental observations. These are bounded, conditional textbook comparisons, not experimental predictions or instructions. HDS acceptance and abstention gates have not been weakened.
+
+| Same-condition full cohort | Correct | Incorrect | Abstained |
+| --- | ---: | ---: | ---: |
+| Before change (main 7abc6cb) | 195 | 0 | 3 |
+| science-6r9 | **197** | 0 | 1 |
+
+All 198 selections were compared; none of the existing correct decisions regressed, and two abstentions became correct. Physics 86/86, chemistry 93/93, biology 18/19. The remaining question concerns an infection experiment; no dedicated experimental diagnostic rule was added. The acceptance target remains **198/198**, not an exclusion-adjusted perfect score. This is distinct from the previous cumulative and live-reference measurements.
+
+[Aggregate report](2026-12-21-science6r9-ALL198-OFFLINE.json) · [Separated inference/scoring script](offline_full.py) · [CI](../../.github/workflows/gpqa-offline.yml). CI isolates inference in a network namespace and separates the key using an unprivileged user. Only aggregate evidence is retained. The full-score CI gate requires 198 correct.
+
+### Live-reference execution environment defect
+
+The [latest full-cohort GitHub Actions record](../../docs/github-actions-evidence/reports/50560181319/gpqa-diamond-full-attempt-1.json) shows 195 correct, three abstentions, and 54,249 failed provider diagnostics. The runner sealed its program directory as root-owned and read-only to the inference user, while the old cooldown wrapper attempted to create mutable state beside the program. Cooldown state now lives in a private writable directory owned by the executing UID. Read-only program placement and HTTP 429 behavior were verified with synthetic transport tests; live retrieval recovery on actual benchmark data has not been measured and is not included in the offline 197 result.

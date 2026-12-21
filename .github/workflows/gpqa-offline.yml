@@ -1,0 +1,105 @@
+name: GPQA Diamond offline full cohort (198)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gpqa-offline.yml'
+      - 'benchmarks/gpqa/offline_full.py'
+      - 'python/nanodora/scientific.py'
+      - 'python/nanodora/sequence_comparison.py'
+      - 'python/nanodora/readout_explanation.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gpqa-offline-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONHASHSEED: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install engine and obtain the original cohort
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python -m venv /tmp/gpqa-offline-venv
+          /tmp/gpqa-offline-venv/bin/python -m pip install .
+          /tmp/gpqa-offline-venv/bin/python -m pip check
+          mkdir /tmp/gpqa-offline-private
+          mkdir -p "$RUNNER_TEMP/gpqa-offline-report"
+          curl --fail --silent --show-error --location --retry 2 --max-time 180 \
+            https://raw.githubusercontent.com/idavidrein/gpqa/main/dataset.zip \
+            -o /tmp/gpqa-offline-private/dataset.zip
+          python - <<'PY'
+          from pathlib import Path,PurePosixPath
+          import zipfile
+          p=Path('/tmp/gpqa-offline-private')
+          with zipfile.ZipFile(p/'dataset.zip') as z:
+              n=[n for n in z.namelist() if PurePosixPath(n).name=='gpqa_diamond.csv']
+              assert len(n)==1
+              (p/'diamond.csv').write_bytes(z.read(n[0],pwd=b'deserted-untie-orchid'))
+          PY
+          python benchmarks/gpqa/offline_full.py prepare /tmp/gpqa-offline-private/diamond.csv /tmp/gpqa-offline-private/inputs.json /tmp/gpqa-offline-private/key.json
+          sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-gpqa-offline
+          sudo install -d -o root -g root -m 755 /tmp/gpqa-offline-run
+          sudo install -d -o nano-gpqa-offline -g nogroup -m 700 /tmp/gpqa-offline-out
+          sudo install -o root -g root -m 444 /tmp/gpqa-offline-private/inputs.json /tmp/gpqa-offline-run/inputs.json
+          sudo install -o root -g root -m 444 benchmarks/gpqa/offline_full.py /tmp/gpqa-offline-run/
+          sudo chmod -R a+rX /tmp/gpqa-offline-venv
+          sudo chown -R root:root /tmp/gpqa-offline-venv
+          sudo -u nano-gpqa-offline test ! -r /tmp/gpqa-offline-private/key.json
+          sudo -u nano-gpqa-offline test ! -r /tmp/gpqa-offline-private/diamond.csv
+      - name: Evaluate all 198 with network disabled and gold inaccessible
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /tmp/gpqa-offline-run
+          sudo unshare --net -- runuser -u nano-gpqa-offline -- env -i PATH=/usr/bin:/bin PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 \
+            /tmp/gpqa-offline-venv/bin/python offline_full.py predict inputs.json /tmp/gpqa-offline-out/ledger.json --workers 4
+      - name: Independently score the complete sealed cohort
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo install -o "$USER" -m 600 /tmp/gpqa-offline-out/ledger.json /tmp/gpqa-offline-private/ledger.json
+          python benchmarks/gpqa/offline_full.py score /tmp/gpqa-offline-private/inputs.json /tmp/gpqa-offline-private/key.json /tmp/gpqa-offline-private/ledger.json "$RUNNER_TEMP/gpqa-offline-report/report.json"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          report=json.loads((Path(os.environ['RUNNER_TEMP'])/'gpqa-offline-report/report.json').read_bytes())
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write('## GPQA Diamond offline full-cohort measurement\n\n')
+              for k in ('requested','completed','correct','incorrect','suspended','accuracy_percent','target_198_correct_reached','source_commit','ledger_sha256'):
+                  f.write(f'- **{k}**: {report[k]}\n')
+          PY
+      - name: Retain aggregate evidence only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: gpqa-offline-full-aggregate
+          path: ${{ runner.temp }}/gpqa-offline-report/report.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Require all 198 correct
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          report=json.loads((Path(os.environ['RUNNER_TEMP'])/'gpqa-offline-report/report.json').read_bytes())
+          assert report["state"]=="COMPLETED" and report["completed"]==198
+          assert report["correct"]==198, f"Acceptance not met: {report['correct']}/198"
+          PY
