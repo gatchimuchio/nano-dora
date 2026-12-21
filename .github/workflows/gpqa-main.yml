@@ -1,5 +1,5 @@
 name: GPQA Main full E2E (448)
-# science-6r14: rerun all 448 unmodified inputs through the public API with corrected provider pacing.
+# science-6r16: rerun all 448 unmodified inputs with paced retrieval and verified source-bound relation proofs.
 
 on:
   push:
