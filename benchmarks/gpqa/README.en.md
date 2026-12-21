@@ -12,6 +12,10 @@ The original 198 questions, dataset SHA-256, shuffle, reference providers, scien
 
 <a name="main-r10"></a>
 
+## Expansion to all 448 original GPQA Main questions (science-6r12)
+
+Fresh offline public-API measurement of the identical 448 inputs: nine additional correct, zero regressions, 239/448 overall, two incorrect and 207 abstentions; Diamond 197/198 and non-Diamond 42/250. [Aggregate evidence](2026-12-21-science6r12-MAIN448-OFFLINE.json). Adds astronomical, optical, classical and quantum mechanical observation calculations. Development-exposed engineering verification only, not live-reference E2E or unseen performance. Full-score target unmet.
+
 ## Expansion to all 448 original GPQA Main questions (science-6r11)
 
 Fresh offline public-API measurement of the identical 448 inputs: 13 additional correct, zero regressions, 230/448 overall, two incorrect and 216 abstentions; Diamond 197/198 and non-Diamond 33/250. Independent scoring after prediction completion, no exclusions. [Aggregate evidence](2026-12-21-science6r11-MAIN448-OFFLINE.json). This development-exposed cohort checks engineering changes, not unseen performance; the full live-reference E2E uses a separate CI. Full-score target unmet.

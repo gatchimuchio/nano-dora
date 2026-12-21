@@ -7,7 +7,9 @@
 
 **評価方法：** 正規GPQA Diamondの全198問を、同一の公開判断APIに入力し、外部参照・科学モジュールを有効にして独立採点する。過去の198/198は既知集合での実測であり、未見問題への性能や閉じた参照条件との直接比較を保証しない。250問の別評価は公式Diamondスコアの代替にしない。通常入口からの新しい全問実測は[同じ公式CI](.github/workflows/gpqa-full.yml)で記録する。
 
-**Main拡張（science-6r11）:** 448問の同条件オフライン通し計測で217→230正答（Diamond 197/198、非Diamond 33/250、退行0、誤答2、保留216）。[改修差分記録](benchmarks/gpqa/2026-12-21-science6r11-MAIN448-OFFLINE.json)。開発集合の局所検証であり、外部参照付きE2E・未見問題評価の代替ではない。満点未達。
+**Main拡張（science-6r12）:** 448問の同条件オフライン通し計測で230→239正答（Diamond 197/198、非Diamond 42/250、退行0、誤答2、保留207）。[改修差分記録](benchmarks/gpqa/2026-12-21-science6r12-MAIN448-OFFLINE.json)。開発集合であり、外部参照付きE2E・未見問題評価の代替ではない。満点未達。
+
+**前回のMain拡張（science-6r11）:** 448問の同条件オフライン通し計測で217→230正答（Diamond 197/198、非Diamond 33/250、退行0、誤答2、保留216）。[改修差分記録](benchmarks/gpqa/2026-12-21-science6r11-MAIN448-OFFLINE.json)。開発集合の局所検証であり、外部参照付きE2E・未見問題評価の代替ではない。満点未達。
 
 **前回のMain拡張（science-6r10）:** GPQA Main正規448問を新規オフライン実行。197/448から217/448へ改善（Diamond非重複250問で0→20正答、Diamond 197/198維持、正答退行0、誤答2、保留229）。[同条件集計](benchmarks/gpqa/2026-12-21-science6r10-MAIN448-OFFLINE.json) · [全448問E2E CI](.github/workflows/gpqa-main.yml)。外部参照付き結果は別測定、満点は未達。
 
