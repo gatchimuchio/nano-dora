@@ -10,6 +10,20 @@
 
 The original 198 questions, dataset SHA-256, shuffle, reference providers, scientific decision rules and independent scoring remain unchanged. The composition previously located in the benchmark driver now belongs to the public API `判断(request, 科学モジュール=True, 科学外部参照=True)` and ordinary CLI `nano-dora --scientific-modules --live-reference input.jsonl` (shared live-transport backoff currently supports POSIX). The benchmark driver handles inputs, API calls, scoring and aggregate evidence only. The new score must be observed in [the same full-cohort CI](../../.github/workflows/gpqa-full.yml), not assumed.
 
+<a name="main-r10"></a>
+
+## Expansion to all 448 original GPQA Main questions (science-6r10)
+
+The 250 Main questions outside Diamond are now an explicit development target, not an independent unseen set. Both revisions were executed afresh offline through the public science API on the same original 448 SHA-verified, shuffled inputs; keys remained separate and scoring followed execution. No execution errors or direct answer embeddings.
+
+| Cohort | R9 correct | R10 correct | R10 incorrect | R10 abstained |
+| --- | ---: | ---: | ---: | ---: |
+| 198 Diamond members | 197 | 197 | 0 | 1 |
+| 250 Main non-Diamond | 0 | 20 | 2 | 228 |
+| All 448 Main | 197 | 217 | 2 | 229 |
+
+[Aggregate](2026-12-21-science6r10-MAIN448-OFFLINE.json). Four modules extend stellar radiation/distance, quantum-state linear algebra/operators, physical scaling, and explicit equilibrium calculations. Fourteen synthetic varied-parameter and option-order tests passed. Two gold mismatches involve probability weights in Kraus operators and operator order in a harmonic oscillator. The stated-mathematics derivations are retained, the original gold keys remain unchanged, and neither item is excluded. [Official Main E2E CI](../../.github/workflows/gpqa-main.yml) executes all 448 through the public API with live retrieval and reports both cohort totals. The 448/448 target has not been reached.
+
 <a name="holdout"></a>
 
 ## Frozen implementation assessment: GPQA Main minus Diamond (250 questions)

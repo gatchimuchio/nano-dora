@@ -1,0 +1,151 @@
+{
+  "baseline_equivalence_note": "The local source commit differs from the published source only in a trailing blank line in live_science.py; offline inference does not import this live path.",
+  "benchmark": "GPQA Main",
+  "completed": 448,
+  "cpu_only": true,
+  "dataset_sha256": "acdeeac8f622267f2cd727d7d474202ea08dec80f7d3c3593b3ef8644f19b8e3",
+  "diamond_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+  "input_sha256": "163080b9b9eafcd02fc86b2e994a8a66c298888c1ad164c6981ac694a3e1d21f",
+  "ledger_sha256": {
+    "science-6r10": "30d8543d7d89deb6f2f931c0f989cc79ded5e5e8edf848f16bf7a0d18dae479e",
+    "science-6r9": "506ac6d082fb6695dd64cec0b17e80017d11e585fbd2e0e214d957a16ad6bac6"
+  },
+  "live_reference": false,
+  "new_module_files_sha256": {
+    "equilibrium_relations.py": "ed5ea830910694b10b74ac035ecc6c2e563319e1509fbcba3051098654913c1c",
+    "physics_relations.py": "427e91bf5f5d1105169b1d84330d4d7198294165d926d2234ca171656ea91c0c",
+    "quantum_linear.py": "e63f4223ee3d512334992fd7edfe1f12da528740ffcf97983f80345983f1da64",
+    "scientific.py": "037bd186db47316f8fa15c3df37c854d15f2bfd9472ab5ff46c8ddd58f7404d1",
+    "stellar_relations.py": "a71ae04fc75cf03523c4281c1dfe81dd0c65ad86bd7a5c0a0efbb853bf4da321"
+  },
+  "non_diamond_law_outcomes": {
+    "attractive_delta_bound_position_quantile": {
+      "correct": 1
+    },
+    "bit_flip_quantum_channel_kraus": {
+      "incorrect": 1
+    },
+    "blackbody_relative_stellar_radius": {
+      "correct": 1
+    },
+    "cassie_baxter_composite_contact_angles": {
+      "correct": 1
+    },
+    "commensurate_orbital_period_recurrence": {
+      "correct": 1
+    },
+    "density_matrix_positive_trace_and_bloch": {
+      "correct": 1
+    },
+    "diagonal_hamiltonian_normalized_expectation": {
+      "correct": 1
+    },
+    "extinction_corrected_distance_modulus": {
+      "correct": 1
+    },
+    "intercepted_stellar_power_scaling": {
+      "correct": 1
+    },
+    "isotropic_orientation_solid_angle": {
+      "correct": 1
+    },
+    "low_redshift_eddington_mass_ratio": {
+      "correct": 1
+    },
+    "oscillator_number_operator_expectation": {
+      "incorrect": 1
+    },
+    "parallax_inverse_square_flux": {
+      "correct": 1
+    },
+    "proper_lifetime_relativistic_speed": {
+      "correct": 1
+    },
+    "recessive_mutation_selection_balance": {
+      "correct": 1
+    },
+    "sequential_monoprotic_buffer_charge_balance": {
+      "correct": 1
+    },
+    "stellar_magnitude_flux_addition": {
+      "correct": 1
+    },
+    "symmetric_spin_complete_exchange_spectrum": {
+      "correct": 1
+    },
+    "two_qubit_schmidt_rank": {
+      "correct": 1
+    },
+    "two_state_mixing_unit_transition_upper_bound": {
+      "correct": 1
+    },
+    "weak_acid_water_charge_balance": {
+      "correct": 1
+    },
+    "zero_field_ising_transfer_eigenvalues": {
+      "correct": 1
+    }
+  },
+  "note": "Both runs used the same 448 shuffled question/candidate inputs. Scoring occurred after prediction completion, using original gold keys; no incorrect-key adjustment and no excluded question. Report is not live E2E or independent unseen performance.",
+  "paired_changes": {
+    "diamond": {
+      "gain": 0,
+      "regression": 0
+    },
+    "main-non-diamond": {
+      "gain": 20,
+      "regression": 0
+    }
+  },
+  "prior_prediction_reuse": false,
+  "published_equivalent_baseline_commit": "55ebc11cea889c0244ad353dd9aed24d73b606af",
+  "requested": 448,
+  "scope": "local development measurement, fresh offline public science API",
+  "score": {
+    "science-6r10": {
+      "diamond": {
+        "correct": 197,
+        "error": 0,
+        "incorrect": 0,
+        "suspended": 1
+      },
+      "main-non-diamond": {
+        "correct": 20,
+        "error": 0,
+        "incorrect": 2,
+        "suspended": 228
+      },
+      "total": {
+        "correct": 217,
+        "error": 0,
+        "incorrect": 2,
+        "suspended": 229
+      }
+    },
+    "science-6r9": {
+      "diamond": {
+        "correct": 197,
+        "error": 0,
+        "incorrect": 0,
+        "suspended": 1
+      },
+      "main-non-diamond": {
+        "correct": 0,
+        "error": 0,
+        "incorrect": 0,
+        "suspended": 250
+      },
+      "total": {
+        "correct": 197,
+        "error": 0,
+        "incorrect": 0,
+        "suspended": 251
+      }
+    }
+  },
+  "source_baseline_commit": "3d9731348aa724f4300dcc27c2a6d0b9d45d2e41",
+  "wall_seconds": {
+    "science-6r10": 32.07397847700122,
+    "science-6r9": 75.88829592599723
+  }
+}
