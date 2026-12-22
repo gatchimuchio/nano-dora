@@ -23,44 +23,99 @@ BOOKS = {
 }
 
 
+# Structured source boundaries are independent of the query or cohort.
+_EXCLUDED = frozenset({
+    "exercise", "solution", "problem", "example", "figure", "table", "note",
+    "metadata", "question", "answer", "assessment", "quiz", "test",
+})
+_ASSESSMENT = re.compile(
+    r"\b(?:review|quiz|questions?|exercises?|answers?|critical thinking|"
+    r"practice|test yourself|assessment|solutions?|problems?|examples?)\b", re.I,
+)
+_FILL_IN = re.compile(r"\bwhich of the following\b|_{3,}", re.I)
+
+
+def _kind(node):
+    return node.tag.rsplit("}", 1)[-1]
+
+
+def _text(node):
+    return " ".join("".join(node.itertext()).split())
+
+
+def _excluded(node):
+    if _kind(node) in _EXCLUDED:
+        return True
+    for key, value in node.attrib.items():
+        if key.rsplit("}", 1)[-1] in {"class", "role", "type"}:
+            if _ASSESSMENT.search(re.sub(r"[-_]", " ", value)):
+                return True
+    return False
+
+
+def _assessment_section(node):
+    if _kind(node) not in {"section", "list", "glossary"}:
+        return False
+    heading = node.find("{*}title")
+    return heading is not None and bool(_ASSESSMENT.search(_text(heading)))
+
+
+def _has_excluded_content(node):
+    return any(_excluded(child) or _assessment_section(child)
+               for child in node.iter() if child is not node)
+
+
 def passages(root, repo, rev):
     for path in sorted(root.glob("modules/*/index.cnxml")):
         tree = ET.parse(path).getroot()
         title_node = tree.find("{*}title")
         if title_node is None:
             continue
-        title = "".join(title_node.itertext())
+        title = _text(title_node)
+        # Preserve the existing module-title filter; additional structural
+        # exclusions apply only to labeled elements and nested sections.
         if re.search(r"\b(?:review|quiz|questions|exercise|answer|critical thinking|practice|test yourself)\b", title, re.I):
             continue
+        source = f"https://github.com/cnx-user-books/{repo}/blob/{rev}/{path.relative_to(root)}"
 
-        def walk(node):
-            kind = node.tag.rsplit("}", 1)[-1]
-            if kind in {"exercise", "solution", "problem", "example", "figure", "table", "note", "metadata", "list"}:
+        def record(text):
+            digest = hashlib.sha256(text.encode()).hexdigest()
+            return {"id": f"{repo}/{path.parent.name}/{digest}", "title": title,
+                    "text": text, "source": source}
+
+        def walk(node, definitions_only=False):
+            kind = _kind(node)
+            if _excluded(node) or _assessment_section(node):
                 return
             if kind == "definition":
-                term=node.find("{*}term")
-                if term is None:
+                term = node.find("{*}term")
+                if term is None or _has_excluded_content(term):
                     return
-                name=" ".join("".join(term.itertext()).split())
+                name = _text(term)
                 for meaning in node.findall("{*}meaning"):
-                    description=" ".join("".join(meaning.itertext()).split())
-                    if name and 3<=len(description.split())<=220:
-                        text=f"{name}: {description}"
-                        digest=hashlib.sha256(text.encode()).hexdigest()
-                        yield {"id":f"{repo}/{path.parent.name}/{digest}","title":title,
-                               "text":text,"source":f"https://github.com/cnx-user-books/{repo}/blob/{rev}/{path.relative_to(root)}"}
+                    if _has_excluded_content(meaning):
+                        continue
+                    description = _text(meaning)
+                    if (name and 3 <= len(description.split()) <= 600
+                            and not _FILL_IN.search(name + " " + description)
+                            and "?" not in name + description):
+                        yield record(f"{name}: {description}")
                 return
             if kind in {"para", "meaning"}:
-                text = " ".join("".join(node.itertext()).split())
-                if re.search(r"\bwhich of the following\b|_{3,}",text,re.I):
+                if definitions_only or _has_excluded_content(node):
                     return
-                if 12 <= len(text.split()) <= 220:
-                    digest = hashlib.sha256(text.encode()).hexdigest()
-                    yield {"id": f"{repo}/{path.parent.name}/{digest}", "title": title, "text": text,
-                           "source": f"https://github.com/cnx-user-books/{repo}/blob/{rev}/{path.relative_to(root)}"}
+                text = _text(node)
+                if _FILL_IN.search(text):
+                    return
+                # Preserve full source scope. Longer prose is not truncated
+                # or separated from the assumptions in the same paragraph.
+                if 12 <= len(text.split()) <= 600:
+                    yield record(text)
                 return
+            # A list is not automatically an authoritative fact. Only typed
+            # CNXML definitions may enter the corpus through list structure.
             for child in node:
-                yield from walk(child)
+                yield from walk(child, definitions_only or kind == "list")
 
         yield from walk(tree)
 
