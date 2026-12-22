@@ -5,13 +5,22 @@
 
 **日本語** · [English](README.en.md)　｜　[ベンチマーク](#benchmarks) · [条件を変えるデモ](#perturb) · [CPU実測](#performance) · [Jevとの比較](#jev) · [実行例](#example) · [導入手順](#run) · [GPQA実測記録](benchmarks/gpqa/README.md) · [引用情報](CITATION.cff)
 
-**評価方法：** 正規GPQA Diamondの全198問を、同一の公開判断APIに入力し、外部参照・科学モジュールを有効にして独立採点する。過去の198/198は既知集合での実測であり、未見問題への性能や閉じた参照条件との直接比較を保証しない。250問の別評価は公式Diamondスコアの代替にしない。通常入口からの新しい全問実測は[同じ公式CI](.github/workflows/gpqa-full.yml)で記録する。
+## 最新のGPQA全問E2E実測（2026年12月22日）
 
-**外部参照判断（science-6r16）:** 当該要求の出典付き明示命題を既存の関係グラフで検証し、候補順序を反転して再証明。原設問の転載、評価用解答資料、条件付き・矛盾する証拠を除外または保留する。合成参照による公開API試験5件を通過し、全448入力オフライン判定はr15と全行一致。[退行確認](benchmarks/gpqa/2026-12-21-science6r16-REFERENCE-REGRESSION.json)。実参照の得点増・満点は未確認。
+| ベンチマーク | 全問処理 | 正答数 | 正解率 | 実行証拠 |
+| --- | ---: | ---: | ---: | --- |
+| GPQA Diamond | 198/198 | **197/198** | **99.49%** | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/50834134218) · [集計JSON](docs/github-actions-evidence/reports/50834134218/gpqa-diamond-full-attempt-1.json) |
+| GPQA Main | 448/448 | **296/448** | **66.07%** | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/50834134172) · [集計JSON](docs/github-actions-evidence/reports/50834134172/gpqa-main-full-attempt-1.json) |
+
+同一実装版（science-6r16、[711657bb](https://github.com/gatchimuchio/nano-dora/commit/711657bbbd8486aabdf0362dc4087a64a5b08089)）で正規の全設問を通常の公開判断API `nanodora.判断` に入力し、科学モジュールと外部参照を有効にして最初から最後まで新規実行・独立採点。CPUのみ、学習済みモデル・外部AI・過去判定の再利用なし。全問で外部参照を取得し、処理失敗0件。両実行とも採点と集計の保存まで完了し、満点判定ゲートのみ未達。[詳細](#gpqa)。
+
+### 過去の実装・計測履歴
+
+**外部参照判断（science-6r16）:** 当該要求の出典付き明示命題を既存の関係グラフで検証し、候補順序を反転して再証明。原設問の転載、評価用解答資料、条件付き・矛盾する証拠を除外または保留する。合成参照による公開API試験5件を通過し、全448入力オフライン判定はr15と全行一致。[退行確認](benchmarks/gpqa/2026-12-21-science6r16-REFERENCE-REGRESSION.json)。現行版の外部参照付き全問実測は上記のとおり。
 
 **記号計算拡張（science-6r15）:** 448問の全入力を新規オフライン実行し248→255正答（Diamond 197/198、非Diamond 58/250、誤答2、保留191、退行0）。有理数Laurent多項式の厳密照合と物理スケーリングを追加。[集計](benchmarks/gpqa/2026-12-21-science6r15-MAIN448-OFFLINE.json)。開発集合での局所検証であり外部参照付き通し評価ではない。満点未達。
 
-**外部参照経路の修正（science-6r14）:** Providerごとにワーカー横断直列化、公開Crossref検索の送信間隔1.1秒、Retry-After、Wikipedia maxlag、判断1件内の成功取得JSON再利用を実装。全448問オフライン再実行はr13と全行一致。[退行確認](benchmarks/gpqa/2026-12-21-science6r14-TRANSPORT-REGRESSION.json)。参照付きE2Eの完走・取得改善・満点は未確認。
+**外部参照経路の修正（science-6r14）:** Providerごとにワーカー横断直列化、公開Crossref検索の送信間隔1.1秒、Retry-After、Wikipedia maxlag、判断1件内の成功取得JSON再利用を実装。全448問オフライン再実行はr13と全行一致。[退行確認](benchmarks/gpqa/2026-12-21-science6r14-TRANSPORT-REGRESSION.json)。この時点では参照付きE2Eの完走・取得改善・満点は未確認でした。
 
 **Main拡張（science-6r13）:** 448問の同条件オフライン通し計測で239→248正答（Diamond 197/198、非Diamond 51/250、退行0、誤答2、保留198）。[改修差分記録](benchmarks/gpqa/2026-12-21-science6r13-MAIN448-OFFLINE.json)。開発集合の工学的局所検証であり、外部参照付きE2E・未見問題評価の代替ではない。満点未達。
 
@@ -21,7 +30,7 @@
 
 **前回のMain拡張（science-6r10）:** GPQA Main正規448問を新規オフライン実行。197/448から217/448へ改善（Diamond非重複250問で0→20正答、Diamond 197/198維持、正答退行0、誤答2、保留229）。[同条件集計](benchmarks/gpqa/2026-12-21-science6r10-MAIN448-OFFLINE.json) · [全448問E2E CI](.github/workflows/gpqa-main.yml)。外部参照付き結果は別測定、満点は未達。
 
-**2026年12月21日・全198問E2E（science-6r9）: 198/198正答（100%）、誤答0、保留0。** GitHub ActionsでCPUのみ・外部参照あり・外部AIなし・過去判定の再利用なしで新規実行し、独立採点と満点ゲートに合格。コア単体39/198、モジュール併用198/198（+159、正答退行0）。[CI実行](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [全問集計](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [実行条件と制約](benchmarks/gpqa/README.md#e2e-r9)。
+**過去版・2026年12月21日・全198問E2E（science-6r9）: 198/198正答（100%）、誤答0、保留0。** GitHub ActionsでCPUのみ・外部参照あり・外部AIなし・過去判定の再利用なしで新規実行し、独立採点と満点ゲートに合格。コア単体39/198、モジュール併用198/198（+159、正答退行0）。[CI実行](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [全問集計](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [実行条件と制約](benchmarks/gpqa/README.md#e2e-r9)。
 
 **2026年12月21日・オフライン全問測定（science-6r9）:** 外部検索なし・CPUのみで、正規GPQA Diamondの198問を同一版で新規実行し **197/198正答（99.49%）、誤答0、保留1**。改修前の同条件195正答から2問改善、正答退行0。このオフライン条件では198/198未達。[全問集計](benchmarks/gpqa/2026-12-21-science6r9-ALL198-OFFLINE.json) · [計測手順と制約](benchmarks/gpqa/README.md#offline-r9) · [オフラインCI](.github/workflows/gpqa-offline.yml)。上記E2Eおよび過去版の累積測定とは別条件です。
 
@@ -31,7 +40,7 @@
 
 nano-dora は、**候補を出すことと、その候補を採用することを分けて扱う**研究用の判断エンジンです。MINIDORAの階層的意思決定構造（HDS）を用いる共通コアが、問いの構造化、観測要求、根拠の検証、採否を担います。能力モジュールは取得資料や専門演算を供給します。従来の専用候補提示方式は別経路として残しています。判断と計算はCPU上で実行し、ニューラルネットワークや外部LLMは使いません。
 
-**[GPQA Diamondの研究成果](#gpqa)**　開発集合の全198問E2E適合確認は **198/198（100%）**。過去版の累積正解196/198およびR4の比較は履歴です。
+**[最新GPQA全問E2E結果](#gpqa)**　Diamond **197/198（99.49%）**、Main **296/448（66.07%）**。同一版の通常公開APIによる全問新規実行・独立採点。
 
 <a name="benchmarks"></a>
 
@@ -323,9 +332,29 @@ python benchmarks/local/ideal_gas.py
 
 <a name="gpqa"></a>
 
-## GPQA Diamond ｜ 開発集合のE2E適合確認
+## GPQA Diamond・Main ｜ 全問E2E実測
 
-**2026年12月21日・全198問E2E（science-6r9）: 198/198正答（100%）、誤答0、保留0。** GitHub ActionsでCPUのみ・外部参照あり・外部AIなし・過去判定の再利用なしで新規実行し、独立採点と満点ゲートに合格。コア単体39/198、モジュール併用198/198（+159、正答退行0）。[CI実行](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [全問集計](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [実行条件と制約](benchmarks/gpqa/README.md#e2e-r9)。
+2026年12月22日（JST）、同一版science-6r16（[711657bb](https://github.com/gatchimuchio/nano-dora/commit/711657bbbd8486aabdf0362dc4087a64a5b08089)）を正規の両問題集合でそれぞれ最初から実行し、独立採点しました。
+
+| 測定項目 | Diamond（198問） | Main（448問） |
+| --- | ---: | ---: |
+| 正答 | **197（99.49%）** | **296（66.07%）** |
+| 判断コア単体の正答 | 47 | 95 |
+| モジュール併用で新たに正答 | 150 | 202 |
+| 正答からの退行 | 0 | 1 |
+| 誤答 | 1 | 128 |
+| 保留 | 0 | 24 |
+| 外部参照あり | 198 | 448 |
+| 処理失敗 | 0 | 0 |
+
+- Diamond：[Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/50834134218) · [集計JSON](docs/github-actions-evidence/reports/50834134218/gpqa-diamond-full-attempt-1.json)
+- Main：[Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/50834134172) · [集計JSON](docs/github-actions-evidence/reports/50834134172/gpqa-main-full-attempt-1.json)
+
+実行条件はCPUのみ、外部参照（Wikipedia、Crossref、Europe PMC）と科学モジュールあり、外部AIなし。全問の新規実行、独立採点、集計の保存は正常に完了。満点ゲートは未達です。
+
+### 過去版の全問E2E
+
+**過去版・2026年12月21日・全198問E2E（science-6r9）: 198/198正答（100%）、誤答0、保留0。** GitHub ActionsでCPUのみ・外部参照あり・外部AIなし・過去判定の再利用なしで新規実行し、独立採点と満点ゲートに合格。コア単体39/198、モジュール併用198/198（+159、正答退行0）。[CI実行](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [全問集計](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [実行条件と制約](benchmarks/gpqa/README.md#e2e-r9)。
 
 ### 過去の開発履歴：累積196/196（開発対象）
 

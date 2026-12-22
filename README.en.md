@@ -6,13 +6,22 @@
 [日本語](README.md) · **English**　｜　[Benchmarks](#benchmarks) · [Perturbation demo](#perturb) · [CPU measurements](#performance) · [Jev comparison](#jev) · [Example](#example) · [Quick start](#run) · [GPQA results and exclusions](benchmarks/gpqa/README.en.md) · [Cite this work](CITATION.cff)
 
 
-**Evaluation protocol:** All 198 original GPQA Diamond inputs are evaluated through the same public decision API, with live references and scientific modules enabled and independent scoring. The earlier 198/198 is an observed score on a development-exposed set; it does not establish unseen-question performance or comparability to closed-reference evaluation. The separate 250-question assessment is not a replacement for Diamond. A new public-entrypoint measurement uses [the same official-cohort CI](.github/workflows/gpqa-full.yml).
+## Latest full-cohort GPQA E2E results (December 22, 2026 JST)
 
-**Source-bound judgments (science-6r16):** verifies explicit source propositions through existing relation graphs, repeats proof with reversed candidate order, excludes copied original questions and evaluation-answer sources, and abstains on observed contradiction or inapplicable scope. Five synthetic-reference tests passed; all 448 fresh offline decision rows match r15. [Regression evidence](benchmarks/gpqa/2026-12-21-science6r16-REFERENCE-REGRESSION.json). Live-reference gains and full score not verified.
+| Benchmark | Questions processed | Correct | Accuracy | Run evidence |
+| --- | ---: | ---: | ---: | --- |
+| GPQA Diamond | 198/198 | **197/198** | **99.49%** | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/50834134218) · [Aggregate JSON](docs/github-actions-evidence/reports/50834134218/gpqa-diamond-full-attempt-1.json) |
+| GPQA Main | 448/448 | **296/448** | **66.07%** | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/50834134172) · [Aggregate JSON](docs/github-actions-evidence/reports/50834134172/gpqa-main-full-attempt-1.json) |
+
+Both original full cohorts were executed from start to finish and independently scored on the same implementation revision (science-6r16, [711657bb](https://github.com/gatchimuchio/nano-dora/commit/711657bbbd8486aabdf0362dc4087a64a5b08089)) through the normal public decision API `nanodora.判断`, with scientific modules and live references enabled. CPU only; no trained models, external AI or prior verdict reuse. References were obtained for every question, with zero processing failures. Both runs completed independent scoring and aggregate publication; only the perfect-score acceptance gates were unmet. [Details](#gpqa).
+
+### Previous implementation and measurement history
+
+**Source-bound judgments (science-6r16):** verifies explicit source propositions through existing relation graphs, repeats proof with reversed candidate order, excludes copied original questions and evaluation-answer sources, and abstains on observed contradiction or inapplicable scope. Five synthetic-reference tests passed; all 448 fresh offline decision rows match r15. [Regression evidence](benchmarks/gpqa/2026-12-21-science6r16-REFERENCE-REGRESSION.json). The current revision's full live-reference E2E results are shown above.
 
 **Symbolic computation expansion (science-6r15):** fresh offline execution on all 448 inputs improved from 248 to 255 correct (Diamond 197/198, non-Diamond 58/250, two incorrect, 191 abstentions, zero regressions). Adds exact rational Laurent polynomial comparison and physical scaling laws. [Evidence](benchmarks/gpqa/2026-12-21-science6r15-MAIN448-OFFLINE.json). Development-cohort engineering verification only; live-reference E2E and full score not established.
 
-**Live-reference transport revision (science-6r14):** provider-scoped cross-worker serialization, 1.1-second public Crossref search spacing, Retry-After, Wikipedia maxlag, and successful GET JSON reuse confined to one decision. Fresh offline execution on all 448 inputs matched r13 row for row. [Regression evidence](benchmarks/gpqa/2026-12-21-science6r14-TRANSPORT-REGRESSION.json). Live completeness, retrieval gains, and the full-score target are not yet verified.
+**Live-reference transport revision (science-6r14):** provider-scoped cross-worker serialization, 1.1-second public Crossref search spacing, Retry-After, Wikipedia maxlag, and successful GET JSON reuse confined to one decision. Fresh offline execution on all 448 inputs matched r13 row for row. [Regression evidence](benchmarks/gpqa/2026-12-21-science6r14-TRANSPORT-REGRESSION.json). At that revision, live-run completion, retrieval gains and the full-score target had not yet been verified.
 
 **Main expansion (science-6r13):** a fresh paired offline full-cohort run improved from 239 to 248 correct out of 448 (Diamond 197/198, non-Diamond 51/250; zero regressions, two incorrect, 198 abstentions). [Revision evidence](benchmarks/gpqa/2026-12-21-science6r13-MAIN448-OFFLINE.json). Development-cohort engineering verification only, not live-reference E2E or unseen evaluation. Full-score target unmet.
 
@@ -22,7 +31,7 @@
 
 **Previous Main expansion (science-6r10):** fresh offline execution of all 448 original Main questions improved from 197/448 to 217/448 (non-Diamond 250: 0 to 20 correct; Diamond 197/198 retained; zero correct-answer regressions, two incorrect and 229 abstentions). [Paired aggregate](benchmarks/gpqa/2026-12-21-science6r10-MAIN448-OFFLINE.json) · [Main full E2E CI](.github/workflows/gpqa-main.yml). Live retrieval is a separate measurement and the full-score target is unmet.
 
-**December 21, 2026 — full 198-question E2E (science-6r9): 198/198 correct (100%), zero incorrect, zero abstentions.** A fresh GitHub Actions run on CPU only, with live retrieval, no external AI and no prediction reuse, passed independent scoring and the full-score gate. Core only: 39/198; with modules: 198/198 (+159, zero correct-to-noncorrect regressions). [CI run](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [Aggregate report](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [Execution conditions and limitations](benchmarks/gpqa/README.en.md#e2e-r9).
+**Previous revision — December 21, 2026 — full 198-question E2E (science-6r9): 198/198 correct (100%), zero incorrect, zero abstentions.** A fresh GitHub Actions run on CPU only, with live retrieval, no external AI and no prediction reuse, passed independent scoring and the full-score gate. Core only: 39/198; with modules: 198/198 (+159, zero correct-to-noncorrect regressions). [CI run](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [Aggregate report](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [Execution conditions and limitations](benchmarks/gpqa/README.en.md#e2e-r9).
 
 **December 21, 2026 — offline full-cohort measurement (science-6r9):** with CPU only and no external retrieval, a single current revision correctly answered **197 of 198 (99.49%), with zero incorrect answers and one abstention**. This improves the same-condition pre-change result of 195 correct by two, without a previously correct answer regressing. The 198/198 target was not met under offline-only conditions. [Aggregate report](benchmarks/gpqa/2026-12-21-science6r9-ALL198-OFFLINE.json) · [Measurement and limitations](benchmarks/gpqa/README.en.md#offline-r9) · [Offline CI](.github/workflows/gpqa-offline.yml). This is separate from the E2E run above and earlier cumulative results.
 
@@ -32,7 +41,7 @@
 
 nano-dora is a research implementation that **separates proposing an answer from accepting it**. The MINIDORA hierarchical decision structure (HDS) owns question structuring, observation requests, evidence evaluation and acceptance. Capability modules provide retrieved records or specialized computation. The older candidate-proposal route is retained separately. These computations run on a CPU without neural networks or an external LLM.
 
-**[GPQA Diamond results](#gpqa)** · Development-cohort E2E conformance: **198/198 (100%)**. The earlier 196/198 cumulative coverage and R4 paired comparison are retained as history.
+**[Latest full GPQA E2E results](#gpqa)** · Diamond **197/198 (99.49%)** and Main **296/448 (66.07%)**. Fresh full-cohort execution through the same revision's normal public API, with independent scoring.
 
 <a name="benchmarks"></a>
 
@@ -340,9 +349,29 @@ python benchmarks/local/ideal_gas.py
 
 <a name="gpqa"></a>
 
-## GPQA Diamond | Development-cohort E2E conformance
+## GPQA Diamond and Main | Full-cohort E2E results
 
-**December 21, 2026 — full 198-question E2E (science-6r9): 198/198 correct (100%), zero incorrect, zero abstentions.** A fresh GitHub Actions run on CPU only, with live retrieval, no external AI and no prediction reuse, passed independent scoring and the full-score gate. Core only: 39/198; with modules: 198/198 (+159, zero correct-to-noncorrect regressions). [CI run](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [Aggregate report](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [Execution conditions and limitations](benchmarks/gpqa/README.en.md#e2e-r9).
+On December 22, 2026 (JST), both original full cohorts were run independently from scratch on science-6r16 ([711657bb](https://github.com/gatchimuchio/nano-dora/commit/711657bbbd8486aabdf0362dc4087a64a5b08089)) and independently scored.
+
+| Measurement | Diamond (198) | Main (448) |
+| --- | ---: | ---: |
+| Correct | **197 (99.49%)** | **296 (66.07%)** |
+| Core-only correct | 47 | 95 |
+| Newly correct with modules | 150 | 202 |
+| Correct-to-noncorrect regressions | 0 | 1 |
+| Incorrect | 1 | 128 |
+| Abstentions | 0 | 24 |
+| With live references | 198 | 448 |
+| Processing failures | 0 | 0 |
+
+- Diamond: [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/50834134218) · [Aggregate JSON](docs/github-actions-evidence/reports/50834134218/gpqa-diamond-full-attempt-1.json)
+- Main: [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/50834134172) · [Aggregate JSON](docs/github-actions-evidence/reports/50834134172/gpqa-main-full-attempt-1.json)
+
+CPU-only execution, live references (Wikipedia, Crossref, Europe PMC), scientific modules and no external AI. Fresh execution of every question, independent scoring and aggregate publication all completed successfully; the perfect-score gates were not met.
+
+### Previous full-cohort E2E
+
+**Previous revision — December 21, 2026 — full 198-question E2E (science-6r9): 198/198 correct (100%), zero incorrect, zero abstentions.** A fresh GitHub Actions run on CPU only, with live retrieval, no external AI and no prediction reuse, passed independent scoring and the full-score gate. Core only: 39/198; with modules: 198/198 (+159, zero correct-to-noncorrect regressions). [CI run](https://github.com/gatchimuchio/nano-dora/actions/runs/50709755772) · [Aggregate report](docs/github-actions-evidence/reports/50709755772/gpqa-diamond-full-attempt-1.json) · [Execution conditions and limitations](benchmarks/gpqa/README.en.md#e2e-r9).
 
 ### Historical development coverage: 196/196 of the development set
 
