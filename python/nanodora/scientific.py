@@ -93,7 +93,7 @@ from .two_body6 import find_two_body6
 from .validation_conventions_r4 import find_validation_conventions_r4
 
 
-VERSION = "science-6r16"
+VERSION = "science-6r17"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -502,8 +502,8 @@ class ScientificCore(HDS駆動コア):
         from .reference_reasoning import prove_reference_relations
         fact = prove_reference_relations(question, choices, references)
         reverse = prove_reference_relations(question, tuple(reversed(choices)), references)
-        if fact is None or reverse is None or (fact.index, fact.law, fact.conclusion, fact.trace) != (
-                len(choices)-1-reverse.index, reverse.law, reverse.conclusion, reverse.trace):
+        if fact is None or reverse is None or (fact.index, fact.law, fact.conclusion, fact.trace, fact.direct) != (
+                len(choices)-1-reverse.index, reverse.law, reverse.conclusion, reverse.trace, reverse.direct):
             return None
         return _proof(question, choices, fact.index, fact.law, fact.conclusion,
                       kind="reference", trace=fact.trace)
@@ -521,7 +521,22 @@ class ScientificCore(HDS駆動コア):
         references = tuple(kwargs.get("初期参照", ()))
         proposal = self.module_action(kernel, 問合せ, choices, references=references)
         if proposal is not None:
-            return self._execute_with_science(問合せ, choices, proposal, kwargs, _同入力基準)
+            baseline = _同入力基準
+            if proposal.value_kind == "reference":
+                # A direct assertion already accepted by the ordinary HDS
+                # is not an added scientific inference. Preserve the exact
+                # baseline contract, including reasons and evidence. Derived
+                # proofs and independently evidenced corrections still use
+                # the specialist's existing verification boundary.
+                if baseline is None:
+                    baseline = super().選択実行(問合せ, choices, **kwargs)
+                if (baseline.終端.value == "COMMIT" and
+                        baseline.状態.成果辞書().get(回答成果名) == ascii_uppercase[proposal.index]):
+                    from .reference_reasoning import prove_reference_relations
+                    source = prove_reference_relations(問合せ, choices, references)
+                    if source is not None and source.direct:
+                        return baseline
+            return self._execute_with_science(問合せ, choices, proposal, kwargs, baseline)
         if _同入力基準 is not None:
             return _同入力基準
         return super().選択実行(問合せ, choices, **kwargs)

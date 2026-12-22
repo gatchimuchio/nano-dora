@@ -24,6 +24,52 @@ class ScientificReferenceReasoning(unittest.TestCase):
         self.assertEqual(r.index, 2)
         self.assertEqual(r.trace, p.trace)
 
+    def test_direct_and_derived_evidence_are_distinct(self):
+        direct = prove_reference_relations(
+            "Which valve controls flow?", ("Valve A", "Valve B"),
+            (reference("Valve B controls flow."),))
+        self.assertIsNotNone(direct)
+        self.assertTrue(direct.direct)
+        derived = prove_reference_relations(self.q, self.choices, self.refs)
+        self.assertFalse(derived.direct)
+
+    def test_ground_rule_closure_and_scope(self):
+        q = "Which conclusion follows from the facts?"
+        choices = ("Sample is conductive", "Sample is porous", "Sample is cold", "Sample is dry")
+        rules = reference("If sample has ions and sample is molten, then sample is conductive.", "rule")
+        ions = reference("Sample has ions.", "ions")
+        molten = reference("Sample is molten.", "molten")
+        proof = prove_reference_relations(q, choices, (rules, ions, molten))
+        self.assertIsNotNone(proof)
+        self.assertEqual(proof.index, 0)
+        self.assertEqual(proof.law, "source_explicit_ground_rule_closure")
+        self.assertFalse(proof.direct)
+        self.assertEqual(len(proof.trace), 3)
+        reverse = prove_reference_relations(q, choices[::-1], (molten, ions, rules))
+        self.assertEqual(reverse.index, 3)
+        self.assertEqual(reverse.trace, proof.trace)
+        self.assertIsNone(prove_reference_relations(q, choices, (rules, ions)))
+        self.assertIsNone(prove_reference_relations(q, choices, (
+            rules, ions, molten, reference("Sample is not molten.", "conflict"))))
+        self.assertIsNone(prove_reference_relations(q, choices, (
+            rules, ions, molten, reference("Sample is not conductive.", "refute"))))
+        self.assertIsNone(prove_reference_relations(q, choices, (
+            rules, ions, molten, reference("Sample is porous.", "rival"))))
+
+    def test_ground_rule_via_public_api(self):
+        result = 判断({
+            "問い": "Which conclusion follows from the facts?",
+            "候補": ["Sample is conductive", "Sample is porous", "Sample is cold", "Sample is dry"],
+            "資料": [
+                {"識別子": "rule", "本文": "If sample has ions and sample is molten, then sample is conductive."},
+                {"識別子": "ions", "本文": "Sample has ions."},
+                {"識別子": "molten", "本文": "Sample is molten."},
+            ],
+        }, 科学モジュール=True)
+        self.assertEqual(result["状態"], "COMMIT")
+        self.assertEqual(result["採用"]["本文"], "Sample is conductive")
+        self.assertEqual(result["科学計算根拠"]["law"], "source_explicit_ground_rule_closure")
+
     def test_missing_ambiguous_and_conflicting_observations(self):
         self.assertIsNone(prove_reference_relations(self.q, self.choices, (reference("Copper is a metal."),)))
         self.assertIsNone(prove_reference_relations(self.q, self.choices, self.refs+(reference("Glass is a conductor.", "r2"),)))

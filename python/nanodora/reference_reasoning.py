@@ -8,9 +8,10 @@ similarity scoring, single-option query, or cross-request decision memory.
 from dataclasses import dataclass
 import re
 from .fact_graph import FactGraph, parse_facts, proposition
-from .predicate_memory import PredicateGraph, parse_auxiliary
+from .predicate_memory import PredicateGraph, PredicateProof, parse_auxiliary
 from .semantic_memory import hypotheses, parse_text
 from .reasoning_memory import unscoped
+from .logic_memory import LogicMemory, parse_text as parse_logic, request as logic_request
 
 # A benchmark mirror/answer page is not independent scientific evidence.
 _EVAL_SOURCE = re.compile(r"\b(?:gpqa|benchmark (?:answers|solutions)|answer key|"
@@ -23,6 +24,7 @@ class SourceProof:
     law: str
     conclusion: str
     trace: tuple[str, ...]
+    direct: bool = False
 
 
 def _normal(text):
@@ -52,7 +54,13 @@ def prove_reference_relations(question, choices, references):
     # facts from deciding how a requested proposition should be interpreted.
     factual = tuple(proposition(question, choice) for choice in choices)
     predicates = hypotheses(question, choices)
-    if not (all(factual) and len(set(factual)) == len(choices)) and not predicates:
+    # Reuse the existing bounded ground-rule engine for conclusions about
+    # independently retrieved premises. Premises embedded in the request
+    # belong to the core-owned logic route, not this source-only adapter.
+    logical = logic_request(question, choices)
+    if logical and (logical[1] or logical[2] or len(set(logical[0])) != len(choices)):
+        logical = None
+    if not (all(factual) and len(set(factual)) == len(choices)) and not predicates and not logical:
         return None
     facts = tuple(f for key, r in sorted(records.items()) for f in parse_facts(key, r.内容))
     outcomes = []
@@ -65,13 +73,33 @@ def prove_reference_relations(question, choices, references):
         clauses += [w for nominal, _ in auxiliary for w in nominal]
         graph = PredicateGraph(clauses, [rule for _, rules in auxiliary for rule in rules], facts)
         outcomes.append(("source_explicit_predicate_closure", [graph.prove(p) for p in predicates]))
-    supported, refuted = set(), set()
+    if logical:
+        rows = [parse_logic(key, r.内容) for key, r in sorted(records.items())]
+        closure = LogicMemory(
+            (fact for fs, _ in rows for fact in fs),
+            (rule for _, rs in rows for rule in rs),
+        ).close()
+        # Activate this route only for an actual multi-witness derivation.
+        # Once active, direct rivals and refutations must also participate
+        # in the uniqueness and contradiction audit.
+        if any(len(closure.get(p, ())) > 1 for p in logical[0]):
+            outcomes.append(("source_explicit_ground_rule_closure", [
+                PredicateProof(closure.get(p, ()), closure.get(p.complement(), ()))
+                for p in logical[0]
+            ]))
+    supported, refuted, direct_support = set(), set(), set()
     witnesses = {}
     for law, results in outcomes:
         for i, proof in enumerate(results):
             if proof.supported:
                 supported.add(i)
                 witnesses.setdefault(i, []).append((law, proof.supported))
+                if law in {"source_explicit_relation_closure", "source_explicit_ground_rule_closure"} and len(proof.supported) == 1:
+                    direct_support.add(i)
+                elif law == "source_explicit_predicate_closure" and any(
+                    getattr(w, "clause", None) == predicates[i] for w in proof.supported
+                ):
+                    direct_support.add(i)
             if proof.contradicted:
                 refuted.add(i)
     if len(supported) != 1 or supported & refuted:
@@ -80,4 +108,4 @@ def prove_reference_relations(question, choices, references):
     law = witnesses[index][0][0]
     trace = tuple(dict.fromkeys(f"{w.source} ({records[w.source].由来}): {w.span}"
                                 for _, proof in witnesses[index] for w in proof))
-    return SourceProof(index, law, choices[index], trace) if trace else None
+    return SourceProof(index, law, choices[index], trace, index in direct_support) if trace else None
