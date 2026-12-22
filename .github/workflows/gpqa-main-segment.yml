@@ -1,0 +1,336 @@
+# Reusable execution partition: fresh calls, same inputs and rate controls.
+name: GPQA Main execution partition
+on:
+  workflow_call:
+    inputs:
+      segment:
+        required: true
+        type: number
+      predecessor:
+        required: false
+        type: string
+        default: ''
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      GPQA_SEGMENT: ${{ inputs.segment }}
+      PYTHONHASHSEED: '0'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Acquire authorized original dataset and verify cohort
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir /tmp/nano-gpqa-private
+          mkdir -p "$RUNNER_TEMP/gpqa-report"
+          # The authors' official repository documents its download archive and password.
+          # Do not publish the dataset or per-question predictions.
+          curl --fail --silent --show-error --location --retry 2 --max-time 180 \
+            https://raw.githubusercontent.com/idavidrein/gpqa/main/dataset.zip \
+            -o /tmp/nano-gpqa-private/dataset.zip
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path, PurePosixPath
+          root = Path('/tmp/nano-gpqa-private')
+          with zipfile.ZipFile(root/'dataset.zip') as archive:
+              for name in ('diamond', 'main'):
+                  members = [n for n in archive.namelist() if PurePosixPath(n).name == f'gpqa_{name}.csv']
+                  assert len(members) == 1, f'Expected exactly one {name} CSV'
+                  (root/f'{name}.csv').write_bytes(archive.read(members[0], pwd=b'deserted-untie-orchid'))
+          PY
+          echo '41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305  /tmp/nano-gpqa-private/diamond.csv' | sha256sum --check
+          echo 'acdeeac8f622267f2cd727d7d474202ea08dec80f7d3c3593b3ef8644f19b8e3  /tmp/nano-gpqa-private/main.csv' | sha256sum --check
+          sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin nano-gpqa
+          sudo install -d -o root -g root -m 755 /tmp/nano-gpqa-run
+          sudo install -d -o nano-gpqa -g nogroup -m 700 /tmp/nano-gpqa-out
+          sudo install -d -o nano-gpqa -g nogroup -m 700 /tmp/nano-gpqa-out/live-transport-state
+          python - <<'PY'
+          import csv, hashlib, json, random
+          from pathlib import Path
+          root = Path('/tmp/nano-gpqa-private')
+          rng = random.Random(0)
+          blind, key = [], []
+          def identity(q):
+              return hashlib.sha256(' '.join(q.split()).encode()).hexdigest()
+          with (root/'diamond.csv').open(encoding='utf-8-sig', newline='') as f:
+              diamond = {identity(row['Question']) for row in csv.DictReader(f)}
+          with (root/'main.csv').open(encoding='utf-8-sig', newline='') as f:
+              main = list(csv.DictReader(f))
+          assert len(diamond)==198 and len(main)==len({identity(row['Question']) for row in main})==448
+          assert diamond <= {identity(row['Question']) for row in main}
+          with (root/'main.csv').open(encoding='utf-8-sig', newline='') as f:
+              for i, row in enumerate(csv.DictReader(f)):
+                  correct = row['Correct Answer']
+                  choices = [row[f'Incorrect Answer {n}'] for n in (1, 2, 3)] + [correct]
+                  # Preserve the original scorer convention even if candidate texts repeat.
+                  rng.shuffle(choices)
+                  digest = hashlib.sha256(json.dumps([row['Question'], choices], ensure_ascii=False, separators=(',', ':'), sort_keys=True).encode()).hexdigest()
+                  blind.append(dict(index=i, question=row['Question'], choices=choices, input_sha256=digest))
+                  key.append(dict(index=i, answer='ABCD'[choices.index(correct)], domain=row['High-level domain'], cohort='diamond-members' if identity(row['Question']) in diamond else 'main-non-diamond', input_sha256=digest))
+          assert len(blind) == len(key) == 448
+          assert sum(r['cohort']=='diamond-members' for r in key) == 198
+          (root/'inputs.json').write_text(json.dumps(blind, ensure_ascii=False), encoding='utf-8')
+          (root/'key.json').write_text(json.dumps(key, ensure_ascii=False), encoding='utf-8')
+          print('Verified both original GPQA CSV SHA-256 digests; all 448 Main inputs and 198 Diamond members prepared.')
+          PY
+          sudo install -o root -g root -m 444 /tmp/nano-gpqa-private/inputs.json /tmp/nano-gpqa-run/inputs.json
+          sudo -u nano-gpqa test ! -r /tmp/nano-gpqa-private/key.json
+          sudo -u nano-gpqa test ! -r /tmp/nano-gpqa-private/diamond.csv
+          sudo -u nano-gpqa test ! -r /tmp/nano-gpqa-private/main.csv
+      # Only provider pacing timestamps cross partitions, never JSON query
+      # responses, facts, predictions, question material, or answer keys.
+      - name: Receive predecessor provider pacing state
+        if: inputs.predecessor != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: gpqa-main-transport-${{ github.run_attempt }}-${{ inputs.predecessor }}
+          path: ${{ runner.temp }}/gpqa-predecessor
+      - name: Restore provider pacing state
+        if: inputs.predecessor != ''
+        env:
+          GPQA_PREDECESSOR: ${{ inputs.predecessor }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, math, os, subprocess, tempfile
+          from pathlib import Path
+          data = json.loads((Path(os.environ['RUNNER_TEMP'])/'gpqa-predecessor'/'transport.json').read_bytes())
+          assert data['run_id']==os.environ['GITHUB_RUN_ID'] and data['run_attempt']==os.environ['GITHUB_RUN_ATTEMPT']
+          assert data['segment']==int(os.environ['GPQA_PREDECESSOR'])==int(os.environ['GPQA_SEGMENT'])-1
+          names={p+'.'+s for p in ('Crossref','EuropePMC','Wikipedia_en') for s in ('pace','until')}
+          assert set(data['timestamps'])<=names
+          with tempfile.TemporaryDirectory() as directory:
+              for name, value in data['timestamps'].items():
+                  assert type(value) in (int,float) and math.isfinite(value) and value>=0
+                  p=Path(directory)/name
+                  p.write_text(str(value), encoding='ascii')
+                  subprocess.run(['sudo','install','-o','nano-gpqa','-g','nogroup','-m','600',str(p),
+                                  '/tmp/nano-gpqa-out/live-transport-state/'+name], check=True)
+          PY
+      - name: Install pinned CPU engine and seal runner sources
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/nano-gpqa-venv
+          /tmp/nano-gpqa-venv/bin/python -m pip install .
+          /tmp/nano-gpqa-venv/bin/python -m pip check
+          sudo install -o root -g root -m 444 benchmarks/gpqa/python-live-modules/run_modules_live.py /tmp/nano-gpqa-run/
+          sudo install -o root -g root -m 444 benchmarks/gpqa/python-live-modules/live_transport_backoff.py /tmp/nano-gpqa-run/
+          sudo chmod -R a+rX /tmp/nano-gpqa-venv
+          sudo chown -R root:root /tmp/nano-gpqa-venv
+          cat > /tmp/nano-gpqa-execute.py <<'PY'
+          import hashlib, json, multiprocessing as mp, os, time
+          from collections import Counter
+          from concurrent.futures import ProcessPoolExecutor, as_completed
+          from pathlib import Path
+          import nanodora, minidora
+          from nanodora.scientific import VERSION
+          from run_modules_live import infer, WORKERS
+
+          ROOT = Path(__file__).resolve().parent
+          OUTPUT = Path('/tmp/nano-gpqa-out')
+          def sources():
+              files = {}
+              for pkg in (nanodora, minidora):
+                  p = Path(pkg.__file__).resolve().parent
+                  for f in sorted(p.rglob('*.py')):
+                      files[f'{pkg.__name__}/{f.relative_to(p)}'] = hashlib.sha256(f.read_bytes()).hexdigest()
+              for f in sorted(ROOT.glob('*.py')):
+                  files[f.name] = hashlib.sha256(f.read_bytes()).hexdigest()
+              return files
+
+          def one(row):
+              result = infer(row['question'], tuple(row['choices']))
+              for prefix in ('', 'off_'):
+                  state, choice = result[prefix+'status'], result[prefix+'choice']
+                  assert state in ('COMMIT', 'SUSPEND')
+                  assert (choice in ('A','B','C','D')) if state == 'COMMIT' else choice is None
+              assert result['module_fired'] == bool(result['module_law'])
+              assert result['module_fired'] or (result['status'], result['choice']) == (result['off_status'], result['off_choice'])
+              assert min(result['initial_refs'], result['final_refs'], result['full_question_queries_blocked']) >= 0
+              assert sum(result['live_queries'].values()) + result['full_question_queries_blocked'] > 0
+              return dict(index=row['index'], input_sha256=row['input_sha256'], **result)
+
+          def main():
+              before = sources()
+              start = time.monotonic()
+              raw = (ROOT/'inputs.json').read_bytes()
+              inputs = json.loads(raw)
+              assert [r['index'] for r in inputs] == list(range(448))
+              segment = int(os.environ['GPQA_SEGMENT'])
+              assert segment in range(4)
+              inputs = [r for r in inputs if r['index'] % 4 == segment]
+              assert len(inputs) == 112
+              rows, errors = {}, {}
+              def checkpoint(state):
+                  report = dict(state=state, requested=448, segment=segment, segment_count=4,
+                                segment_requested=len(inputs), completed=len(rows),
+                                module_version=VERSION, workers=WORKERS,
+                                input_sha256=hashlib.sha256(raw).hexdigest(),
+                                source_files_sha256=before, rows=[rows[i] for i in sorted(rows)],
+                                failures_by_row=errors, wall_seconds=round(time.monotonic()-start, 3))
+                  tmp = OUTPUT/'ledger.pending'
+                  tmp.write_text(json.dumps(report, sort_keys=True, ensure_ascii=False), encoding='utf-8')
+                  tmp.replace(OUTPUT/'ledger.json')
+                  print(json.dumps(dict(state=state, segment=segment, completed=len(rows), requested=len(inputs), failures=len(errors),
+                                        wall_seconds=report['wall_seconds'])), flush=True)
+              checkpoint('RUNNING')
+              with ProcessPoolExecutor(max_workers=WORKERS, mp_context=mp.get_context('spawn')) as pool:
+                  tasks = {pool.submit(one, r): r['index'] for r in inputs}
+                  for future in as_completed(tasks):
+                      i = tasks[future]
+                      try:
+                          rows[i] = future.result()
+                      except Exception as exc:
+                          errors[i] = type(exc).__name__
+                      checkpoint('RUNNING')
+              assert before == sources(), 'Source drift during measurement'
+              checkpoint('SEALED_UNSCORED' if len(rows) == len(inputs) and not errors else 'EXECUTION_FAILURE')
+
+          if __name__ == '__main__':
+              main()
+          PY
+          sudo install -o root -g root -m 444 /tmp/nano-gpqa-execute.py /tmp/nano-gpqa-run/execute.py
+      - name: Execute assigned official Main inputs through the public science and live-reference API
+        timeout-minutes: 345
+        run: |
+          set -euo pipefail
+          cd /tmp/nano-gpqa-run
+          # Verify that the unprivileged inference worker can persist cooldown
+          # state without changing the sealed source tree or contacting a provider.
+          sudo -u nano-gpqa -- env -i PATH=/usr/bin:/bin PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 NANODORA_GPQA_TRANSPORT_DIR=/tmp/nano-gpqa-out/live-transport-state \
+            /tmp/nano-gpqa-venv/bin/python -c 'from nanodora.live_transport_backoff import wrap; assert wrap(lambda *args: "ok", "Preflight")("unused", {}, 1) == "ok"'
+          sudo -u nano-gpqa -- env -i PATH=/usr/bin:/bin PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 NANODORA_GPQA_TRANSPORT_DIR=/tmp/nano-gpqa-out/live-transport-state GPQA_SEGMENT="$GPQA_SEGMENT" \
+            /tmp/nano-gpqa-venv/bin/python execute.py
+      - name: Independently score sealed verdicts and publish aggregate evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          if ! sudo test -f /tmp/nano-gpqa-out/ledger.json; then
+            echo 'No benchmark ledger was produced; no score is reported.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          sudo install -o "$USER" -m 600 /tmp/nano-gpqa-out/ledger.json /tmp/nano-gpqa-private/ledger.json
+          python - <<'PY'
+          import hashlib, json, os
+          from collections import Counter
+          from pathlib import Path
+          private = Path('/tmp/nano-gpqa-private')
+          output = Path(os.environ['RUNNER_TEMP'])/'gpqa-report'
+          raw = (private/'ledger.json').read_bytes()
+          ledger = json.loads(raw)
+          keys = json.loads((private/'key.json').read_bytes())
+          rows = ledger['rows']
+          assert len(keys) == ledger['requested'] == 448
+          assert hashlib.sha256((private/'inputs.json').read_bytes()).hexdigest() == ledger['input_sha256']
+          segment = int(os.environ['GPQA_SEGMENT'])
+          expected = list(range(segment, 448, 4))
+          assert segment in range(4) and ledger['segment']==segment and ledger['segment_count']==4
+          assert ledger['segment_requested']==len(expected)==112
+          indexes = sorted(r['index'] for r in rows)
+          failed = {int(i) for i in ledger['failures_by_row']}
+          assert len(set(indexes)) == len(indexes) == len(rows) == ledger['completed']
+          assert set(indexes) <= set(expected) and failed <= set(expected) and not failed.intersection(indexes)
+          def index_digest(values):
+              return hashlib.sha256(json.dumps(values, separators=(',', ':')).encode()).hexdigest()
+          scores, providers, queries, laws = Counter(), Counter(), Counter(), Counter()
+          domains, cohorts = {}, {}
+          for row in rows:
+              key = keys[row['index']]
+              assert row['input_sha256'] == key['input_sha256']
+              on, off = row['choice'] == key['answer'], row['off_choice'] == key['answer']
+              for dst in (scores, domains.setdefault(key['domain'], Counter()), cohorts.setdefault(key['cohort'], Counter())):
+                  dst.update(dict(completed=1, correct=int(on), core_correct=int(off),
+                                  answered=int(row['status']=='COMMIT'), suspended=int(row['status']=='SUSPEND'),
+                                  paired_gain=int(on and not off), paired_regression=int(off and not on),
+                                  with_final_references=int(row['final_refs'] > 0)))
+              providers.update(row['provider_status'])
+              queries.update(row['live_queries'])
+              if row['module_law']:
+                  laws[row['module_law']] += 1
+          complete = ledger['state'] == 'SEALED_UNSCORED' and indexes == expected and not failed
+          report = dict(benchmark='GPQA Main', state='COMPLETED' if complete else 'INCOMPLETE',
+                        requested=448, segment=segment, segment_count=4, segment_requested=len(expected),
+                        expected_index_sha256=index_digest(expected), completed_index_sha256=index_digest(indexes),
+                        completed=len(rows), correct=scores['correct'],
+                        core_correct=scores['core_correct'], segment_accuracy_percent=100*scores['correct']/len(expected) if complete else None,
+                        module_version=ledger['module_version'], workers=ledger['workers'], shuffle_seed=0,
+                        execution='fresh_direct_e2e', public_entrypoint='nanodora.判断', cpu_only=True, external_ai=False, prior_run_reuse=False,
+                        dataset_sha256='acdeeac8f622267f2cd727d7d474202ea08dec80f7d3c3593b3ef8644f19b8e3',
+                        diamond_dataset_sha256='41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305',
+                        source_commit=os.environ['GITHUB_SHA'], run_id=os.environ['GITHUB_RUN_ID'],
+                        run_attempt=os.environ['GITHUB_RUN_ATTEMPT'], input_sha256=ledger['input_sha256'],
+                        ledger_sha256=hashlib.sha256(raw).hexdigest(), source_files_sha256=ledger['source_files_sha256'],
+                        wall_seconds=ledger['wall_seconds'], failures=len(ledger['failures_by_row']),
+                        totals=dict(scores), by_domain=domains, by_cohort=cohorts, provider_status=dict(providers),
+                        live_queries=dict(queries), adopted_module_laws=dict(laws))
+          output.mkdir(exist_ok=True)
+          (output/'report.json').write_text(json.dumps(report, indent=2, sort_keys=True), encoding='utf-8')
+          summary={k:report[k] for k in ('state','segment','segment_requested','completed','correct','core_correct','segment_accuracy_percent','failures','wall_seconds','source_commit','ledger_sha256')}
+          print(json.dumps(summary, sort_keys=True))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+              f.write('## GPQA Main fresh partition execution\n\n')
+              for k,v in summary.items(): f.write(f'- **{k}**: {v}\n')
+          PY
+      - name: Retain aggregate evidence only (no questions, options or answer key)
+        id: report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: gpqa-main-segment-${{ github.run_attempt }}-${{ inputs.segment }}
+          path: ${{ runner.temp }}/gpqa-report/report.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Preserve only provider pacing timestamps
+        if: success() && inputs.segment != 3
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, math, os, subprocess
+          from pathlib import Path
+          names={p+'.'+s for p in ('Crossref','EuropePMC','Wikipedia_en') for s in ('pace','until')}
+          result={}
+          root='/tmp/nano-gpqa-out/live-transport-state/'
+          for name in sorted(names):
+              if subprocess.run(['sudo','test','-f',root+name], check=False).returncode:
+                  continue
+              raw=subprocess.check_output(['sudo','cat',root+name], text=True).strip()
+              value=float(raw) if raw else 0.
+              assert math.isfinite(value) and value>=0
+              result[name]=value
+          data=dict(run_id=os.environ['GITHUB_RUN_ID'],run_attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+                    segment=int(os.environ['GPQA_SEGMENT']),timestamps=result)
+          path=Path(os.environ['RUNNER_TEMP'])/'gpqa-transport'
+          path.mkdir(exist_ok=True)
+          (path/'transport.json').write_text(json.dumps(data, sort_keys=True), encoding='utf-8')
+          PY
+      - name: Pass rate-limit metadata to next serial partition
+        if: success() && inputs.segment != 3
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: gpqa-main-transport-${{ github.run_attempt }}-${{ inputs.segment }}
+          path: ${{ runner.temp }}/gpqa-transport/transport.json
+          if-no-files-found: error
+          retention-days: 1
+      - name: Require a complete independently scored partition
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json, os
+          p=Path(os.environ['RUNNER_TEMP'])/'gpqa-report/report.json'
+          assert p.is_file(), 'No measurement report: test not completed'
+          d=json.loads(p.read_bytes())
+          assert d['state']=='COMPLETED' and d['completed']==d['segment_requested']==112, 'Partition measurement incomplete'
+          PY
+
