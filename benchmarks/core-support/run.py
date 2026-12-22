@@ -258,7 +258,7 @@ def main():
     code_digest = implementation_digest(a.specialist_calculations, a.supplied_state)
     metadata = {"implementation_sha256": code_digest,
                 "predicate_memory_version": "1",
-                "definition_memory_version": "1",
+                "definition_memory_version": "2",
                 "wide_judgment_version": "1" if a.supplied_state else None,
                 "response_task_version": "1" if a.supplied_state else None,
                 "source_memory_version": "2" if a.mode=="corpus" else "1" if a.supplied_state else None,

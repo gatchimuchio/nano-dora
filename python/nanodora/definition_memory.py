@@ -41,10 +41,51 @@ def _endpoint(s):
         return None
     return s
 
+def _quantity_endpoint(text):
+    # A measurement definition must bind a complete named quantity. Do not
+    # interpret a nested formula, quantifier or comparative phrase as one.
+    value=_endpoint(text)
+    if value is None or re.search(r"\b(?:plus|minus|divided|multiplied|per|ratio|quotient|"
+            r"product|sum|difference|subtracting|adding|dividing|multiplying|"
+            r"minimum|maximum|between|greater|less|each|all|any|every)\b",value):
+        return None
+    return value
+
+
 @dataclass(frozen=True,order=True)
 class Description:
     relation:str
     fields:tuple[str,...]
+
+def _quantity_description(text):
+    """Normalize only explicitly named arithmetic relationships.
+
+    The source and requested description must establish identical operands
+    and operations. No domain constant or definition name is stored.
+    """
+    prefix=r"(?:the |a |an )?"
+    for pattern,relation,reverse,commutative in (
+        (r"ratio of (.+?) to (.+)","ratio",False,False),
+        (r"quotient (?:obtained )?by dividing (.+?) by (.+)","ratio",False,False),
+        (r"(.+?) per unit (.+)","ratio",False,False),
+        (r"sum of (.+?) and (.+)","sum",False,True),
+        (r"sum (?:obtained )?by adding (.+?) (?:and|to) (.+)","sum",False,True),
+        (r"product of (.+?) and (.+)","product",False,True),
+        (r"product (?:obtained )?by multiplying (.+?) by (.+)","product",False,True),
+        (r"difference (?:obtained )?by subtracting (.+?) from (.+)","difference",True,False),
+    ):
+        m=re.fullmatch(prefix+pattern,text)
+        if not m:
+            continue
+        a,b=map(_quantity_endpoint,m.groups())
+        if not a or not b:
+            return None
+        pair=(b,a) if reverse else (a,b)
+        # Only mathematical sums and products are commutative. Preserve
+        # numerator/denominator and minuend/subtrahend order without fail.
+        return Description(relation,tuple(sorted(pair)) if commutative else pair)
+    return None
+
 
 def describe(text):
     s=_norm(text)
@@ -59,6 +100,8 @@ def describe(text):
     if m:=re.fullmatch(_GENERIC+_TRANS+r" (?:of )?(.+?) from (.+?) to (.+)",s):
         a,b,c=map(_endpoint,m.groups())
         if all((a,b,c)) and b!=c:return Description("transfer",(a,b,c))
+    if quantity:=_quantity_description(s):
+        return quantity
     # Preserve the complete ordered definition; articles may be normalized
     # only at its beginning. No noun-subset, stemming, or token score.
     if re.fullmatch(r"[\w '(),/-]+",s) and len(s.split())>=4 and not re.search(r"\b(?:if|while|when|since|because|according to|this|these|those|it|they|its|their)\b",s):
@@ -88,7 +131,7 @@ def parse_definitions(source,text):
             pairs.append((m[1],m[2],True))
         if m:=re.fullmatch(r"("+_TERM+r")\s+(?:is|are)\s+(not\s+)?(?:defined as\s+)?(.+)",s,re.I):
             typed=describe(m[3])
-            if re.search(r"\b(?:is|are)\s+(?:not\s+)?defined as\b",s,re.I) or (typed is not None and typed.relation in {"change","transfer"}):
+            if re.search(r"\b(?:is|are)\s+(?:not\s+)?defined as\b",s,re.I) or (typed is not None and typed.relation in {"change","transfer","ratio","sum","product","difference"}):
                 pairs.append((m[1],m[3],not bool(m[2])))
         if m:=re.fullmatch(r"(.+?)\s+(?:is|are)\s+(not\s+)?"+_DEF+r"\s+("+_TERM+r")",s,re.I):
             pairs.append((m[3],m[1],not bool(m[2])))
@@ -130,6 +173,12 @@ def request(question,choices):
                 q=f"change from {a} to {b}"
             elif d.relation=="transfer":
                 q=f"transfer {d.fields[0]} from {d.fields[1]} to {d.fields[2]}"
+            elif d.relation=="ratio":
+                q=f"ratio of {d.fields[0]} to {d.fields[1]}"
+            elif d.relation in {"sum","product"}:
+                q=f"{d.relation} of {d.fields[0]} and {d.fields[1]}"
+            elif d.relation=="difference":
+                q=f"difference obtained by subtracting {d.fields[1]} from {d.fields[0]}"
             else:
                 q=" ".join(d.fields)+" definition"
             return DefinitionRequest("name",None,d,q)
