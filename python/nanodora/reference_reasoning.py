@@ -12,6 +12,8 @@ from .predicate_memory import PredicateGraph, PredicateProof, parse_auxiliary
 from .semantic_memory import hypotheses, parse_text
 from .reasoning_memory import unscoped
 from .logic_memory import LogicMemory, parse_text as parse_logic, request as logic_request
+from .definition_memory import (_term as definition_term, describe, parse_definitions,
+                                request as definition_request)
 
 # A benchmark mirror/answer page is not independent scientific evidence.
 _EVAL_SOURCE = re.compile(r"\b(?:gpqa|benchmark (?:answers|solutions)|answer key|"
@@ -54,13 +56,14 @@ def prove_reference_relations(question, choices, references):
     # facts from deciding how a requested proposition should be interpreted.
     factual = tuple(proposition(question, choice) for choice in choices)
     predicates = hypotheses(question, choices)
+    definition = definition_request(question, choices)
     # Reuse the existing bounded ground-rule engine for conclusions about
     # independently retrieved premises. Premises embedded in the request
     # belong to the core-owned logic route, not this source-only adapter.
     logical = logic_request(question, choices)
     if logical and (logical[1] or logical[2] or len(set(logical[0])) != len(choices)):
         logical = None
-    if not (all(factual) and len(set(factual)) == len(choices)) and not predicates and not logical:
+    if not (all(factual) and len(set(factual)) == len(choices)) and not predicates and not logical and not definition:
         return None
     facts = tuple(f for key, r in sorted(records.items()) for f in parse_facts(key, r.内容))
     outcomes = []
@@ -73,6 +76,23 @@ def prove_reference_relations(question, choices, references):
         clauses += [w for nominal, _ in auxiliary for w in nominal]
         graph = PredicateGraph(clauses, [rule for _, rules in auxiliary for rule in rules], facts)
         outcomes.append(("source_explicit_predicate_closure", [graph.prove(p) for p in predicates]))
+    if definition:
+        # The core-owned definition grammar accepts only complete descriptions
+        # and preserves operator/endpoint roles. Do not infer from overlap or
+        # an absent definition. Gather every rival and explicit refutation
+        # before the common uniqueness/contradiction check.
+        observations = tuple(w for key, r in sorted(records.items())
+                             for w in parse_definitions(key, r.内容))
+        results = []
+        for choice in choices:
+            if definition.mode == "name":
+                term, description = definition_term(choice), definition.description
+            else:
+                term, description = definition.term, describe(choice)
+            matches = tuple(w for w in observations if w.term == term and w.description == description)
+            results.append(PredicateProof(tuple(w for w in matches if w.positive),
+                                          tuple(w for w in matches if not w.positive)))
+        outcomes.append(("source_explicit_definition_relation", results))
     if logical:
         rows = [parse_logic(key, r.内容) for key, r in sorted(records.items())]
         closure = LogicMemory(
@@ -95,6 +115,8 @@ def prove_reference_relations(question, choices, references):
                 supported.add(i)
                 witnesses.setdefault(i, []).append((law, proof.supported))
                 if law in {"source_explicit_relation_closure", "source_explicit_ground_rule_closure"} and len(proof.supported) == 1:
+                    direct_support.add(i)
+                elif law == "source_explicit_definition_relation":
                     direct_support.add(i)
                 elif law == "source_explicit_predicate_closure" and any(
                     getattr(w, "clause", None) == predicates[i] for w in proof.supported

@@ -33,6 +33,42 @@ class ScientificReferenceReasoning(unittest.TestCase):
         derived = prove_reference_relations(self.q, self.choices, self.refs)
         self.assertFalse(derived.direct)
 
+    def test_source_definition_operator_roles_and_conflicts(self):
+        q = "What is the term for payload mass per unit container volume?"
+        choices = ("Index Alpha", "Index Beta", "Index Gamma", "Index Delta")
+        refs = (reference("Index Alpha is the ratio of payload mass to container volume.", "ratio"),
+                reference("Index Beta is the ratio of container volume to payload mass.", "inverse"))
+        proof = prove_reference_relations(q, choices, refs)
+        self.assertIsNotNone(proof)
+        self.assertEqual(proof.index, 0)
+        self.assertTrue(proof.direct)
+        self.assertEqual(proof.law, "source_explicit_definition_relation")
+        self.assertIn("ratio of payload mass to container volume", proof.trace[0])
+        reverse = prove_reference_relations(q, choices[::-1], refs[::-1])
+        self.assertEqual(reverse.index, 3)
+        self.assertEqual(reverse.trace, proof.trace)
+        self.assertIsNone(prove_reference_relations(q, choices, refs[1:]))
+        self.assertIsNone(prove_reference_relations(q, choices, refs + (
+            reference("Index Gamma is the ratio of payload mass to container volume.", "rival"),)))
+        self.assertIsNone(prove_reference_relations(q, choices, refs + (
+            reference("Index Alpha is not defined as ratio of payload mass to container volume.", "refute"),)))
+        self.assertIsNone(prove_reference_relations(q, choices, (
+            reference("Index Alpha is the ratio of payload mass to container volume when heated."),)))
+        self.assertIsNone(prove_reference_relations(q, choices, (
+            reference("Index Alpha is the ratio of payload mass to container volume.", title="Synthetic answer key"),)))
+
+    def test_source_definition_via_standard_public_api(self):
+        result = 判断({
+            "問い": "What is the term for payload mass per unit container volume?",
+            "候補": ["Index Alpha", "Index Beta", "Index Gamma", "Index Delta"],
+            "資料": [
+                {"識別子": "ratio", "本文": "Index Alpha is the ratio of payload mass to container volume."},
+                {"識別子": "inverse", "本文": "Index Beta is the ratio of container volume to payload mass."},
+            ],
+        }, 科学モジュール=True)
+        self.assertEqual(result["状態"], "COMMIT")
+        self.assertEqual(result["採用"]["本文"], "Index Alpha")
+
     def test_ground_rule_closure_and_scope(self):
         q = "Which conclusion follows from the facts?"
         choices = ("Sample is conductive", "Sample is porous", "Sample is cold", "Sample is dry")
