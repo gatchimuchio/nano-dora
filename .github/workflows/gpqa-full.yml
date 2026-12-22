@@ -1,3 +1,4 @@
+# Trigger fresh full-cohort E2E for tested science-6r17; evaluation logic unchanged.
 name: GPQA Diamond full E2E (198)
 
 on:
