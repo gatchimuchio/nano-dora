@@ -12,6 +12,7 @@ import math
 import re
 
 from minidora.模型 import 関係寄与
+from .explicit_tool_bindings import observe_explicit_call, same_arguments
 
 _STOP = frozenset("a an the i you my your me in of on to for is are be will would could can want need please help find get show give tell retrieve list based using with specified provided specific user input tool function information details from by do does it this that as and or at all".split())
 _ALIAS = (
@@ -300,6 +301,18 @@ def observe_tools(question, references):
 
 def inspect_call(question, tool, arguments):
     """Relations between a proposed call and observed request/schema."""
+    # Fully explicit named requests establish parameter roles independently
+    # of the proposed call. Text inside JSON values remains data; it is not
+    # a negation/disjunction of the outer request. Malformed explicit syntax
+    # may not fall through into ordinary lexical binding.
+    explicit = observe_explicit_call(question)
+    if explicit is not None:
+        if (explicit.arguments is None or explicit.name != tool.name or
+                not isinstance(arguments,dict) or not _type_ok(arguments,tool.schema) or
+                not same_arguments(explicit.arguments,arguments)):
+            return None
+        return (tool.source,"declared="+tool.name,"explicit-request="+tool.name,
+                "bound="+",".join(sorted(arguments)))
     if not tool.topic or _NEGATED.search(question) or not isinstance(arguments,dict):
         return None
     if not _type_ok(arguments, tool.schema):
