@@ -208,7 +208,7 @@ def _role_temporal(question, role, pattern, normalize):
 def _endpoint(raw):
     value=raw.strip().rstrip(".,?!").strip()
     if (not 1<=len(value)<=100 or not re.fullmatch(r"[\w][\w .,'’()/&-]*",value)
-            or re.search(r"\b(?:and|or|with|without|then|from|to|for|via|on|at|during|before|after)\b",value,re.I)
+            or re.search(r"\b(?:and|or|with|without|then|from|to|for|via|on|at|during|before|after|by|using|through|as|in)\b",value,re.I)
             or re.fullmatch(r"[\d\s./:-]+",value) or _date(value) is not None or _clock(value) is not None):
         return None
     return value

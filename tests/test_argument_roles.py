@@ -94,6 +94,21 @@ class ArgumentRoleTests(unittest.TestCase):
         self.assertEqual(a.values["origin_city"],"North Harbor")
         self.assertEqual(a.values["destination_city"],"Green Valley")
 
+    def test_unparsed_transport_modifier_preserves_existing_role_proof(self):
+        declaration={"name":"plan_route","description":"Plan a route between sites",
+                     "parameters":{"type":"object","properties":{
+                         "origin":S,"destination":S,"transport_type":{"type":"string","enum":["shuttle","rail"]}},
+                         "required":["origin","destination","transport_type"]}}
+        q="Plan a route from North Harbor to Green Valley by shuttle."
+        tool=observed_tool(q,declaration)
+        # The new parser must not mistake the unbound modifier for part
+        # of the endpoint. The existing marker-based proof still applies.
+        self.assertFalse(observe_arguments(q,tool.schema["properties"]).values)
+        self.assertIsNotNone(inspect_call(q,tool,{"origin":"North Harbor","destination":"Green Valley",
+                                                 "transport_type":"shuttle"}))
+        self.assertIsNone(inspect_call(q,tool,{"origin":"Green Valley","destination":"North Harbor",
+                                             "transport_type":"shuttle"}))
+
     def test_public_api_uses_role_bound_call(self):
         good=json.dumps({"name":"find_ticket","arguments":CORRECT})
         wrong=json.dumps({"name":"find_ticket","arguments":{**CORRECT,"number_of_adults":1,"number_of_children":2}})
