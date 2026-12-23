@@ -361,7 +361,18 @@ def quantity_observations(kernel, question: str) -> tuple[QuantityObservation, .
     if len(question) > 4096 or getattr(getattr(kernel, "意味IR", None), "原文", None) != question:
         return ()
     try:
-        return _finite_law_observations(kernel, question)
+        observed=_finite_law_observations(kernel, question)
+        if observed:
+            return observed
+        from .affine_constraints import solve_affine
+        proof=solve_affine(question)
+        if proof is None:
+            return ()
+        # An explicit affine system defines its own scalar coordinates.
+        # Candidate matching is a separate relation and cannot supply a
+        # missing equation, value, unit conversion or initial condition.
+        return (QuantityObservation("affine_linear_constraints",proof.value,
+                                    Role(_DIMLESS,("value",),"1"),Unit(_DIMLESS,Fraction(1)),proof.trace),)
     except (ValueError, ArithmeticError):
         return ()
 

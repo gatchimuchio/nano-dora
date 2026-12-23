@@ -223,9 +223,10 @@ class 専門数量作用:
     """A core-model action computes a value first, then evaluates equality."""
     名称 = "参照関係寄与:専門数量"
 
-    def __init__(self, kernel, question):
+    def __init__(self, kernel, question, original_candidates=()):
         self.kernel = kernel
         self.question = question
+        self.original_candidates = tuple(original_candidates)
         self.observations = None
 
     def 評価群(self, context, candidates):
@@ -235,6 +236,13 @@ class 専門数量作用:
             self.observations = quantity_observations(self.kernel, self.question)
         if not self.observations:
             return {}
+        if any(obs.law=="affine_linear_constraints" for obs in self.observations):
+            # A narrowed HDS view may not hide an equivalent numerical
+            # alternative. Audit the entire original set for this proof.
+            if not self.original_candidates or sum(all(
+                    _candidates((text,),obs.value,obs.display_unit,obs.target)
+                    for obs in self.observations) for text in self.original_candidates)!=1:
+                return {}
         matches = {}
         for cid, candidate in candidates:
             if all(_candidates((candidate.表層,), obs.value, obs.display_unit, obs.target)

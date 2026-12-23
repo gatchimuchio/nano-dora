@@ -166,7 +166,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参
         if 式適用 and not 宣言適用:
             能力群.append(式作用)
         elif 支援.計算:
-            能力群.append(専門数量作用(束, 問い))
+            能力群.append(専門数量作用(束, 問い, 候補群))
         if 演算 is not None and _EXPRESSION.fullmatch(問い) is not None:
             try:
                 計画 = 構文化器.計算降下(束)
