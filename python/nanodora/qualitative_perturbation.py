@@ -171,8 +171,10 @@ def _assertions(raw):
         add(_event(m[2]), _event(m[1]))
     # "increasing X decreases Y": bind subject event rather than
     # interpreting X alone as the cause.
-    if m := re.fullmatch(rf"(.+?) ({_alt(_EFFECT)}) (.+)", raw, re.I):
-        add(_event(m[1]), _change(m[3], _EFFECT[m[2].casefold()]))
+    # A nominalization may itself contain "increase"/"decrease". Try
+    # every verb boundary; retain only one fully bound interpretation.
+    for m in re.finditer(rf"\s+({_alt(_EFFECT)})\s+", raw, re.I):
+        add(_event(raw[:m.start()]), _change(raw[m.end():], _EFFECT[m[1].casefold()]))
     if m := re.fullmatch(r"(.+?) (?:does|do) not (increase|raise|decrease|reduce|lower) (.+)", raw, re.I):
         add(_event(m[1]), _change(m[3], _EFFECT[m[2].casefold()]), False)
     # No cut-off or ambiguous multi-predicate sentence.
