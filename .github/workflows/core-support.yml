@@ -34,6 +34,7 @@ on:
       - 'tests/test_mmlu_rate_ledger.py'
       - 'tests/test_mmlu_distribution_model.py'
       - 'tests/test_mmlu_integral_geometry.py'
+      - 'tests/test_mmlu_symbolic_calculus.py'
       - 'python/nanodora/module_contract.py'
       - 'python/nanodora/source_memory.py'
       - 'benchmarks/mmlu-pro/mmlu_*.py'
@@ -158,6 +159,7 @@ jobs:
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_mmlu_rate_ledger.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_mmlu_distribution_model.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_mmlu_integral_geometry.py
+          /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_mmlu_symbolic_calculus.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p 'test_when2call*.py'
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p 'test_evalsafe*.py'
       - name: Prepare MMLU-Pro question-only input and independent corpus

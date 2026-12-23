@@ -74,6 +74,7 @@ from mmlu_mechanics import infer as infer_mechanics
 from mmlu_stats import infer as infer_stats
 from mmlu_distribution_model import infer as infer_distribution_model
 from mmlu_integral_geometry import infer as infer_integral_geometry
+from mmlu_symbolic_calculus import infer as infer_symbolic_calculus
 from mmlu_probability import infer as infer_probability
 
 
@@ -1125,7 +1126,14 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
     if alternate is None:
         alternate = infer_rate_ledger(question, normalized_choices)
     if alternate is None:
-        return primary
+        if primary is not None:
+            return primary
+        # General symbolic equality and calculus on exact expression trees.
+        # It cannot override any already established domain observation.
+        match = infer_symbolic_calculus(question, normalized_choices)
+        if match is None:
+            return None
+        return MMLUProof(*match, _json_digest(question), _json_digest(normalized_choices))
     index, rule, expression, value = alternate
     if type(index) is not int or not 0 <= index < len(normalized_choices):
         return None
