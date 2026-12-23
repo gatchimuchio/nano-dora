@@ -20,6 +20,23 @@ BOOKS = {
     "derived-from-osbooks-anatomy-physiology": "bd0b6a920dea45a6226347dd0cd86174b1c25e37",
     "derived-from-osbooks-microbiology": "e388040b1f36239719ff2c1df971cff3f8cdc5dc",
     "derived-from-osbooks-college-physics-bundle": "c5db0dc8dc6a8f4c4d14c51a8e2913e3608de9a4",
+    "cnxbook-university-physics": "32f7de5b3a1992eb59ea8b18a66475de554f4bbe",
+    "cnxbook-introductory-statistics": "6a4f32894b203bfd4cd4de4b06763d81b7302b59",
+    "cnxbook-american-government": "925408f7740ab17eeecb16f26309fb89ac931574",
+    "cnxbook-a-first-course-in-electrical-and-computer-engineering": "d33fcfda4ba780b08d194e077dc2762a16efb3e8",
+    "cnxbook-fundamentals-of-electrical-engineering-i": "4af1d28e708cddabd81a484d88705ca5750454c3",
+    "cnxbook-introduction-to-computer-science": "29efc068c40239c61dfe8ab181d9dd07020f0cb7",
+}
+
+# Licenses of the additional independent sources, taken from their pinned
+# LICENSE files. Original source URLs and exact revision remain attached.
+ADDITIONAL_LICENSES = {
+    "cnxbook-university-physics": "CC-BY-4.0",
+    "cnxbook-introductory-statistics": "CC-BY-4.0",
+    "cnxbook-american-government": "CC-BY-4.0",
+    "cnxbook-a-first-course-in-electrical-and-computer-engineering": "CC-BY-3.0",
+    "cnxbook-fundamentals-of-electrical-engineering-i": "CC-BY-1.0",
+    "cnxbook-introduction-to-computer-science": "CC-BY-3.0",
 }
 
 
@@ -80,8 +97,12 @@ def passages(root, repo, rev):
 
         def record(text):
             digest = hashlib.sha256(text.encode()).hexdigest()
-            return {"id": f"{repo}/{path.parent.name}/{digest}", "title": title,
-                    "text": text, "source": source}
+            row = {"id": f"{repo}/{path.parent.name}/{digest}", "title": title,
+                   "text": text, "source": source}
+            if repo in ADDITIONAL_LICENSES:
+                row["license"] = ADDITIONAL_LICENSES[repo]
+                row["license_source"] = f"https://github.com/cnx-user-books/{repo}/blob/{rev}/LICENSE"
+            return row
 
         def walk(node, definitions_only=False):
             kind = _kind(node)
@@ -105,11 +126,17 @@ def passages(root, repo, rev):
                 if definitions_only or _has_excluded_content(node):
                     return
                 text = _text(node)
-                if _FILL_IN.search(text):
+                if _FILL_IN.search(text) or "?" in text:
                     return
                 # Preserve full source scope. Longer prose is not truncated
                 # or separated from the assumptions in the same paragraph.
-                if 12 <= len(text.split()) <= 600:
+                # Short, complete declarative source paragraphs may carry
+                # a whole assertion (e.g. a classification). Do not admit
+                # headings, bare fragments, or lists as short prose.
+                count = len(text.split())
+                complete_short = (4 <= count < 12 and text.endswith(".")
+                                  and bool(re.fullmatch(r"[\w'’-]+(?: [\w'’,-]+)*\s+(?:is|are|means|belongs|contains|includes|requires)\s+[\w'’,-]+(?: [\w'’,-]+)*\.", text,re.I)))
+                if 12 <= count <= 600 or complete_short:
                     yield record(text)
                 return
             # A list is not automatically an authoritative fact. Only typed
