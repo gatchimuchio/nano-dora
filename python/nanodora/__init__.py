@@ -156,11 +156,17 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参
         if 意味適用 and セッション is not None and not 定義適用:
             セッション.semantic_query = semantic_query(意味作用.hypotheses)
             セッション.memory.semantic_hypotheses = 意味作用.hypotheses
-        if 宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 論理作用.applicable or 式適用 or 意味適用 or 定義適用 or 命題適用 or 役割適用:
+        from .discourse_reasoning import 文脈前提作用
+        文脈作用 = 文脈前提作用(問い, 候補群, 参照群, セッション)
+        文脈適用 = 文脈作用.applicable and not (宣言適用 or グラフ適用 or 空所作用.applicable
+            or 文書作用.applicable or 論理作用.applicable or 式適用 or 意味適用 or 定義適用 or 命題適用 or 役割適用)
+        if 文脈適用 and セッション is not None and 文脈作用.request.query:
+            セッション.semantic_query = 文脈作用.request.query
+        if 宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 論理作用.applicable or 式適用 or 意味適用 or 定義適用 or 命題適用 or 役割適用 or 文脈適用:
             # Typed declarations and explicit propositions require their own
             # relational observations, not lexical co-occurrence scoring.
             能力群 = [a for a in 能力群 if not isinstance(a, (候補共同参照作用, 提供資料共同作用, 参照関係寄与作用, 提供資料関係作用))]
-            if グラフ適用 or 空所作用.applicable or 文書作用.applicable or 論理作用.applicable or 式適用 or 意味適用 or 定義適用 or 命題適用 or 役割適用:
+            if グラフ適用 or 空所作用.applicable or 文書作用.applicable or 論理作用.applicable or 式適用 or 意味適用 or 定義適用 or 命題適用 or 役割適用 or 文脈適用:
                 能力群 = [a for a in 能力群 if not isinstance(a, 外部関係作用)]
             if 宣言適用:
                 能力群.append(ツール関係作用(問い, 宣言群, 候補群))
@@ -180,6 +186,8 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参
                 能力群.append(命題作用)
             if 役割適用:
                 能力群.append(役割作用)
+            if 文脈適用:
+                能力群.append(文脈作用)
         専門作用 = None
         if 式適用 and not 宣言適用:
             能力群.append(式作用)
@@ -220,7 +228,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参
         実行 = コア.選択実行(
             問い, 候補群, 初期参照=参照群, 参照供給器=セッション,
             計算実行器_=演算, 模型核=模型, カーネル正本=束,
-            既存能力継承=not (登録作用 is not None or 宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 論理作用.applicable or 式適用 or 意味適用 or 定義適用 or 命題適用 or 役割適用),
+            既存能力継承=not (登録作用 is not None or 宣言適用 or グラフ適用 or 空所作用.applicable or 文書作用.applicable or 論理作用.applicable or 式適用 or 意味適用 or 定義適用 or 命題適用 or 役割適用 or 文脈適用),
             最大回復回数=支援.最大回復回数,
             拡張採用証明=関係採用証明 if セッション is not None else None,
         )
@@ -231,6 +239,7 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参
             "tool": 宣言適用, "graph": グラフ適用, "semantic": 意味適用,
             "definition": 定義適用, "formula": 式適用, "statement": 命題適用,
             "statement_parsed": 命題作用.applicable, "frame_parsed": 役割作用.applicable, "frame": 役割適用,
+            "discourse_parsed": 文脈作用.applicable, "discourse": 文脈適用,
             "logic": 論理作用.applicable, "document": 文書作用.applicable,
             "blank": 空所作用.applicable,
             "registered_document": 登録作用 is not None and bool(支援.登録資料能力),

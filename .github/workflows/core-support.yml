@@ -14,6 +14,8 @@ on:
       - 'python/nanodora/definition_memory.py'
       - 'python/nanodora/statement_reasoning.py'
       - 'python/nanodora/role_frames.py'
+      - 'python/nanodora/discourse_reasoning.py'
+      - 'tests/test_discourse_reasoning.py'
       - 'python/nanodora/input_shape.py'
       - 'tests/test_role_frames.py'
       - 'tests/test_input_shape.py'
@@ -144,6 +146,7 @@ jobs:
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_statement_reasoning.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_word_quantities.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_role_frames.py
+          /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_discourse_reasoning.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_input_shape.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_core_support_manifest.py
           /tmp/core-support-venv/bin/python -m unittest discover -s tests -p test_retrieved_source_memory.py
