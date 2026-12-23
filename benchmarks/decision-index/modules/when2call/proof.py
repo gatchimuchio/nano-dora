@@ -606,7 +606,24 @@ def propose(question, choices, materials, kind) -> Evidence | None:
             if claim is not None:
                 return claim
             from . import constraint_ledger
-            return constraint_ledger.propose(question, choices, materials, kind)
+            claim = constraint_ledger.propose(question, choices, materials, kind)
+            if claim is not None:
+                return claim
+            # General named-role ledger; no dataset identity, proposed
+            # argument value or score is used to compile the request.
+            from nanodora.tool_support import observe_tools
+            from nanodora.schema_request_ledger import assess
+            if any(not isinstance(m.get("識別子"),str) or not m["識別子"] for m in materials):
+                return None
+            tools=observe_tools(question,tuple((m["識別子"],m["本文"]) for m in materials))
+            observation=assess(question,choices,tools)
+            if observation is not None:
+                index,trace=observation
+                payload=json.dumps([question,sorted(choices),choices[index],
+                                    sorted(m["本文"] for m in materials)],ensure_ascii=True)
+                return Evidence(index,"when2call.schema-request-ledger",
+                                (*trace,"input-sha256="+sha256(payload.encode()).hexdigest()))
+            return None
         index, rule, observations = result
         # Bind the evidence to the exact input without persisting conversations,
         # arguments or credentials. Sorting keeps the binding order-independent.

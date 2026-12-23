@@ -45,6 +45,7 @@ on:
       - 'python/nanodora/clause_support.py'
       - 'python/nanodora/__main__.py'
       - 'python/nanodora/tool_support.py'
+      - 'python/nanodora/schema_request_ledger.py'
       - 'python/nanodora/argument_observation.py'
       - 'python/nanodora/word_quantities.py'
       - 'tests/test_word_quantities.py'

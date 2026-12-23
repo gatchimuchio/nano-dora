@@ -482,7 +482,22 @@ class ツール関係作用:
         present = {r.識別子 for r in context.参照状態 if r.証拠利用可}
         if not {t.source for t in self.tools.values()} <= present:
             return {}
-        if sum(self._relation(c)[0] > 0 for c in self.original_candidates) != 1:
+        count=sum(self._relation(c)[0] > 0 for c in self.original_candidates)
+        if count==0:
+            # A complete named-role ledger is a stronger observation than
+            # a missing-token hypothesis. Fall back only when the earlier
+            # relations did not identify any supported alternative.
+            from .schema_request_ledger import assess
+            outcome=assess(self.question,self.original_candidates,self.tools)
+            if outcome is None:
+                return {}
+            index,trace=outcome
+            target=self.original_candidates[index]
+            if self._relation(target)[0]<0:
+                return {}
+            return {cid:関係寄与(self.名称,1,trace) for cid,c in candidates
+                    if c.証拠利用可 and c.表層==target}
+        if count!=1:
             return {}
         result = {}
         for cid, c in candidates:
