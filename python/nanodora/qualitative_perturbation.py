@@ -58,8 +58,11 @@ def _entity(raw):
     if (not _NP.fullmatch(raw) or _BLOCK.search(raw) or raw.count("(") != raw.count(")")
             or re.search(r"\b(?:is|are|does|do|was|were|be|has|have|had|"
                          r"increase[sd]?|decrease[sd]?|increasing|decreasing|"
-                         r"reduce[sd]?|reducing|rise[sd]?|fall[sd]?)\b", raw, re.I)
-            or re.search(r"\b(?:of|in|on|with|to|from|by|for|at|as)$", raw, re.I)):
+                         r"reduce[sd]?|reducing|rise[sd]?|fall[sd]?|"
+                         r"causes?|caused|causing|leads?|led|results?|resulting|"
+                         r"raises?|lowers?|remains?|stays?)\b", raw, re.I)
+            or re.search(r"^(?:of|in|on|with|to|from|by|for|at|as)\b",raw,re.I)
+            or re.search(r"\b(?:of|in|on|with|to|from|by|for|at|as|a|an|the)$", raw, re.I)):
         return None
     # Preserve symbol and acronym identity; don't collapse different variables.
     return " ".join(w if re.fullmatch(r"[A-Z][A-Z0-9-]*", w) else w.casefold()
