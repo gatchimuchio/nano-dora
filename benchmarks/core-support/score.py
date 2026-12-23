@@ -13,11 +13,12 @@ def rows(path):
 # Fixed, non-content categories. Neither residual text, source IDs, proof
 # spans, candidate indices nor any other row-level values are emitted.
 _ROUTES=("tool","graph","semantic","definition","formula","logic","document","blank",
-         "registered_document","registered_calculation","quantity_proof","affine_proof","unrecognized")
+         "registered_document","registered_calculation","quantity_proof","affine_proof","statement","unrecognized")
 _FAMILIES={
     "参照関係寄与:宣言ツール適合":"tool",
     "参照関係寄与:事実結合":"graph",
     "参照関係寄与:意味関係記憶":"semantic",
+    "参照関係寄与:複合命題証明":"statement",
     "参照関係寄与:定義関係記憶":"definition",
     "参照関係寄与:専門数量":"quantity",
     "参照関係寄与:登録能力整合":"registered",

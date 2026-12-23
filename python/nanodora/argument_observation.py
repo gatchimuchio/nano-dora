@@ -13,6 +13,7 @@ import re
 
 from .explicit_tool_bindings import same_arguments
 from .schema_contract import observation_kind
+from .word_quantities import declared_count_role, role_cardinals
 
 _NUM = r"(?<![\w.+-])(-?\d+(?:\.\d+)?)(?![\w]|[.,]\d)"
 _MONTHS = ("January February March April May June July August September October "
@@ -124,7 +125,10 @@ def _noun_forms(words):
     last=words[-1]
     variants={last}
     # Grammatical count forms, no domain vocabulary or facts.
-    irregular={"child":"children","person":"people","man":"men","woman":"women"}
+    irregular={"child":"children","person":"people","man":"men","woman":"women",
+               "shelf":"shelves","leaf":"leaves","half":"halves","life":"lives",
+               "wife":"wives","knife":"knives","wolf":"wolves","calf":"calves",
+               "loaf":"loaves","thief":"thieves"}
     if last in irregular:
         variants.add(irregular[last])
     if last in irregular.values():
@@ -135,6 +139,10 @@ def _noun_forms(words):
         variants.add(last[:-1])
     elif last not in irregular.values():
         variants.add(last[:-1]+"ies" if last.endswith("y") and len(last)>1 and last[-2] not in "aeiou" else last+"s")
+    if last.endswith(("ch","sh","x","z","ss")):
+        variants.add(last+"es")
+    if last.endswith("es") and last[:-2].endswith(("ch","sh","x","z","ss")):
+        variants.add(last[:-2])
     return tuple(words[:-1]+(v,) for v in sorted(variants))
 
 
@@ -277,6 +285,14 @@ def observe_arguments(question, properties):
     values={}
     conflicts=[]
     descriptors={k:_words(k) for k in properties}
+    declared_roles={k:declared_count_role(v.get('description','')) for k,v in properties.items()}
+    def labels_for(field):
+        labels=list(_labels(descriptors[field],count=True))
+        alias=declared_roles[field]
+        if alias and not any(alias==other or alias in _labels(descriptors[key],count=True)
+                             for key,other in declared_roles.items() if key!=field):
+            labels.append(alias)
+        return tuple(dict.fromkeys(labels))
     time_fields=[k for k,w in descriptors.items() if observation_kind(properties[k])=="string" and
                  ("time" in w or properties[k].get("format")=="time") and not ({"zone","timezone","duration"}&set(w))]
     date_fields=[k for k,w in descriptors.items() if observation_kind(properties[k])=="string" and
@@ -297,6 +313,13 @@ def observe_arguments(question, properties):
             # free numeric counts; the original path handles them.
             if not (_TEMPORAL & set(words)) and _role(words) is None:
                 candidates.extend(_numeric_values(question,words,kind))
+                if not ({'id','identifier','code','year','serial','index'} & set(words)):
+                    labels=labels_for(field)
+                    for label in labels:
+                        if label not in _labels(words,count=True):
+                            candidates.extend(_numeric_values(question,label,kind))
+                    patterns=tuple(tuple(_label_pattern(form) for form in _noun_forms(label)) for label in labels)
+                    candidates.extend(role_cardinals(question,patterns))
         elif kind=="boolean":
             candidates.extend(_boolean_values(question,words))
         elif field in time_fields or field in date_fields:
