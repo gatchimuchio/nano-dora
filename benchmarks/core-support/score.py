@@ -13,12 +13,17 @@ def rows(path):
 # Fixed, non-content categories. Neither residual text, source IDs, proof
 # spans, candidate indices nor any other row-level values are emitted.
 _ROUTES=("tool","graph","semantic","definition","formula","logic","document","blank",
-         "registered_document","registered_calculation","quantity_proof","affine_proof","statement","unrecognized")
+         "registered_document","registered_calculation","quantity_proof","affine_proof","statement","statement_parsed","frame","frame_parsed","unrecognized")
+_SHAPES=("length_short","length_medium","length_long","multi_sentence","single_sentence",
+         "question_what","question_which","question_how","question_why","question_when_where",
+         "question_boolean","question_other","choices_numeric","choices_boolean","choices_structured",
+         "choices_clauses","choices_short_phrases","choices_mixed","format_choice","format_score","format_yes_no","format_noul")
 _FAMILIES={
     "参照関係寄与:宣言ツール適合":"tool",
     "参照関係寄与:事実結合":"graph",
     "参照関係寄与:意味関係記憶":"semantic",
     "参照関係寄与:複合命題証明":"statement",
+    "参照関係寄与:明示意味役割":"frame",
     "参照関係寄与:定義関係記憶":"definition",
     "参照関係寄与:専門数量":"quantity",
     "参照関係寄与:登録能力整合":"registered",
@@ -47,6 +52,9 @@ def diagnostic_counts(record,outcome):
     for route in _ROUTES:
         if mem.get("route:"+route)==1:
             counts[f"route/{route}/{outcome}"]+=1
+    for shape in _SHAPES:
+        if mem.get("shape:"+shape)==1:
+            counts[f"shape/{shape}/{outcome}"]+=1
     def present(v):
         return type(v) is int and v>0
     for name,value in (("search",obs.get("検索実行回数")),("source",mem.get("sources")),
