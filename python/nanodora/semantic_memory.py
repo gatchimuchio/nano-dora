@@ -268,6 +268,14 @@ def _negative_question_clause(question,candidate):
         return _make(m[2],v,candidate,"past" if m[1].lower()=="did" else "present",False)
     # Subject hole: "Which device does not detect the material?"
     if m:=re.fullmatch(r"(?:who|what|which(?: of (?:the following|these))?(?: [\w-]+){0,6})\s+(is|are|was|were|does|do|did)\s+not\s+(.+)",question,re.I):
+        # A copular nominal relation (e.g. "not a function of") must
+        # bind its typed role, not be interpreted as a generic descriptor.
+        # Direct classification/containment is handled by FactGraph.
+        if m[1].lower() in {"is","are","was","were"}:
+            passive=_PASSIVE.fullmatch(m[2])
+            if not passive or not _verb(passive[1]) or not (
+                    passive[1].endswith("ed") or passive[1] in _IRREGULAR):
+                return None
         phrase=candidate+" "+m[1]+" not "+m[2]
         p=parse_clause(phrase)
         if p and not p.positive and _noun(candidate) in {p.subject,p.object}:

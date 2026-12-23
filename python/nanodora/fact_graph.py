@@ -205,6 +205,11 @@ class FactGraph:
             for cls,path in left.items():
                 for f in self.out.get((cls,"disjoint"),()):
                     if f.positive and f.object in right and not self.index.get((cls,"disjoint",f.object,False)):
+                        if f.object in left and not yes:
+                            # The observed memberships themselves conflict.
+                            # Do not export that conflict as a new refutation
+                            # of an otherwise unobserved narrower class.
+                            continue
                         no=(*path,f,*right[f.object])
                         break
                 if no:

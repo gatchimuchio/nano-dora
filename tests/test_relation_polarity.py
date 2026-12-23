@@ -63,7 +63,7 @@ class RelationPolarityTests(unittest.TestCase):
         self.assertFalse(FactGraph(parse_facts("r",invalid_path)).prove(p).supported)
 
     def test_negative_finite_clause_role_binding(self):
-        source="Sensor alpha does not detect copper. Sensor beta detects copper. Sensor alpha detects iron."
+        source="Sensor alpha does not detect copper. Sensor beta does detect copper. Sensor alpha does detect iron."
         graph=PredicateGraph(parse_text("synthetic",source),(),())
         for q,answers in (
             ("Which device does not detect copper?",("Sensor alpha","Sensor beta","Sensor gamma")),
@@ -78,6 +78,7 @@ class RelationPolarityTests(unittest.TestCase):
             self.assertFalse(unknown.supported or unknown.contradicted)
         self.assertFalse(hypotheses("Which device does not possibly detect copper?",("Sensor alpha","Sensor beta")))
         self.assertFalse(hypotheses("Which device never detects copper?",("Sensor alpha","Sensor beta")))
+        self.assertFalse(hypotheses("Which of the following is not a function of module A?",("flow","pressure")))
 
     def test_public_api_preserves_candidate_order_independence(self):
         from nanodora import 判断, 支援設定, 文書参照供給器
