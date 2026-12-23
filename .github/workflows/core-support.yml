@@ -12,6 +12,9 @@ on:
       - 'python/nanodora/reasoning_memory.py'
       - 'python/nanodora/semantic_memory.py'
       - 'python/nanodora/definition_memory.py'
+      - 'python/nanodora/compositional_definition.py'
+      - 'tests/test_compositional_definition.py'
+      - 'tests/test_aggregate_route_diagnostics.py'
       - 'tests/test_definition_memory.py'
       - 'tests/test_core_support_manifest.py'
       - 'tests/test_retrieved_source_memory.py'
@@ -269,7 +272,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/reports"
           /tmp/core-support-venv/bin/python benchmarks/core-support/score.py \
             --input /tmp/core-input.jsonl --predictions /tmp/core-support-output/predictions.jsonl \
-            --targets "$NANO_DORA_DI_ROOT/targets.jsonl" --output "$RUNNER_TEMP/reports/score.json"
+            --targets "$NANO_DORA_DI_ROOT/targets.jsonl" --output "$RUNNER_TEMP/reports/score.json" --aggregate-diagnostics
           cp /tmp/core-support-output/predictions.jsonl.manifest.json "$RUNNER_TEMP/reports/manifest.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -294,6 +297,7 @@ jobs:
           all_reports={}
           for name,count,n in (("mmlu",8,12032),("evalsafe",8,6611),("when2call",4,3423)):
               totals=Counter()
+              diagnostics=Counter()
               config=set()
               decision_sum=0.0
               for shard in range(count):
@@ -308,9 +312,11 @@ jobs:
                   assert s["reference_policy"]==m["reference_policy"]
                   decision_sum+=s.get("decision_score_sum",0.0)
                   totals.update({k:s[k] for k in ("correct","wrong","suspend","fail","error","completed")})
+                  diagnostics.update(s["aggregate_diagnostics"])
               assert len(config)==1 and totals["completed"]==n
               all_reports[name]={"reference_policy":m["reference_policy"],"target":n,**dict(totals),"perfect":totals["correct"]==n,
-                "scope":"public reconstruction; official 29-row difference" if name=="evalsafe" else "fixed cohort"}
+                "scope":"public reconstruction; official 29-row difference" if name=="evalsafe" else "fixed cohort",
+                "aggregate_diagnostics":dict(sorted(diagnostics.items()))}
               if name!="mmlu":
                   all_reports[name]["decision_score"]=decision_sum/n
           out={"route":"core-owned capabilities","reports":all_reports,"official_all_perfect":False,

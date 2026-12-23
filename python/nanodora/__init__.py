@@ -163,10 +163,12 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参
                 能力群.append(意味作用)
             if 定義適用:
                 能力群.append(定義作用)
+        専門作用 = None
         if 式適用 and not 宣言適用:
             能力群.append(式作用)
         elif 支援.計算:
-            能力群.append(専門数量作用(束, 問い, 候補群))
+            専門作用 = 専門数量作用(束, 問い, 候補群)
+            能力群.append(専門作用)
         if 演算 is not None and _EXPRESSION.fullmatch(問い) is not None:
             try:
                 計画 = 構文化器.計算降下(束)
@@ -205,6 +207,25 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参
             最大回復回数=支援.最大回復回数,
             拡張採用証明=関係採用証明 if セッション is not None else None,
         )
+        # Post-judgment aggregate diagnostics only. This records capability
+        # applicability/proof availability after adoption is already sealed.
+        # No question, candidate, reference content or gold enters these keys.
+        routes = {
+            "tool": 宣言適用, "graph": グラフ適用, "semantic": 意味適用,
+            "definition": 定義適用, "formula": 式適用,
+            "logic": 論理作用.applicable, "document": 文書作用.applicable,
+            "blank": 空所作用.applicable,
+            "registered_document": 登録作用 is not None and bool(支援.登録資料能力),
+            "registered_calculation": 登録作用 is not None and bool(支援.登録能力) and not bool(支援.登録資料能力),
+            "quantity_proof": bool(専門作用 is not None and 専門作用.observations),
+            "affine_proof": bool(専門作用 is not None and 専門作用.observations and
+                                  any(o.law == "affine_linear_constraints" for o in 専門作用.observations)),
+        }
+        for name, active in routes.items():
+            if active:
+                作業記憶.metrics["route:"+name] += 1
+        if not any(routes.values()):
+            作業記憶.metrics["route:unrecognized"] += 1
     elif 科学外部参照:
         from .live_science import execute_live_science
         実行, 科学参照観測 = execute_live_science(構文化器, 問い, 候補群)

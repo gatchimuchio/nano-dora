@@ -102,6 +102,9 @@ def describe(text):
         if all((a,b,c)) and b!=c:return Description("transfer",(a,b,c))
     if quantity:=_quantity_description(s):
         return quantity
+    from .compositional_definition import compositional_description
+    if composition:=compositional_description(s,_endpoint,_quantity_endpoint):
+        return Description(*composition)
     # Preserve the complete ordered definition; articles may be normalized
     # only at its beginning. No noun-subset, stemming, or token score.
     if re.fullmatch(r"[\w '(),/-]+",s) and len(s.split())>=4 and not re.search(r"\b(?:if|while|when|since|because|according to|this|these|those|it|they|its|their)\b",s):
@@ -131,7 +134,11 @@ def parse_definitions(source,text):
             pairs.append((m[1],m[2],True))
         if m:=re.fullmatch(r"("+_TERM+r")\s+(?:is|are)\s+(not\s+)?(?:defined as\s+)?(.+)",s,re.I):
             typed=describe(m[3])
-            if re.search(r"\b(?:is|are)\s+(?:not\s+)?defined as\b",s,re.I) or (typed is not None and typed.relation in {"change","transfer","ratio","sum","product","difference"}):
+            if re.search(r"\b(?:is|are)\s+(?:not\s+)?defined as\b",s,re.I) or (typed is not None and (
+                    typed.relation in {"change","transfer","ratio","sum","product","difference",
+                                       "derivative","rate_of_change","finite_difference_ratio",
+                                       "absolute_difference","reciprocal","square","square_root"}
+                    or typed.relation.startswith("event:"))):
                 pairs.append((m[1],m[3],not bool(m[2])))
         if m:=re.fullmatch(r"(.+?)\s+(?:is|are)\s+(not\s+)?"+_DEF+r"\s+("+_TERM+r")",s,re.I):
             pairs.append((m[3],m[1],not bool(m[2])))
@@ -154,7 +161,10 @@ def request(question,choices):
     s=question.strip().strip(".?: ")
     if len(s)>380 or not s or _SCOPE.search(s) or re.search(r"\b(?:if|unless|assuming|suppose|imagine)\b",s):return None
     for p in (
-        rf"(?:what|which) (?:is|are) (?:the )?{_NAMES} (?:for|used to describe) (.+)",
+        rf"(?:what|which) (?:is|are) (?:the )?{_NAMES} (?:for|used to describe|given to) (.+)",
+        rf"(?:which of the following|which {_NAMES}) (?:is|are) defined as (.+)",
+        rf"(?:what do (?:we|you) call|which {_NAMES} is used for) (.+)",
+        rf"(?:the )?{_NAMES} for (.+?) (?:is|are)(?:\s+_+)?",
         rf"(?:which of the following|what) {_NAMES} (?:best )?(?:means|describes|refers to) (.+)",
         rf"(?:what is|which of the following is) (.+?) called",
         rf"(?:when )?(.+?)(?:, (?:the |this )?{_NAMES})? (?:is|are) {_DEF}(?:\s+_+)?",
@@ -179,12 +189,18 @@ def request(question,choices):
                 q=f"{d.relation} of {d.fields[0]} and {d.fields[1]}"
             elif d.relation=="difference":
                 q=f"difference obtained by subtracting {d.fields[1]} from {d.fields[0]}"
+            elif d.relation.startswith("event:"):
+                _,kind,verb=d.relation.split(":",2)
+                q=" ".join((verb,kind.replace("-"," "),*(x.split("=",1)[1] for x in d.fields)))+" definition"
+            elif d.relation in {"derivative","rate_of_change","finite_difference_ratio","absolute_difference","reciprocal","square","square_root"}:
+                q=d.relation.replace("_"," ")+" "+" ".join(d.fields)+" definition"
             else:
                 q=" ".join(d.fields)+" definition"
             return DefinitionRequest("name",None,d,q)
     for p in (
         r"(?:what (?:is|are) (?:meant by |the meaning of |the definition of )|define |which of the following best defines )(.+)",
         r"(?:what does) (.+?) mean",
+        r"(?:which (?:of the following|description|statement) best (?:describes|characterizes)) (.+)",
         r"(.+?) (?:is|are) defined as",
         r"(.+?) (?:refers to|means)",
         r"what (?:is|are) (.+)"
@@ -192,7 +208,9 @@ def request(question,choices):
         if m:=re.fullmatch(p,s,re.I):
             t=_term(m[1])
             ds=tuple(describe(c) for c in choices)
-            if t and all(ds) and len(set(ds))==len(ds) and (not p.startswith("what (?:is|are)") or all(d.relation!="definition" for d in ds)):
+            if t and all(ds) and len(set(ds))==len(ds) and (
+                    not (p.startswith("what (?:is|are)") or "describes|characterizes" in p)
+                    or all(d.relation!="definition" for d in ds)):
                 return DefinitionRequest("description",t,None,t+" definition")
     return None
 

@@ -10,12 +10,74 @@ def rows(path):
     return [json.loads(line) for line in path.open(encoding="utf-8") if line.strip()]
 
 
+# Fixed, non-content categories. Neither residual text, source IDs, proof
+# spans, candidate indices nor any other row-level values are emitted.
+_ROUTES=("tool","graph","semantic","definition","formula","logic","document","blank",
+         "registered_document","registered_calculation","quantity_proof","affine_proof","unrecognized")
+_FAMILIES={
+    "参照関係寄与:宣言ツール適合":"tool",
+    "参照関係寄与:事実結合":"graph",
+    "参照関係寄与:意味関係記憶":"semantic",
+    "参照関係寄与:定義関係記憶":"definition",
+    "参照関係寄与:専門数量":"quantity",
+    "参照関係寄与:登録能力整合":"registered",
+    "参照関係寄与:外部明示関係":"external",
+}
+_RESIDUALS={
+    "question_semantic_loss":("問題意味損失",),
+    "candidate_semantic_loss":("候補意味損失",),
+    "conflict_or_ambiguity":("矛盾","競合","一意"),
+    "insufficient_observation":("不足","未観測","根拠不成立"),
+    "constraint_or_boundary":("条件","制約","境界","容量","COMMON_CORE_CANDIDATE_CAPACITY"),
+    "calculation":("計算",),
+}
+
+
+def diagnostic_counts(record,outcome):
+    if outcome not in {"correct","wrong","suspend","fail","error"}:
+        raise ValueError("invalid aggregate outcome")
+    counts=Counter()
+    obs=record.get("observations") or {}
+    if not isinstance(obs,dict):
+        obs={}
+    mem=obs.get("推論作業記憶") or {}
+    if not isinstance(mem,dict):
+        mem={}
+    for route in _ROUTES:
+        if mem.get("route:"+route)==1:
+            counts[f"route/{route}/{outcome}"]+=1
+    def present(v):
+        return type(v) is int and v>0
+    for name,value in (("search",obs.get("検索実行回数")),("source",mem.get("sources")),
+                       ("facts",mem.get("facts")),("graph_proof_attempt",mem.get("proof_evaluations")),
+                       ("semantic_cache",mem.get("semantic_clauses")),
+                       ("module_observation",mem.get("module_observations"))):
+        counts[f"observation/{name}/{'present' if present(value) else 'absent'}/{outcome}"]+=1
+    if outcome in {"correct","wrong"}:
+        families=set()
+        for evidence in obs.get("能力根拠") or ():
+            if isinstance(evidence,dict):
+                relation=evidence.get("関係")
+                families.add(_FAMILIES.get(relation,"other") if isinstance(relation,str) else "other")
+        for family in families or {"unclassified"}:
+            counts[f"proof/{family}/{outcome}"]+=1
+    else:
+        residuals=record.get("residuals") or ()
+        residuals=tuple(x for x in residuals if isinstance(x,str))
+        categories={label for label,markers in _RESIDUALS.items()
+                    if any(marker in residual for marker in markers for residual in residuals)}
+        for label in categories or {"unclassified"}:
+            counts[f"residual/{label}/{outcome}"]+=1
+    return counts
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--predictions", type=Path, nargs="+", required=True)
     p.add_argument("--targets", type=Path, required=True)
     p.add_argument("--input", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--aggregate-diagnostics",action="store_true")
     a = p.parse_args()
     source = rows(a.input)
     input_sha = hashlib.sha256(a.input.read_bytes()).hexdigest()
@@ -29,6 +91,7 @@ def main():
         raise ValueError("Invalid target cohort")
     seen = set()
     totals = Counter()
+    diagnostics = Counter()
     modes = set()
     decision_sum = 0.0
     decision_count = 0
@@ -82,17 +145,21 @@ def main():
                 else:
                     raise ValueError("Invalid committed label")
                 correct = selected == keyed[identifier]
-                totals["correct" if correct else "wrong"] += 1
+                outcome="correct" if correct else "wrong"
+                totals[outcome] += 1
                 if decision:
                     decision_sum += 100.0 if correct else 0.0
                     decision_count += 1
             elif choice is None and status in {"SUSPEND", "FAIL", "ERROR"}:
-                totals[status.lower()] += 1
+                outcome=status.lower()
+                totals[outcome] += 1
                 if decision:
                     decision_sum += 50.0 * (1 + 1/len(candidates)**2)
                     decision_count += 1
             else:
                 raise ValueError("Invalid terminal")
+            if a.aggregate_diagnostics:
+                diagnostics.update(diagnostic_counts(r,outcome))
     if len(modes) != 1:
         raise ValueError("Cannot combine incompatible modes or configurations")
     report = {"reference_policy": md.get("reference_policy"), "target": len(source), "completed": len(seen), "unmeasured": len(source)-len(seen),
@@ -102,6 +169,8 @@ def main():
         assert decision_count == len(seen)
         report.update(decision_score=decision_sum/decision_count, decision_score_sum=decision_sum,
                       probability_policy="AA no-probability answer / uniform expectation for unanswered")
+    if a.aggregate_diagnostics:
+        report["aggregate_diagnostics"]=dict(diagnostics)
     a.output.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n")
     print(json.dumps(report, sort_keys=True))
 
