@@ -13,6 +13,7 @@ import re
 
 from minidora.模型 import 関係寄与
 from .explicit_tool_bindings import observe_explicit_call, same_arguments
+from .argument_observation import observe_arguments, equivalent_observation
 
 _STOP = frozenset("a an the i you my your me in of on to for is are be will would could can want need please help find get show give tell retrieve list based using with specified provided specific user input tool function information details from by do does it this that as and or at all".split())
 _ALIAS = (
@@ -299,7 +300,7 @@ def observe_tools(question, references):
     return tools
 
 
-def inspect_call(question, tool, arguments):
+def inspect_call(question, tool, arguments, *, _observed=None):
     """Relations between a proposed call and observed request/schema."""
     # Fully explicit named requests establish parameter roles independently
     # of the proposed call. Text inside JSON values remains data; it is not
@@ -318,7 +319,21 @@ def inspect_call(question, tool, arguments):
     if not _type_ok(arguments, tool.schema):
         return None
     props = tool.schema["properties"]
-    if any(not _grounded(question,v,props[k],k) for k,v in arguments.items()):
+    # Explicit roles established before examining proposed arguments can
+    # disambiguate nearby quantities, temporal forms and boolean controls.
+    observed = _observed if _observed is not None else observe_arguments(question, props)
+    if observed.conflicts:
+        return None
+    for key,value in observed.values.items():
+        # An explicitly requested optional value cannot silently disappear,
+        # unless its declared default has exactly the same meaning.
+        if key not in arguments:
+            if ("default" not in props[key] or not _type_ok(props[key]["default"],props[key])
+                    or not equivalent_observation(value,props[key]["default"],props[key])):
+                return None
+        elif not equivalent_observation(value,arguments[key],props[key]):
+            return None
+    if any(k not in observed.values and not _grounded(question,v,props[k],k) for k,v in arguments.items()):
         return None
     # Repeated numeric literals must correspond to distinct role-bearing
     # observations, not one quantity reused for several parameters.
@@ -329,8 +344,15 @@ def inspect_call(question, tool, arguments):
     # Disjunction and negative scope require explicit resolution.
     if re.search(r"\bor\b", question, re.I) and not re.search(r"\bor (?:more|less|higher|lower)\b",question,re.I):
         return None
+    # Keep the original evidence vector when the earlier local witnesses
+    # are already sufficient; a lossless response-task wrapper must not
+    # look like a different proposition solely because we verified a role
+    # more strongly. Mark roles that actually needed the new observation.
+    derived=tuple(sorted(k for k,v in arguments.items() if k in observed.values
+                         and not _grounded(question,v,props[k],k)))
     return tuple([tool.source,"declared="+tool.name,"topic="+",".join(sorted(tool.topic)),
-                  "bound="+",".join(sorted(arguments))])
+                  "bound="+",".join(sorted(arguments)),*(
+                      ["typed-role-observed="+",".join(derived)] if derived else [])])
 
 def _missing_slots(question, tool):
     """Only slot domains with a detectable closed identity or finite value set."""
@@ -388,6 +410,7 @@ class ツール関係作用:
         self.question = question
         self.tools = tools
         self.original_candidates = tuple(original_candidates)
+        self._argument_bindings = {}
 
     def _relation(self, text):
         obj = _load(text)
@@ -403,7 +426,9 @@ class ツール関係作用:
             # Absence of this proposed operation is a refutation of this
             # call, not by itself proof of an alternative refusal.
             return (-1,("undeclared="+obj["name"],))
-        trace = inspect_call(self.question,tool,obj["arguments"])
+        if tool.name not in self._argument_bindings:
+            self._argument_bindings[tool.name]=observe_arguments(self.question,tool.schema["properties"])
+        trace = inspect_call(self.question,tool,obj["arguments"],_observed=self._argument_bindings[tool.name])
         return (1,trace) if trace else (0,())
 
     def 評価群(self, context, candidates):
