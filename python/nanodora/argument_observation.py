@@ -12,6 +12,7 @@ import math
 import re
 
 from .explicit_tool_bindings import same_arguments
+from .schema_contract import observation_kind
 
 _NUM = r"(?<![\w.+-])(-?\d+(?:\.\d+)?)(?![\w]|[.,]\d)"
 _MONTHS = ("January February March April May June July August September October "
@@ -276,12 +277,12 @@ def observe_arguments(question, properties):
     values={}
     conflicts=[]
     descriptors={k:_words(k) for k in properties}
-    time_fields=[k for k,w in descriptors.items() if properties[k].get("type")=="string" and
+    time_fields=[k for k,w in descriptors.items() if observation_kind(properties[k])=="string" and
                  ("time" in w or properties[k].get("format")=="time") and not ({"zone","timezone","duration"}&set(w))]
-    date_fields=[k for k,w in descriptors.items() if properties[k].get("type")=="string" and
+    date_fields=[k for k,w in descriptors.items() if observation_kind(properties[k])=="string" and
                  ("date" in w or properties[k].get("format")=="date")]
     location_roles={k:_role(w) for k,w in descriptors.items()
-                    if properties[k].get("type")=="string"
+                    if observation_kind(properties[k])=="string"
                     and k not in time_fields and k not in date_fields
                     and not ((_TEMPORAL|{"id","identifier","code","number"}) & set(w))
                     and "enum" not in properties[k] and _role(w) is not None}
@@ -290,12 +291,13 @@ def observe_arguments(question, properties):
     for field,words in descriptors.items():
         spec=properties[field]
         candidates=[]
-        if spec.get("type") in {"integer","number","float"}:
+        kind=observation_kind(spec)
+        if kind in {"integer","number","float"}:
             # Do not reinterpret date/year or duration components as
             # free numeric counts; the original path handles them.
             if not (_TEMPORAL & set(words)) and _role(words) is None:
-                candidates.extend(_numeric_values(question,words,spec["type"]))
-        elif spec.get("type")=="boolean":
+                candidates.extend(_numeric_values(question,words,kind))
+        elif kind=="boolean":
             candidates.extend(_boolean_values(question,words))
         elif field in time_fields or field in date_fields:
             is_date=field in date_fields

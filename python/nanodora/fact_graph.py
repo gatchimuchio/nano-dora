@@ -20,8 +20,6 @@ _CLAIM = re.compile(r"(?P<s>[\w][\w -]{0,79})\s+(?:is|are)\s+(?P<p>not\s+)?(?P<o
 _UNIVERSAL = re.compile(r"(?P<q>all|every|no)\s+(?P<s>[\w -]{1,80})\s+(?:is|are)\s+(?P<o>[\w -]{1,80})",re.I)
 _LOCATION = re.compile(r"(?P<s>[\w][\w -]{0,79})\s+(?:is|are)\s+(?P<p>not\s+)?(?:located in|inside|contained in)\s+(?P<o>[\w -]{1,80})",re.I)
 _COMPARE = re.compile(r"(?P<s>[\w][\w -]{0,79})\s+(?:is|are)\s+(?P<p>not\s+)?(?P<op>greater than|less than|equal to)\s+(?P<o>[\w -]{1,80})",re.I)
-_TYPE = re.compile(r"(?P<s>[\w][\w -]{0,79})\s+(?:is|are)\s+(?:a|an)\s+(?:type|kind|category|subclass|subset)\s+of\s+(?P<o>[\w -]{1,80})",re.I)
-_MEMBER_OF = re.compile(r"(?P<s>[\w][\w -]{0,79})\s+(?:belongs|belong)\s+to\s+(?:the\s+)?(?:class|category)\s+of\s+(?P<o>[\w -]{1,80})",re.I)
 _DEF = re.compile(r"(?P<s>[\w][\w -]{0,79})\s+(?:is|are)\s+(?P<p>not\s+)?(?:called|known as)\s+(?P<o>[\w -]{1,80})",re.I)
 
 
@@ -64,7 +62,7 @@ def _sentences(text):
 
 
 def parse_facts(source, text):
-    if any(c in text for c in ('“', '”', '"')) or re.search(r"\b(?:fictional|hypothetical|suppose|imagine)\b",text,re.I):
+    if any(c in text for c in ('“', '”', '"')):
         # Quotation scope is not reconstructed by this finite grammar.
         return
     from .enumeration_memory import parse_enumeration
@@ -76,23 +74,7 @@ def parse_facts(source, text):
         if m:
             a,b=_class(m["s"]),_class(m["o"])
             if _atom(a) and _atom(b):
-                positive=m["q"].lower()!="no"
-                yield Fact(a,"subclass",b,positive,source,sentence)
-                if not positive:
-                    # "No A is B" states disjointness, not merely that
-                    # inclusion has failed. Class disjointness is symmetric.
-                    yield Fact(a,"disjoint",b,True,source,sentence)
-                    yield Fact(b,"disjoint",a,True,source,sentence)
-            continue
-        if m:=_TYPE.fullmatch(sentence):
-            a,b=_class(m["s"]),_class(m["o"])
-            if _atom(a) and _atom(b):
-                yield Fact(a,"subclass",b,True,source,sentence)
-            continue
-        if m:=_MEMBER_OF.fullmatch(sentence):
-            a,b=_norm(m["s"]),_class(m["o"])
-            if _atom(a) and _atom(b):
-                yield Fact(a,"member",b,True,source,sentence)
+                yield Fact(a,"subclass",b,m["q"].lower()!="no",source,sentence)
             continue
         for parser,relation in ((_LOCATION,"inside"),(_COMPARE,"comparison"),(_DEF,"name")):
             if (m:=parser.fullmatch(sentence)):
@@ -135,33 +117,9 @@ class FactGraph:
         self.facts=tuple(sorted(set(facts)))
         self.out=defaultdict(list)
         self.index=defaultdict(list)
-        self._has_disjoint=any(f.relation=="disjoint" for f in self.facts)
         for f in self.facts:
             self.out[f.subject,f.relation].append(f)
             self.index[f.subject,f.relation,f.object,f.positive].append(f)
-
-    def _class_ancestors(self, start, relation, depth, nodes):
-        """Bounded inclusion paths; a contradictory edge is not a premise."""
-        paths={start: ()} if relation=="subclass" else {}
-        pending=deque([(start,(),relation)])
-        visited={(start,relation)}
-        while pending and len(visited)<=nodes:
-            current,path,edge=pending.popleft()
-            if len(path)>=depth:
-                continue
-            for f in self.out.get((current,edge),()):
-                if not f.positive or self.index.get((f.subject,edge,f.object,False)):
-                    continue
-                key=(f.object,"subclass")
-                if key in visited:
-                    continue
-                visited.add(key)
-                next_path=(*path,f)
-                paths[f.object]=next_path
-                pending.append((f.object,next_path,"subclass"))
-                if len(visited)>nodes:
-                    break
-        return paths
 
     def prove(self, p, *, depth=6, nodes=256):
         """Only explicitly licensed composition; no generic relation chaining."""
@@ -196,24 +154,6 @@ class FactGraph:
                         continue
                     visited.add(f.object)
                     search.append((f.object,(*path,f)))
-        if r=="member" and not no and self._has_disjoint:
-            # A member of A cannot also belong to B (or any
-            # subclass of B) when independent evidence establishes that A
-            # and B are disjoint. Lack of inclusion is never disjointness.
-            left=self._class_ancestors(a,r,depth,nodes)
-            right=self._class_ancestors(b,"subclass",depth,nodes)
-            for cls,path in left.items():
-                for f in self.out.get((cls,"disjoint"),()):
-                    if f.positive and f.object in right and not self.index.get((cls,"disjoint",f.object,False)):
-                        if f.object in left and not yes:
-                            # The observed memberships themselves conflict.
-                            # Do not export that conflict as a new refutation
-                            # of an otherwise unobserved narrower class.
-                            continue
-                        no=(*path,f,*right[f.object])
-                        break
-                if no:
-                    break
         if r=="greater than":
             if a==b:
                 return Proof()
@@ -226,8 +166,6 @@ class FactGraph:
                 for f in self.out.get((current,r),()):
                     if not f.positive:
                         continue
-                    if self.index.get((f.subject,r,f.object,False)):
-                        continue
                     if f.object==a:
                         no=no or (*path,f)
                     elif f.object not in visited:
@@ -237,63 +175,36 @@ class FactGraph:
 
 
 def proposition(question, candidate):
-    """Bind an explicit requested hole, preserving grammatical polarity."""
+    """Bind an explicit requested hole; never manufacture a missing premise."""
     q=question.strip().rstrip("?").strip()
-    if _SCOPE.search(q) or re.search(r"\b(?:never|least|false|incorrect|except)\b",q,re.I):
-        return None
-    negative_count=len(re.findall(r"\bnot\b",q,re.I))
-    # Only a single, syntactically bound negation is licensed. In
-    # particular, do not turn an exception, missing premise or ranking into
-    # a negative assertion. Candidate phrases remain unchanged entities.
-    if negative_count>1:
+    if _SCOPE.search(q) or re.search(r"\b(?:not|never|least|false|incorrect|except)\b",q,re.I):
         return None
     patterns=(
-        (r"which [\w -]+? (?:is|are) (not\s+)?(?:a|an) (?:type|kind|category|subclass|subset) of ([\w -]+)", "subclass",True),
-        (r"which [\w -]+? (?:is|are) (not\s+)?(?:a|an) ([\w -]+)", "member",True),
-        (r"which [\w -]+? (?:is|are) (not\s+)?(?:located in|inside|contained in) ([\w -]+)", "inside",True),
-        (r"which [\w -]+? (?:is|are) (not\s+)?greater than ([\w -]+)", "greater than",True),
-        (r"which [\w -]+? (?:is|are) (not\s+)?less than ([\w -]+)", "greater than",False),
+        (r"which [\w -]+? (?:is|are) (?:a|an) ([\w -]+)", "member", True,False),
+        (r"which [\w -]+? (?:is|are) (?:located in|inside|contained in) ([\w -]+)", "inside",True,False),
+        (r"where (?:is|are) ([\w -]+?) (?:located|contained)", "inside",False,False),
+        (r"what (?:is|are) ([\w -]+?) (?:called|known as)", "name",False,False),
+        (r"which [\w -]+? (?:is|are) greater than ([\w -]+)", "greater than",True,False),
+        (r"which [\w -]+? (?:is|are) less than ([\w -]+)", "greater than",False,False),
     )
-    for pattern,relation,left in patterns:
+    for pattern,relation,left,_ in patterns:
         m=re.fullmatch(pattern,q,re.I)
-        if not m:
-            continue
-        if negative_count!=bool(m[1]) or not _atom(_norm(m[2])) or not _atom(_norm(candidate)):
-            return None
-        if relation=="subclass" and m[1]:
-            # Non-inclusion and disjointness are different class claims.
-            return None
-        known = _class(m[2]) if relation in {"member","subclass"} else _norm(m[2])
-        value = _class(candidate) if relation=="subclass" else _norm(candidate)
-        a,b=(value,known) if left else (known,value)
-        return Proposition(a,relation,b,not bool(m[1]))
-    # Location/name wh questions have no implicit polarity reversal.
-    if not negative_count:
-        for pattern,relation in (
-            (r"where (?:is|are) ([\w -]+?) (?:located|contained)", "inside"),
-            (r"what (?:is|are) ([\w -]+?) (?:called|known as)", "name"),
-        ):
-            m=re.fullmatch(pattern,q,re.I)
-            if m and _atom(_norm(m[1])) and _atom(_norm(candidate)):
-                return Proposition(_norm(m[1]),relation,_norm(candidate))
-    # Yes/no is the truth value of the expressed proposition, even when
-    # a request asks the explicitly negative version of that proposition.
+        if m and _atom(_norm(m[1])) and _atom(_norm(candidate)):
+            known = _class(m[1]) if relation=="member" else _norm(m[1])
+            a,b=(_norm(candidate),known) if left else (known,_norm(candidate))
+            return Proposition(a,relation,b)
+    # A yes/no declaration is a proposition with explicit polarity, not a
+    # search for the words "True" and "False" in the original source.
     answer=re.fullmatch(r"(true|false|yes|no)(?::.*)?",candidate.strip(),re.I|re.S)
     if not answer:
         return None
-    for pattern,relation in (
-        (r"(?:is|are) ([\w -]+?) (not\s+)?(?:a|an) ([\w -]+)", "member"),
-        (r"(?:is|are) ([\w -]+?) (not\s+)?(?:located in|inside|contained in) ([\w -]+)", "inside"),
-    ):
-        m=re.fullmatch(pattern,q,re.I)
-        if not m:
-            continue
-        if negative_count!=bool(m[2]) or not _atom(_norm(m[1])) or not _atom(_norm(m[3])):
-            return None
-        a=_class(m[1]) if relation=="subclass" else _norm(m[1])
-        b=_class(m[3]) if relation in {"member","subclass"} else _norm(m[3])
-        truth=answer[1].casefold() in ("true","yes")
-        return Proposition(a,relation,b,truth != bool(m[2]))
+    m=re.fullmatch(r"(?:is|are) ([\w -]+?) (?:a|an) ([\w -]+)",q,re.I)
+    relation="member"
+    if not m:
+        m=re.fullmatch(r"(?:is|are) ([\w -]+?) (?:located in|inside|contained in) ([\w -]+)",q,re.I)
+        relation="inside"
+    if m and _atom(_norm(m[1])) and _atom(_norm(m[2])):
+        return Proposition(_norm(m[1]),relation,_class(m[2]) if relation=="member" else _norm(m[2]),answer[1].casefold() in ("true","yes"))
     return None
 
 
@@ -301,7 +212,7 @@ def graph_query(hypotheses):
     if len(hypotheses)<2 or len(set(hypotheses))!=len(hypotheses):
         return None
     relations={p.relation for p in hypotheses}
-    if len(relations)!=1 or len({p.positive for p in hypotheses})!=1:return None
+    if len(relations)!=1 or not all(p.positive for p in hypotheses):return None
     rel=next(iter(relations))
     label={"member":"classification","subclass":"classification","inside":"location","greater than":"comparison","name":"name"}.get(rel)
     if not label:return None

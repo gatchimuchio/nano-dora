@@ -250,39 +250,6 @@ def _question_clause(question,candidate):
     return None
 
 
-def _negative_question_clause(question,candidate):
-    """Bind one explicit negative finite clause, in subject or object form.
-
-    Nothing about an unobserved relation is inferred from negative wording.
-    The proof stage must find the explicit complement of a positive fact.
-    """
-    if _BLOCK.search(question) or _QUOTE.search(question) or not _noun(candidate):
-        return None
-    if len(re.findall(r"\bnot\b",question,re.I))!=1:
-        return None
-    # Object hole: "Which material does the device not detect?"
-    if m:=re.fullmatch(r"(?:what|whom|which(?: [\w-]+)?)\s+(does|do|did)\s+(.+?)\s+not\s+([\w-]+)",question,re.I):
-        v=_verb(m[3])
-        if not v or v in {"do","be"}:
-            return None
-        return _make(m[2],v,candidate,"past" if m[1].lower()=="did" else "present",False)
-    # Subject hole: "Which device does not detect the material?"
-    if m:=re.fullmatch(r"(?:who|what|which(?: of (?:the following|these))?(?: [\w-]+){0,6})\s+(is|are|was|were|does|do|did)\s+not\s+(.+)",question,re.I):
-        # A copular nominal relation (e.g. "not a function of") must
-        # bind its typed role, not be interpreted as a generic descriptor.
-        # Direct classification/containment is handled by FactGraph.
-        if m[1].lower() in {"is","are","was","were"}:
-            passive=_PASSIVE.fullmatch(m[2])
-            if not passive or not _verb(passive[1]) or not (
-                    passive[1].endswith("ed") or passive[1] in _IRREGULAR):
-                return None
-        phrase=candidate+" "+m[1]+" not "+m[2]
-        p=parse_clause(phrase)
-        if p and not p.positive and _noun(candidate) in {p.subject,p.object}:
-            return p
-    return None
-
-
 def hypotheses(question,choices):
     q=question.strip().rstrip("?")
     if len(q)>350 or re.search(r"[.!?;\n]",q):
@@ -300,11 +267,8 @@ def hypotheses(question,choices):
             if not topic or any(p.subject!=topic and p.object!=topic for p in ps):
                 return ()
         return tuple(p.complement() if reverse else p for p in ps)
-    if re.search(r"\b(?:never|except|least|false|incorrect)\b",q,re.I):
+    if re.search(r"\b(?:not|never|except|least|false|incorrect)\b",q,re.I):
         return ()
-    if re.search(r"\bnot\b",q,re.I):
-        ps=tuple(_negative_question_clause(q,c) for c in choices)
-        return ps if all(ps) and len(set(ps))==len(ps) else ()
     if m:=_A_DESC.fullmatch(q):
         if not _noun(m[1]):
             return ()

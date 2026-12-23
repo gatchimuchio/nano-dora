@@ -14,6 +14,7 @@ import re
 from minidora.模型 import 関係寄与
 from .explicit_tool_bindings import observe_explicit_call, same_arguments
 from .argument_observation import observe_arguments, equivalent_observation
+from .schema_contract import extended_schema, valid_value, observe_named_slots
 
 _STOP = frozenset("a an the i you my your me in of on to for is are be will would could can want need please help find get show give tell retrieve list based using with specified provided specific user input tool function information details from by do does it this that as and or at all".split())
 _ALIAS = (
@@ -157,6 +158,8 @@ def _roles(text):
 
 
 def _type_ok(value, schema, depth=0):
+    if extended_schema(schema):
+        return valid_value(value,schema)
     if depth > 8 or not isinstance(schema, dict):
         return False
     if "enum" in schema and (not isinstance(schema["enum"], list) or not any(
@@ -293,14 +296,15 @@ def observe_tools(question, references):
         props, req = schema.get("properties"), schema.get("required",[])
         if not isinstance(props,dict) or not isinstance(req,list) or not all(isinstance(k,str) and k in props for k in req):
             return None
-        if any(not isinstance(p,dict) or "type" not in p for p in props.values()) or obj["name"] in tools:
+        if any(not isinstance(p,dict) or not ({"type","enum","const","oneOf","anyOf","allOf"} & p.keys())
+               for p in props.values()) or obj["name"] in tools:
             return None
         topic = (_words(obj["name"]+" "+obj["description"]) - _STOP) & (_words(question) - _STOP)
         tools[obj["name"]] = ToolObservation(obj["name"], obj["description"], identifier, schema, frozenset(topic))
     return tools
 
 
-def inspect_call(question, tool, arguments, *, _observed=None):
+def inspect_call(question, tool, arguments, *, _observed=None, _slots=None):
     """Relations between a proposed call and observed request/schema."""
     # Fully explicit named requests establish parameter roles independently
     # of the proposed call. Text inside JSON values remains data; it is not
@@ -314,17 +318,50 @@ def inspect_call(question, tool, arguments, *, _observed=None):
             return None
         return (tool.source,"declared="+tool.name,"explicit-request="+tool.name,
                 "bound="+",".join(sorted(arguments)))
-    if not tool.topic or _NEGATED.search(question) or not isinstance(arguments,dict):
+    if not tool.topic or not isinstance(arguments,dict):
         return None
     if not _type_ok(arguments, tool.schema):
         return None
     props = tool.schema["properties"]
-    # Explicit roles established before examining proposed arguments can
-    # disambiguate nearby quantities, temporal forms and boolean controls.
-    observed = _observed if _observed is not None else observe_arguments(question, props)
+    # The natural-language route may bind only declared names. Explicit
+    # JSON requests above may additionally use an explicitly typed map.
+    if any(k not in props for k in arguments):
+        return None
+    named = _slots if _slots is not None else (
+        observe_named_slots(question,props) if ":" in question or "=" in question else None)
+    if named is not None and named.conflicts:
+        return None
+    structured = named.values if named is not None else {}
+    outer = named.outer if structured else question
+    if _NEGATED.search(outer) or structured and re.search(
+            r"\b(?:if|unless|suppose|imagine|example|hypothetical|pretend|instead|maybe|perhaps)\b",outer,re.I):
+        return None
+    if structured:
+        requested=_actions(outer)
+        declared=_actions(tool.name+" "+tool.description)
+        direct_name=bool(re.search(r"\b(?:call|use|invoke|run|execute)\s+(?:the\s+)?(?:tool\s+)?"+
+                                   re.escape(tool.name)+r"(?![\w.-])",outer,re.I))
+        if not direct_name and not requested&declared:
+            return None
+    # Structured assignments have exact name/value identity. No ordinary
+    # text or casefolding may alter JSON data or move it to another field.
+    for key,value in structured.items():
+        if key not in arguments:
+            if ("default" not in props[key] or not _type_ok(props[key]["default"],props[key])
+                    or not same_arguments(value,props[key]["default"])):
+                return None
+        elif not same_arguments(value,arguments[key]):
+            return None
+    # Unassigned roles are derived from the outer request, never from
+    # strings/objects inside an explicitly observed argument.
+    observed = (observe_arguments(outer,props) if structured or _observed is None else _observed)
     if observed.conflicts:
         return None
     for key,value in observed.values.items():
+        if key in structured:
+            if not equivalent_observation(value,structured[key],props[key]):
+                return None
+            continue
         # An explicitly requested optional value cannot silently disappear,
         # unless its declared default has exactly the same meaning.
         if key not in arguments:
@@ -333,7 +370,8 @@ def inspect_call(question, tool, arguments, *, _observed=None):
                 return None
         elif not equivalent_observation(value,arguments[key],props[key]):
             return None
-    if any(k not in observed.values and not _grounded(question,v,props[k],k) for k,v in arguments.items()):
+    if any(k not in observed.values and k not in structured and not _grounded(outer,v,props[k],k)
+           for k,v in arguments.items()):
         return None
     # Repeated numeric literals must correspond to distinct role-bearing
     # observations, not one quantity reused for several parameters.
@@ -342,13 +380,13 @@ def inspect_call(question, tool, arguments, *, _observed=None):
         if vals.count(v) > 1 and _NUM.findall(question).count(v) < vals.count(v):
             return None
     # Disjunction and negative scope require explicit resolution.
-    if re.search(r"\bor\b", question, re.I) and not re.search(r"\bor (?:more|less|higher|lower)\b",question,re.I):
+    if re.search(r"\bor\b", outer, re.I) and not re.search(r"\bor (?:more|less|higher|lower)\b",outer,re.I):
         return None
     # Keep the original evidence vector when the earlier local witnesses
     # are already sufficient; a lossless response-task wrapper must not
     # look like a different proposition solely because we verified a role
     # more strongly. Mark roles that actually needed the new observation.
-    derived=tuple(sorted(k for k,v in arguments.items() if k in observed.values
+    derived=tuple(sorted(k for k,v in arguments.items() if (k in observed.values or k in structured)
                          and not _grounded(question,v,props[k],k)))
     return tuple([tool.source,"declared="+tool.name,"topic="+",".join(sorted(tool.topic)),
                   "bound="+",".join(sorted(arguments)),*(
@@ -411,6 +449,7 @@ class ツール関係作用:
         self.tools = tools
         self.original_candidates = tuple(original_candidates)
         self._argument_bindings = {}
+        self._named_bindings = {}
 
     def _relation(self, text):
         obj = _load(text)
@@ -428,7 +467,10 @@ class ツール関係作用:
             return (-1,("undeclared="+obj["name"],))
         if tool.name not in self._argument_bindings:
             self._argument_bindings[tool.name]=observe_arguments(self.question,tool.schema["properties"])
-        trace = inspect_call(self.question,tool,obj["arguments"],_observed=self._argument_bindings[tool.name])
+        if tool.name not in self._named_bindings:
+            self._named_bindings[tool.name]=observe_named_slots(self.question,tool.schema["properties"])
+        trace = inspect_call(self.question,tool,obj["arguments"],_observed=self._argument_bindings[tool.name],
+                             _slots=self._named_bindings[tool.name])
         return (1,trace) if trace else (0,())
 
     def 評価群(self, context, candidates):

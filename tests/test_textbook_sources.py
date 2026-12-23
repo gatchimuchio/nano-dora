@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"benchmarks"/"core-support"))
-from textbooks import passages, BOOKS, ADDITIONAL_LICENSES
+from textbooks import passages, BOOKS
 
 
 class TextbookSourceTests(unittest.TestCase):
@@ -77,30 +77,6 @@ class TextbookSourceTests(unittest.TestCase):
             self.assertEqual(result["状態"], "COMMIT", result)
             self.assertEqual(result["採用"]["本文"], "Typed label")
 
-    def test_short_declarative_assertion_with_license_and_exclusions(self):
-        with tempfile.TemporaryDirectory() as td:
-            root=Path(td)
-            p=root/"modules"/"m1"/"index.cnxml"
-            p.parent.mkdir(parents=True)
-            p.write_text("""<document xmlns="http://cnx.rice.edu/cnxml"><title>Independent chapter</title>
-            <content>
-              <para>Every copper panel is a conductive plate.</para>
-              <para>Short unrelated fragment without a sentence</para>
-              <para>Which device is a plate?</para>
-              <exercise><para>Every forbidden item is a hidden answer.</para></exercise>
-              <section><title>Assessment</title><para>Every excluded item is a hidden answer.</para></section>
-            </content></document>""",encoding="utf-8")
-            book="cnxbook-university-physics"
-            rev=BOOKS[book]
-            rows=list(passages(root,book,rev))
-            self.assertEqual([r["text"] for r in rows],["Every copper panel is a conductive plate."])
-            self.assertEqual(rows[0]["license"],"CC-BY-4.0")
-            self.assertEqual(rows[0]["license_source"],f"https://github.com/cnx-user-books/{book}/blob/{rev}/LICENSE")
-
     def test_pins(self):
-        self.assertEqual(len(BOOKS),18)
-        self.assertEqual(len(ADDITIONAL_LICENSES),6)
-        self.assertTrue(set(ADDITIONAL_LICENSES)<=set(BOOKS))
+        self.assertEqual(len(BOOKS),12)
         for rev in BOOKS.values(): self.assertRegex(rev,r"^[0-9a-f]{40}$")
-        for license_id in ADDITIONAL_LICENSES.values():
-            self.assertRegex(license_id,r"^CC-BY-(?:1|3|4)\.0$")
