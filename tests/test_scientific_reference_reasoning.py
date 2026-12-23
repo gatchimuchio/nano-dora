@@ -151,5 +151,93 @@ class ScientificReferenceReasoning(unittest.TestCase):
         self.assertEqual(result["科学計算根拠"]["value_kind"], "reference")
         self.assertGreater(result["科学外部参照観測"]["final_refs"], 0)
 
+class ScientificPerturbationReasoning(unittest.TestCase):
+    q = "What happens to flow resistance if membrane pressure increases?"
+    options = ("Flow resistance decreases", "Flow resistance increases",
+               "Flow resistance remains unchanged")
+    first = reference("An increase in membrane pressure leads to a decrease in valve opening.", "input")
+    second = reference("A decrease in valve opening causes an increase in flow resistance.", "response")
+
+    def test_signed_mechanism_join_and_order(self):
+        proof = prove_reference_relations(self.q, self.options, (self.first, self.second))
+        self.assertIsNotNone(proof)
+        self.assertEqual(proof.index, 1)
+        self.assertEqual(proof.law, "source_explicit_qualitative_perturbation")
+        self.assertFalse(proof.direct)
+        self.assertEqual(len(proof.trace), 2)
+        self.assertIn("valve opening", proof.trace[0])
+        r = prove_reference_relations(self.q, self.options[::-1], (self.second,self.first))
+        self.assertEqual((r.conclusion,r.trace), (proof.conclusion,proof.trace))
+        # Reversed perturbation, mismatched intermediate direction, and
+        # missing intermediate evidence cannot establish the same conclusion.
+        self.assertIsNone(prove_reference_relations(self.q.replace("increases?", "decreases?"),
+                                                  self.options, (self.first,self.second)))
+        self.assertIsNone(prove_reference_relations(self.q,self.options,(self.first,)))
+        self.assertIsNone(prove_reference_relations(self.q,self.options,(self.first,
+            reference("Increasing valve opening increases flow resistance.","other"))))
+
+    def test_grammatical_paraphrases_and_response_fragments(self):
+        q = "If coolant viscosity rises, what happens to pumping power?"
+        choices = ("Increases", "Decreases", "Remains unchanged")
+        samples = (
+            "When coolant viscosity increases, pumping power increases.",
+            "Pumping power rises if coolant viscosity increases.",
+            "Increasing coolant viscosity increases pumping power.",
+            "An increase in pumping power is caused by a rise in coolant viscosity.",
+            "An increase in pumping power results from an increase in coolant viscosity.",
+        )
+        for s in samples:
+            with self.subTest(s=s):
+                proof=prove_reference_relations(q,choices,(reference(s),))
+                self.assertIsNotNone(proof)
+                self.assertEqual(proof.conclusion, "Increases")
+                self.assertTrue(proof.direct)
+
+    def test_denials_conflicts_and_scope_do_not_license_proof(self):
+        for text in (
+            "A decrease in valve opening causes a decrease in flow resistance.",
+            "A decrease in valve opening does not cause an increase in flow resistance.",
+            "If valve opening decreases, flow resistance does not increase.",
+            "Increasing membrane pressure increases valve opening.",
+        ):
+            self.assertIsNone(prove_reference_relations(self.q,self.options,
+                (self.first,self.second,reference(text,"conflict"))))
+        for text in (
+            "A decrease in valve opening is associated with an increase in flow resistance.",
+            "A decrease in valve opening is required for an increase in flow resistance.",
+            "A decrease in valve opening may cause an increase in flow resistance.",
+            "When valve opening decreases, flow resistance increases only at high temperatures.",
+            "Unless valve opening decreases, flow resistance increases.",
+            "A decrease in valve opening causes an increase in flow resistance and temperature.",
+        ):
+            self.assertIsNone(prove_reference_relations(self.q,self.options,
+                (self.first,reference(text,"not_proof"))))
+        denied = reference("A decrease in valve opening does not cause an increase in flow resistance.")
+        self.assertIsNone(prove_reference_relations(self.q,self.options,(self.first,denied)))
+        self.assertIsNone(prove_reference_relations(self.q,self.options,(self.first,
+            reference(self.second.内容,title="Synthetic answer key"))))
+
+    def test_generalizes_to_independent_variables(self):
+        q="What happens to expression of Z when activity of M decreases?"
+        options=("Expression of Z increases","Expression of Z decreases",
+                 "Expression of Z remains unchanged")
+        p=prove_reference_relations(q,options,(
+            reference("Decreasing activity of M increases abundance of R.","m"),
+            reference("An increase in abundance of R reduces expression of Z.","r")))
+        self.assertIsNotNone(p)
+        self.assertEqual(p.conclusion,options[1])
+        # Abundance, activity and expression remain distinct state variables.
+        self.assertIsNone(prove_reference_relations(q,options,(
+            reference("Decreasing activity of M increases abundance of R.","m"),
+            reference("An increase in activity of R reduces expression of Z.","r"))))
+
+    def test_perturbation_via_standard_public_api(self):
+        result=判断({"問い":self.q,"候補":list(self.options),"資料":[
+            {"識別子":r.識別子,"本文":r.内容,"出典":"synthetic source"}
+            for r in (self.first,self.second)]},科学モジュール=True)
+        self.assertEqual(result["状態"],"COMMIT")
+        self.assertEqual(result["採用"]["本文"],self.options[1])
+        self.assertEqual(result["科学計算根拠"]["law"],"source_explicit_qualitative_perturbation")
+
 if __name__ == "__main__":
     unittest.main()

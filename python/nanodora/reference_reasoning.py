@@ -12,6 +12,9 @@ from .predicate_memory import PredicateGraph, PredicateProof, parse_auxiliary
 from .semantic_memory import hypotheses, parse_text
 from .reasoning_memory import unscoped
 from .logic_memory import LogicMemory, parse_text as parse_logic, request as logic_request
+from .qualitative_perturbation import (request as perturbation_request,
+                                      parse_source as perturbation_source,
+                                      prove as perturbation_proof)
 from .definition_memory import (_term as definition_term, describe, parse_definitions,
                                 request as definition_request)
 
@@ -57,13 +60,14 @@ def prove_reference_relations(question, choices, references):
     factual = tuple(proposition(question, choice) for choice in choices)
     predicates = hypotheses(question, choices)
     definition = definition_request(question, choices)
+    perturbation = perturbation_request(question, choices)
     # Reuse the existing bounded ground-rule engine for conclusions about
     # independently retrieved premises. Premises embedded in the request
     # belong to the core-owned logic route, not this source-only adapter.
     logical = logic_request(question, choices)
     if logical and (logical[1] or logical[2] or len(set(logical[0])) != len(choices)):
         logical = None
-    if not (all(factual) and len(set(factual)) == len(choices)) and not predicates and not logical and not definition:
+    if not (all(factual) and len(set(factual)) == len(choices)) and not predicates and not logical and not definition and not perturbation:
         return None
     facts = tuple(f for key, r in sorted(records.items()) for f in parse_facts(key, r.内容))
     outcomes = []
@@ -107,6 +111,11 @@ def prove_reference_relations(question, choices, references):
                 PredicateProof(closure.get(p, ()), closure.get(p.complement(), ()))
                 for p in logical[0]
             ]))
+    if perturbation:
+        results = perturbation_proof(perturbation, (
+            w for key, r in sorted(records.items()) for w in perturbation_source(key, r.内容)))
+        if results is not None:
+            outcomes.append(("source_explicit_qualitative_perturbation", results))
     supported, refuted, direct_support = set(), set(), set()
     witnesses = {}
     for law, results in outcomes:
@@ -114,7 +123,7 @@ def prove_reference_relations(question, choices, references):
             if proof.supported:
                 supported.add(i)
                 witnesses.setdefault(i, []).append((law, proof.supported))
-                if law in {"source_explicit_relation_closure", "source_explicit_ground_rule_closure"} and len(proof.supported) == 1:
+                if law in {"source_explicit_relation_closure", "source_explicit_ground_rule_closure", "source_explicit_qualitative_perturbation"} and len(proof.supported) == 1:
                     direct_support.add(i)
                 elif law == "source_explicit_definition_relation":
                     direct_support.add(i)

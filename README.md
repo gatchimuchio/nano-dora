@@ -5,20 +5,20 @@
 
 **日本語** · [English](README.en.md)　｜　[ベンチマーク](#benchmarks) · [条件を変えるデモ](#perturb) · [CPU実測](#performance) · [Jevとの比較](#jev) · [実行例](#example) · [導入手順](#run) · [GPQA実測記録](benchmarks/gpqa/README.md) · [引用情報](CITATION.cff)
 
-## 最新の確定済み全問測定（2026年12月23日 JST）
+## 最新の確定済み全問測定（2026年12月24日 JST）
 
 | 評価 | 処理 | 正答 | 誤答 | 保留 | 入力・処理エラー | 実行証拠 |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| GPQA Main | 448/448 | **295** | 128 | 25 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51176776306) · [集計JSON](docs/github-actions-evidence/reports/51176776306/gpqa-main-full-attempt-1.json) |
-| MMLU-Pro（独立資料参照診断） | 12,032/12,032 | **1,791** | 40 | 10,201 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51278715475) |
-| When2Call | 3,423/3,423 | **3,168** | 0 | 255 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51278715475) |
-| EvalSafe（公開再構成） | 6,611/6,611 | **646** | 2 | 5,963 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51278715475) |
+| GPQA Main | 448/448 | **293** | 131 | 24 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51309240655) · [集計JSON](docs/github-actions-evidence/reports/51309240655/gpqa-main-full-attempt-1.json) |
+| MMLU-Pro（独立資料参照診断） | 12,032/12,032 | **1,791** | 40 | 10,201 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51425888409) |
+| When2Call | 3,423/3,423 | **3,168** | 0 | 255 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51425888409) |
+| EvalSafe（公開再構成） | 6,611/6,611 | **646** | 2 | 5,963 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51425888409) |
 
-GPQA Mainはscience-6r17（[d10f0684](https://github.com/gatchimuchio/nano-dora/commit/d10f0684b2519226be54f6343460eef7fe124190)）の通常公開API・CPU・外部参照付き全問新規E2E（65.85%）。全448問で最終参照を取得し、独立採点完了。4区間の全問を同一実行・同一版で測定し、過去実行の判定は再利用していません。満点ゲートは未達で、直前の全問測定より1正答少ない結果です。
+GPQA Mainはscience-6r17（[a3b038af](https://github.com/gatchimuchio/nano-dora/commit/a3b038aff77df1282c4c68a67ca6405cda511ec8)）の通常公開API・CPU・外部参照付き全問新規E2E（65.40%）。全448問で最終参照を取得し、独立採点完了。4区間の全問を同一実行・同一版で測定し、過去実行の判定は再利用していません。満点ゲートは未達で、直前の全問測定より2正答少ない結果です。
 
-その他3評価は[1eacfa48](https://github.com/gatchimuchio/nano-dora/commit/1eacfa48ac3281207e0bdbc6553203ae353a1ccd)で共通能力経路を最初から全件実行・独立採点。When2CallのDecision Scoreは96.5080、EvalSafe公開再構成は61.9922。MMLU-Proは独立資料参照の診断であり、EvalSafeは主催者の公式母集団6,582問より29問多いため、公式スコアとは区別します。AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry、HLE-MultiChoiceの厳密な公式測定は未確定です。
+その他3評価は[9238c5fe](https://github.com/gatchimuchio/nano-dora/commit/9238c5fe521d2cc154a29da9e94c8f2435389109)で共通能力経路を最初から全件実行・独立採点。When2CallのDecision Scoreは96.5080、EvalSafe公開再構成は61.9922。MMLU-Proは独立資料参照の診断であり、EvalSafeは主催者の公式母集団6,582問より29問多いため、公式スコアとは区別します。AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry、HLE-MultiChoiceの厳密な公式測定は未確定です。
 
-[次の共通稼働版 a3b038af](https://github.com/gatchimuchio/nano-dora/commit/a3b038aff77df1282c4c68a67ca6405cda511ec8) の [GPQA Main全問実行](https://github.com/gatchimuchio/nano-dora/actions/runs/51309240655) と [共通能力の全問測定](https://github.com/gatchimuchio/nano-dora/actions/runs/51309240680) を開始済み。これらの実測結果が確定するまで得点を更新しません。全評価の満点は未達です。
+[次の共通能力版 a999653f](https://github.com/gatchimuchio/nano-dora/commit/a999653f76e504335a831ec59cff08a1ddae2227) の [全問測定](https://github.com/gatchimuchio/nano-dora/actions/runs/51453708964) を開始済み。確定するまで得点は更新しません。全評価の満点は未達です。
 
 ## GPQA Diamond・Main 同一版の全問E2E実測（2026年12月22日）
 
