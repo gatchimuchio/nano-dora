@@ -113,9 +113,17 @@ class MMLUProProofTests(unittest.TestCase):
 
     def test_symbolic_rules_abstain_on_ambiguous_or_unsupported_forms(self):
         self.assertIsNone(find_proof("Find the derivative of x^2 + y.", ("2x", "2x + y", "x^2")))
-        self.assertIsNone(find_proof("Find the derivative of 1/x.", ("-1/x^2", "1/x^2", "x")))
         self.assertIsNone(find_proof("Integrate x^2 from 0 to 1.", ("1/3", "1/2", "1")))
         self.assertIsNone(find_proof("Simplify (x + 1)^2 - x^2.", ("2x+1", "1+2x", "2x-1")))
+
+    def test_rational_derivative_now_supported_with_exact_proof(self):
+        question = "Find the derivative of 1/x."
+        choices = ("-1/x^2", "1/x^2", "x")
+        proof = find_proof(question, choices)
+        self.assertIsNotNone(proof)
+        self.assertEqual(proof.index, 0)
+        self.assertTrue(verify_proof(question, choices, proof))
+        self.assertIsNone(find_proof(question, ("-1/x^2", "-(1/(x*x))", "x")))
 
     def test_ambiguous_equivalent_choices_abstain(self):
         self.assertIsNone(find_proof("What is 1 / 2?", ("1/2", "0.5", "1")))
