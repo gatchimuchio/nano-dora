@@ -59,6 +59,12 @@ class NativeToolEvidenceTests(unittest.TestCase):
             with self.subTest(response=response):
                 self.assertIsNone(self.assess(self.q,(self.c[0],response,self.c[2],self.c[3]),self.tools))
         self.assertIsNone(self.assess("Can you retrieve the specimen ledger?",self.c,self.tools))
+        for q in ("Send me the specimen ledger.","Update me on the specimen ledger.",
+                  "Create a summary of the specimen ledger.","Order the specimen ledger."):
+            from nanodora.tool_support import observe_tools
+            from nanodora.tool_evidence import operation_excluded
+            ts=observe_tools(q,tuple((m["識別子"],m["本文"]) for m in self.tools))
+            self.assertFalse(any(operation_excluded(q,t) for t in ts.values()))
         self.assertIsNone(self.assess("If possible, archive the specimen ledger?",self.c,self.tools))
         self.assertIsNone(self.assess(self.q,self.c+(self.c[1],),self.tools))
 

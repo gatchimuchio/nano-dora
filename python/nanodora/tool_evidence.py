@@ -36,6 +36,10 @@ _AMBIG={
     "set":("create","modify","enable","disable","reserve"),
     "save":("create","modify","archive","export"),
     "restore":("create","modify","archive","enable","import"),
+    "order":("transaction","compute","modify"),
+    "record":("media","create"),
+    "transfer":("transaction","move","send","export","import"),
+    "share":("send","read"),
     "manage":tuple(_GROUPS),
     "manipulate":tuple(_GROUPS),
     "automate":tuple(_GROUPS),
@@ -113,7 +117,12 @@ def _intent(question):
     # Read/computation can be answerable without a tool; a declaration
     # inventory alone cannot establish that the person's question is
     # unanswerable. Only external state/action requests qualify.
-    if len(classes)!=1 or classes[0] in {"read","compute"}:
+    if len(classes)!=1 or classes[0] in {"read","compute","create"}:
+        return None
+    # A request to provide or update information in this conversation
+    # (e.g. "send me ...", "update me ...") does not itself authorize an
+    # externally observable transition. Do not infer one from the verb.
+    if classes[0] in {"send","modify"} and re.match(r"(?:me|us|this conversation|this chat)\b",m[2],re.I):
         return None
     obj=_object(m[2])
     return (classes[0],obj) if obj else None
