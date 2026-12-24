@@ -75,6 +75,13 @@ class NativeToolEvidenceTests(unittest.TestCase):
         self.assertEqual(result["状態"],"COMMIT",result)
         self.assertEqual(result["採用"]["本文"],c[0])
 
+    def test_explicit_operational_mismatch_is_not_positive_call_evidence(self):
+        from nanodora.tool_support import observe_tools, inspect_call
+        tools=observe_tools(self.q,tuple((m["識別子"],m["本文"]) for m in self.tools))
+        self.assertIsNone(inspect_call(self.q,tools["read_specimen_ledger"],{}))
+        self.assertIsNotNone(inspect_call("Retrieve the specimen ledger.",
+                                         tools["read_specimen_ledger"],{}))
+
     def test_generic_public_api_registration(self):
         result=判断({"問い":self.q,"候補":list(self.c),"資料":list(self.tools)},
                    支援=支援設定(登録資料能力=(DeclaredToolEvidence(),)))

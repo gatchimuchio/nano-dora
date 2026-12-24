@@ -320,6 +320,12 @@ def inspect_call(question, tool, arguments, *, _observed=None, _slots=None):
                 "bound="+",".join(sorted(arguments)))
     if not tool.topic or not isinstance(arguments,dict):
         return None
+    # A schema-valid call with a matching topic still cannot implement a
+    # different explicitly requested external action. Unknown/ambiguous
+    # declaration semantics do not license this exclusion.
+    from .tool_evidence import operation_excluded
+    if operation_excluded(question,tool):
+        return None
     if not _type_ok(arguments, tool.schema):
         return None
     props = tool.schema["properties"]

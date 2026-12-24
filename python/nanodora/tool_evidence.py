@@ -160,6 +160,15 @@ def _denial(reply, intent):
     return bool(obj and obj==intent[1])
 
 
+def operation_excluded(question,tool):
+    """A known incompatible declaration cannot satisfy an explicit effect."""
+    intent=_intent(question)
+    if intent is None:
+        return False
+    acts=_inventory_actions(tool)
+    return acts is not None and intent[0] not in acts
+
+
 def unavailable_certificate(question, choices, tools):
     if not isinstance(tools,dict) or len(choices)<2 or len(set(choices))!=len(choices):
         return None
