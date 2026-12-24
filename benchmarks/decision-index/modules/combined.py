@@ -7,7 +7,22 @@ from __future__ import annotations
 
 from .capability import SCOPES, _plugin
 from .evidence import Evidence
-from . import native_tool_evidence
+
+
+def _native_propose(question,choices,materials,kind):
+    """Bridge the installed generic contract module inside the sealed layout."""
+    from nanodora.tool_evidence import proof
+    if any(not isinstance(m,dict) or not {"識別子","本文"}<=set(m) for m in materials):
+        return None
+    result=proof(question,tuple(choices),tuple((m["識別子"],m["本文"]) for m in materials),kind)
+    if result is None:
+        return None
+    i,trace=result
+    return Evidence(i,"native-declared-tool-contract",trace)
+
+
+def _native_verify(question,choices,materials,kind,claim):
+    return isinstance(claim,Evidence) and claim==_native_propose(question,choices,materials,kind)
 
 
 def _claims(question, choices, materials, kind):
@@ -23,7 +38,7 @@ def _claims(question, choices, materials, kind):
     # A native supplied-contract proof is an additional capability only
     # when none of the previously installed evidence producers applied.
     if not observed:
-        claim=native_tool_evidence.propose(question,choices,materials,kind)
+        claim=_native_propose(question,choices,materials,kind)
         if claim is not None:
             yield "native-tool-evidence",claim
 
@@ -46,7 +61,8 @@ def verify(question, choices, materials, kind, proof):
         return False
     claims = tuple(_claims(question, choices, materials, kind))
     return (proof == _merge(claims) and all(
-        (native_tool_evidence if domain=="native-tool-evidence" else _plugin(domain)).verify(
-            question, choices, materials, kind, claim)
+        (_native_verify(question, choices, materials, kind, claim)
+         if domain=="native-tool-evidence" else
+         _plugin(domain).verify(question, choices, materials, kind, claim))
         for domain, claim in claims
     ))

@@ -95,16 +95,63 @@ class NativeToolEvidenceTests(unittest.TestCase):
         self.assertEqual(result["採用"]["本文"],self.c[1])
 
     def test_combined_bridge_and_independent_verification(self):
-        from modules import combined, native_tool_evidence
-        claim=native_tool_evidence.propose(self.q,self.c,self.tools,"choice")
+        from modules import combined
+        claim=combined._native_propose(self.q,self.c,self.tools,"choice")
         self.assertIsNotNone(claim)
         self.assertEqual(claim.index,1)
-        self.assertTrue(native_tool_evidence.verify(self.q,self.c,self.tools,"choice",claim))
+        self.assertTrue(combined._native_verify(self.q,self.c,self.tools,"choice",claim))
         merged=combined.propose(self.q,self.c,self.tools,"choice")
         self.assertIsNotNone(merged)
         self.assertEqual(merged.index,1)
         self.assertTrue(combined.verify(self.q,self.c,self.tools,"choice",merged))
         self.assertEqual(combined.propose(self.q,self.c[::-1],self.tools,"choice").index,len(self.c)-2)
+
+
+    def test_sealed_worker_layout_with_installed_package(self):
+        # Reproduce the existing inference-worker source allowlist only.
+        # The subprocess cannot import repository-only bridge modules,
+        # and receives only this independent synthetic request.
+        import os
+        import shutil
+        import subprocess
+        import tempfile
+        root=Path(__file__).resolve().parents[1]
+        src=root/"benchmarks"/"decision-index"/"modules"
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp)/"modules"
+            target.mkdir()
+            for p in src.rglob("*.py"):
+                if "rejected" in p.name:
+                    continue
+                if p.parent==src and p.name not in {"__init__.py","combined.py","capability.py","evidence.py"}:
+                    continue
+                dest=target/p.relative_to(src)
+                dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(p,dest)
+            shutil.copyfile(root/"benchmarks"/"core-support"/"document_module.py",
+                            Path(tmp)/"document_module.py")
+            script="""
+import json,sys
+from pathlib import Path
+from modules import combined
+from nanodora import 判断,支援設定
+from document_module import SuppliedStateReasoning
+x=json.load(sys.stdin)
+assert Path(combined.__file__).resolve().parent==Path.cwd()/"modules"
+q,c,m=x["問い"],tuple(x["候補"]),tuple(x["資料"])
+p=combined._native_propose(q,c,m,"choice")
+assert p is not None and p.index==1
+assert combined._native_verify(q,c,m,"choice",p)
+result=判断(x,支援=支援設定(登録資料能力=(SuppliedStateReasoning(),)))
+assert result["状態"]=="COMMIT",result
+assert result["採用"]["本文"]==c[1],result
+"""
+            payload={"問い":self.q,"候補":list(self.c),"資料":list(self.tools)}
+            proc=subprocess.run([sys.executable,"-c",script],cwd=tmp,
+                                env={**os.environ,"PYTHONPATH":tmp,"PYTHONDONTWRITEBYTECODE":"1"},
+                                input=json.dumps(payload,ensure_ascii=False),text=True,
+                                capture_output=True,timeout=90)
+            self.assertEqual(proc.returncode,0,proc.stderr+proc.stdout)
 
 
 if __name__=="__main__":

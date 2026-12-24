@@ -11,15 +11,15 @@
 | Evaluation | Processed | Correct | Incorrect | Suspended | Input or processing errors | Run evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | GPQA Main | 448/448 | **293** | 131 | 24 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51309240655) · [Aggregate JSON](docs/github-actions-evidence/reports/51309240655/gpqa-main-full-attempt-1.json) |
-| MMLU-Pro (independent-reference diagnostic) | 12,032/12,032 | **1,791** | 40 | 10,201 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51478102741) |
-| When2Call | 3,423/3,423 | **3,168** | 0 | 255 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51478102741) |
-| EvalSafe (public reconstruction) | 6,611/6,611 | **646** | 2 | 5,963 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51478102741) |
+| MMLU-Pro (independent-reference diagnostic) | 12,032/12,032 | **1,791** | 40 | 10,201 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51500776060) |
+| When2Call | 3,423/3,423 | **0** | 0 | 0 | 3,423 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51500776060) |
+| EvalSafe (public reconstruction) | 6,611/6,611 | **0** | 0 | 0 | 6,611 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51500776060) |
 
 GPQA Main was a fresh full E2E run on science-6r17 ([a3b038af](https://github.com/gatchimuchio/nano-dora/commit/a3b038aff77df1282c4c68a67ca6405cda511ec8)), using the normal public API, CPU only, and live references (65.40%). Final references were obtained for all 448 questions and independent scoring completed. All four partitions ran within one run and one revision; no verdicts from earlier runs were reused. The perfect-score gate was unmet, with two fewer correct answers than the previous full measurement.
 
-The other three cohorts were freshly executed through the common capability route and independently scored on [89f74faf](https://github.com/gatchimuchio/nano-dora/commit/89f74faf7d2b47e5ea0be60c887e0b64c0bc21a3). When2Call Decision Score: 96.5080; reconstructed EvalSafe: 61.9922. MMLU-Pro is an independent-reference diagnostic, and the public EvalSafe reconstruction has 29 more rows than the organizer's official 6,582-item cohort; neither is presented as an official score. Exact official measurements of AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry, and HLE-MultiChoice are not established.
+The latest common-capability full run used [523bc770](https://github.com/gatchimuchio/nano-dora/commit/523bc770c814d2b5db872c30a77013255434ffda). MMLU-Pro remains at 1,791 correct. When2Call and EvalSafe encountered processing errors for every item caused by an isolated-worker module packaging defect; those measurements are invalid as capability scores. The preceding successful measurement ([89f74faf, run 51478102741](https://github.com/gatchimuchio/nano-dora/actions/runs/51478102741)) recorded When2Call 3,168/3,423 (Decision Score 96.5080) and reconstructed EvalSafe 646/6,611 (Decision Score 61.9922). MMLU-Pro is an independent-reference diagnostic; the public EvalSafe reconstruction has 29 more rows than the organizer's official 6,582-item cohort. Exact official measurements of AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry, and HLE-MultiChoice are not established.
 
-[The current GPQA Main full E2E](https://github.com/gatchimuchio/nano-dora/actions/runs/51466958386) is in progress on [e9f8b091](https://github.com/gatchimuchio/nano-dora/commit/e9f8b0913f9467106e9cfb2c97bf4694214be22f). The common-capability correct counts are unchanged from the preceding full measurement. Full perfection across the evaluations is not achieved.
+[The current GPQA Main full E2E](https://github.com/gatchimuchio/nano-dora/actions/runs/51466958386) is in progress on [e9f8b091](https://github.com/gatchimuchio/nano-dora/commit/e9f8b0913f9467106e9cfb2c97bf4694214be22f). The module packaging correction will be verified with the same full-cohort protocol. Full perfection across the evaluations is not achieved.
 
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 

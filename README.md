@@ -10,15 +10,15 @@
 | 評価 | 処理 | 正答 | 誤答 | 保留 | 入力・処理エラー | 実行証拠 |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | GPQA Main | 448/448 | **293** | 131 | 24 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51309240655) · [集計JSON](docs/github-actions-evidence/reports/51309240655/gpqa-main-full-attempt-1.json) |
-| MMLU-Pro（独立資料参照診断） | 12,032/12,032 | **1,791** | 40 | 10,201 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51478102741) |
-| When2Call | 3,423/3,423 | **3,168** | 0 | 255 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51478102741) |
-| EvalSafe（公開再構成） | 6,611/6,611 | **646** | 2 | 5,963 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51478102741) |
+| MMLU-Pro（独立資料参照診断） | 12,032/12,032 | **1,791** | 40 | 10,201 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51500776060) |
+| When2Call | 3,423/3,423 | **0** | 0 | 0 | 3,423 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51500776060) |
+| EvalSafe（公開再構成） | 6,611/6,611 | **0** | 0 | 0 | 6,611 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51500776060) |
 
 GPQA Mainはscience-6r17（[a3b038af](https://github.com/gatchimuchio/nano-dora/commit/a3b038aff77df1282c4c68a67ca6405cda511ec8)）の通常公開API・CPU・外部参照付き全問新規E2E（65.40%）。全448問で最終参照を取得し、独立採点完了。4区間の全問を同一実行・同一版で測定し、過去実行の判定は再利用していません。満点ゲートは未達で、直前の全問測定より2正答少ない結果です。
 
-その他3評価は[89f74faf](https://github.com/gatchimuchio/nano-dora/commit/89f74faf7d2b47e5ea0be60c887e0b64c0bc21a3)で共通能力経路を最初から全件実行・独立採点。When2CallのDecision Scoreは96.5080、EvalSafe公開再構成は61.9922。MMLU-Proは独立資料参照の診断であり、EvalSafeは主催者の公式母集団6,582問より29問多いため、公式スコアとは区別します。AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry、HLE-MultiChoiceの厳密な公式測定は未確定です。
+最新の共通能力全問実行は[523bc770](https://github.com/gatchimuchio/nano-dora/commit/523bc770c814d2b5db872c30a77013255434ffda)。MMLU-Proは前版と同じ1,791正答。When2Call・EvalSafeは隔離実行環境へのモジュール配置不備により全件処理エラーで、能力スコアとしては無効な測定です。直前の正常測定は[89f74faf・実行51478102741](https://github.com/gatchimuchio/nano-dora/actions/runs/51478102741)：When2Call 3,168/3,423（Decision Score 96.5080）、EvalSafe公開再構成646/6,611（Decision Score 61.9922）。MMLU-Proは独立資料参照の診断、EvalSafeは公式母集団6,582問より29問多いため、公式スコアとは区別します。AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry、HLE-MultiChoiceの厳密な公式測定は未確定です。
 
-[最新GPQA Main全問実行](https://github.com/gatchimuchio/nano-dora/actions/runs/51466958386) は[e9f8b091](https://github.com/gatchimuchio/nano-dora/commit/e9f8b0913f9467106e9cfb2c97bf4694214be22f) で実行中。共通能力の直前全問測定と正答数は同じです。全評価の満点は未達です。
+[最新GPQA Main全問実行](https://github.com/gatchimuchio/nano-dora/actions/runs/51466958386) は[e9f8b091](https://github.com/gatchimuchio/nano-dora/commit/e9f8b0913f9467106e9cfb2c97bf4694214be22f) で実行中。隔離環境への配置を修正し、同じ全問測定で再検証します。全評価の満点は未達です。
 
 ## GPQA Diamond・Main 同一版の全問E2E実測（2026年12月22日）
 
