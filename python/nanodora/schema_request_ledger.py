@@ -301,20 +301,25 @@ def assess(question,choices,tools):
     """Return a unique candidate-text observation or None; never execute."""
     if not isinstance(tools,dict) or not tools or len(set(choices))!=len(choices):
         return None
+    from .schema_role_compiler import compile_request, signature, role_question
     ledgers=[v for t in tools.values() if (v:=_parse(question,t)) is not None]
+    expanded=not ledgers
+    if expanded:
+        ledgers=[v for t in tools.values() if (v:=compile_request(question,t)) is not None]
     if len(ledgers)!=1:
         return None
     ledger=ledgers[0]
     # A second declaration with the same operation/object signature can
     # represent an alternative path even when its roles failed extraction.
-    if any(t.name!=ledger.tool.name and _signature(ledger.prefix,t.name,t.description)
+    matcher=signature if expanded else _signature
+    if any(t.name!=ledger.tool.name and matcher(ledger.prefix,t.name,t.description)
             for t in tools.values()):
         return None
     selected=[]
     props=ledger.tool.schema["properties"]
     for i,text in enumerate(choices):
         if ledger.missing:
-            if _clarifies(text,ledger):
+            if _clarifies(text,ledger) or role_question(text,ledger):
                 selected.append((i,("request-ledger-missing="+",".join(ledger.missing),
                                     "request-ledger-bound="+",".join(sorted(ledger.values)))))
             continue

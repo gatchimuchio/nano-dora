@@ -482,28 +482,33 @@ class ツール関係作用:
         present = {r.識別子 for r in context.参照状態 if r.証拠利用可}
         if not {t.source for t in self.tools.values()} <= present:
             return {}
-        count=sum(self._relation(c)[0] > 0 for c in self.original_candidates)
-        if count==0:
-            # A complete named-role ledger is a stronger observation than
-            # a missing-token hypothesis. Fall back only when the earlier
-            # relations did not identify any supported alternative.
+        if len(set(self.original_candidates))!=len(self.original_candidates):
+            return {}
+        relations={c:self._relation(c) for c in self.original_candidates}
+        count=sum(sign>0 for sign,_ in relations.values())
+        # A coarse missing-field or unavailable-operation hypothesis is not
+        # a completed role ledger. Registered document integration already
+        # refuses to count such a hypothesis as positive evidence; it must
+        # not prevent an independent, fully bound request proof from being
+        # attempted. Existing exact call witnesses keep precedence.
+        strong=any(sign>0 and not any(f.startswith(("required-unobserved=","requested-action="))
+                    for f in trace) for sign,trace in relations.values())
+        if not strong:
             from .schema_request_ledger import assess
             outcome=assess(self.question,self.original_candidates,self.tools)
-            if outcome is None:
-                return {}
-            index,trace=outcome
-            target=self.original_candidates[index]
-            if self._relation(target)[0]<0:
-                return {}
-            return {cid:関係寄与(self.名称,1,trace) for cid,c in candidates
-                    if c.証拠利用可 and c.表層==target}
+            if outcome is not None:
+                index,trace=outcome
+                target=self.original_candidates[index]
+                if relations[target][0]>=0:
+                    return {cid:関係寄与(self.名称,1,trace) for cid,c in candidates
+                            if c.証拠利用可 and c.表層==target}
         if count!=1:
             return {}
         result = {}
         for cid, c in candidates:
             if not c.証拠利用可:
                 continue
-            sign, trace = self._relation(c.表層)
+            sign, trace = relations[c.表層] if c.表層 in relations else self._relation(c.表層)
             if sign:
                 result[cid] = 関係寄与(self.名称,sign,trace)
         return result
