@@ -216,7 +216,14 @@ def assess(question,choices,tools):
     gap=unavailable_certificate(question,choices,tools)
     if ledger and gap and ledger[0]!=gap[0]:
         return None
-    return ledger or gap
+    if ledger or gap:
+        return ledger or gap
+    # A complete typed structured request is an extra capability only
+    # when the existing request ledger and unavailable-operation proof did
+    # not establish a proposition. The combined reader likewise preserves
+    # all existing registered claims before reaching this native module.
+    from .structured_request_frames import assess as structured_frames
+    return structured_frames(question,choices,tools)
 
 
 def proof(question,choices,materials,kind="choice"):

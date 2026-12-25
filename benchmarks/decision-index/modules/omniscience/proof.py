@@ -24,6 +24,7 @@ import json
 import re
 
 from modules.evidence import Evidence
+from . import dimensional
 
 
 # These are relations of the SI, independent of benchmark questions and options.
@@ -273,6 +274,8 @@ def _ordinal(text):
 
 
 def _check_value(target, candidate):
+    if target.rule=="units.dimensional":
+        return dimensional.supports(target.relation,candidate,audit=True)
     if target.rule.startswith("temperature."):
         return _temperature_candidate(target, candidate, reverse=True)
     if target.rule == "units.rate":
@@ -489,6 +492,10 @@ def _bind(question, choices, materials, kind, *, audit=False):
         return None
     q = _text(question)
     target = _record(q, materials, audit=audit) if materials else (_si(q) or _temperature(q) or _conversion(q) or _rate(q) or _calendar(q))
+    if target is None and not materials:
+        if claim:=dimensional.derive(q):
+            relations,value=claim
+            target=_Target("units.dimensional",relations,frozenset((value,)))
     if target is None:
         return None
     if target.rule.startswith("record.") and len({s.casefold() for s in options}) != len(options):
@@ -502,6 +509,8 @@ def _bind(question, choices, materials, kind, *, audit=False):
 def _supports(target: _Target, candidate: str) -> bool:
     if _DECLINE.fullmatch(candidate):
         return False
+    if target.rule=="units.dimensional":
+        return dimensional.supports(target.relation,candidate)
     if target.rule.startswith("temperature."):
         return _temperature_candidate(target, candidate)
     if target.rule == "units.rate":
@@ -555,7 +564,7 @@ def verify(question, choices, materials, kind, proof) -> bool:
     target, options, facts = bound
     if proof.rule != target.rule or proof.facts != facts:
         return False
-    numeric = {"si.convert", "units.rate", "calendar.elapsed", "calendar.weekday",
+    numeric = {"si.convert", "units.rate", "units.dimensional", "calendar.elapsed", "calendar.weekday",
                "temperature.interval", "temperature.reading"}
     check = _check_value if target.rule in numeric else _supports
     return all(check(target, value) == (i == proof.index) for i, value in enumerate(options))

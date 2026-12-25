@@ -1,7 +1,7 @@
 # Fresh official Main full cohort. Sequential CPU partitions keep each job
 # below GitHub's six-hour cap while preserving the public API, reference rate
 # rules, original input identities/choice shuffle and independent scoring.
-# Fresh run after source-bound qualitative perturbation mechanism update.
+# Fresh run after independent composed-quantity law expansion; evaluator unchanged.
 name: GPQA Main full E2E (448)
 
 on:

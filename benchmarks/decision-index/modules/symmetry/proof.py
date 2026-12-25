@@ -347,11 +347,16 @@ def propose(question, choices, materials, kind):
         return None
     context, texts = binding
     replies = tuple(map(_norm, texts))
-    if not context or len(set(replies)) != len(choices):
+    if not context or len(set(texts)) != len(choices):
         return None
     q = _norm(question)
-    result = (_refusal(q, context, replies) or _live(q, context, replies)
-              or _live_call(q, context, texts))
+    result = None
+    if len(set(replies))==len(choices):
+        result = (_refusal(q, context, replies) or _live(q, context, replies)
+                  or _live_call(q, context, texts))
+    if not result and _REPLY_QUESTION.fullmatch(q):
+        from . import exact_reply
+        result=exact_reply.propose(context,texts)
     if not result:
         return None
     index, rule, facts = result

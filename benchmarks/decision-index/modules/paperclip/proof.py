@@ -523,6 +523,9 @@ def _read(question, choices, sources, kind):
         paid = re.fullmatch(r"was the invoice paid in full (by|before|after|on) the due date\?", q)
         if paid:
             return _terms(choices, document, paid[1])
+    from . import discount_ledger
+    if discount_ledger.recognizes(document):
+        return discount_ledger.propose(q,choices,document) if not form and "guide" not in sources else None
     amount = re.fullmatch(r"what (?:is|was) the (total|subtotal|sales tax|amount paid|balance due|"
                           r"change|shipping|tip|service fee|discount)\?", q)
     if re.search(r"(?mi)^\s*item \| quantity \| unit price \| amount\s*$", document):

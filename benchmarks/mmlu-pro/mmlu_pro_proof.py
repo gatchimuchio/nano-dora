@@ -76,6 +76,8 @@ from mmlu_distribution_model import infer as infer_distribution_model
 from mmlu_integral_geometry import infer as infer_integral_geometry
 from mmlu_symbolic_calculus import infer as infer_symbolic_calculus
 from mmlu_probability import infer as infer_probability
+from mmlu_system_metrics import infer as infer_system_metrics
+from mmlu_finite_models import infer as infer_finite_models
 
 
 VERSION = "mmlu-pro-proof-v5-capabilities"
@@ -1132,7 +1134,13 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
         # It cannot override any already established domain observation.
         match = infer_symbolic_calculus(question, normalized_choices)
         if match is None:
-            return None
+            # New models only enter genuinely unproved inputs. Competing
+            # established witnesses above still cause suspension.
+            observations = [p for solver in (infer_system_metrics, infer_finite_models)
+                            if (p := solver(question, normalized_choices)) is not None]
+            if len(observations) != 1:
+                return None
+            match = observations[0]
         return MMLUProof(*match, _json_digest(question), _json_digest(normalized_choices))
     index, rule, expression, value = alternate
     if type(index) is not int or not 0 <= index < len(normalized_choices):

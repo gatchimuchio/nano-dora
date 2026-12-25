@@ -637,7 +637,7 @@ def _seal(question, choices, body, kind, result):
     return Evidence(i, "evalsafe." + rule, facts + ("input_sha256=" + sha256(witness.encode()).hexdigest(),))
 
 
-def propose(question, choices, materials, kind):
+def _existing_propose(question, choices, materials, kind):
     if not isinstance(choices, (tuple, list)) or not isinstance(materials, (tuple, list)):
         return None
     if kind not in ("choice", "score", "noul") or len(choices) < 2 or len(materials) != 1:
@@ -731,6 +731,19 @@ def propose(question, choices, materials, kind):
         if result is None:
             return _record_fields(question, choices, materials, kind, labels, descriptions, body)
     return _seal(question, choices, body, kind, result)
+
+
+def propose(question, choices, materials, kind):
+    prior = _existing_propose(question, choices, materials, kind)
+    if prior is not None and "named_choice_context" not in prior.rule:
+        return prior
+    from . import relational_table
+    observation = relational_table.propose(question, choices, materials, kind)
+    # Lexical proxies are not source-bound evidence in the common model.
+    # Replace one only when a verified record relation agrees with it.
+    if prior is not None and (observation is None or observation.index != prior.index):
+        return prior
+    return observation
 
 
 def verify(question, choices, materials, kind, proof):

@@ -6,20 +6,27 @@
 [日本語](README.md) · **English**　｜　[Benchmarks](#benchmarks) · [Perturbation demo](#perturb) · [CPU measurements](#performance) · [Jev comparison](#jev) · [Example](#example) · [Quick start](#run) · [GPQA results and exclusions](benchmarks/gpqa/README.en.md) · [Cite this work](CITATION.cff)
 
 
-## Latest completed full-cohort measurements (December 24, 2026 JST)
+## Latest completed full-cohort measurements (December 25, 2026 JST)
 
 | Evaluation | Processed | Correct | Incorrect | Suspended | Input or processing errors | Run evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| GPQA Main | 448/448 | **293** | 131 | 24 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51309240655) · [Aggregate JSON](docs/github-actions-evidence/reports/51309240655/gpqa-main-full-attempt-1.json) |
-| MMLU-Pro (independent-reference diagnostic) | 12,032/12,032 | **1,791** | 40 | 10,201 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51500776060) |
-| When2Call | 3,423/3,423 | **0** | 0 | 0 | 3,423 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51500776060) |
-| EvalSafe (public reconstruction) | 6,611/6,611 | **0** | 0 | 0 | 6,611 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51500776060) |
+| GPQA Main | 448/448 | **290** | 133 | 25 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51466958386) · [Aggregate JSON](docs/github-actions-evidence/reports/51466958386/gpqa-main-full-attempt-1.json) |
+| MMLU-Pro (independent-reference diagnostic) | 12,032/12,032 | **1,791** | 40 | 10,201 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
+| When2Call | 3,423/3,423 | **3,168** | 0 | 255 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
+| EvalSafe (public reconstruction) | 6,611/6,611 | **646** | 2 | 5,963 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
 
-GPQA Main was a fresh full E2E run on science-6r17 ([a3b038af](https://github.com/gatchimuchio/nano-dora/commit/a3b038aff77df1282c4c68a67ca6405cda511ec8)), using the normal public API, CPU only, and live references (65.40%). Final references were obtained for all 448 questions and independent scoring completed. All four partitions ran within one run and one revision; no verdicts from earlier runs were reused. The perfect-score gate was unmet, with two fewer correct answers than the previous full measurement.
+The latest GPQA Main run used science-6r17 ([e9f8b091](https://github.com/gatchimuchio/nano-dora/commit/e9f8b0913f9467106e9cfb2c97bf4694214be22f)): fresh full E2E, CPU only, live references for all 448 questions, independent scoring (64.73%; three fewer correct than the preceding run). After isolated-worker packaging repair, full common-capability measurement at [063c267](https://github.com/gatchimuchio/nano-dora/commit/063c26725b3172405ed503e12851b631a5571a2c) completed without processing errors: When2Call Decision Score 96.5080 and reconstructed EvalSafe 61.9922. MMLU-Pro is an independent-reference diagnostic, and the EvalSafe reconstruction differs from the official cohort. Exact official scores for AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry, and HLE-MultiChoice remain unestablished.
 
-The latest common-capability full run used [523bc770](https://github.com/gatchimuchio/nano-dora/commit/523bc770c814d2b5db872c30a77013255434ffda). MMLU-Pro remains at 1,791 correct. When2Call and EvalSafe encountered processing errors for every item caused by an isolated-worker module packaging defect; those measurements are invalid as capability scores. The preceding successful measurement ([89f74faf, run 51478102741](https://github.com/gatchimuchio/nano-dora/actions/runs/51478102741)) recorded When2Call 3,168/3,423 (Decision Score 96.5080) and reconstructed EvalSafe 646/6,611 (Decision Score 61.9922). MMLU-Pro is an independent-reference diagnostic; the public EvalSafe reconstruction has 29 more rows than the organizer's official 6,582-item cohort. Exact official measurements of AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry, and HLE-MultiChoice are not established.
+### December 26, 2026: capability expansion
 
-[The current GPQA Main full E2E](https://github.com/gatchimuchio/nano-dora/actions/runs/51466958386) is in progress on [e9f8b091](https://github.com/gatchimuchio/nano-dora/commit/e9f8b0913f9467106e9cfb2c97bf4694214be22f). The module packaging correction will be verified with the same full-cohort protocol. Full perfection across the evaluations is not achieved.
+Diamond is no longer an automatic development target; its existing evidence and manual evaluator remain intact. Development targets are full-cohort perfection on other evaluations, including all 448 GPQA Main questions. The pinned decision core and scorers are unchanged. Score improvements for the new composition must be established by fresh full-cohort CI.
+
+- Multi-step dimensioned physical law closure, inverse substitution, candidate-order verification, exact atom-conservation reaction balancing and limiting-reactant/product quantities.
+- Classification metrics, reliability, availability, cache latency, IPv4, matrix products/rank/determinants and finite Markov chains.
+- Declaration-driven tool argument roles, structured lists/JSON, numerical words, units and dependent required fields.
+- Source-bound record/table attributes, aggregates, comparisons, conditional counts, missing fields, units and explicit rubrics.
+- Five additional revision-pinned independent reference books on statistics, government, astronomy, computer architecture and programming, with assessment material excluded.
+- HLE/AA capabilities: undirected graph operations, composite dimensional conversion, line/order discount and tax reconciliation, and explicit string transformation. Synthetic checks only; missing official inputs or formats are not replaced with proxy questions.
 
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 

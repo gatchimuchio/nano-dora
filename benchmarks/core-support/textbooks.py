@@ -20,6 +20,12 @@ BOOKS = {
     "derived-from-osbooks-anatomy-physiology": "bd0b6a920dea45a6226347dd0cd86174b1c25e37",
     "derived-from-osbooks-microbiology": "e388040b1f36239719ff2c1df971cff3f8cdc5dc",
     "derived-from-osbooks-college-physics-bundle": "c5db0dc8dc6a8f4c4d14c51a8e2913e3608de9a4",
+    # Additional independently selected, licensed reference books; no assessment material.
+    "derived-from-osbooks-introductory-statistics-bundle": "a8e880848ab24a2e141213394e38a3025807746b",
+    "cnxbook-american-government": "925408f7740ab17eeecb16f26309fb89ac931574",
+    "cnxbook-astronomy": "b882e0c9fea4b4124d493a0cc1c881c4b44c9bfb",
+    "cnxbook-computer-architecture": "2dd5ef6d8cb889032254642a9f113254d16c8e52",
+    "cnxbook-programming-fundamentals-a-modular-structured-approach": "0dc17628b1d6c7a053bbc615cf8d16e63b7ce3c3",
 }
 
 

@@ -1,14 +1,8 @@
 name: GPQA Diamond offline full cohort (198)
 
+# Diamond is no longer an automatic development target. The evaluator
+# remains available via explicit manual dispatch without changing its score.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/gpqa-offline.yml'
-      - 'benchmarks/gpqa/offline_full.py'
-      - 'python/nanodora/scientific.py'
-      - 'python/nanodora/sequence_comparison.py'
-      - 'python/nanodora/readout_explanation.py'
   workflow_dispatch:
 
 permissions:
