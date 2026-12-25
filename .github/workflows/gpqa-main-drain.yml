@@ -2,6 +2,11 @@
 # replacing a pending run. This coordinator never reads questions or scores.
 name: GPQA Main revision queue
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'python/nanodora/scientific.py'
+      - '.github/workflows/gpqa-main-drain.yml'
   workflow_run:
     workflows: ['GPQA Main full E2E (448)', 'GPQA Diamond full E2E (198)']
     types: [completed]
@@ -15,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   dispatch-new-revision:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.head_repository.full_name == github.repository
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:

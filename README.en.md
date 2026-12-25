@@ -28,6 +28,17 @@ Diamond is no longer an automatic development target; its existing evidence and 
 - Five additional revision-pinned independent reference books on statistics, government, astronomy, computer architecture and programming, with assessment material excluded.
 - HLE/AA capabilities: undirected graph operations, composite dimensional conversion, line/order discount and tax reconciliation, and explicit string transformation. Synthetic checks only; missing official inputs or formats are not replaced with proxy questions.
 
+### Priority implementation: GPQA Main and MMLU-Pro
+
+The immediate targets are 448/448 on GPQA Main and 12,032/12,032 on MMLU-Pro. Further work and automatic measurements on Diamond, When2Call, EvalSafe, HLE and AA are deferred; existing capabilities and evidence are retained.
+
+- Science-6r19: finite canonical ensembles (partition function, probabilities, energy, free energy, entropy, heat capacity and variance), ideal reaction equilibrium extent and concentrations, signed constant-acceleration mechanics and one-dimensional collisions. Existing proofs retain precedence.
+- MMLU-Pro: numerical differentiation, root finding, quadrature, interpolation, discrete ODE updates, regression, queueing, convolution, aliasing and sampling. Independent-source concept descriptions, genus/species, conditions, components and explicit aliases.
+- Independent reference books increased from 17 to 20 with pinned CC BY editions of elementary algebra, precalculus and university physics. Assessment material is excluded and duplicate source passages removed.
+- GPQA Main and MMLU-Pro revision queues submit changed implementations after active full measurements finish. MMLU-Pro retains all 12,032 inputs across eight shards; scoring and isolation are unchanged. Other common-capability measurements remain manually selectable.
+
+The new revision's scores remain unestablished until its full measurements complete. The confirmed results above are not overwritten.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |

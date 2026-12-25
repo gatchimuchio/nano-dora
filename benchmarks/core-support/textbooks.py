@@ -26,6 +26,10 @@ BOOKS = {
     "cnxbook-astronomy": "b882e0c9fea4b4124d493a0cc1c881c4b44c9bfb",
     "cnxbook-computer-architecture": "2dd5ef6d8cb889032254642a9f113254d16c8e52",
     "cnxbook-programming-fundamentals-a-modular-structured-approach": "0dc17628b1d6c7a053bbc615cf8d16e63b7ce3c3",
+    # CC BY editions with the source license and module structure checked.
+    "cnxbook-elementary-algebra": "00edb9d1b9d3cff0a28edd61b0ba9f6a8419cce1",
+    "cnxbook-precalculus": "d620c1c0937b5db0e87363f89b9092b9646769c4",
+    "cnxbook-university-physics-volume-1": "9c10c6375a46a933f146b7b3a6d8ec7e6fae1fc2",
 }
 
 

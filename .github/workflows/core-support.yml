@@ -1,66 +1,13 @@
 name: Core-owned capability full-cohort measurement
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'python/nanodora/support.py'
-      - 'python/nanodora/quantity_support.py'
-      - 'python/nanodora/quantity_laws.py'
-      - 'python/nanodora/relationship_support.py'
-      - 'python/nanodora/fact_graph.py'
-      - 'python/nanodora/reasoning_memory.py'
-      - 'python/nanodora/semantic_memory.py'
-      - 'python/nanodora/definition_memory.py'
-      - 'python/nanodora/statement_reasoning.py'
-      - 'python/nanodora/role_frames.py'
-      - 'python/nanodora/discourse_reasoning.py'
-      - 'tests/test_discourse_reasoning.py'
-      - 'python/nanodora/input_shape.py'
-      - 'tests/test_role_frames.py'
-      - 'tests/test_input_shape.py'
-      - 'tests/test_statement_reasoning.py'
-      - 'python/nanodora/compositional_definition.py'
-      - 'tests/test_compositional_definition.py'
-      - 'tests/test_aggregate_route_diagnostics.py'
-      - 'tests/test_definition_memory.py'
-      - 'tests/test_core_support_manifest.py'
-      - 'tests/test_retrieved_source_memory.py'
-      - 'tests/test_document_retrieval_rank.py'
-      - 'tests/test_textbook_sources.py'
-      - 'python/nanodora/predicate_memory.py'
-      - 'python/nanodora/enumeration_memory.py'
-      - 'tests/test_predicate_memory.py'
-      - 'tests/test_mmlu_rate_ledger.py'
-      - 'tests/test_mmlu_distribution_model.py'
-      - 'tests/test_mmlu_integral_geometry.py'
-      - 'tests/test_mmlu_symbolic_calculus.py'
-      - 'python/nanodora/module_contract.py'
-      - 'python/nanodora/source_memory.py'
-      - 'benchmarks/mmlu-pro/mmlu_*.py'
-      - 'python/nanodora/equation_memory.py'
-      - 'python/nanodora/logic_memory.py'
-      - 'python/nanodora/formula_support.py'
-      - 'python/nanodora/arithmetic_compiler.py'
-      - 'python/nanodora/document_support.py'
-      - 'python/nanodora/clause_support.py'
-      - 'python/nanodora/__main__.py'
-      - 'python/nanodora/tool_support.py'
-      - 'python/nanodora/schema_request_ledger.py'
-      - 'python/nanodora/argument_observation.py'
-      - 'python/nanodora/word_quantities.py'
-      - 'tests/test_word_quantities.py'
-      - 'tests/test_core_support.py'
-      - 'tests/test_evidence_gate.py'
-      - 'tests/test_response_task.py'
-      - 'tests/test_when2call*.py'
-      - 'tests/test_evalsafe*.py'
-      - 'python/nanodora/__init__.py'
-      - 'benchmarks/core-support/**'
-      - 'benchmarks/decision-index/modules/**/*.py'
-      - '.github/workflows/core-support.yml'
   workflow_dispatch:
     inputs:
+      cohort:
+        description: 'Measure the prioritized MMLU-Pro cohort, or explicitly request all existing cohorts'
+        type: choice
+        options: [mmlu, all]
+        default: mmlu
       live_smoke:
         description: 'Allow a bounded public reference smoke test (not benchmark scoring)'
         type: boolean
@@ -70,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: core-supported-cohort-${{ github.sha }}
+  group: core-supported-cohort-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -98,33 +45,35 @@ jobs:
           assert result["支援観測"]["検索実行回数"]>0
           assert result["支援観測"]["参照"], "no live reference acquired"
           PY
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+      cohorts: ${{ steps.select.outputs.cohorts }}
+    steps:
+      - id: select
+        env:
+          COHORT_SCOPE: ${{ inputs.cohort }}
+        run: |
+          python - <<'PY'
+          import json, os
+          scope = os.environ["COHORT_SCOPE"]
+          assert scope in {"mmlu", "all"}
+          sizes = {"mmlu": 8, "evalsafe": 8, "when2call": 4}
+          cohorts = ["mmlu"] if scope == "mmlu" else list(sizes)
+          entries = [{"cohort": name, "shards": sizes[name], "shard": i}
+                     for name in cohorts for i in range(sizes[name])]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("matrix="+json.dumps({"include": entries}), file=out)
+              print("cohorts="+json.dumps(cohorts), file=out)
+          PY
   measure:
+    needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - {cohort: mmlu, shards: 8, shard: 0}
-          - {cohort: mmlu, shards: 8, shard: 1}
-          - {cohort: mmlu, shards: 8, shard: 2}
-          - {cohort: mmlu, shards: 8, shard: 3}
-          - {cohort: mmlu, shards: 8, shard: 4}
-          - {cohort: mmlu, shards: 8, shard: 5}
-          - {cohort: mmlu, shards: 8, shard: 6}
-          - {cohort: mmlu, shards: 8, shard: 7}
-          - {cohort: evalsafe, shards: 8, shard: 0}
-          - {cohort: evalsafe, shards: 8, shard: 1}
-          - {cohort: evalsafe, shards: 8, shard: 2}
-          - {cohort: evalsafe, shards: 8, shard: 3}
-          - {cohort: evalsafe, shards: 8, shard: 4}
-          - {cohort: evalsafe, shards: 8, shard: 5}
-          - {cohort: evalsafe, shards: 8, shard: 6}
-          - {cohort: evalsafe, shards: 8, shard: 7}
-          - {cohort: when2call, shards: 4, shard: 0}
-          - {cohort: when2call, shards: 4, shard: 1}
-          - {cohort: when2call, shards: 4, shard: 2}
-          - {cohort: when2call, shards: 4, shard: 3}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       NANO_DORA_DI_ROOT: /tmp/core-score-private
       COHORT: ${{ matrix.cohort }}
@@ -301,7 +250,9 @@ jobs:
           retention-days: 30
 
   summarize:
-    needs: measure
+    needs: [plan, measure]
+    env:
+      COHORTS_JSON: ${{ needs.plan.outputs.cohorts }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
@@ -314,8 +265,13 @@ jobs:
           from pathlib import Path
           import json
           from collections import Counter
+          import os
+          selected=json.loads(os.environ["COHORTS_JSON"])
+          assert selected in [["mmlu"],["mmlu","evalsafe","when2call"]]
           all_reports={}
           for name,count,n in (("mmlu",8,12032),("evalsafe",8,6611),("when2call",4,3423)):
+              if name not in selected:
+                  continue
               totals=Counter()
               diagnostics=Counter()
               config=set()
@@ -339,6 +295,7 @@ jobs:
                 "aggregate_diagnostics":dict(sorted(diagnostics.items()))}
               if name!="mmlu":
                   all_reports[name]["decision_score"]=decision_sum/n
+          assert set(all_reports)==set(selected)
           out={"route":"core-owned capabilities","reports":all_reports,"official_all_perfect":False,
                "unmeasured_official":["AA-Paperclip","AA-Omniscience-Decision","HLE-MultiChoice","AA-Symmetry","EvalSafe exact official cohort"]}
           print(json.dumps(out,indent=2))

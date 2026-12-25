@@ -93,9 +93,12 @@ from .two_body6 import find_two_body6
 from .validation_conventions_r4 import find_validation_conventions_r4
 from .composed_quantity_laws import find_composed_quantity_laws
 from .reaction_stoichiometry import find_reaction_stoichiometry
+from .finite_thermal_ensemble import find_finite_thermal_ensemble
+from .ideal_reaction_equilibrium import find_ideal_reaction_equilibrium
+from .signed_mechanics import find_signed_mechanics
 
 
-VERSION = "science-6r18"
+VERSION = "science-6r19"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -513,9 +516,16 @@ class ScientificCore(HDS駆動コア):
                 return None
         # Final independent mathematical closure; existing calculation and
         # reference proofs retain precedence.
+        previous = _expansion_proof(question, choices,
+                                    readers=((find_composed_quantity_laws, "composed-quantity-law"),
+                                             (find_reaction_stoichiometry, "reaction-stoichiometry")),
+                                    verify_order=True)
+        if previous is not None:
+            return previous
         return _expansion_proof(question, choices,
-                                readers=((find_composed_quantity_laws, "composed-quantity-law"),
-                                         (find_reaction_stoichiometry, "reaction-stoichiometry")),
+                                readers=((find_finite_thermal_ensemble, "finite-canonical-ensemble"),
+                                         (find_ideal_reaction_equilibrium, "ideal-reaction-equilibrium"),
+                                         (find_signed_mechanics, "signed-mechanics")),
                                 verify_order=True)
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):

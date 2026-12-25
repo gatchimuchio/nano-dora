@@ -105,6 +105,9 @@ def describe(text):
     from .compositional_definition import compositional_description
     if composition:=compositional_description(s,_endpoint,_quantity_endpoint):
         return Description(*composition)
+    from .concept_description import describe_concept
+    if concept:=describe_concept(s):
+        return Description(*concept)
     # Preserve the complete ordered definition; articles may be normalized
     # only at its beginning. No noun-subset, stemming, or token score.
     if re.fullmatch(r"[\w '(),/-]+",s) and len(s.split())>=4 and not re.search(r"\b(?:if|while|when|since|because|according to|this|these|those|it|they|its|their)\b",s):
@@ -128,8 +131,21 @@ def parse_definitions(source,text):
         raw=raw.strip()
         if not raw or raw.endswith(("?","!")):continue
         s=raw.rstrip(".")
-        # Explicit glossary rows and factual definitions in original prose.
+        # Explicit alternate names, not inferred acronym expansions. In a
+        # compound glossary label only the actual named relation is retained.
+        # Both spellings and the originating span must be present.
         pairs=[]
+        alias=re.fullmatch(r"("+_TERM+r")\s+(?:is|are)\s+(not\s+)?(?:also known as|also called|also referred to as|an alternative name for)\s+("+_TERM+r")",s,re.I)
+        labelled=re.fullmatch(r"("+_TERM+r")\s*\(\s*(?:also known as|also called|also referred to as)\s+("+_TERM+r")\s*\)\s*(?::|is|are)\s*(.+)",s,re.I)
+        if alias:
+            left,right=_term(alias[1]),_term(alias[3])
+            if left and right and left!=right:
+                out.append(Definition(left,Description("concept:alias",(right,)),source,raw,not bool(alias[2])))
+        if labelled:
+            left,right=_term(labelled[1]),_term(labelled[2])
+            if left and right and left!=right:
+                out.append(Definition(left,Description("concept:alias",(right,)),source,raw,True))
+                pairs.append((labelled[1],labelled[3],True))
         if m:=re.fullmatch(r"("+_TERM+r")\s*:\s*(.+)",s):
             pairs.append((m[1],m[2],True))
         if m:=re.fullmatch(r"("+_TERM+r")\s+(?:is|are)\s+(not\s+)?(?:defined as\s+)?(.+)",s,re.I):
@@ -138,7 +154,7 @@ def parse_definitions(source,text):
                     typed.relation in {"change","transfer","ratio","sum","product","difference",
                                        "derivative","rate_of_change","finite_difference_ratio",
                                        "absolute_difference","reciprocal","square","square_root"}
-                    or typed.relation.startswith("event:"))):
+                    or typed.relation.startswith(("event:","concept:")))):
                 pairs.append((m[1],m[3],not bool(m[2])))
         if m:=re.fullmatch(r"(.+?)\s+(?:is|are)\s+(not\s+)?"+_DEF+r"\s+("+_TERM+r")",s,re.I):
             pairs.append((m[3],m[1],not bool(m[2])))
@@ -162,6 +178,9 @@ def request(question,choices):
     if len(s)>380 or not s or _SCOPE.search(s) or re.search(r"\b(?:if|unless|assuming|suppose|imagine)\b",s):return None
     for p in (
         rf"(?:what|which) (?:is|are) (?:the )?{_NAMES} (?:for|used to describe|given to) (.+)",
+        rf"(?:what|which(?: of the following)?) {_NAMES}s? (?:is used to describe|are used to describe|refers? to|describes?) (.+)",
+        rf"(?:the )?{_NAMES} (?:that|which) (?:describes|refers to|means) (.+?) (?:is|are)(?:\s+_+)?",
+        rf"(.+?) (?:is|are) (?:called|termed|named) what",
         rf"(?:which of the following|which {_NAMES}) (?:is|are) defined as (.+)",
         rf"(?:what do (?:we|you) call|which {_NAMES} is used for) (.+)",
         rf"(?:the )?{_NAMES} for (.+?) (?:is|are)(?:\s+_+)?",
@@ -192,6 +211,9 @@ def request(question,choices):
             elif d.relation.startswith("event:"):
                 _,kind,verb=d.relation.split(":",2)
                 q=" ".join((verb,kind.replace("-"," "),*(x.split("=",1)[1] for x in d.fields)))+" definition"
+            elif d.relation.startswith("concept:"):
+                from .concept_description import concept_query
+                q=concept_query(d.fields)
             elif d.relation in {"derivative","rate_of_change","finite_difference_ratio","absolute_difference","reciprocal","square","square_root"}:
                 q=d.relation.replace("_"," ")+" "+" ".join(d.fields)+" definition"
             else:
@@ -217,20 +239,47 @@ def request(question,choices):
 class DefinitionGraph:
     def __init__(self,definitions):
         self.data=defaultdict(list)
+        self.aliases=defaultdict(list)
         for d in definitions:
-            self.data[d.term,d.description].append(d)
+            if d.description.relation=="concept:alias":
+                a,b=d.term,d.description.fields[0]
+                self.aliases[a,b].append(d)
+                self.aliases[b,a].append(d)
+            else:
+                self.data[d.term,d.description].append(d)
+
+    def _routes(self,term,description):
+        # Direct observations retain exact behavior. A single unambiguous
+        # explicitly witnessed alternate name can additionally transfer a
+        # complete definition; a polysemous or contradicted alias cannot.
+        paths=[(d,) for d in self.data.get((term,description),())]
+        peers={b for a,b in self.aliases if a==term}
+        if len(peers)!=1:
+            return tuple(paths)
+        alias=next(iter(peers))
+        if {b for a,b in self.aliases if a==alias}!={term}:
+            return tuple(paths)
+        witnesses=self.aliases[term,alias]
+        if any(not d.positive for d in witnesses):
+            return tuple(paths)
+        paths.extend((d,w) for d in self.data.get((alias,description),()) for w in witnesses if w.positive)
+        return tuple(dict.fromkeys(paths))
+
     def evidence(self,r,choices,active=None):
         witnessed={}
         for c in choices:
-            k=(_term(c),r.description) if r.mode=="name" else (r.term,describe(c))
-            ds=self.data.get(k,())
-            yes=[d for d in ds if d.positive]
-            no=[d for d in ds if not d.positive]
+            term,description=(_term(c),r.description) if r.mode=="name" else (r.term,describe(c))
+            paths=self._routes(term,description)
+            yes=[path for path in paths if path[0].positive]
+            no=[path for path in paths if not path[0].positive]
             if yes and no:return {}
             if yes:witnessed[c]=yes
         if len(witnessed)!=1:return {}
-        c,ds=next(iter(witnessed.items()))
-        return {c:tuple(d for d in ds if active is None or d.source in active)}
+        c,paths=next(iter(witnessed.items()))
+        # Every observation needed by a proof pathway must be active. A
+        # retrieved alias and its definition cannot be separated.
+        eligible=(p for p in paths if active is None or all(d.source in active for d in p))
+        return {c:tuple(dict.fromkeys(d for p in eligible for d in p))}
 
 
 class 定義関係記憶作用:
