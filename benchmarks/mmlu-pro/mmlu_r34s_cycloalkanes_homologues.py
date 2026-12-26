@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Typed cycloalkanes homologues identities and independently testable evidence."""
+from mmlu_r30s_common import make_graph
+G=make_graph("cycloalkanes_homologues_r34","""
+cyclopropane^^organic molecular identity^molecular formula C3H6;single saturated carbocyclic ring without branching^characteristic=molecular formula C3H6;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cyclobutane^^organic molecular identity^molecular formula C4H8;single saturated carbocyclic ring without branching^characteristic=molecular formula C4H8;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cycloheptane^^organic molecular identity^molecular formula C7H14;single saturated carbocyclic ring without branching^characteristic=molecular formula C7H14;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cyclooctane^^organic molecular identity^molecular formula C8H16;single saturated carbocyclic ring without branching^characteristic=molecular formula C8H16;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cyclononane^^organic molecular identity^molecular formula C9H18;single saturated carbocyclic ring without branching^characteristic=molecular formula C9H18;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cyclodecane^^organic molecular identity^molecular formula C10H20;single saturated carbocyclic ring without branching^characteristic=molecular formula C10H20;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cycloundecane^^organic molecular identity^molecular formula C11H22;single saturated carbocyclic ring without branching^characteristic=molecular formula C11H22;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cyclododecane^^organic molecular identity^molecular formula C12H24;single saturated carbocyclic ring without branching^characteristic=molecular formula C12H24;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cyclotridecane^^organic molecular identity^molecular formula C13H26;single saturated carbocyclic ring without branching^characteristic=molecular formula C13H26;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cyclotetradecane^^organic molecular identity^molecular formula C14H28;single saturated carbocyclic ring without branching^characteristic=molecular formula C14H28;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cyclopentadecane^^organic molecular identity^molecular formula C15H30;single saturated carbocyclic ring without branching^characteristic=molecular formula C15H30;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cyclohexadecane^^organic molecular identity^molecular formula C16H32;single saturated carbocyclic ring without branching^characteristic=molecular formula C16H32;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cycloheptadecane^^organic molecular identity^molecular formula C17H34;single saturated carbocyclic ring without branching^characteristic=molecular formula C17H34;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cyclooctadecane^^organic molecular identity^molecular formula C18H36;single saturated carbocyclic ring without branching^characteristic=molecular formula C18H36;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cyclononadecane^^organic molecular identity^molecular formula C19H38;single saturated carbocyclic ring without branching^characteristic=molecular formula C19H38;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+cycloeicosane^^organic molecular identity^molecular formula C20H40;single saturated carbocyclic ring without branching^characteristic=molecular formula C20H40;characteristic=single saturated carbocyclic ring without branching;component=saturated carbocyclic ring
+""")
+infer=G.infer

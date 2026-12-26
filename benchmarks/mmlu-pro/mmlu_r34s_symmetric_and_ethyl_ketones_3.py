@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Typed symmetric and ethyl ketones 3 identities and independently testable evidence."""
+from mmlu_r30s_common import make_graph
+G=make_graph("symmetric_and_ethyl_ketones_3_r34","""
+pentan-3-one^^organic molecular identity^molecular formula C5H10O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C5H10O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+hexan-3-one^^organic molecular identity^molecular formula C6H12O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C6H12O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+heptan-3-one^^organic molecular identity^molecular formula C7H14O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C7H14O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+octan-3-one^^organic molecular identity^molecular formula C8H16O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C8H16O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+nonan-3-one^^organic molecular identity^molecular formula C9H18O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C9H18O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+decan-3-one^^organic molecular identity^molecular formula C10H20O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C10H20O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+undecan-3-one^^organic molecular identity^molecular formula C11H22O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C11H22O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+dodecan-3-one^^organic molecular identity^molecular formula C12H24O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C12H24O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+tridecan-3-one^^organic molecular identity^molecular formula C13H26O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C13H26O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+tetradecan-3-one^^organic molecular identity^molecular formula C14H28O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C14H28O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+pentadecan-3-one^^organic molecular identity^molecular formula C15H30O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C15H30O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+hexadecan-3-one^^organic molecular identity^molecular formula C16H32O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C16H32O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+heptadecan-3-one^^organic molecular identity^molecular formula C17H34O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C17H34O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+octadecan-3-one^^organic molecular identity^molecular formula C18H36O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C18H36O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+nonadecan-3-one^^organic molecular identity^molecular formula C19H38O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C19H38O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+eicosan-3-one^^organic molecular identity^molecular formula C20H40O;straight carbon skeleton with ketone carbonyl on carbon 3^characteristic=molecular formula C20H40O;characteristic=straight carbon skeleton with ketone carbonyl on carbon 3;component=ketone carbonyl
+""")
+infer=G.infer

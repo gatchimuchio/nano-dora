@@ -30,3 +30,19 @@ The C11 core has no external runtime dependencies. The optional Python package u
 The scoped MINIDORA80 scientific modules in `python/nanodora/_legacy80/`
 derive from NOTNN-LLM-MINIDORA, Copyright 2026 がっちむち♂, Apache-2.0.
 Original commit and file identities are recorded in that package's PROVENANCE.md.
+
+## ISO 3166 subdivision reference data (R34)
+
+The selected factual territorial name, code, and subdivision-type records in
+`benchmarks/mmlu-pro/mmlu_r34h_iso_data_*.py` are adapted from the iso-codes
+project, https://salsa.debian.org/iso-codes-team/iso-codes, copyright
+2001–2008 Alastair McKinstry, 2004–2016 Christian Perrier, and 2005–2025
+Dr. Tobias Quathamer, licensed LGPL-2.1-or-later. The local source snapshot
+contains no exact release label; source file SHA-256 identities are recorded
+in each data module. Changes: selected rows, name qualification and
+transliteration, and structured country/type/code fields. These data-only
+modules retain LGPL-2.1-or-later; independently authored graph wrappers and
+other original code remain Apache-2.0. The source snapshot's copyright
+notice is reproduced in `docs/third-party/iso-codes-copyright.txt` and the
+LGPL version 2.1 text in `LICENSE-LGPL-2.1`. Registry membership is a code
+classification, not a determination of sovereignty.

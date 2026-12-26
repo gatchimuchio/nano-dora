@@ -184,6 +184,19 @@ The 3,252 new registrations (1,690 concepts and 1,562 entities) contain 6,686 ty
 
 The previous R32 research run passed C11 but was cancelled during Python regression testing. R33 partitions the complete Python test inventory deterministically into eight shards without splitting module fixtures. Bounded caching of compiled regular expressions alone preserved exactly the same public proof results across 19 preceding independent examples. The frozen judgment core, scorer and official cohort remain unchanged. Actual benchmark questions, alternatives and gold are not development inputs; ongoing measurements are not duplicated.
 
+### Fifteenth wave: all-domain MMLU-Pro expansion (MMLU-r34)
+
+Added 211 capability paths (excluding shared foundations, registries, and data-only files) through the established proof interface without waiting for full-cohort measurement.
+
+- 80 quantitative modules, 80 models, 424 output paths: matrix decomposition, number theory, estimation and tests, algorithms and computing, solid/fluid/thermal/electrical/optical engineering, chemistry and materials, genetics, ecology, psychometrics, industrial economics, management accounting, social indices, and explicitly stipulated legal arithmetic. The natural-language compiler now connects 375 models and 1,344 outputs.
+- 32 humanities/social graphs: international and information economics, audit, comparative law and politics, timelines, education, psychology, philosophy, social science, religion, art conservation, and administrative subdivisions. 238 concepts, 1,697 entities, 5,289 typed relation values. ISO 3166-derived subdivision data are segregated from implementation, with source hashes, attribution and license (see NOTICE).
+- 65 natural-science and engineering graphs: animal classification, heavy nuclides, organic structural families, reactions, C/Python/Java, Unix, HTTP, neuroanatomy, development, physiology and engineering mechanisms. 1,507 concepts, 3,822 typed relation values.
+- 34 cross-domain modules: finite constraint satisfaction, modality, optimization, projection and redundant premises; relational set operations, division, semi/anti joins, integrity and decomposition; observational conditioning, counterfactual distribution and potential outcomes; DAG d-separation, back-door criterion and reachability; expected payoff, regret, dominance, information value; typed common values/paired comparisons/triples/chronology/taxonomic distance; multi-sentence model projection, finite-domain inversion and same-law scenario comparison.
+
+The 3,442 new registrations (1,745 concepts and 1,697 entities) have 9,111 typed relation values and 14,438 combined canonical names, with no new same-kind canonical-name or alias collisions. Passed 424 independent quantitative cases, public proof issuance, verification and observation for all 80 models, 33,920 pairwise new-solver checks, 12 invariant/alternative-method test groups, 45 direct and public cross-domain cases, and nine abstention cases. All registrations in the 32 humanities and 65 science graphs passed direct checks. All 97 graph representatives passed the R34-specific public proof/verification/observation checks, plus three additional ISO-code API checks.
+
+The R33 research CI succeeded across all nine jobs (eight Python shards plus C11), and the revision queue succeeded. The frozen judgment core, scorer, official cohort and test partitioning are unchanged. Actual benchmark questions, alternatives and gold are not development inputs; ongoing measurements are not duplicated. R34 full-cohort accuracy is unmeasured.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |
