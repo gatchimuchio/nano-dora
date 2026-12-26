@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Peripheral nerve distributions and motor or sensory targets."""
+from mmlu_r30s_common import make_graph
+G=make_graph("peripheral_nerve_anatomy_r32","""
+olfactory nerve^cranial nerve i^cranial nerve^first cranial nerve;conveys olfactory receptor signals^function=olfaction
+optic nerve^cranial nerve ii^cranial nerve^second cranial nerve;axons of retinal ganglion cells^function=vision
+oculomotor nerve^cranial nerve iii^cranial nerve^third cranial nerve;supplies most extraocular muscles^function=ocular motor control
+trochlear nerve^cranial nerve iv^cranial nerve^fourth cranial nerve;supplies superior oblique muscle^target=superior oblique muscle
+trigeminal nerve^cranial nerve v^cranial nerve^fifth cranial nerve;three major facial divisions^function=facial sensation
+abducens nerve^cranial nerve vi^cranial nerve^sixth cranial nerve;supplies lateral rectus muscle^target=lateral rectus muscle
+facial nerve^cranial nerve vii^cranial nerve^seventh cranial nerve;supplies muscles of facial expression^target=facial expression muscles
+vestibulocochlear nerve^cranial nerve viii^cranial nerve^eighth cranial nerve;conveys auditory and vestibular sensory information^function=hearing and balance
+glossopharyngeal nerve^cranial nerve ix^cranial nerve^ninth cranial nerve;taste from posterior third of tongue^function=posterior tongue sensation
+vagus nerve^cranial nerve x^cranial nerve^tenth cranial nerve;parasympathetic supply to thoracic and abdominal viscera^function=visceral parasympathetic regulation
+accessory nerve^cranial nerve xi^cranial nerve^eleventh cranial nerve;supplies trapezius and sternocleidomastoid^target=trapezius
+hypoglossal nerve^cranial nerve xii^cranial nerve^twelfth cranial nerve;motor supply to most intrinsic and extrinsic tongue muscles^function=tongue movement
+ophthalmic nerve^v1 nerve^trigeminal division^first trigeminal division;supplies forehead and corneal sensation^target=cornea
+maxillary nerve^v2 nerve^trigeminal division^second trigeminal division;supplies sensation from midface and upper teeth^target=midface
+mandibular nerve^v3 nerve^trigeminal division^third trigeminal division;supplies both jaw sensation and muscles of mastication^target=mastication muscles
+chorda tympani^^facial branch^passes through middle ear;taste from anterior two thirds of tongue^function=anterior tongue taste
+greater petrosal nerve^^facial branch^preganglionic parasympathetic fibers;route to pterygopalatine ganglion^target=pterygopalatine ganglion
+lingual nerve^^mandibular branch^general sensation from anterior tongue;carries fibers associated with chorda tympani^function=anterior tongue general sensation
+inferior alveolar nerve^^mandibular branch^passes through mandibular canal;supplies lower dental sensation^target=mandibular teeth
+mental nerve^^mandibular branch^exits mental foramen;sensation from chin and lower lip^target=chin skin
+suprascapular nerve^^brachial plexus branch^arises from upper trunk;supplies supraspinatus and infraspinatus^target=supraspinatus
+long thoracic nerve^^brachial plexus branch^roots c5 through c7;supply to serratus anterior^target=serratus anterior
+dorsal scapular nerve^^brachial plexus branch^arises mainly from c5 root;supplies rhomboids^target=rhomboid muscles
+thoracodorsal nerve^^brachial plexus branch^posterior cord branch;supplies latissimus dorsi^target=latissimus dorsi
+axillary nerve^^brachial plexus branch^passes through quadrangular space;supplies deltoid and teres minor^target=deltoid
+musculocutaneous nerve^^brachial plexus branch^pierces coracobrachialis;supplies anterior upper arm flexors^function=elbow flexion
+radial nerve^^brachial plexus branch^posterior cord terminal branch;supplies upper limb extensor compartments^target=upper limb extensors
+median nerve^^brachial plexus branch^passes through carpal tunnel;supplies most forearm flexors and thenar muscles^target=thenar muscles
+ulnar nerve^^brachial plexus branch^passes posterior to medial epicondyle;supplies most intrinsic hand muscles^target=intrinsic hand muscles
+anterior interosseous nerve^^median nerve branch^deep motor branch in anterior forearm;supplies pronator quadratus and deep flexors^target=pronator quadratus
+posterior interosseous nerve^^radial nerve branch^deep motor continuation after supinator;supplies finger extensors^target=forearm finger extensors
+phrenic nerve^^cervical plexus branch^arises primarily from c3 through c5;motor innervation to diaphragm^target=diaphragm
+greater occipital nerve^^posterior cervical ramus^derived mainly from c2 dorsal ramus;sensation to posterior scalp^target=posterior scalp
+iliohypogastric nerve^^lumbar plexus branch^arises mainly from l1;sensory supply above pubis and lateral gluteal region^location=abdominal wall
+ilioinguinal nerve^^lumbar plexus branch^passes through inguinal canal;sensation to upper medial thigh^location=inguinal region
+femoral nerve^^lumbar plexus branch^arises from l2 through l4 anterior divisions;supplies anterior thigh muscles^function=knee extension
+obturator nerve^^lumbar plexus branch^passes through obturator canal;supplies thigh adductors^function=hip adduction
+lateral femoral cutaneous nerve^^lumbar plexus branch^passes near anterior superior iliac spine;sensation from anterolateral thigh^target=anterolateral thigh skin
+saphenous nerve^^femoral sensory branch^long purely sensory femoral branch;sensation of medial leg^target=medial leg skin
+superior gluteal nerve^^sacral plexus branch^exits greater sciatic foramen above piriformis;supplies gluteus medius and minimus^target=gluteus medius
+inferior gluteal nerve^^sacral plexus branch^exits below piriformis;supplies gluteus maximus^target=gluteus maximus
+sciatic nerve^^sacral plexus branch^largest peripheral nerve;contains tibial and common fibular divisions^component=tibial nerve
+tibial nerve^^sciatic branch^descends posterior leg;supplies plantarflexors^function=ankle plantarflexion
+common fibular nerve^common peroneal nerve^sciatic branch^winds around fibular neck;divides into superficial and deep fibular branches^component=deep fibular nerve
+deep fibular nerve^deep peroneal nerve^fibular nerve branch^supplies anterior leg compartment;sensation of first dorsal web space^target=anterior leg muscles
+superficial fibular nerve^superficial peroneal nerve^fibular nerve branch^supplies lateral leg compartment;sensation of most dorsum of foot^target=lateral leg muscles
+pudendal nerve^^sacral plexus branch^arises from s2 through s4;somatic supply to perineum^target=perineum
+""")
+infer=G.infer

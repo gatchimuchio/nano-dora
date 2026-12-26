@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Independent specialist concepts and typed knowledge; no benchmark item data."""
+from mmlu_knowledge_relations import KnowledgeGraph,concept_rows,entity_rows
+G=KnowledgeGraph("r32h_education_assessment",concept_rows("""
+assessment as learning~~education assessment~learner uses assessment to monitor own thinking|self-assessment and metacognitive reflection;assessment becomes part of learning process|learner-directed regulation~function=develop assessment-based self-regulation
+concurrent criterion evidence~~educational measurement~assessment compared to criterion measured near same time|simultaneous external measure;distinguished from forecasting later performance|current criterion association~function=assess contemporaneous criterion association
+predictive criterion evidence~~educational measurement~assessment related to future external outcome|predicts later criterion;time gap between predictor and criterion|forecasting validity evidence~function=evaluate prospective criterion association
+content representation~~educational measurement~items adequately represent intended domain|coverage of relevant curriculum or behavior;alignment of sampled content with construct|domain sampling evidence~function=assess representativeness of content
+construct underrepresentation~~educational measurement~assessment omits significant aspects of intended construct|important skills not sampled;score reflects narrower construct than intended|validity threat due to inadequate coverage~function=identify missing construct coverage
+construct irrelevant variance~~educational measurement~scores affected by factors unrelated to intended construct|extraneous abilities influence performance;irrelevant difficulty or method contaminates score|validity threat from unwanted variation~function=identify extraneous score influence
+item discrimination~~educational measurement~item differentiates higher and lower ability examinees|item performance varies with overall proficiency;discrimination statistic reflects distinction|quality indicator beyond difficulty~function=assess item differentiation
+distractor analysis~~educational measurement~examines selection patterns for wrong alternatives|response frequencies across choice options;identifies nonfunctioning distractors|supports item revision~function=evaluate distractor functioning
+test equating~~educational measurement~adjust scores across alternate test forms|accounts for form difficulty differences;aims interchangeable scale scores under assumptions|links parallel measures~function=make alternate form scores comparable
+test linking~~educational measurement~relates scores across instruments or forms|establishes correspondence between scales;may not meet strict equating requirements|connects score systems~function=relate score scales
+standard setting~~educational measurement~establishes cut scores for performance categories|judgment process defines proficiency thresholds;links achievement levels to test scale|criterion definition procedure~function=set performance thresholds
+angoff method~~standard setting~judges estimate minimally competent examinees item success probabilities|expert item-level probability judgments;sum or aggregate estimates to propose cut score|criterion-referenced standard setting~function=estimate cut score from item judgments
+bookmark method~~standard setting~judges inspect ordered item booklet by difficulty|select boundary item representing proficiency;uses ordered response probability information|ordered-item standard setting~function=estimate cut score from item ordering
+parallel forms reliability~~educational measurement~consistency between equivalent assessment forms|compares alternate forms measuring same construct;form sampling affects consistency|equivalence-based reliability~function=assess consistency across forms
+split half reliability~~educational measurement~correlates scores on two portions of test|estimates internal consistency;adjustment may account for full test length|part-score correlation method~function=estimate internal consistency
+performance task~~assessment method~learner demonstrates skill through activity or product|observable performance rather than selected response alone;scored with criteria or rubric|authentic application may be assessed~function=elicit demonstrated performance
+competency based education~~instructional framework~progression based on demonstrated mastery|achievement of specified competencies;time may vary among learners|outcome-focused advancement~function=guide progression by demonstrated competency
+outcome based education~~instructional framework~curriculum organized around intended learning outcomes|desired performance specified in advance;instruction and assessment aligned to outcomes|focus on what learner can demonstrate~function=align education to outcomes
+differentiated assessment~~assessment method~adapts assessment formats to learner needs|varied routes to demonstrate same target;maintains relevant construct and expectations|responsive assessment conditions~function=accommodate distinct learner needs
+accommodation in education~~inclusive education~changes access conditions without altering targeted learning standard|supports participation in equivalent task;preserves construct measured when appropriate|access modification~function=provide equitable access
+modification in education~~inclusive education~changes learning expectations or target content|adjusted curriculum goals;differs from changing access alone|modified standard or performance target~function=adapt curricular expectations
+curriculum compacting~~instructional strategy~removes already-mastered content for advanced learners|preassessment identifies competence;replaces redundant work with enrichment or acceleration|reduces unnecessary repetition~function=adapt curriculum for demonstrated mastery
+worked example fading~~instructional strategy~gradually removes solution steps from complete examples|learners complete increasing portions;transition from guided examples to independent problem solving|scaffold withdrawal~function=transition to independent problem solving
+elaborative interrogation~~learning strategy~learners generate explanations of why facts hold|asks why information is true;connects it to prior knowledge|explanatory encoding strategy~function=promote meaningful encoding
+concrete fading~~instructional strategy~transitions from concrete representation to abstract form|initial physical or visual examples;gradually removes contextual details|supports abstraction of underlying structure~function=develop abstract representations
+"""),entity_rows("""
+
+"""))
+infer=G.infer

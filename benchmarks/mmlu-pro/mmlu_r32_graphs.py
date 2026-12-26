@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Explicit R32 graph registry; no benchmark item lookup."""
+from mmlu_r32h_american_literary_canon import G as g0, infer as read0
+from mmlu_r32h_asian_african_literature import G as g1, infer as read1
+from mmlu_r32h_british_irish_literature import G as g2, infer as read2
+from mmlu_r32h_clinical_psychology import G as g3, infer as read3
+from mmlu_r32h_continental_literature import G as g4, infer as read4
+from mmlu_r32h_contract_property import G as g5, infer as read5
+from mmlu_r32h_education_assessment import G as g6, infer as read6
+from mmlu_r32h_financial_reporting import G as g7, infer as read7
+from mmlu_r32h_labor_public_economics import G as g8, infer as read8
+from mmlu_r32h_literary_theory import G as g9, infer as read9
+from mmlu_r32h_organization_strategy import G as g10, infer as read10
+from mmlu_r32h_slavic_latin_literature import G as g11, infer as read11
+from mmlu_r32s_amino_acid_metabolism_molecules import G as g12, infer as read12
+from mmlu_r32s_arterial_anatomy import G as g13, infer as read13
+from mmlu_r32s_bird_species import G as g14, infer as read14
+from mmlu_r32s_common_inorganic_compounds import G as g15, infer as read15
+from mmlu_r32s_computer_architecture_advanced import G as g16, infer as read16
+from mmlu_r32s_database_index_query import G as g17, infer as read17
+from mmlu_r32s_digital_logic_devices import G as g18, infer as read18
+from mmlu_r32s_elements_through_period_3 import G as g19, infer as read19
+from mmlu_r32s_elements_through_period_4 import G as g20, infer as read20
+from mmlu_r32s_elements_through_period_5 import G as g21, infer as read21
+from mmlu_r32s_elements_through_period_6 import G as g22, infer as read22
+from mmlu_r32s_elements_through_period_7 import G as g23, infer as read23
+from mmlu_r32s_head_trunk_muscles import G as g24, infer as read24
+from mmlu_r32s_human_osteology import G as g25, infer as read25
+from mmlu_r32s_igneous_metamorphic_rocks import G as g26, infer as read26
+from mmlu_r32s_lipid_molecular_identities import G as g27, infer as read27
+from mmlu_r32s_lower_limb_muscles import G as g28, infer as read28
+from mmlu_r32s_mammal_species import G as g29, infer as read29
+from mmlu_r32s_metal_oxide_compounds import G as g30, infer as read30
+from mmlu_r32s_mineral_nonsilicate_identities import G as g31, infer as read31
+from mmlu_r32s_mineral_silicate_identities import G as g32, infer as read32
+from mmlu_r32s_musculoskeletal_landmarks import G as g33, infer as read33
+from mmlu_r32s_nucleotide_and_carbohydrate_molecules import G as g34, infer as read34
+from mmlu_r32s_organic_small_molecule_identities import G as g35, infer as read35
+from mmlu_r32s_peripheral_nerve_anatomy import G as g36, infer as read36
+from mmlu_r32s_planetary_satellite_identities import G as g37, infer as read37
+from mmlu_r32s_plant_crop_model_species import G as g38, infer as read38
+from mmlu_r32s_reptile_amphibian_fish_species import G as g39, infer as read39
+from mmlu_r32s_scientific_unit_identities import G as g40, infer as read40
+from mmlu_r32s_upper_limb_muscles import G as g41, infer as read41
+from mmlu_r32s_venous_lymphatic_anatomy import G as g42, infer as read42
+from mmlu_r32x_historiography import G as g43, infer as read43
+from mmlu_r32x_philosophy_language import G as g44, infer as read44
+GRAPHS_R32=(g0,g1,g2,g3,g4,g5,g6,g7,g8,g9,g10,g11,g12,g13,g14,g15,g16,g17,g18,g19,g20,g21,g22,g23,g24,g25,g26,g27,g28,g29,g30,g31,g32,g33,g34,g35,g36,g37,g38,g39,g40,g41,g42,g43,g44,)
+GRAPH_READERS=(read0,read1,read2,read3,read4,read5,read6,read7,read8,read9,read10,read11,read12,read13,read14,read15,read16,read17,read18,read19,read20,read21,read22,read23,read24,read25,read26,read27,read28,read29,read30,read31,read32,read33,read34,read35,read36,read37,read38,read39,read40,read41,read42,read43,read44,)

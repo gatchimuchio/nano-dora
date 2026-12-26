@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Historical method and source criticism."""
+from mmlu_knowledge_relations import KnowledgeGraph,concept_rows
+G=KnowledgeGraph("historiography_method_r32",concept_rows("""
+external criticism of sources~~historical method~establishes authenticity of historical document|assesses provenance date and authorship;detects forgery or later alteration|source genuineness~function=evaluate authenticity of evidence
+internal criticism of sources~~historical method~assesses meaning and reliability of source content|considers bias accuracy and intended audience;tests credibility after authenticity|source credibility~function=evaluate reliability of claims in evidence
+prosopography~~historical method~collective biography of defined historical group|compares shared careers affiliations and social origins;systematic group life histories|collective biographical analysis~function=analyze shared characteristics of historical actors
+microhistory~~historiographical approach~intensive study of small case to illuminate broader structures|local episode or individual closely examined;reconstructs context in fine detail|small scale intensive history~function=investigate larger patterns through bounded cases
+history from below~~historiographical approach~focus on ordinary and marginalized people rather than elites|recover experiences of workers peasants and communities;nonelite actors central|ordinary people's history~function=study historical experience outside elites
+oral history methodology~~historical method~uses recorded interviews as historical evidence|memories and testimony of lived experience;context and memory limitations evaluated|spoken recollections~function=collect and critically assess oral testimony
+material culture history~~historical method~uses physical objects to study past societies|artifacts production and use reveal historical practices;objects as evidence|material evidence~function=interpret social history through artifacts
+comparative historical analysis~~historical method~compares historical cases to investigate causal patterns|similarities and differences across societies;systematic cross-case comparison|historical comparison~function=evaluate alternative historical explanations
+historical periodization~~historical method~organizes past into analytically defined periods|assigns boundaries using historical developments;period categories reflect analytical choices|temporal segmentation~function=structure history into interpretable intervals
+anachronistic interpretation~~historiographical error~attributes concepts from later period to earlier context|projects institutions values or terminology out of time;ignores historical availability|temporal misplacement~function=misrepresent historical context
+presentist interpretation~~historiographical approach~judges past primarily through present assumptions|modern values or categories dominate interpretation;risks obscuring historical meaning|present-centered reading~function=interpret past through present concerns
+teleological history~~historiographical approach~interprets past as progression toward predetermined endpoint|later outcome treated as goal of prior events;retrospective inevitability|goal directed narrative~function=frame past around assumed endpoint
+historical contingency~~historical concept~outcomes depend on particular circumstances and alternatives|events could have differed under changed conditions;rejects necessary historical sequence|noninevitable outcomes~function=recognize dependence of history on conditions
+archival silence~~historical evidence concept~absence or underrepresentation of voices in surviving records|record creation and preservation shaped by power;absence does not prove nonexistence|documentary gaps~function=identify limits of surviving evidence
+paleography~~auxiliary historical discipline~study and deciphering of historical handwriting|letterforms scripts and writing conventions;dates or reads manuscripts|old writing analysis~function=interpret and identify historical handwriting
+diplomatics~~auxiliary historical discipline~examines formal structure and transmission of documents|document form provenance and authenticity;charters and administrative records|documentary form analysis~function=assess authenticity and character of documents
+epigraphy~~auxiliary historical discipline~study of inscriptions on durable materials|deciphering carved or written inscriptions;contextual dating and interpretation|inscription study~function=interpret historical inscriptions
+numismatics~~auxiliary historical discipline~study of coins currency and related objects|iconography minting and circulation as evidence;monetary artifacts|coin study~function=analyze historical monetary objects
+chronicle~~historical source type~record of events in chronological sequence|annalistic narrative ordered by time;may lack explicit causal analysis|chronological historical record~function=record events in temporal order
+historical corroboration~~historical method~independent sources compared to support claim|convergence of separate evidence increases warrant;shared source dependence checked|independent evidence comparison~function=verify historical claim across sources
+"""),())
+infer=G.infer

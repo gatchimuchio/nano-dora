@@ -159,6 +159,18 @@ Ninety-three independent capabilities were added across all fourteen domains wit
 
 The 1,732 new registrations comprise 1,228 concepts and 504 entities, with 2,340 typed relation values and 5,502 combined canonical names. No new same-kind canonical-name or alias collisions were detected. All 196 independent quantitative examples passed solution, option reversal and duplicate-answer abstention checks; all 41 quantitative modules passed the public proof API. All 48 direct new tests passed. The preceding R30 CI passed. Established proof precedence, suspension on conflicts, frozen judgment core, scorer and official cohort are maintained. Actual questions, alternatives and gold are not development inputs. R31 full-cohort accuracy remains unmeasured, and the latest revision is queued without duplicate dispatch.
 
+### Thirteenth wave: all-domain MMLU-Pro expansion (MMLU-r32)
+
+123 independent capabilities were added without waiting for the full-cohort measurement (shared infrastructure and registries excluded).
+
+- 50 quantitative modules, 50 models and 251 calculation paths: integer partitions, continued fractions, distributions, multivariate statistics, graph cuts, finite automata, mechanical/electrical/thermal/fluid engineering, astronomy, chemical balance/equilibrium and measurement, population ecology/genetics, finance/accounting, economics, insurance, social metrics, education and psychometrics. Together with previous models, 236 models with 620 output paths connect to natural-language quantitative projection.
+- 12 humanities/social modules: strategy, financial reporting, labor/public economics, contract/property law, educational clinical psychology, assessment, literary theory and literary works/authorship across world regions. 272 concepts and 710 entities.
+- 31 science/engineering modules: periodic-table elements, inorganic/organic/biological molecules, minerals, bones, muscles, nerves, blood vessels, plants and animals, celestial bodies, computer architecture, logic circuits and databases. 1,218 concepts.
+- Two philosophy/historical-method modules: 42 concepts in philosophy of language, semantics, source criticism and historical analysis.
+- 28 cross-domain capabilities: typed directed paths and inverse joins, exact subject identity, paired roles, common taxonomy, scoped claims and date comparisons, prose propositional logic, necessary/sufficient conditions, countermodels, argument patterns, quantified finite interpretations, sets, relations, order, bijections, model counting, normal forms, absolute versus differential temperatures, dimensioned comparisons and rounding, multi-sentence, ordered-field and goal-first quantitative compilation.
+
+The 2,242 new registrations comprise 1,532 concepts and 710 entities, with 3,161 typed relation values and 7,744 combined canonical names. No new same-kind canonical-name or alias collisions were detected. All 253 independent quantitative examples passed the integrated registry; all 50 modules passed public proof issuance, verification and observation. All 45 knowledge graphs passed representative public proof checks; 42 independent cross-domain examples passed direct and public proof checks. All 60 direct new tests passed. Previous R31 CI succeeded. The frozen judgment core, scorer and official cohort are unchanged; actual benchmark questions, alternatives and gold are not development inputs. R32 full-cohort accuracy is unmeasured. Ongoing measurements are not duplicated.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |
