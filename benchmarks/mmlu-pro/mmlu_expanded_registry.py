@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Added capability registry; applicable observations must agree."""
 import re
+from mmlu_r29_registry import infer as infer_r29
+from mmlu_statement_models import infer as _legacy_statement_model
 from mmlu_managerial_costs import infer as infer_managerial_costs
 from mmlu_financial_risk_metrics import infer as infer_financial_risk_metrics
 from mmlu_industrial_organization import infer as infer_industrial_organization
@@ -44,6 +46,9 @@ _NUMERIC=(infer_managerial_costs, infer_financial_risk_metrics, infer_industrial
 _CONCEPTUAL=(infer_legal_adjudication, infer_legal_relationships, infer_development_learning, infer_sociological_mechanisms, infer_epistemology_metaphysics, infer_political_institutions, infer_relational_semantics, infer_education_concepts, infer_organizational_concepts, infer_biological_concepts, infer_computing_concepts, infer_chemical_physical_concepts, infer_development_behavior_concepts, infer_event_roles, infer_earth_environment_concepts, infer_economic_financial_concepts, infer_population_health_concepts, infer_measurement_methods_concepts,)
 
 def infer(question,choices,*,numeric_only=False):
+    # Do not reintroduce an established statement proof through the new
+    # accounting modules, even when this registry is evaluated in isolation.
+    if _legacy_statement_model(question,choices) is not None:return None
     matches=[]
     for solve in (*_NUMERIC,*(() if numeric_only else _CONCEPTUAL),infer_scientific_models):
         try:
@@ -54,5 +59,6 @@ def infer(question,choices,*,numeric_only=False):
             if len(p)!=4 or type(p[0]) is not int or not 0<=p[0]<len(choices):
                 return None
             matches.append(p)
-    if not matches or len({p[0] for p in matches})!=1:return None
+    if not matches:return infer_r29(question,choices,numeric_only=numeric_only)
+    if len({p[0] for p in matches})!=1:return None
     return matches[0]

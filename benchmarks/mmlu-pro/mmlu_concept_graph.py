@@ -8,6 +8,7 @@ identification in either direction.  Missing, negated, or ambiguous facts
 never become positive evidence.  Unknown facts are not assumed false.
 """
 from dataclasses import dataclass
+from functools import lru_cache
 import re
 from mmlu_model_support import clean
 
@@ -38,13 +39,18 @@ def concept(name, aliases="", parents="", features="", facts=""):
 # diagnostic mechanism. Explicit negative expressions in a declared criterion
 # (e.g. no oxygen) remain available, because their polarity is represented.
 _BLOCK=re.compile(r"\b(?:not|never|no|none|neither|nor|except|false|incorrect|hypothetically|rather than being|unlike|unless|didnt|doesnt|isnt|arent|wasnt|werent|could have|might have|would have)\b")
+@lru_cache(maxsize=32768)
+def _feature_pattern(phrase):
+    # Cache only declaration text, never benchmark inputs or decisions.
+    return re.compile(r"(?<![\w-])"+re.escape(phrase)+r"(?![\w-])")
+
 def _match(desc, c):
     desc=_normal(desc)
     matches=[]
     for group in c.criteria:
         hit=None
         for phrase in sorted(group,key=len,reverse=True):
-            m=re.search(r"(?<![\w-])"+re.escape(phrase)+r"(?![\w-])",desc)
+            m=_feature_pattern(phrase).search(desc)
             if m:hit=m;break
         if not hit:return None
         matches.append(hit.group())
@@ -52,7 +58,7 @@ def _match(desc, c):
     if len(set(matches))!=len(matches):return None
     visible=desc
     for phrase in sorted(matches,key=len,reverse=True):
-        visible=re.sub(r"(?<![\w-])"+re.escape(phrase)+r"(?![\w-])"," ",visible)
+        visible=_feature_pattern(phrase).sub(" ",visible)
     if _BLOCK.search(visible):return None
     return tuple(matches)
 

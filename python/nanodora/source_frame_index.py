@@ -8,7 +8,7 @@ only immutable source parses, not questions, candidates or decisions.
 from collections import OrderedDict
 from dataclasses import dataclass
 from threading import RLock
-from . import chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,reference_order_memory,source_quantity_aggregation,source_feature_memory,source_causal_path,source_affine_memory,source_feature_contrast,source_rule_chain,source_quantified_taxonomy,source_class_property
+from . import chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,reference_order_memory,source_quantity_aggregation,source_feature_memory,source_causal_path,source_affine_memory,source_feature_contrast,source_rule_chain,source_quantified_taxonomy,source_class_property,source_role_memory,source_role_join
 from .reasoning_memory import unscoped
 
 _MODULES={"chronology":chronology_memory,"taxonomy":taxonomy_memory,
@@ -19,7 +19,8 @@ _MODULES={"chronology":chronology_memory,"taxonomy":taxonomy_memory,
           "causal":source_causal_path,"causal-inverse":source_causal_path,
           "affine":source_affine_memory,"affine-inverse":source_affine_memory,
           "quantified-class":source_quantified_taxonomy,"quantified-class-inverse":source_quantified_taxonomy,
-          "class-property":source_class_property,"class-property-inverse":source_class_property}
+          "class-property":source_class_property,"class-property-inverse":source_class_property,
+          "role-value":source_role_memory,"role-value-inverse":source_role_memory}
 
 
 @dataclass(frozen=True)
@@ -53,6 +54,13 @@ def projections(module,request):
         return tuple(dict.fromkeys((
             *(Projection("class-property",s,"class-property") for s,_ in request.alternatives),
             *(Projection("class-property-inverse",f.object,"class-property") for _,fs in request.alternatives for f in fs))))
+    if module is source_role_memory:
+        if request.mode=="role-statement":
+            return tuple(dict.fromkeys(Projection("role-value",request.topic,r) for r,b,p in request.constraints))
+        route="role-value-inverse" if request.mode=="role-inverse" else "role-value"
+        return (Projection(route,request.topic,request.relation),)
+    if module is source_role_join:
+        return tuple(Projection("role-value-inverse",b,r) for r,b,p in request.constraints)
     if module is source_feature_contrast:
         return tuple(Projection("feature",s,r) for s in request.subjects
                      for r in sorted({f.relation for fs in request.choices for f in fs}))
@@ -89,6 +97,8 @@ def key(route,row):
         return (row.subject if route=="quantified-class" else row.object),"quantified-class"
     if route in {"class-property","class-property-inverse"}:
         return (row.subject if route=="class-property" else row.object),"class-property"
+    if route in {"role-value","role-value-inverse"}:
+        return (row.subject if route=="role-value" else row.object),row.relation
     if route in {"affine","affine-inverse"}:
         if isinstance(row,quantity_comparison_memory.Observation):
             return row.subject,row.attribute

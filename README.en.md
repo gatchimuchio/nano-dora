@@ -125,6 +125,18 @@ Synthetic tests and public API/proof verification have been carried out. Waves s
 
 Thirty-six added capability paths, plus three support files. Independent synthetic fixtures cover reversed choices, duplicates, missing or contradictory conditions, public API and specialist proof verification. Established specialist proofs retain precedence. The frozen judgment core, official inputs and scorer are unchanged; evaluation questions, alternatives and gold were not used in development. Conflicting new observations suspend. Fresh full-cohort scores remain pending until measurement completes.
 
+### Tenth wave: continued focused MMLU-Pro expansion (MMLU-r29)
+
+Fifty-four capability paths were implemented while the preceding full-cohort measurement continues without interruption or duplicate dispatch.
+
+- Eighteen quantitative/computational modules: weighted graphs, finite automata, modular arithmetic, linear algebra, error-correcting and Huffman codes, sampling distributions, actuarial models, signal transforms, control systems, relational queries, network protocols, statistical diagnostics, dynamic programming, capital budgets, joint distributions, fault trees and piecewise rates.
+- Ten humanities/social modules: world history, literature, art, geography, religion, linguistic structure, international law, philosophy, society/anthropology and political economy. 538 concepts, 358 entities and 810 typed relation keys.
+- Sixteen scientific/engineering modules: human anatomy, cardiorespiratory, endocrine/renal, neural/sensory, immunology/blood, metabolism, molecular genetics, plants, ecology, geology, materials, analytical chemistry, digestive/nutrition, pharmacological principles, instrumentation/control and astronomy. 619 concepts and 859 typed relationships. Pharmacology and nutrition are restricted to foundational educational concepts.
+- Eight natural-prose and compositional capabilities: subject- and unit-preserving record projection, morphological concept/typed relation inference, explicit statement truth, quantified and propositional reasoning, simultaneous story equations, comparative order and interval relations. The composed ontology references 1,555 names across 36 registered graphs; ambiguous identical labels are excluded from cross-domain joins.
+- Two independent-source capabilities: directed function/product/input/location/component/target relations, and multi-relation joins on a fixed common subject across sources. Explicit negation, contradiction, absence and direction remain distinct.
+
+The 1,515 new knowledge registrations comprise 1,157 concepts and 358 entities (including overlap with earlier registrations). All 121 independent quantitative cases passed the common proof API. The four overlapping accounting proof-route regressions found in the ninth wave were repaired; 621 MMLU-related regression tests passed at the intermediate integration stage. Final added capabilities were tested independently. Established proofs, frozen judgment core, scorer and official cohort retain precedence and identity; benchmark questions, alternatives and gold were not used in development. Current full-cohort scores remain pending until measurement finishes. The latest revision will be dispatched after the [preceding run](https://github.com/gatchimuchio/nano-dora/actions/runs/51950796974) completes.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |
