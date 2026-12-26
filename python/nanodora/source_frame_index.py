@@ -8,12 +8,13 @@ only immutable source parses, not questions, candidates or decisions.
 from collections import OrderedDict
 from dataclasses import dataclass
 from threading import RLock
-from . import chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory
+from . import chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,reference_order_memory,source_quantity_aggregation
 from .reasoning_memory import unscoped
 
 _MODULES={"chronology":chronology_memory,"taxonomy":taxonomy_memory,
           "quantity":quantity_comparison_memory,"condition":conditional_classification,
-          "relation-path":relation_path_memory,"relation-path-inverse":relation_path_memory}
+          "relation-path":relation_path_memory,"relation-path-inverse":relation_path_memory,
+          "order":reference_order_memory,"order-inverse":reference_order_memory}
 
 
 @dataclass(frozen=True)
@@ -32,6 +33,12 @@ def projections(module,request):
         return tuple(Projection("quantity",s,request.attribute) for s in sorted(request.subjects))
     if module is conditional_classification:
         return (Projection("condition",request.category,"classification"),)
+    if module is source_quantity_aggregation:
+        return tuple(Projection("quantity",s,a) for s,a in request.slots)
+    if module is reference_order_memory:
+        inverse=request.inverse if request.mode=="relative-order" else not request.inverse
+        return tuple(Projection("order-inverse" if inverse else "order",s,request.relation)
+                     for s in request.subjects)
     if module is relation_constraint_memory:
         return tuple(Projection("relation-path-inverse" if c.step.inverse else "relation-path",c.anchor,c.step.relation)
                      for c in request.constraints)
@@ -50,9 +57,9 @@ def key(route,row):
         return row.subject,row.attribute
     if route=="condition":
         return row.category,"classification"
-    if route=="relation-path":
+    if route in {"relation-path","order"}:
         return row.subject,row.relation
-    if route=="relation-path-inverse":
+    if route in {"relation-path-inverse","order-inverse"}:
         return row.object,row.relation
     raise ValueError("unknown frame route")
 

@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Reference-bound chronological, categorical and quantitative reasoning."""
-from . import chronology_memory, taxonomy_memory, quantity_comparison_memory, conditional_classification, relation_path_memory, relation_constraint_memory
+from . import chronology_memory, taxonomy_memory, quantity_comparison_memory, conditional_classification, relation_path_memory, relation_constraint_memory, reference_order_memory, source_quantity_aggregation
 from .reasoning_memory import unscoped
 
-MODULES=(chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory)
+MODULES=(chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,source_quantity_aggregation)
 
 
 class 資料比較作用:
@@ -19,7 +19,7 @@ class 資料比較作用:
         # request shapes participate. The exact date grammar has priority.
         if len(parsed)==1 or parsed and parsed[0][0] is chronology_memory:
             self.module,self.request=parsed[0]
-        elif parsed and parsed[-1][0] is relation_constraint_memory:
+        elif parsed and parsed[-1][0] in (relation_constraint_memory,source_quantity_aggregation):
             self.module,self.request=parsed[-1]
         elif parsed and parsed[-1][0] is relation_path_memory and len(parsed[-1][1].steps)>1:
             self.module,self.request=parsed[-1]
@@ -27,6 +27,9 @@ class 資料比較作用:
             self.module,self.request=parsed[0]
         else:
             self.module=self.request=None
+        self.order_request=reference_order_memory.request(question,self.choices)
+        if self.module is None and self.order_request is not None:
+            self.module,self.request=reference_order_memory,self.order_request
         self.rows={}
         self.previous=()
         self.path_asked=set()
@@ -42,6 +45,10 @@ class 資料比較作用:
         req=self.request
         if self.module is chronology_memory and req.mode in {"first","last"}:
             return tuple(s+" event date" for s in sorted(req.targets))
+        if self.module is source_quantity_aggregation:
+            return tuple(s+" "+a for s,a in req.slots)
+        if self.module is reference_order_memory and len(req.subjects)>1:
+            return tuple(s+" "+req.relation for s in sorted(req.subjects))
         if self.module is quantity_comparison_memory and len(req.subjects)>1:
             return tuple(s+" "+req.attribute for s in sorted(req.subjects))
         return (req.query,)
@@ -53,24 +60,16 @@ class 資料比較作用:
         refs=dict(self.records)
         if self.session:
             refs.update(self.session.records_by_id)
-        for k,r in refs.items():
-            if k not in self.rows:
-                self.rows[k]=tuple(self.module.parse(k,r.内容)) if unscoped(r) else ()
-        observations=tuple(o for k in refs for o in self.rows[k])
-        full=self.module.select(self.request,observations)
-        if full is None:
-            if self.session and self.module in (relation_path_memory,relation_constraint_memory) and not self.session.config.外部通信:
-                from .source_frame_index import Projection, projections
-                self.path_asked.update(projections(self.module,self.request))
-                for node,rel,inverse in self.module.missing(self.request,observations):
-                    projection=Projection("relation-path-inverse" if inverse else "relation-path",node,rel)
-                    if projection not in self.path_asked:
-                        self.session.frame_projections.append(projection)
-                        self.path_asked.add(projection)
-            return {}
         active={r.識別子 for r in context.参照状態 if r.証拠利用可}&set(refs)
-        local=self.module.select(self.request,tuple(o for k in active for o in self.rows[k]))
-        if not local or local[0]!=full[0]:
+        module,req=self.module,self.request
+        full,local=self._route(module,req,refs,active)
+        if full is None and self.order_request is not None and module is quantity_comparison_memory:
+            # Explicit order chains complement incomplete numerical comparisons;
+            # the order reader also checks every observed numeric value.
+            module,req=reference_order_memory,self.order_request
+            self._schedule(module,req,projections_only=True)
+            full,local=self._route(module,req,refs,active)
+        if not full or not local or local[0]!=full[0]:
             return {}
         # Retain established typed proof precedence. A newly added module
         # cannot replace a fact, relation or calculation already observed by
@@ -78,7 +77,40 @@ class 資料比較作用:
         if any(a.評価群(context,candidates) for a in self.previous):
             return {}
         i,witnesses=local
-        trace=(f"module={self.module.__name__}; operation={self.request.mode}",
+        trace=(f"module={module.__name__}; operation={req.mode}",
                *(f"{w.source}: {w.span}" for w in witnesses))
         return {cid:関係寄与(self.名称,1,trace) for cid,c in candidates
                 if c.証拠利用可 and c.表層==self.choices[i]}
+
+
+    def _schedule(self,module,req,observations=(),projections_only=False):
+        if not self.session or self.session.config.外部通信:
+            return
+        if module not in (relation_path_memory,relation_constraint_memory,reference_order_memory):
+            return
+        from .source_frame_index import Projection, projections
+        pending=tuple(projections(module,req))
+        if module is self.module:
+            self.path_asked.update(pending)
+            pending=()
+        if not projections_only:
+            base="order" if module is reference_order_memory else "relation-path"
+            pending+=tuple(Projection(base+"-inverse" if inverse else base,node,rel)
+                           for node,rel,inverse in module.missing(req,observations))
+        for projection in pending:
+            if projection not in self.path_asked:
+                self.session.frame_projections.append(projection)
+                self.path_asked.add(projection)
+
+    def _route(self,module,req,refs,active):
+        for k,r in refs.items():
+            key=module,k
+            if key not in self.rows:
+                self.rows[key]=tuple(module.parse(k,r.内容)) if unscoped(r) else ()
+        observations=tuple(o for k in refs for o in self.rows[module,k])
+        full=module.select(req,observations)
+        if full is None:
+            self._schedule(module,req,observations)
+            return None,None
+        local=module.select(req,tuple(o for k in active for o in self.rows[module,k]))
+        return full,local

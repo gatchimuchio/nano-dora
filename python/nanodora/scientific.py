@@ -128,7 +128,16 @@ from .qualitative_biochemical_models import find_qualitative_biochemical_models
 from .qualitative_equilibrium_models import find_qualitative_equilibrium_models
 from .scientific_prose_adapter import find_scientific_prose_adapter
 
-VERSION = "science-6r23"
+from .advanced_dynamics_models import find_advanced_dynamics_models
+from .electromagnetic_material_models import find_electromagnetic_material_models
+from .qualitative_physics_models import find_qualitative_physics_models
+from .finite_math_models import find_finite_math_models
+from .coding_sequence_observation_models import find_coding_sequence_observation_models
+from .physiological_balance_models import find_physiological_balance_models
+from .metabolic_energy_models import find_metabolic_energy_models
+from .organic_formula_transform_models import find_organic_formula_transform_models
+
+VERSION = "science-6r24"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -598,10 +607,22 @@ class ScientificCore(HDS駆動コア):
                                 verify_order=True)
         if previous is not None:
             return previous
-        return _expansion_proof(question, choices,
+        previous = _expansion_proof(question, choices,
                                 readers=((find_qualitative_biochemical_models, "qualitative-biochemical-models"),
                                          (find_qualitative_equilibrium_models, "qualitative-equilibrium-models"),
                                          (find_scientific_prose_adapter, "scientific-prose-adapter")),
+                                verify_order=True)
+        if previous is not None:
+            return previous
+        return _expansion_proof(question, choices,
+                                readers=((find_advanced_dynamics_models, "advanced-dynamics-models"),
+                                         (find_electromagnetic_material_models, "electromagnetic-material-models"),
+                                         (find_qualitative_physics_models, "qualitative-physics-models"),
+                                         (find_finite_math_models, "finite-math-models"),
+                                         (find_coding_sequence_observation_models, "coding-sequence-observation-models"),
+                                         (find_physiological_balance_models, "physiological-balance-models"),
+                                         (find_metabolic_energy_models, "metabolic-energy-models"),
+                                         (find_organic_formula_transform_models, "organic-formula-transform-models")),
                                 verify_order=True)
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):

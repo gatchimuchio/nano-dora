@@ -166,6 +166,11 @@ class 論理記憶作用:
     def __init__(self,question,candidates,supplied,session):
         self.question=question
         self.request=request(question,candidates)
+        from . import classical_logic_memory
+        self.classical_request=classical_logic_memory.request(question,candidates)
+        self.classical_choices=tuple(candidates)
+        self.classical_cache={}
+        self.classical_results={}
         self.supplied={r.識別子:r for r in supplied}
         self.session=session
         self.cache={}
@@ -173,19 +178,24 @@ class 論理記憶作用:
 
     @property
     def applicable(self):
-        return self.request is not None
+        return self.request is not None or self.classical_request is not None
 
     def 評価群(self,context,candidates):
         from .reasoning_memory import unscoped
         from minidora.模型 import 関係寄与
         if not self.applicable or context.現在.表層!=self.question:
             return {}
-        hypotheses,facts,rules=self.request
         refs=dict(self.supplied)
         if self.session:
             refs.update(self.session.records_by_id)
         active={r.識別子 for r in context.参照状態 if r.証拠利用可}
         signature=tuple(refs)
+        if signature!=getattr(self,"signature",None):
+            self.classical_results.clear()
+        if self.request is None:
+            self.signature=signature
+            return self._classical(refs,active,candidates)
+        hypotheses,facts,rules=self.request
         if signature!=getattr(self,"signature",None):
             self.signature=signature
             self.closures.clear()
@@ -201,7 +211,10 @@ class 論理記憶作用:
                 self.closures[scope]=LogicMemory(fs,rs).close()
             return self.closures[scope]
         complete=close(tuple(refs))
-        if sum(p in complete for p in hypotheses)!=1:
+        count=sum(p in complete for p in hypotheses)
+        if count==0:
+            return self._classical(refs,active,candidates)
+        if count!=1:
             return {}
         current=close(tuple(rid for rid in refs if rid in active))
         out={}
@@ -210,3 +223,31 @@ class 論理記憶作用:
             if p in complete and p in current and c.証拠利用可:
                 out[cid]=関係寄与(self.名称,1,tuple(f"{e.source}: {e.span}" for e in current[p]))
         return out
+
+
+    def _classical(self,refs,active,candidates):
+        from . import classical_logic_memory as cl
+        from .reasoning_memory import unscoped
+        from minidora.模型 import 関係寄与
+        req=self.classical_request
+        if req is None:
+            return {}
+        for rid,r in refs.items():
+            if rid not in self.classical_cache:
+                self.classical_cache[rid]=(cl.parse_text(rid,r.内容) or ()) if unscoped(r) else ()
+        def conclude(scope):
+            if scope not in self.classical_results:
+                rows=tuple(p for rid in scope for p in self.classical_cache[rid])
+                self.classical_results[scope]=cl.select(req,rows)
+            return self.classical_results[scope]
+        full=conclude(tuple(refs))
+        if not full:
+            return {}
+        local=conclude(tuple(rid for rid in refs if rid in active))
+        if not local or local[0]!=full[0]:
+            return {}
+        i,witnesses=local
+        trace=("classical entailment: premise satisfiable; negated conclusion unsatisfiable",
+               *(f"{w.source}: {w.span}" for w in witnesses))
+        return {cid:関係寄与(self.名称,1,trace) for cid,c in candidates
+                if c.証拠利用可 and c.表層==self.classical_choices[i]}

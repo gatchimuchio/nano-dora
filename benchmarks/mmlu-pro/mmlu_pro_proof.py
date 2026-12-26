@@ -94,6 +94,11 @@ from mmlu_decision_models import infer as infer_decision_models
 from mmlu_quantified_reasoning import infer as infer_quantified_reasoning
 from mmlu_ordered_constraints import infer as infer_ordered_constraints
 from mmlu_set_population import infer as infer_set_population
+from mmlu_condition_entailment import infer as infer_condition_entailment
+from mmlu_causal_graph import infer as infer_causal_graph
+from mmlu_policy_rules import infer as infer_policy_rules
+from mmlu_research_designs import infer as infer_research_designs
+from mmlu_workflow_capacity import infer as infer_workflow_capacity
 
 
 VERSION = "mmlu-pro-proof-v5-capabilities"
@@ -1173,6 +1178,9 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
                                 if (p := solver(question, normalized_choices)) is not None]
             if not observations:
                 observations = [p for solver in (infer_ordered_constraints, infer_set_population)
+                                if (p := solver(question, normalized_choices)) is not None]
+            if not observations:
+                observations = [p for solver in (infer_condition_entailment, infer_causal_graph, infer_policy_rules, infer_research_designs, infer_workflow_capacity)
                                 if (p := solver(question, normalized_choices)) is not None]
             if len(observations) != 1:
                 return None

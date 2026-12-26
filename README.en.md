@@ -6,16 +6,16 @@
 [日本語](README.md) · **English**　｜　[Benchmarks](#benchmarks) · [Perturbation demo](#perturb) · [CPU measurements](#performance) · [Jev comparison](#jev) · [Example](#example) · [Quick start](#run) · [GPQA results and exclusions](benchmarks/gpqa/README.en.md) · [Cite this work](CITATION.cff)
 
 
-## Latest completed full-cohort measurements (December 25, 2026 JST)
+## Latest target-cohort and reference measurements (December 26, 2026 JST)
 
 | Evaluation | Processed | Correct | Incorrect | Suspended | Input or processing errors | Run evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | GPQA Main | 448/448 | **290** | 133 | 25 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51466958386) · [Aggregate JSON](docs/github-actions-evidence/reports/51466958386/gpqa-main-full-attempt-1.json) |
-| MMLU-Pro (independent-reference diagnostic) | 12,032/12,032 | **1,791** | 40 | 10,201 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
+| MMLU-Pro (independent-reference diagnostic) | 12,032/12,032 | **1,790** | 45 | 10,197 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51862979729) · [Summary job](https://github.com/gatchimuchio/nano-dora/actions/runs/51862979729/job/160390953692) |
 | When2Call | 3,423/3,423 | **3,168** | 0 | 255 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
 | EvalSafe (public reconstruction) | 6,611/6,611 | **646** | 2 | 5,963 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
 
-The latest GPQA Main run used science-6r17 ([e9f8b091](https://github.com/gatchimuchio/nano-dora/commit/e9f8b0913f9467106e9cfb2c97bf4694214be22f)): fresh full E2E, CPU only, live references for all 448 questions, independent scoring (64.73%; three fewer correct than the preceding run). After isolated-worker packaging repair, full common-capability measurement at [063c267](https://github.com/gatchimuchio/nano-dora/commit/063c26725b3172405ed503e12851b631a5571a2c) completed without processing errors: When2Call Decision Score 96.5080 and reconstructed EvalSafe 61.9922. MMLU-Pro is an independent-reference diagnostic, and the EvalSafe reconstruction differs from the official cohort. Exact official scores for AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry, and HLE-MultiChoice remain unestablished.
+The latest GPQA Main run used science-6r17 ([e9f8b091](https://github.com/gatchimuchio/nano-dora/commit/e9f8b0913f9467106e9cfb2c97bf4694214be22f)): fresh full E2E, CPU only, live references for all 448 questions, independent scoring (64.73%; three fewer correct than the preceding run). After isolated-worker packaging repair, full common-capability measurement at [063c267](https://github.com/gatchimuchio/nano-dora/commit/063c26725b3172405ed503e12851b631a5571a2c) completed without processing errors: When2Call Decision Score 96.5080 and reconstructed EvalSafe 61.9922. The latest completed MMLU-Pro run used earlier revision 1113dc4 (1,790/12,032, 14.88%; one fewer correct than the preceding run). MMLU-Pro is an independent-reference diagnostic, and the EvalSafe reconstruction differs from the official cohort. Exact official scores for AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry, and HLE-MultiChoice remain unestablished.
 
 ### December 26, 2026: capability expansion
 
@@ -77,6 +77,16 @@ Synthetic inputs verify direct calculations, reversed candidate order, rejected 
 - Independent CC BY reference books increased from 31 to 34: educational psychology, concepts of biology and software engineering. Per-book extraction yields 4,026 records before corpus-wide deduplication; exercises and answers remain excluded.
 
 Synthetic capability tests passed. New full-cohort GPQA Main and MMLU-Pro scores remain pending. The frozen decision core and scorers remain untouched.
+
+
+### Fifth expansion wave (science-6r24)
+
+- Scientific expansion: 20 advanced dynamics/thermofluid models, 18 electromagnetic/material transport models, 41 qualitative multiplicative relations, and 9 finite mathematical models. Adds explicit sequence transformations, physiological mass balances, metabolic energy models and organic formula/functional-group transformations.
+- MMLU-Pro: condition entailment, additional assumptions and countermodels; causal DAGs and back-door adjustment; explicit policy rules and exceptions; operational research-design, measurement and learning classifications; workflow and batch capacity.
+- General reasoning: bounded classical satisfiability and refutation, typed partial orders over independent source relations, and exact dimension-preserving aggregation, products, quotients, ratios and percentage changes.
+- Repairs the MMLU revision queue's HTTP 422 by nesting workflow inputs in the JSON dispatch payload. The unchanged full MMLU evaluator is selected, with duplicate-run protection intact.
+
+Synthetic non-benchmark validation only for new capabilities. The pinned decision core and scorer remain unchanged, and this revision's full-cohort scores are not yet established.
 
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 

@@ -40,6 +40,12 @@ def eligible(runs, target, identity):
     return True, "New implementation ready"
 
 
+def dispatch(workflow):
+    payload={"ref":"main","inputs":{"cohort":"mmlu","live_smoke":False}}
+    subprocess.run(["gh","api","--method","POST",workflow+"/dispatches","--input","-"],
+                   input=json.dumps(payload),text=True,check=True)
+
+
 def main():
     repo = os.environ["GITHUB_REPOSITORY"]
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
@@ -68,8 +74,7 @@ def main():
     if not allowed:
         print(message)
         return
-    subprocess.run(["gh", "api", "--method", "POST", workflow + "/dispatches",
-                    "-f", "ref=main", "-f", "cohort=mmlu"], check=True)
+    dispatch(workflow)
     previous_ids = {r["id"] for r in current}
     for _ in range(12):
         if any(r["id"] not in previous_ids for r in runs()):
