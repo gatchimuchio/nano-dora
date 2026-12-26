@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Typed Java stream operation definitions and properties."""
+from mmlu_r30s_common import make_graph
+G=make_graph("java_stream_pipeline_operations_r37", """
+java stream filter^^Java stream operation^retains elements whose predicate evaluates true;performs lazy selection within a stream pipeline^characteristic=retains elements whose predicate evaluates true;function=performs lazy selection within a stream pipeline
+java stream map^^Java stream operation^applies a mapping function to each element;produces one transformed value for each input value^characteristic=applies a mapping function to each element;function=produces one transformed value for each input value
+java stream flatmap^^Java stream operation^maps elements to streams and flattens their contents;combines nested sequences into a single stream^characteristic=maps elements to streams and flattens their contents;function=combines nested sequences into a single stream
+java stream distinct^^Java stream operation^eliminates elements equal under object equality;provides duplicate removal as stateful intermediate operation^characteristic=eliminates elements equal under object equality;function=provides duplicate removal as stateful intermediate operation
+java stream sorted^^Java stream operation^orders elements by natural ordering or supplied comparator;creates a sorted intermediate stream^characteristic=orders elements by natural ordering or supplied comparator;function=creates a sorted intermediate stream
+java stream peek^^Java stream operation^invokes an action on each traversed element;supports observation of pipeline elements during traversal^characteristic=invokes an action on each traversed element;function=supports observation of pipeline elements during traversal
+java stream limit^^Java stream operation^truncates the stream after a maximum element count;provides short circuiting prefix selection^characteristic=truncates the stream after a maximum element count;function=provides short circuiting prefix selection
+java stream skip^^Java stream operation^omits a specified number of initial elements;exposes stream suffix after initial positions^characteristic=omits a specified number of initial elements;function=exposes stream suffix after initial positions
+java stream takewhile^^Java stream operation^retains longest matching prefix in ordered stream;ceases inclusion upon first predicate failure^characteristic=retains longest matching prefix in ordered stream;function=ceases inclusion upon first predicate failure
+java stream dropwhile^^Java stream operation^removes longest matching prefix in ordered stream;retains suffix from first predicate failure^characteristic=removes longest matching prefix in ordered stream;function=retains suffix from first predicate failure
+java stream anymatch^^Java stream operation^tests existential predicate satisfaction;can terminate on the first matching element^characteristic=tests existential predicate satisfaction;function=can terminate on the first matching element
+java stream allmatch^^Java stream operation^tests universal predicate satisfaction;can terminate on the first counterexample^characteristic=tests universal predicate satisfaction;function=can terminate on the first counterexample
+java stream nonematch^^Java stream operation^tests absence of predicate satisfying elements;can terminate when any element satisfies predicate^characteristic=tests absence of predicate satisfying elements;function=can terminate when any element satisfies predicate
+java stream findfirst^^Java stream operation^returns first element in encounter order as optional;selects ordered leading element with short circuiting^characteristic=returns first element in encounter order as optional;function=selects ordered leading element with short circuiting
+java stream findany^^Java stream operation^returns an optional arbitrary element;permits flexible element selection in parallel execution^characteristic=returns an optional arbitrary element;function=permits flexible element selection in parallel execution
+java stream reduce^^Java stream operation^combines stream elements using associative accumulation;forms aggregate from repeated reduction operator^characteristic=combines stream elements using associative accumulation;function=forms aggregate from repeated reduction operator
+java stream collect^^Java stream operation^performs mutable reduction with collector or supplied functions;accumulates elements into result container^characteristic=performs mutable reduction with collector or supplied functions;function=accumulates elements into result container
+java stream toarray^^Java stream operation^materializes contents into array;converts stream traversal results to indexed storage^characteristic=materializes contents into array;function=converts stream traversal results to indexed storage
+""")
+infer=G.infer

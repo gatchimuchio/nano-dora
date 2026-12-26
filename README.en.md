@@ -221,6 +221,19 @@ Added 346 capability paths without waiting for full-cohort measurement (120 quan
 
 Passed direct tests for 120 models and 516 outputs, 61,920 interaction checks, public API tests for 12 models in two forms, direct checks of all new registrations (including intentional abstention), seven science and 28 interim humanities public representatives, two taxonomy/alias-identity regressions, 101 independent cross-domain direct/public cases, 29 abstention cases and 23 frozen C11 decision-core tests. Discovered 2,539 Python tests across eight unchanged partitions. R35 research CI and measurement queue succeeded. Frozen decision core, scorer, cohort and test partitioning unchanged. Actual benchmark questions, alternatives and gold were not used in development; no duplicate run submitted. R36 full-cohort score is unmeasured.
 
+### Eighteenth wave: all-domain MMLU-Pro expansion (MMLU-r37)
+
+Added 362 capability paths without waiting for full-cohort measurement (96 quantitative modules, 152 knowledge graphs and 114 cross-domain paths, excluding shared foundations and registries).
+
+- 96 independent quantitative models and 390 outputs, with 24 models each in mathematics/statistics/computing, physics/engineering, chemistry/life/medical statistics, and economics/business/psychology/social sciences. Natural-language compiler totals: 688 models and 2,722 outputs.
+- 75 humanities/social graphs: 489 concepts, 501 entities and 1,491 typed relationship values covering law, economics, business, psychology, philosophy, history, politics, literature, arts, culture and language.
+- 65 science/engineering graphs: 1,054 concepts and 2,108 typed relationship values; 12 supplemental mathematics/statistics/computing graphs: 252 concepts and 504 relationship values. Added 165 standard-name and actual API-spelling aliases.
+- 114 cross-domain paths (67 new readers, 47 connections of established capabilities): Dung argumentation semantics, factorial experiments, formal concept lattices, capacity-constrained Petri nets, positive Datalog recursion, rough sets, Dempster-Shafer belief functions, fuzzy sets, structured model sections, counterfactual and relative inputs, comparisons, missing-field inference, semantic distinctions and shared roles. Overinclusive graph dispatch and explicit relation indices do not replace evidence.
+
+2,296 registrations (1,795 concepts and 501 entities), 4,103 typed relationship values, 1,795 taxonomy links, 21,448 cumulative canonical names, zero new normalized name/alias collisions. Passed 96 quantitative direct tests covering 390 outputs; 223,080 new/old solver interaction checks; four quantitative representatives in two forms; all knowledge registration direct checks; 165 aliases in both directions and duplicate abstention; six science and four humanities public representatives; 80 positive cross-domain cases, 28 abstentions and six structural property tests; eleven cross-domain and three alias public representatives; and 23 frozen C11 decision-core tests. R35/R36 cross-domain regression checks passed.
+
+R36 measurement queue succeeded; research CI had eight successful jobs and one cancelled job. R37 adjusts research-test placement weights for graph representative workloads while retaining eight partitions, complete coverage and module fixtures. Discovered all 2,667 Python tests. Frozen decision core, scorer and official cohort unchanged. Actual benchmark questions, alternatives and gold not used in development; no duplicate official run submitted. R37 full-cohort score is unmeasured. Direct knowledge tests check declared facts against inference behavior; they do not constitute exhaustive external-source review or proof of arbitrary-language perfect accuracy.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |

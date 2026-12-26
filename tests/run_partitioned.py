@@ -29,6 +29,16 @@ def weight(name,tests):
     # Integration modules do repeated independent proof recomputation;
     # test-method count alone severely underestimates these suites.
     overhead=240 if "integration" in name else 30 if "proof" in name else 0
+    # A graph representative method may invoke the proof/verify/specialist
+    # pipeline for every graph. Use the declared graph inventory rather than
+    # treating the complete method as one inexpensive test. This changes only
+    # placement; module fixtures, eligibility, and exact multiset are unchanged.
+    public=any("public" in t.id().rsplit(".",1)[-1] and "representative" in t.id().rsplit(".",1)[-1] for t in tests)
+    if public:
+        mod=sys.modules.get(name)
+        inventory=vars(mod).get("GRAPHS",()) if mod is not None else ()
+        n=len(inventory) if isinstance(inventory,(tuple,list)) else 0
+        overhead=max(overhead,4*n,80)
     return len(tests)+overhead
 
 def partition(suite,shards):

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Typed astronomical measurement concept definitions and properties."""
+from mmlu_r30s_common import make_graph
+G=make_graph("astronomical_observation_calibration_r37", """
+astronomy bias frame^^astronomical measurement concept^zero exposure detector image recording electronic offset pattern;supports subtraction of additive readout baseline^characteristic=zero exposure detector image recording electronic offset pattern;function=supports subtraction of additive readout baseline
+astronomy dark frame^^astronomical measurement concept^closed shutter exposure records dark current and offset effects;supports removal of exposure dependent detector signal^characteristic=closed shutter exposure records dark current and offset effects;function=supports removal of exposure dependent detector signal
+astronomy flat field frame^^astronomical measurement concept^uniform illumination exposure maps pixel response and optical throughput variation;supports multiplicative sensitivity correction^characteristic=uniform illumination exposure maps pixel response and optical throughput variation;function=supports multiplicative sensitivity correction
+astronomy overscan region^^astronomical measurement concept^detector readout samples outside illuminated active pixel area;estimates readout bias variation^characteristic=detector readout samples outside illuminated active pixel area;function=estimates readout bias variation
+astronomy bad pixel mask^^astronomical measurement concept^map flags defective or unreliable detector pixels;prevents compromised measurements from influencing science output^characteristic=map flags defective or unreliable detector pixels;function=prevents compromised measurements from influencing science output
+astronomy cosmic ray rejection^^astronomical measurement concept^identifies transient energetic particle artifacts in image exposures;removes spurious sharp detector events^characteristic=identifies transient energetic particle artifacts in image exposures;function=removes spurious sharp detector events
+astronomy astrometric plate solution^^astronomical measurement concept^maps detector coordinates to celestial coordinate system;determines positions on sky^characteristic=maps detector coordinates to celestial coordinate system;function=determines positions on sky
+astronomy photometric zero point^^astronomical measurement concept^calibration constant mapping measured flux rate to magnitude system;establishes brightness scale^characteristic=calibration constant mapping measured flux rate to magnitude system;function=establishes brightness scale
+astronomy extinction coefficient^^astronomical measurement concept^parameter describing atmospheric attenuation per unit airmass;supports correction for viewing zenith angle^characteristic=parameter describing atmospheric attenuation per unit airmass;function=supports correction for viewing zenith angle
+astronomy color term correction^^astronomical measurement concept^calibration adjustment accounting for system passband and object color differences;transforms instrumental magnitudes toward standard system^characteristic=calibration adjustment accounting for system passband and object color differences;function=transforms instrumental magnitudes toward standard system
+""")
+infer=G.infer
