@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Typed cpp type traits identities and mechanistic relations."""
+from mmlu_r30s_common import make_graph
+G=make_graph("cpp_type_traits_r35", """
+std::is_integral^^C++ standard compile time trait^integral type classification trait;identifies integer and character types and bool^characteristic=integral type classification trait;function=identifies integer and character types and bool
+std::is_floating_point^^C++ standard compile time trait^floating point type classification trait;identifies floating point arithmetic types^characteristic=floating point type classification trait;function=identifies floating point arithmetic types
+std::is_arithmetic^^C++ standard compile time trait^combined numeric classification trait;identifies integral or floating point type^characteristic=combined numeric classification trait;function=identifies integral or floating point type
+std::is_enum^^C++ standard compile time trait^enumerated type classification trait;identifies enumeration types^characteristic=enumerated type classification trait;function=identifies enumeration types
+std::is_union^^C++ standard compile time trait^union type classification trait;identifies union class types^characteristic=union type classification trait;function=identifies union class types
+std::is_class^^C++ standard compile time trait^nonunion class classification trait;identifies class and struct types excluding union^characteristic=nonunion class classification trait;function=identifies class and struct types excluding union
+std::is_pointer^^C++ standard compile time trait^raw pointer classification trait;identifies pointer types excluding member pointers^characteristic=raw pointer classification trait;function=identifies pointer types excluding member pointers
+std::is_member_pointer^^C++ standard compile time trait^class member pointer classification trait;identifies pointer to member object or member function^characteristic=class member pointer classification trait;function=identifies pointer to member object or member function
+std::is_reference^^C++ standard compile time trait^reference classification trait;identifies lvalue or rvalue reference type^characteristic=reference classification trait;function=identifies lvalue or rvalue reference type
+std::is_lvalue_reference^^C++ standard compile time trait^lvalue reference classification trait;identifies lvalue reference type^characteristic=lvalue reference classification trait;function=identifies lvalue reference type
+std::is_rvalue_reference^^C++ standard compile time trait^rvalue reference classification trait;identifies rvalue reference type^characteristic=rvalue reference classification trait;function=identifies rvalue reference type
+std::is_const^^C++ standard compile time trait^top level const qualification trait;identifies const qualified type^characteristic=top level const qualification trait;function=identifies const qualified type
+std::is_volatile^^C++ standard compile time trait^top level volatile qualification trait;identifies volatile qualified type^characteristic=top level volatile qualification trait;function=identifies volatile qualified type
+std::is_array^^C++ standard compile time trait^array type classification trait;identifies array types^characteristic=array type classification trait;function=identifies array types
+std::rank^^C++ standard compile time trait^array dimensionality trait;reports number of dimensions of array type^characteristic=array dimensionality trait;function=reports number of dimensions of array type
+std::extent^^C++ standard compile time trait^array dimension size trait;reports extent in selected array dimension^characteristic=array dimension size trait;function=reports extent in selected array dimension
+std::remove_reference^^C++ standard compile time trait^reference removal type transformation;yields referred type for reference input^characteristic=reference removal type transformation;function=yields referred type for reference input
+std::remove_cv^^C++ standard compile time trait^top level qualification removal trait;removes const and volatile qualifiers^characteristic=top level qualification removal trait;function=removes const and volatile qualifiers
+std::remove_pointer^^C++ standard compile time trait^raw pointer removal type transformation;yields pointed to type when input is pointer^characteristic=raw pointer removal type transformation;function=yields pointed to type when input is pointer
+std::remove_extent^^C++ standard compile time trait^first array dimension removal transformation;removes outermost extent of array type^characteristic=first array dimension removal transformation;function=removes outermost extent of array type
+std::remove_all_extents^^C++ standard compile time trait^all array dimensions removal transformation;yields innermost array element type^characteristic=all array dimensions removal transformation;function=yields innermost array element type
+std::add_lvalue_reference^^C++ standard compile time trait^lvalue reference addition transformation;forms lvalue reference if type permits^characteristic=lvalue reference addition transformation;function=forms lvalue reference if type permits
+std::add_rvalue_reference^^C++ standard compile time trait^rvalue reference addition transformation;forms rvalue reference if type permits^characteristic=rvalue reference addition transformation;function=forms rvalue reference if type permits
+std::add_pointer^^C++ standard compile time trait^pointer type construction transformation;forms pointer to reference removed type when permitted^characteristic=pointer type construction transformation;function=forms pointer to reference removed type when permitted
+std::decay^^C++ standard compile time trait^function parameter like type transformation;applies array and function pointer conversion and removes top level qualifiers^characteristic=function parameter like type transformation;function=applies array and function pointer conversion and removes top level qualifiers
+std::common_type^^C++ standard compile time trait^conditional expression like result type trait;provides common type of compatible supplied types^characteristic=conditional expression like result type trait;function=provides common type of compatible supplied types
+std::conditional^^C++ standard compile time trait^Boolean type selection template;selects one of two types according to condition^characteristic=Boolean type selection template;function=selects one of two types according to condition
+std::enable_if^^C++ standard compile time trait^conditional availability template;provides member type only when condition is true^characteristic=conditional availability template;function=provides member type only when condition is true
+std::is_base_of^^C++ standard compile time trait^inheritance classification trait;identifies base derived class relationship^characteristic=inheritance classification trait;function=identifies base derived class relationship
+std::is_convertible^^C++ standard compile time trait^implicit conversion availability trait;tests whether source type can implicitly convert to destination^characteristic=implicit conversion availability trait;function=tests whether source type can implicitly convert to destination
+""")
+infer=G.infer

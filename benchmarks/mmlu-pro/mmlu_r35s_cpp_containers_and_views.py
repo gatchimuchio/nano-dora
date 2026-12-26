@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Typed cpp containers and views identities and mechanistic relations."""
+from mmlu_r30s_common import make_graph
+G=make_graph("cpp_containers_and_views_r35", """
+std::array^^C++ standard library type^fixed size contiguous sequence container;stores element count in type^characteristic=fixed size contiguous sequence container;function=stores element count in type
+std::vector^^C++ standard library type^dynamic contiguous sequence container;supports amortized constant time append^characteristic=dynamic contiguous sequence container;function=supports amortized constant time append
+std::deque^^C++ standard library type^double ended sequence container;supports efficient insertion at either end and random access^characteristic=double ended sequence container;function=supports efficient insertion at either end and random access
+std::list^^C++ standard library type^doubly linked sequence container;supports constant time insertion given iterator^characteristic=doubly linked sequence container;function=supports constant time insertion given iterator
+std::forward_list^^C++ standard library type^singly linked sequence container;supports insertion after specified iterator^characteristic=singly linked sequence container;function=supports insertion after specified iterator
+std::map^^C++ standard library type^ordered unique key associative container;stores mapped value for each distinct key^characteristic=ordered unique key associative container;function=stores mapped value for each distinct key
+std::multimap^^C++ standard library type^ordered equivalent key associative container;permits multiple entries with equivalent keys^characteristic=ordered equivalent key associative container;function=permits multiple entries with equivalent keys
+std::set^^C++ standard library type^ordered unique key container without mapped values;stores distinct values according to comparator^characteristic=ordered unique key container without mapped values;function=stores distinct values according to comparator
+std::multiset^^C++ standard library type^ordered equivalent key container without mapped values;keeps repeated equivalent values^characteristic=ordered equivalent key container without mapped values;function=keeps repeated equivalent values
+std::unordered_map^^C++ standard library type^hashed unique key associative container;associates keys with values through bucket lookup^characteristic=hashed unique key associative container;function=associates keys with values through bucket lookup
+std::unordered_multimap^^C++ standard library type^hashed equivalent key associative container;stores multiple entries for equivalent keys^characteristic=hashed equivalent key associative container;function=stores multiple entries for equivalent keys
+std::unordered_set^^C++ standard library type^hashed distinct key container;performs average constant time key lookup^characteristic=hashed distinct key container;function=performs average constant time key lookup
+std::unordered_multiset^^C++ standard library type^hashed equivalent key container;permits multiple equivalent values^characteristic=hashed equivalent key container;function=permits multiple equivalent values
+std::stack^^C++ standard library type^last in first out container adaptor;exposes push and pop at top^characteristic=last in first out container adaptor;function=exposes push and pop at top
+std::queue^^C++ standard library type^first in first out container adaptor;exposes push at back and pop at front^characteristic=first in first out container adaptor;function=exposes push at back and pop at front
+std::priority_queue^^C++ standard library type^heap ordered container adaptor;exposes highest priority item at top^characteristic=heap ordered container adaptor;function=exposes highest priority item at top
+std::span^^C++ standard library type^nonowning contiguous sequence view;describes contiguous storage using address and extent^characteristic=nonowning contiguous sequence view;function=describes contiguous storage using address and extent
+std::mdspan^^C++ standard library type^nonowning multidimensional array view;maps multidimensional index through layout policy^characteristic=nonowning multidimensional array view;function=maps multidimensional index through layout policy
+std::string_view^^C++ standard library type^nonowning character sequence view;stores reference and size without owning character storage^characteristic=nonowning character sequence view;function=stores reference and size without owning character storage
+std::bitset^^C++ standard library type^fixed length collection of bits;supports indexed bit operations^characteristic=fixed length collection of bits;function=supports indexed bit operations
+std::valarray^^C++ standard library type^numeric array type;supports vectorized elementwise mathematical operations^characteristic=numeric array type;function=supports vectorized elementwise mathematical operations
+std::basic_string^^C++ standard library type^owning contiguous character sequence template;stores variable length character data^characteristic=owning contiguous character sequence template;function=stores variable length character data
+std::initializer_list^^C++ standard library type^proxy view of compiler generated initializer array;provides read only iteration over initializer elements^characteristic=proxy view of compiler generated initializer array;function=provides read only iteration over initializer elements
+std::pair^^C++ standard library type^two value aggregate utility;stores exactly two values potentially distinct types^characteristic=two value aggregate utility;function=stores exactly two values potentially distinct types
+std::tuple^^C++ standard library type^heterogeneous fixed arity value collection;stores independently typed elements accessible by compile time index^characteristic=heterogeneous fixed arity value collection;function=stores independently typed elements accessible by compile time index
+std::variant^^C++ standard library type^type safe discriminated union;holds one active alternative from declared types^characteristic=type safe discriminated union;function=holds one active alternative from declared types
+std::optional^^C++ standard library type^possibly present value wrapper;distinguishes disengaged state from contained value^characteristic=possibly present value wrapper;function=distinguishes disengaged state from contained value
+std::any^^C++ standard library type^type erased single value container;stores a value of copy constructible type and supports checked extraction^characteristic=type erased single value container;function=stores a value of copy constructible type and supports checked extraction
+std::expected^^C++ standard library type^value or error discriminated type;represents expected success value or unexpected error^characteristic=value or error discriminated type;function=represents expected success value or unexpected error
+std::reference_wrapper^^C++ standard library type^copyable reference object;wraps reference for storage in standard containers^characteristic=copyable reference object;function=wraps reference for storage in standard containers
+""")
+infer=G.infer

@@ -197,6 +197,19 @@ The 3,442 new registrations (1,745 concepts and 1,697 entities) have 9,111 typed
 
 The R33 research CI succeeded across all nine jobs (eight Python shards plus C11), and the revision queue succeeded. The frozen judgment core, scorer, official cohort and test partitioning are unchanged. Actual benchmark questions, alternatives and gold are not development inputs; ongoing measurements are not duplicated. R34 full-cohort accuracy is unmeasured.
 
+### Sixteenth wave: all-domain MMLU-Pro expansion (MMLU-r35)
+
+Added 268 capability paths (excluding shared foundations and registries) without waiting for full-cohort measurement: 97 independent quantitative modules, 112 knowledge graphs, and 59 cross-domain paths including new inference and R35 connections to existing modeling/relationship mechanisms.
+
+- 97 quantitative models and 472 output paths: discrete mathematics, statistics, probability and numerical methods, data structures and algorithms, mechanics, electricity, thermal/fluid/materials engineering, reaction kinetics, polymers, enzymes, genetics and ecology, economics, management, psychology and social indices. The natural-language compiler connects 472 models and 1,816 outputs cumulatively.
+- 42 humanities/social graphs: economics, finance, management, law, psychology, philosophy, history, politics, anthropology, society, education, language, religion, arts and literature. 602 concepts, 72 entities, 745 explicit typed relationship values and 602 taxonomy links.
+- 70 natural-science/engineering graphs: organic structures, cellular and molecular machinery, immunity, renal physiology, neurosensory systems, metabolism and endocrine regulation, ecology and earth science, C++, electrical, mechanical, control and civil engineering. 1,660 concepts and 4,342 typed relationship values.
+- 59 cross-domain paths: Kripke modal logic, epistemic logic and public announcements, finite temporal logic and CTL, nested first-order quantification, voting/social choice, pure-game equilibrium, dominance, backward induction and correlated equilibrium, joint probability/conditional independence/variance decomposition, database outer joins/aggregation/rank/serial-order counts/view equivalence, DFA language comparison/cardinality/finiteness, model inverse/weighted/ratiometric/sensitivity/finite sweep operations, and typed relationship joins and ordered subject preservation.
+
+2,334 new registrations (2,262 concepts and 72 entities), 5,087 explicit typed relationship values, 16,772 cumulative canonical names, with no new normalized canonical-name or alias collisions. Verified 472 independent quantitative known outputs and 45,784 new-solver interaction checks; public proof paths for ten quantitative representatives in two input forms; direct checks for all new knowledge registrations; public paths for 42 humanities and two science graph representatives; 76 positive cross-domain direct and public cases. Independent audit tightened numerical input bounds, explicit voting score conventions and exact AST literals. R33/R34 cross-domain regression tests and 23 frozen C11 decision-core tests passed; the full 2,397-method Python inventory was retained across eight partitions.
+
+R34 research CI and revision queue succeeded. The frozen decision core, scorer, official cohort and test partitioning are unchanged. Actual benchmark questions, alternatives and gold were not used in development; no duplicate official run was submitted. R35 full-cohort accuracy is unmeasured. Passing explicitly stated independent cases does not demonstrate arbitrary natural-language coverage or perfect benchmark accuracy.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |
