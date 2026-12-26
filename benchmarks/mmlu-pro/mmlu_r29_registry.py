@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """MMLU-r29 proof registry; the earlier proven paths retain priority."""
 import re
+from mmlu_r30_registry import infer as infer_r30
 from mmlu_numerical_methods import infer as established_numerical_methods
 from mmlu_process_models import infer as established_process_models
 from mmlu_portfolio_models import infer as established_portfolio_models
@@ -160,5 +161,6 @@ def infer(question,choices,*,numeric_only=False):
         if p is not None:
             if len(p)!=4 or type(p[0]) is not int or not 0<=p[0]<len(choices):return None
             matches.append(p)
-    if not matches or len({p[0] for p in matches})!=1:return None
+    if not matches:return infer_r30(question,choices,numeric_only=numeric_only)
+    if len({p[0] for p in matches})!=1:return None
     return matches[0]

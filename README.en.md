@@ -137,6 +137,17 @@ Fifty-four capability paths were implemented while the preceding full-cohort mea
 
 The 1,515 new knowledge registrations comprise 1,157 concepts and 358 entities (including overlap with earlier registrations). All 121 independent quantitative cases passed the common proof API. The four overlapping accounting proof-route regressions found in the ninth wave were repaired; 621 MMLU-related regression tests passed at the intermediate integration stage. Final added capabilities were tested independently. Established proofs, frozen judgment core, scorer and official cohort retain precedence and identity; benchmark questions, alternatives and gold were not used in development. Current full-cohort scores remain pending until measurement finishes. The latest revision will be dispatched after the [preceding run](https://github.com/gatchimuchio/nano-dora/actions/runs/51950796974) completes.
 
+### Eleventh wave: all-domain MMLU-Pro expansion (MMLU-r30)
+
+Eighty-five capability paths were added across all fourteen subject areas without waiting for ongoing full-cohort measurement.
+
+- Thirty quantitative modules (169 calculation/inference paths), spanning mathematics, statistics, computation, finance/accounting, economics, engineering, physical chemistry, psychometrics, foundational physiology and ecology.
+- Fifteen humanities/social modules: accounting, marketing, finance, operations, economic theory, cognition, social psychology, civil/employment law, political systems, Asian/European/American/African history, literature, art and architecture. 688 concepts, 316 entities, 1,407 typed relations.
+- Twenty-one science/engineering modules: cell/protein/microbiology, molecular methods, evolution, thermodynamics, kinetics, coordination/solids, mechanics/waves, optics/electromagnetism, quantum/atomic science, databases, networks, programming theory, electrical components, fluid/heat machinery, manufacturing/structures, geophysics/soils, weather/ocean, human systems and basic pathology. 854 concepts and 867 typed relations.
+- Nineteen cross-domain modules: directed roles, joins, chronology, analogy, taxonomy, signed claims, rule closure, finite assignment, binary relations, features, unit-bearing records, source propositions, logical equivalence, voice, spatial reasoning, calendar arithmetic, causal signs, truth-table classification and bounded synonym normalization.
+
+The 1,858 knowledge registrations comprise 1,542 concepts and 316 entities. The composed index contains 3,770 canonical names. No new same-kind canonical-name or alias conflicts were detected. All 171 independent quantitative examples passed proof recomputation and option reversal; combined registry checks passed 513/513. All 21 science modules passed public proof-path checks. The preceding R29 revision passed all 1,937 unit tests and CI. Established proofs retain priority; new conflicting proposals suspend. The frozen judgment core, scorer and official cohort remain unchanged; actual benchmark questions, alternatives and gold were not used in development. Full-cohort R30 accuracy remains unmeasured. The latest revision is submitted after ongoing measurement without duplicate dispatch.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |
