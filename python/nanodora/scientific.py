@@ -154,7 +154,16 @@ from .relative_rate_inference_models import find_relative_rate_inference_models
 from .reaction_energy_landscape_models import find_reaction_energy_landscape_models
 from .ampholyte_charge_models import find_ampholyte_charge_models
 
-VERSION = "science-6r26"
+from .ac_network_models import find_ac_network_models
+from .thermal_network_models import find_thermal_network_models
+from .paraxial_ray_models import find_paraxial_ray_models
+from .planar_truss_models import find_planar_truss_models
+from .phylogenetic_tree_models import find_phylogenetic_tree_models
+from .biological_state_logic_models import find_biological_state_logic_models
+from .hess_reaction_balance_models import find_hess_reaction_balance_models
+from .intermolecular_property_models import find_intermolecular_property_models
+
+VERSION = "science-6r27"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -654,7 +663,7 @@ class ScientificCore(HDS駆動コア):
                                 verify_order=True)
         if previous is not None:
             return previous
-        return _expansion_proof(question, choices,
+        previous = _expansion_proof(question, choices,
                                 readers=((find_engineering_system_models, "engineering-system-models"),
                                          (find_finite_system_models, "finite-system-models"),
                                          (find_life_history_models, "life-history-models"),
@@ -663,6 +672,18 @@ class ScientificCore(HDS駆動コア):
                                          (find_relative_rate_inference_models, "relative-rate-inference-models"),
                                          (find_reaction_energy_landscape_models, "reaction-energy-landscape-models"),
                                          (find_ampholyte_charge_models, "ampholyte-charge-models")),
+                                verify_order=True)
+        if previous is not None:
+            return previous
+        return _expansion_proof(question, choices,
+                                readers=((find_ac_network_models, "ac-network-models"),
+                                         (find_thermal_network_models, "thermal-network-models"),
+                                         (find_paraxial_ray_models, "paraxial-ray-models"),
+                                         (find_planar_truss_models, "planar-truss-models"),
+                                         (find_phylogenetic_tree_models, "phylogenetic-tree-models"),
+                                         (find_biological_state_logic_models, "biological-state-logic-models"),
+                                         (find_hess_reaction_balance_models, "hess-reaction-balance-models"),
+                                         (find_intermolecular_property_models, "intermolecular-property-models")),
                                 verify_order=True)
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):

@@ -8,7 +8,7 @@ only immutable source parses, not questions, candidates or decisions.
 from collections import OrderedDict
 from dataclasses import dataclass
 from threading import RLock
-from . import chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,reference_order_memory,source_quantity_aggregation,source_feature_memory,source_causal_path,source_affine_memory
+from . import chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,reference_order_memory,source_quantity_aggregation,source_feature_memory,source_causal_path,source_affine_memory,source_feature_contrast,source_rule_chain
 from .reasoning_memory import unscoped
 
 _MODULES={"chronology":chronology_memory,"taxonomy":taxonomy_memory,
@@ -34,7 +34,7 @@ def projections(module,request):
         return (Projection("taxonomy",request.subject,request.role),)
     if module is quantity_comparison_memory:
         return tuple(Projection("quantity",s,request.attribute) for s in sorted(request.subjects))
-    if module is conditional_classification:
+    if module in (conditional_classification,source_rule_chain):
         return (Projection("condition",request.category,"classification"),)
     if module is source_causal_path:
         a,b=request.anchors
@@ -44,6 +44,9 @@ def projections(module,request):
         return tuple(Projection(route,s,request.relation) for s in request.anchors)
     if module is source_affine_memory:
         return tuple(Projection(route,s,request.attribute) for s in request.subjects for route in ("affine","affine-inverse"))
+    if module is source_feature_contrast:
+        return tuple(Projection("feature",s,r) for s in request.subjects
+                     for r in sorted({f.relation for fs in request.choices for f in fs}))
     if module is source_feature_memory:
         return tuple(Projection("feature-inverse",f.object,f.relation) for f in request.features)
     if module is source_quantity_aggregation:

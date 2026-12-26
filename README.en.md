@@ -107,6 +107,15 @@ The r24 full regression run passed all 1,784 tests and [Research checks](https:/
 
 All 1,799 r25 regression tests and [Research checks](https://github.com/gatchimuchio/nano-dora/actions/runs/51883114693) passed. The new capabilities are tested on synthetic inputs. Full-cohort runs continue without duplicate dispatch; core, precedence, scoring and official cohorts are unchanged.
 
+### Eighth expansion wave (science-6r27)
+
+- Arbitrary finite structures: passive AC RLC networks with exact complex rational nodal equations and power balance; thermal conduction networks with node temperatures, heat flow and equivalent resistance; ordered paraxial ABCD optical systems; planar statically determinate pin-jointed trusses with joint equilibrium and support reactions.
+- Biology and chemistry: rooted phylogenetic tree ancestry, patristic distance, clades and Fitch parsimony; acyclic binary cellular-state enumeration; exact Hess reaction-vector composition and cycle consistency; intermolecular interaction compatibility.
+- MMLU-Pro: Banzhaf/Shapley-Shubik coalition power, epistemic partitions and nested/common knowledge, stable matching and blocking pairs, 24 memory and social-cognitive mechanisms.
+- General source reasoning: shared/distinguishing features of two fixed subjects from independent positive and negative witnesses; multistep conditional classification rules with necessary/sufficient directions retained and retrieval extended through established categories.
+
+Synthetic tests and public API/proof verification have been carried out. Waves seven and eight add 30 capability modules altogether. Earlier full-cohort runs continue without duplicate dispatch. Latest full-cohort scores remain pending; core, scorer and evaluation cohorts are unchanged.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |

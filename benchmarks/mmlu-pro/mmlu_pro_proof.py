@@ -109,6 +109,10 @@ from mmlu_structural_counterfactual import infer as infer_structural_counterfact
 from mmlu_linguistic_mechanisms import infer as infer_linguistic_mechanisms
 from mmlu_market_structure import infer as infer_market_structure
 from mmlu_normative_reasoning import infer as infer_normative_reasoning
+from mmlu_coalition_power import infer as infer_coalition_power
+from mmlu_epistemic_models import infer as infer_epistemic_models
+from mmlu_stable_matching import infer as infer_stable_matching
+from mmlu_cognitive_mechanisms import infer as infer_cognitive_mechanisms
 
 
 VERSION = "mmlu-pro-proof-v5-capabilities"
@@ -1197,6 +1201,9 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
                                 if (p := solver(question, normalized_choices)) is not None]
             if not observations:
                 observations = [p for solver in (infer_social_choice, infer_regression_effects, infer_structural_counterfactual, infer_linguistic_mechanisms, infer_market_structure, infer_normative_reasoning)
+                                if (p := solver(question, normalized_choices)) is not None]
+            if not observations:
+                observations = [p for solver in (infer_coalition_power, infer_epistemic_models, infer_stable_matching, infer_cognitive_mechanisms)
                                 if (p := solver(question, normalized_choices)) is not None]
             if len(observations) != 1:
                 return None

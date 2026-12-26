@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Reference-bound chronological, categorical and quantitative reasoning."""
-from . import chronology_memory, taxonomy_memory, quantity_comparison_memory, conditional_classification, relation_path_memory, relation_constraint_memory, reference_order_memory, source_quantity_aggregation, source_feature_memory, source_causal_path, source_affine_memory
+from . import chronology_memory, taxonomy_memory, quantity_comparison_memory, conditional_classification, relation_path_memory, relation_constraint_memory, reference_order_memory, source_quantity_aggregation, source_feature_memory, source_causal_path, source_affine_memory, source_feature_contrast, source_rule_chain
 from .reasoning_memory import unscoped
 
 MODULES=(chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,source_quantity_aggregation)
@@ -36,6 +36,9 @@ class 資料比較作用:
         self.causal_request=source_causal_path.request(question,self.choices)
         if self.module is None and self.causal_request is not None:
             self.module,self.request=source_causal_path,self.causal_request
+        self.contrast_request=source_feature_contrast.request(question,self.choices)
+        if self.module is None and self.contrast_request is not None:
+            self.module,self.request=source_feature_contrast,self.contrast_request
         self.affine_request=source_affine_memory.request(question,self.choices)
         self.rows={}
         self.previous=()
@@ -84,6 +87,14 @@ class 資料比較作用:
             module,req=source_affine_memory,self.affine_request
             self._schedule(module,req,projections_only=True)
             full,local=self._route(module,req,refs,active)
+        if full is None and self.contrast_request is not None and module is not source_feature_contrast:
+            module,req=source_feature_contrast,self.contrast_request
+            self._schedule(module,req,projections_only=True)
+            full,local=self._route(module,req,refs,active)
+        if full is None and self.module is conditional_classification:
+            module,req=source_rule_chain,self.request
+            self._schedule(module,req,projections_only=True)
+            full,local=self._route(module,req,refs,active)
         if not full or not local or local[0]!=full[0]:
             return {}
         # Retain established typed proof precedence. A newly added module
@@ -101,15 +112,15 @@ class 資料比較作用:
     def _schedule(self,module,req,observations=(),projections_only=False):
         if not self.session or self.session.config.外部通信:
             return
-        if module not in (relation_path_memory,relation_constraint_memory,reference_order_memory,source_feature_memory,source_causal_path,source_affine_memory):
+        if module not in (relation_path_memory,relation_constraint_memory,reference_order_memory,source_feature_memory,source_causal_path,source_affine_memory,source_feature_contrast,source_rule_chain):
             return
         from .source_frame_index import Projection, projections
         pending=tuple(projections(module,req))
         if module is self.module:
             self.path_asked.update(pending)
             pending=()
-        if not projections_only:
-            base={reference_order_memory:"order",source_feature_memory:"feature",source_causal_path:"causal",source_affine_memory:"affine"}.get(module,"relation-path")
+        if not projections_only and hasattr(module,"missing"):
+            base={reference_order_memory:"order",source_feature_memory:"feature",source_causal_path:"causal",source_affine_memory:"affine",source_rule_chain:"condition"}.get(module,"relation-path")
             pending+=tuple(Projection(base+"-inverse" if inverse else base,node,rel)
                            for node,rel,inverse in module.missing(req,observations))
         for projection in pending:
