@@ -9,7 +9,7 @@ interpretations suspend rather than being erased.
 from dataclasses import dataclass
 from fractions import Fraction as F
 from functools import lru_cache
-import re
+import mmlu_regex_cache as re
 from mmlu_model_support import clean,NUM,SEQ,seq,number
 from mmlu_extended_model_support import M,matrix
 from mmlu_r31n_units import observed,factor,LOW

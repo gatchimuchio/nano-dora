@@ -171,6 +171,19 @@ The 1,732 new registrations comprise 1,228 concepts and 504 entities, with 2,340
 
 The 2,242 new registrations comprise 1,532 concepts and 710 entities, with 3,161 typed relation values and 7,744 combined canonical names. No new same-kind canonical-name or alias collisions were detected. All 253 independent quantitative examples passed the integrated registry; all 50 modules passed public proof issuance, verification and observation. All 45 knowledge graphs passed representative public proof checks; 42 independent cross-domain examples passed direct and public proof checks. All 60 direct new tests passed. Previous R31 CI succeeded. The frozen judgment core, scorer and official cohort are unchanged; actual benchmark questions, alternatives and gold are not development inputs. R32 full-cohort accuracy is unmeasured. Ongoing measurements are not duplicated.
 
+### Fourteenth wave: all-domain MMLU-Pro expansion (MMLU-r33)
+
+Added 144 independent capabilities (excluding shared foundations and registries) without waiting for full-cohort measurements, connected through the established proof API.
+
+- 59 quantitative modules, 59 models, 300 output paths: linear algebra, number theory, polynomials, statistics and probability, electrical/mechanical/thermofluid engineering, chemistry, biology, psychometrics, economics, finance and business. The natural-language model compiler now connects 295 models and 920 output paths.
+- 20 humanities and social-science graphs: world geography and administrative divisions, history, treaties and constitutional decisions, philosophy, politics, psychology, sociology, visual arts, music and literature. 108 concepts, 1,562 entities, 2,537 typed relation values.
+- 42 natural-science and engineering graphs: genetic code, nuclides, chemical homologues, astronomy, metabolism, neuroanatomy, tissues and physiology, plants and fungi, networking, operating systems, SQL, encodings, structures, power transmission and measurement. 1,582 concepts, 4,149 typed relation values.
+- 23 cross-domain modules: real difference constraints and bounds, relational selection/join/aggregation, functional dependencies and keys/normal forms, partial finite interpretations and truth assignments, population intervention and controlled direct effects, scoped and nested relations, shared role and conjunction, goal-first and ordered observations, exact staged calculation, dimension checking and compound-unit conversion.
+
+The 3,252 new registrations (1,690 concepts and 1,562 entities) contain 6,686 typed relation values, with 10,996 combined canonical names and no new same-kind canonical-name or alias collisions. Passed 300 independent quantitative cases, public proof issuance and verification for all 59 models, 17,700 pairwise solver checks, representative public proof checks for all 62 graphs, 37 direct and public cross-domain cases, and six direct abstention checks. R33 full-cohort accuracy has not yet been measured.
+
+The previous R32 research run passed C11 but was cancelled during Python regression testing. R33 partitions the complete Python test inventory deterministically into eight shards without splitting module fixtures. Bounded caching of compiled regular expressions alone preserved exactly the same public proof results across 19 preceding independent examples. The frozen judgment core, scorer and official cohort remain unchanged. Actual benchmark questions, alternatives and gold are not development inputs; ongoing measurements are not duplicated.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |

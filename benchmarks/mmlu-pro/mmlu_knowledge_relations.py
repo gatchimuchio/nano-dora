@@ -6,7 +6,7 @@ directions of a relation or independently identify a concept. Incomplete or
 ambiguous witnesses abstain; only positive assertions are made.
 """
 from dataclasses import dataclass
-import re
+import mmlu_regex_cache as re
 from mmlu_concept_graph import ConceptGraph, concept
 from mmlu_model_support import clean
 

@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Independent homologous-series molecular identities and structural functional groups."""
+from mmlu_r30s_common import make_graph
+G=make_graph("linear_monocarboxylic_acids_r33","""
+pentanoic acid^^organic homologue^molecular formula C5H10O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C5H10O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+hexanoic acid^^organic homologue^molecular formula C6H12O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C6H12O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+heptanoic acid^^organic homologue^molecular formula C7H14O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C7H14O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+octanoic acid^^organic homologue^molecular formula C8H16O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C8H16O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+nonanoic acid^^organic homologue^molecular formula C9H18O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C9H18O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+decanoic acid^^organic homologue^molecular formula C10H20O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C10H20O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+undecanoic acid^^organic homologue^molecular formula C11H22O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C11H22O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+dodecanoic acid^^organic homologue^molecular formula C12H24O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C12H24O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+tridecanoic acid^^organic homologue^molecular formula C13H26O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C13H26O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+tetradecanoic acid^^organic homologue^molecular formula C14H28O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C14H28O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+pentadecanoic acid^^organic homologue^molecular formula C15H30O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C15H30O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+hexadecanoic acid^^organic homologue^molecular formula C16H32O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C16H32O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+heptadecanoic acid^^organic homologue^molecular formula C17H34O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C17H34O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+octadecanoic acid^^organic homologue^molecular formula C18H36O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C18H36O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+nonadecanoic acid^^organic homologue^molecular formula C19H38O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C19H38O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+eicosanoic acid^^organic homologue^molecular formula C20H40O2;unbranched carbon skeleton one terminal carboxyl group^characteristic=molecular formula C20H40O2;characteristic=unbranched carbon skeleton one terminal carboxyl group;component=one terminal carboxyl group
+""")
+infer=G.infer

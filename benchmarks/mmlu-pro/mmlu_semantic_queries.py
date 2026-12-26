@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Typed natural-language question projections for concept and facts."""
 from dataclasses import dataclass
-import re
+import mmlu_regex_cache as re
 from mmlu_model_support import clean
 from mmlu_concept_graph import _RELATION,_REL_VERBS
 _REL=dict(_RELATION)

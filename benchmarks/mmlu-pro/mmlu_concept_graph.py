@@ -9,7 +9,7 @@ never become positive evidence.  Unknown facts are not assumed false.
 """
 from dataclasses import dataclass
 from functools import lru_cache
-import re
+import mmlu_regex_cache as re
 from mmlu_model_support import clean
 
 def _normal(s):

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Independent homologous-series molecular identities and structural functional groups."""
+from mmlu_r30s_common import make_graph
+G=make_graph("linear_aldehydes_r33","""
+propanal^^organic homologue^molecular formula C3H6O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C3H6O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+butanal^^organic homologue^molecular formula C4H8O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C4H8O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+pentanal^^organic homologue^molecular formula C5H10O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C5H10O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+hexanal^^organic homologue^molecular formula C6H12O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C6H12O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+heptanal^^organic homologue^molecular formula C7H14O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C7H14O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+octanal^^organic homologue^molecular formula C8H16O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C8H16O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+nonanal^^organic homologue^molecular formula C9H18O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C9H18O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+decanal^^organic homologue^molecular formula C10H20O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C10H20O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+undecanal^^organic homologue^molecular formula C11H22O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C11H22O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+dodecanal^^organic homologue^molecular formula C12H24O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C12H24O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+tridecanal^^organic homologue^molecular formula C13H26O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C13H26O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+tetradecanal^^organic homologue^molecular formula C14H28O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C14H28O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+pentadecanal^^organic homologue^molecular formula C15H30O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C15H30O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+hexadecanal^^organic homologue^molecular formula C16H32O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C16H32O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+heptadecanal^^organic homologue^molecular formula C17H34O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C17H34O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+octadecanal^^organic homologue^molecular formula C18H36O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C18H36O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+nonadecanal^^organic homologue^molecular formula C19H38O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C19H38O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+eicosanal^^organic homologue^molecular formula C20H40O;unbranched carbon skeleton one terminal aldehyde group^characteristic=molecular formula C20H40O;characteristic=unbranched carbon skeleton one terminal aldehyde group;component=one terminal aldehyde group
+""")
+infer=G.infer

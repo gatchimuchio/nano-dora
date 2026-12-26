@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Independent homologous-series molecular identities and structural functional groups."""
+from mmlu_r30s_common import make_graph
+G=make_graph("linear_primary_alcohols_r33","""
+propan-1-ol^^organic homologue^molecular formula C3H8O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C3H8O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+butan-1-ol^^organic homologue^molecular formula C4H10O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C4H10O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+pentan-1-ol^^organic homologue^molecular formula C5H12O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C5H12O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+hexan-1-ol^^organic homologue^molecular formula C6H14O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C6H14O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+heptan-1-ol^^organic homologue^molecular formula C7H16O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C7H16O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+octan-1-ol^^organic homologue^molecular formula C8H18O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C8H18O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+nonan-1-ol^^organic homologue^molecular formula C9H20O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C9H20O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+decan-1-ol^^organic homologue^molecular formula C10H22O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C10H22O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+undecan-1-ol^^organic homologue^molecular formula C11H24O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C11H24O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+dodecan-1-ol^^organic homologue^molecular formula C12H26O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C12H26O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+tridecan-1-ol^^organic homologue^molecular formula C13H28O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C13H28O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+tetradecan-1-ol^^organic homologue^molecular formula C14H30O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C14H30O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+pentadecan-1-ol^^organic homologue^molecular formula C15H32O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C15H32O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+hexadecan-1-ol^^organic homologue^molecular formula C16H34O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C16H34O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+heptadecan-1-ol^^organic homologue^molecular formula C17H36O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C17H36O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+octadecan-1-ol^^organic homologue^molecular formula C18H38O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C18H38O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+nonadecan-1-ol^^organic homologue^molecular formula C19H40O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C19H40O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+eicosan-1-ol^^organic homologue^molecular formula C20H42O;unbranched carbon skeleton one terminal hydroxyl group^characteristic=molecular formula C20H42O;characteristic=unbranched carbon skeleton one terminal hydroxyl group;component=one terminal hydroxyl group
+""")
+infer=G.infer

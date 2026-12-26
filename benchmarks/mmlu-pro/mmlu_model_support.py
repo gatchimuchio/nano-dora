@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from fractions import Fraction as F
 from math import isfinite
-import re
+import mmlu_regex_cache as re
 
 N = r"[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:/[1-9]\d*)?|[+-]?\.\d+"
 NUM = rf"(?:{N})"

@@ -6,7 +6,7 @@ No score, item identifiers or evaluation materials are used. Absence of an
 edge is not evidence of the opposite. Ambiguous or incomplete matches abstain.
 """
 from functools import lru_cache
-import re
+import mmlu_regex_cache as re
 from mmlu_concept_graph import ConceptGraph, concept, _normal, _term, _BLOCK, _match
 
 C=concept

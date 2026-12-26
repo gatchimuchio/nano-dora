@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Conservative morphological equivalence for declared semantic features."""
 from functools import lru_cache
-import re
+import mmlu_regex_cache as re
 from mmlu_model_support import clean
 
 # Only grammatical inflections, never broad topical synonyms.

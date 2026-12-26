@@ -8,7 +8,8 @@ calculation never receives candidate answers.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
-import math,re
+import math
+import mmlu_regex_cache as re
 from mmlu_model_support import clean,number,NUM,SEQ,seq,result,vector_result
 from mmlu_extended_model_support import M,matrix,bounded_int,unique
 
