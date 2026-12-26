@@ -42,6 +42,10 @@ BOOKS = {
     "cnxbook-psychology-2e": "f5c9cf50686749d28cc5a594e0fdc487398f8307",
     "cnxbook-university-physics-volume-2": "03571e810c2b5e2483eeeaf759fc5418757deef7",
     "cnxbook-university-physics-volume-3": "6de0ec7da7ffa90e1972946d896d1c5507d3799a",
+    # Independently selected CC BY prose references.
+    "cnxbook-educational-psychology": "4c61535c89a27e560a7cc48a64f0d74c9a8df324",
+    "cnxbook-concepts-of-biology": "51bac853207be83dba6ec72c5a939a36d6037d2c",
+    "cnxbook-software-engineering": "32d85d65cf9280965a46b9551d4e77366c93b70a",
 }
 
 

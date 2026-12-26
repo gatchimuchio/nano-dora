@@ -68,6 +68,16 @@ The first expansion passed all 1,693 full regression tests. Second-wave scores r
 
 Synthetic inputs verify direct calculations, reversed candidate order, rejected inputs and public-API behavior. These models primarily require explicitly stated observations and conditions. Full-cohort scores for this revision remain pending; the frozen decision core, scorers and official evaluation inputs are unchanged.
 
+
+### Fourth expansion wave (science-6r23)
+
+- A shared prose adapter for 86 calculation models in seven existing physics registries; compiles explicit scope, value-first phrases, multiple sentences, transitions and shared units into verified named observations.
+- Qualitative biochemistry and equilibrium: enzyme inhibition, binding occupancy, osmotic direction, pressure/temperature, inert gases, catalysts and local activity changes under explicit conditions.
+- MMLU-Pro: finite ordering and position constraints, necessity/possibility/impossibility, and integer set-population constraints.
+- Independent CC BY reference books increased from 31 to 34: educational psychology, concepts of biology and software engineering. Per-book extraction yields 4,026 records before corpus-wide deduplication; exercises and answers remain excluded.
+
+Synthetic capability tests passed. New full-cohort GPQA Main and MMLU-Pro scores remain pending. The frozen decision core and scorers remain untouched.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |

@@ -92,6 +92,8 @@ from mmlu_macro_equilibrium import infer as infer_macro_equilibrium
 from mmlu_epidemiology_models import infer as infer_epidemiology_models
 from mmlu_decision_models import infer as infer_decision_models
 from mmlu_quantified_reasoning import infer as infer_quantified_reasoning
+from mmlu_ordered_constraints import infer as infer_ordered_constraints
+from mmlu_set_population import infer as infer_set_population
 
 
 VERSION = "mmlu-pro-proof-v5-capabilities"
@@ -1168,6 +1170,9 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
                 observations = [p for solver in (infer_statement_models, infer_macro_equilibrium,
                                                  infer_epidemiology_models, infer_decision_models,
                                                  infer_quantified_reasoning)
+                                if (p := solver(question, normalized_choices)) is not None]
+            if not observations:
+                observations = [p for solver in (infer_ordered_constraints, infer_set_population)
                                 if (p := solver(question, normalized_choices)) is not None]
             if len(observations) != 1:
                 return None

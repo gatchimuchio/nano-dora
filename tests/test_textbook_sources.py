@@ -78,5 +78,5 @@ class TextbookSourceTests(unittest.TestCase):
             self.assertEqual(result["採用"]["本文"], "Typed label")
 
     def test_pins(self):
-        self.assertEqual(len(BOOKS),31)
+        self.assertEqual(len(BOOKS),34)
         for rev in BOOKS.values(): self.assertRegex(rev,r"^[0-9a-f]{40}$")

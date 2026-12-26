@@ -124,7 +124,11 @@ from .population_matrix_models import find_population_matrix_models
 from .biostatistical_observation_models import find_biostatistical_observation_models
 from .electronic_configuration_models import find_electronic_configuration_models
 
-VERSION = "science-6r22"
+from .qualitative_biochemical_models import find_qualitative_biochemical_models
+from .qualitative_equilibrium_models import find_qualitative_equilibrium_models
+from .scientific_prose_adapter import find_scientific_prose_adapter
+
+VERSION = "science-6r23"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -580,7 +584,7 @@ class ScientificCore(HDS駆動コア):
                                 verify_order=True)
         if previous is not None:
             return previous
-        return _expansion_proof(question, choices,
+        previous = _expansion_proof(question, choices,
                                 readers=((find_thermodynamic_process_models, "thermodynamic-process-models"),
                                          (find_quantum_statistical_models, "quantum-statistical-models"),
                                          (find_advanced_wave_plasma_models, "advanced-wave-plasma-models"),
@@ -591,6 +595,13 @@ class ScientificCore(HDS駆動コア):
                                          (find_population_matrix_models, "population-matrix-models"),
                                          (find_biostatistical_observation_models, "biostatistical-observation-models"),
                                          (find_electronic_configuration_models, "electronic-configuration-models")),
+                                verify_order=True)
+        if previous is not None:
+            return previous
+        return _expansion_proof(question, choices,
+                                readers=((find_qualitative_biochemical_models, "qualitative-biochemical-models"),
+                                         (find_qualitative_equilibrium_models, "qualitative-equilibrium-models"),
+                                         (find_scientific_prose_adapter, "scientific-prose-adapter")),
                                 verify_order=True)
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):
