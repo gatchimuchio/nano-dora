@@ -210,6 +210,17 @@ Added 268 capability paths (excluding shared foundations and registries) without
 
 R34 research CI and revision queue succeeded. The frozen decision core, scorer, official cohort and test partitioning are unchanged. Actual benchmark questions, alternatives and gold were not used in development; no duplicate official run was submitted. R35 full-cohort accuracy is unmeasured. Passing explicitly stated independent cases does not demonstrate arbitrary natural-language coverage or perfect benchmark accuracy.
 
+### Seventeenth wave: all-domain MMLU-Pro expansion (MMLU-r36)
+
+Added 346 capability paths without waiting for full-cohort measurement (120 quantitative modules, 128 knowledge graphs and 98 cross-domain paths, excluding shared foundations and registries).
+
+- 120 models and 516 outputs; 592 models and 2,332 outputs cumulatively connected by the natural-language compiler.
+- 64 humanities/social graphs (732 concepts, 245 entities, 1,222 typed relationships), 52 science/engineering graphs (1,146 concepts, 2,292 relationships), and 12 math/statistics/algorithm graphs (257 concepts, 514 relationships).
+- 98 cross-domain paths: belief revision, consistency repair, abduction, diagnosis, planning, multicriteria decisions, fair allocation, CFG/CYK, hidden Markov models, Allen interval constraints, scheduling, natural-language computation, counterfactuals, multiple goals and semantic relations. Includes bridges from existing capabilities to new knowledge.
+- 2,380 new registrations, 4,028 typed relationship values, 2,135 taxonomy links and 19,152 cumulative canonical names; no new normalized name/alias collisions.
+
+Passed direct tests for 120 models and 516 outputs, 61,920 interaction checks, public API tests for 12 models in two forms, direct checks of all new registrations (including intentional abstention), seven science and 28 interim humanities public representatives, two taxonomy/alias-identity regressions, 101 independent cross-domain direct/public cases, 29 abstention cases and 23 frozen C11 decision-core tests. Discovered 2,539 Python tests across eight unchanged partitions. R35 research CI and measurement queue succeeded. Frozen decision core, scorer, cohort and test partitioning unchanged. Actual benchmark questions, alternatives and gold were not used in development; no duplicate run submitted. R36 full-cohort score is unmeasured.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |

@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Typed go type and execution identities and mechanistic relations."""
+from mmlu_r30s_common import make_graph
+G=make_graph("go_type_and_execution_r36", """
+go slice^^Go language mechanism^descriptor of contiguous backing array region;supports indexed access and reslicing^characteristic=descriptor of contiguous backing array region;function=supports indexed access and reslicing
+go array^^Go language mechanism^fixed length value of homogeneous elements;contains length as part of its type^characteristic=fixed length value of homogeneous elements;function=contains length as part of its type
+go map^^Go language mechanism^built in associative data structure;associates comparable keys with values^characteristic=built in associative data structure;function=associates comparable keys with values
+go interface satisfaction^^Go language mechanism^structural relation based on method set;permits implicit implementation without declaration^characteristic=structural relation based on method set;function=permits implicit implementation without declaration
+go empty interface^^Go language mechanism^interface imposing no methods;can hold value of any type^characteristic=interface imposing no methods;function=can hold value of any type
+go type assertion^^Go language mechanism^operation extracting dynamic concrete interface value;reports success with optional Boolean second result^characteristic=operation extracting dynamic concrete interface value;function=reports success with optional Boolean second result
+go type switch^^Go language mechanism^selection using interface dynamic type;binds different cases according to asserted type^characteristic=selection using interface dynamic type;function=binds different cases according to asserted type
+go type embedding^^Go language mechanism^inclusion of unnamed field in struct;promotes methods and fields according to selector rules^characteristic=inclusion of unnamed field in struct;function=promotes methods and fields according to selector rules
+go named result^^Go language mechanism^result parameter with local identifier;can be assigned during function execution^characteristic=result parameter with local identifier;function=can be assigned during function execution
+go blank identifier^^Go language mechanism^discard binding denoted underscore;ignores unused assigned component^characteristic=discard binding denoted underscore;function=ignores unused assigned component
+go short variable declaration^^Go language mechanism^declaration using colon equals notation;infers variable types from initializer^characteristic=declaration using colon equals notation;function=infers variable types from initializer
+go defer^^Go language mechanism^function call scheduled at enclosing return;executes deferred calls in reverse registration order^characteristic=function call scheduled at enclosing return;function=executes deferred calls in reverse registration order
+go panic^^Go language mechanism^abnormal control flow unwinding;runs deferred calls along unwound stack^characteristic=abnormal control flow unwinding;function=runs deferred calls along unwound stack
+go recover^^Go language mechanism^recovery function used during deferred panic handling;can regain normal control from panicking goroutine under defined conditions^characteristic=recovery function used during deferred panic handling;function=can regain normal control from panicking goroutine under defined conditions
+go init function^^Go language mechanism^package initialization function with no arguments;runs automatically during initialization^characteristic=package initialization function with no arguments;function=runs automatically during initialization
+go variadic parameter^^Go language mechanism^final parameter accepting variable number of arguments;is represented by slice inside called function^characteristic=final parameter accepting variable number of arguments;function=is represented by slice inside called function
+go struct tag^^Go language mechanism^literal metadata attached to structure field;can guide reflection based encoding libraries^characteristic=literal metadata attached to structure field;function=can guide reflection based encoding libraries
+go iota^^Go language mechanism^predeclared successive constant index;supports repeated constant expressions in group^characteristic=predeclared successive constant index;function=supports repeated constant expressions in group
+go method receiver^^Go language mechanism^parameter associating function with defined type;allows method selection on values of receiver type^characteristic=parameter associating function with defined type;function=allows method selection on values of receiver type
+go generic type constraint^^Go language mechanism^interface restricting permissible type arguments;specifies type set accepted by generic declaration^characteristic=interface restricting permissible type arguments;function=specifies type set accepted by generic declaration
+go comparable constraint^^Go language mechanism^restriction on comparable type arguments;permits equality comparison in generic context^characteristic=restriction on comparable type arguments;function=permits equality comparison in generic context
+go fallthrough^^Go language mechanism^explicit transfer to next switch case body;continues without rechecking following case condition^characteristic=explicit transfer to next switch case body;function=continues without rechecking following case condition
+go range loop^^Go language mechanism^iteration construct over supported collections;provides indices or keys and associated values where applicable^characteristic=iteration construct over supported collections;function=provides indices or keys and associated values where applicable
+go rune^^Go language mechanism^alias for int32 used to represent code point;supports Unicode code point processing^characteristic=alias for int32 used to represent code point;function=supports Unicode code point processing
+go byte^^Go language mechanism^alias for uint8 used to represent byte;supports storage of binary octets^characteristic=alias for uint8 used to represent byte;function=supports storage of binary octets
+""")
+infer=G.infer

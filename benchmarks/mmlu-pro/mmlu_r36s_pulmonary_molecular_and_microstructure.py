@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Typed pulmonary molecular and microstructure identities and mechanistic relations."""
+from mmlu_r30s_common import make_graph
+G=make_graph("pulmonary_molecular_and_microstructure_r36", """
+surfactant protein A^^respiratory physiological component^collectin component of surfactant;participates innate defense and surfactant organization^characteristic=collectin component of surfactant;function=participates innate defense and surfactant organization
+surfactant protein B^^respiratory physiological component^hydrophobic pulmonary surfactant protein;supports phospholipid film spreading^characteristic=hydrophobic pulmonary surfactant protein;function=supports phospholipid film spreading
+surfactant protein C^^respiratory physiological component^small hydrophobic surfactant protein;contributes dynamic lipid film behavior^characteristic=small hydrophobic surfactant protein;function=contributes dynamic lipid film behavior
+surfactant protein D^^respiratory physiological component^pulmonary collectin associated with innate defense;recognizes selected microbial structures^characteristic=pulmonary collectin associated with innate defense;function=recognizes selected microbial structures
+ABCA3 transporter^^respiratory physiological component^lamellar body membrane ABC protein;supports lipid transport into surfactant organelle^characteristic=lamellar body membrane ABC protein;function=supports lipid transport into surfactant organelle
+pulmonary lamellar body^^respiratory physiological component^specialized type II alveolar cell granule;stores lipid rich surfactant^characteristic=specialized type II alveolar cell granule;function=stores lipid rich surfactant
+club cell secretory protein CC16^^respiratory physiological component^secreted protein associated with bronchiolar club cells;participates airway homeostasis^characteristic=secreted protein associated with bronchiolar club cells;function=participates airway homeostasis
+airway CFTR chloride channel^^respiratory physiological component^epithelial anion channel regulated by cyclic AMP;contributes airway liquid composition^characteristic=epithelial anion channel regulated by cyclic AMP;function=contributes airway liquid composition
+airway ENaC sodium channel^^respiratory physiological component^apical epithelial sodium uptake pathway;regulates airway surface liquid^characteristic=apical epithelial sodium uptake pathway;function=regulates airway surface liquid
+airway mucin MUC5AC^^respiratory physiological component^gel forming mucin of airway secretory cells;contributes mucus barrier^characteristic=gel forming mucin of airway secretory cells;function=contributes mucus barrier
+airway mucin MUC5B^^respiratory physiological component^gel forming mucin important in mucus transport;supports mucociliary clearance^characteristic=gel forming mucin important in mucus transport;function=supports mucociliary clearance
+axonemal dynein arm^^respiratory physiological component^ciliary microtubule associated motor;produces sliding forces for ciliary bending^characteristic=ciliary microtubule associated motor;function=produces sliding forces for ciliary bending
+ciliary radial spoke^^respiratory physiological component^structural signaling link in motile axoneme;regulates dynein associated beat^characteristic=structural signaling link in motile axoneme;function=regulates dynein associated beat
+ciliary central pair apparatus^^respiratory physiological component^central axonemal microtubules with projections;coordinates motile ciliary regulation^characteristic=central axonemal microtubules with projections;function=coordinates motile ciliary regulation
+alveolar aquaporin 5^^respiratory physiological component^water channel expressed in type I alveolar epithelium;increases water permeability^characteristic=water channel expressed in type I alveolar epithelium;function=increases water permeability
+pulmonary ACE enzyme^^respiratory physiological component^endothelial peptidase converting angiotensin I;contributes vasoactive peptide metabolism^characteristic=endothelial peptidase converting angiotensin I;function=contributes vasoactive peptide metabolism
+pulmonary capillary stress failure^^respiratory physiological component^blood gas barrier disruption under excessive mechanical stress;permits fluid or blood leakage^characteristic=blood gas barrier disruption under excessive mechanical stress;function=permits fluid or blood leakage
+pulmonary interdependence^^respiratory physiological component^coupling between adjacent alveolar structures;helps oppose localized alveolar collapse^characteristic=coupling between adjacent alveolar structures;function=helps oppose localized alveolar collapse
+collateral airway ventilation^^respiratory physiological component^gas communication through accessory parenchymal pathways;distributes gas despite certain local obstructions^characteristic=gas communication through accessory parenchymal pathways;function=distributes gas despite certain local obstructions
+pores of Kohn^^respiratory physiological component^small communications between adjacent alveoli;permit collateral ventilation^characteristic=small communications between adjacent alveoli;function=permit collateral ventilation
+canals of Lambert^^respiratory physiological component^communications between bronchioles and neighboring alveoli;provide collateral gas pathway^characteristic=communications between bronchioles and neighboring alveoli;function=provide collateral gas pathway
+""")
+infer=G.infer
