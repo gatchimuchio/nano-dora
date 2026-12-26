@@ -99,6 +99,10 @@ from mmlu_causal_graph import infer as infer_causal_graph
 from mmlu_policy_rules import infer as infer_policy_rules
 from mmlu_research_designs import infer as infer_research_designs
 from mmlu_workflow_capacity import infer as infer_workflow_capacity
+from mmlu_definition_scope import infer as infer_definition_scope
+from mmlu_argument_forms import infer as infer_argument_forms
+from mmlu_bias_mechanisms import infer as infer_bias_mechanisms
+from mmlu_stratified_comparisons import infer as infer_stratified_comparisons
 
 
 VERSION = "mmlu-pro-proof-v5-capabilities"
@@ -1181,6 +1185,9 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
                                 if (p := solver(question, normalized_choices)) is not None]
             if not observations:
                 observations = [p for solver in (infer_condition_entailment, infer_causal_graph, infer_policy_rules, infer_research_designs, infer_workflow_capacity)
+                                if (p := solver(question, normalized_choices)) is not None]
+            if not observations:
+                observations = [p for solver in (infer_definition_scope, infer_argument_forms, infer_bias_mechanisms, infer_stratified_comparisons)
                                 if (p := solver(question, normalized_choices)) is not None]
             if len(observations) != 1:
                 return None

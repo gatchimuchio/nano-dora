@@ -88,6 +88,16 @@ Synthetic capability tests passed. New full-cohort GPQA Main and MMLU-Pro scores
 
 Synthetic non-benchmark validation only for new capabilities. The pinned decision core and scorer remain unchanged, and this revision's full-cohort scores are not yet established.
 
+
+### Sixth expansion wave (science-6r25)
+
+- Shared inverse and compositional layer across 124 scalar models. All 224 registered homogeneous inverse relations checked at two independent variable factors and by recovery of the original state. Adds 20 explicitly monotonic nonlinear inverse routes, dimension-checked chains up to eight stages, and 20 approximation/application-regime models.
+- Biology and chemistry: finite pedigree consistency, signed feedback relationships, competitive binding and conservation, CIP/R/S/E/Z and stereoisomer relationships.
+- MMLU-Pro: necessary/sufficient definition scope, deductive validity and formal fallacies, mechanisms of research and psychological bias, stratified/aggregate comparisons and reversals.
+- Independent source reasoning: conjunctive feature/classification/role matching across separate documents, explicit subclass paths and glossary definitions, with polarity and original witnesses retained.
+
+The r24 full regression run passed all 1,784 tests and [Research checks](https://github.com/gatchimuchio/nano-dora/actions/runs/51882201976) passed. The repaired queue started a [new MMLU-Pro-only full run](https://github.com/gatchimuchio/nano-dora/actions/runs/51882219506). New r25 synthetic capability tests passed. The pinned core, scoring and evaluation cohorts remain unchanged; new benchmark scores are pending.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |

@@ -8,13 +8,14 @@ only immutable source parses, not questions, candidates or decisions.
 from collections import OrderedDict
 from dataclasses import dataclass
 from threading import RLock
-from . import chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,reference_order_memory,source_quantity_aggregation
+from . import chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,reference_order_memory,source_quantity_aggregation,source_feature_memory
 from .reasoning_memory import unscoped
 
 _MODULES={"chronology":chronology_memory,"taxonomy":taxonomy_memory,
           "quantity":quantity_comparison_memory,"condition":conditional_classification,
           "relation-path":relation_path_memory,"relation-path-inverse":relation_path_memory,
-          "order":reference_order_memory,"order-inverse":reference_order_memory}
+          "order":reference_order_memory,"order-inverse":reference_order_memory,
+          "feature":source_feature_memory,"feature-inverse":source_feature_memory}
 
 
 @dataclass(frozen=True)
@@ -33,6 +34,8 @@ def projections(module,request):
         return tuple(Projection("quantity",s,request.attribute) for s in sorted(request.subjects))
     if module is conditional_classification:
         return (Projection("condition",request.category,"classification"),)
+    if module is source_feature_memory:
+        return tuple(Projection("feature-inverse",f.object,f.relation) for f in request.features)
     if module is source_quantity_aggregation:
         return tuple(Projection("quantity",s,a) for s,a in request.slots)
     if module is reference_order_memory:
@@ -57,6 +60,9 @@ def key(route,row):
         return row.subject,row.attribute
     if route=="condition":
         return row.category,"classification"
+    if route in {"feature","feature-inverse"}:
+        return (row.subject if route=="feature" else row.object,
+                "class" if row.relation=="subclass" else row.relation)
     if route in {"relation-path","order"}:
         return row.subject,row.relation
     if route in {"relation-path-inverse","order-inverse"}:

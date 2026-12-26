@@ -137,7 +137,15 @@ from .physiological_balance_models import find_physiological_balance_models
 from .metabolic_energy_models import find_metabolic_energy_models
 from .organic_formula_transform_models import find_organic_formula_transform_models
 
-VERSION = "science-6r24"
+from .inverse_physical_models import find_inverse_physical_models
+from .composite_physical_models import find_composite_physical_models
+from .approximation_regime_models import find_approximation_regime_models
+from .pedigree_consistency_models import find_pedigree_consistency_models
+from .regulatory_feedback_models import find_regulatory_feedback_models
+from .competitive_binding_models import find_competitive_binding_models
+from .stereochemical_orientation_models import find_stereochemical_orientation_models
+
+VERSION = "science-6r25"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -614,7 +622,7 @@ class ScientificCore(HDS駆動コア):
                                 verify_order=True)
         if previous is not None:
             return previous
-        return _expansion_proof(question, choices,
+        previous = _expansion_proof(question, choices,
                                 readers=((find_advanced_dynamics_models, "advanced-dynamics-models"),
                                          (find_electromagnetic_material_models, "electromagnetic-material-models"),
                                          (find_qualitative_physics_models, "qualitative-physics-models"),
@@ -623,6 +631,17 @@ class ScientificCore(HDS駆動コア):
                                          (find_physiological_balance_models, "physiological-balance-models"),
                                          (find_metabolic_energy_models, "metabolic-energy-models"),
                                          (find_organic_formula_transform_models, "organic-formula-transform-models")),
+                                verify_order=True)
+        if previous is not None:
+            return previous
+        return _expansion_proof(question, choices,
+                                readers=((find_inverse_physical_models, "inverse-physical-models"),
+                                         (find_composite_physical_models, "composite-physical-models"),
+                                         (find_approximation_regime_models, "approximation-regime-models"),
+                                         (find_pedigree_consistency_models, "pedigree-consistency-models"),
+                                         (find_regulatory_feedback_models, "regulatory-feedback-models"),
+                                         (find_competitive_binding_models, "competitive-binding-models"),
+                                         (find_stereochemical_orientation_models, "stereochemical-orientation-models")),
                                 verify_order=True)
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):
