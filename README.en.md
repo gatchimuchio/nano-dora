@@ -98,6 +98,15 @@ Synthetic non-benchmark validation only for new capabilities. The pinned decisio
 
 The r24 full regression run passed all 1,784 tests and [Research checks](https://github.com/gatchimuchio/nano-dora/actions/runs/51882201976) passed. The repaired queue started a [new MMLU-Pro-only full run](https://github.com/gatchimuchio/nano-dora/actions/runs/51882219506). New r25 synthetic capability tests passed. The pinned core, scoring and evaluation cohorts remain unchanged; new benchmark scores are pending.
 
+### Seventh expansion wave (science-6r26)
+
+- Engineering and physics: 25 scalar model families covering RC/RL/RLC, amplifiers, transformers, feedback, noise, vibration, beams, shafts, fluid losses and optical interference. Nine finite-system operations cover controllability, observability, affine evolution, Routh stability, transfer functions, discrete filters, DFT, correlation and finite differences.
+- Biology and chemistry: life tables, growth and ecological diversity, independent-locus conditional phenotypes, multi-ion membrane potentials, relative-rate reaction orders, multistep free energy/activation barriers and ampholyte charge/isoelectric points.
+- MMLU-Pro: social choice and voting methods, difference-in-differences, regression interactions and effect sizes, structural causal interventions and counterfactuals, phonological/morphological/semantic relationships, market concentration, prices, comparative advantage and inequality, ethics, justice and interpretation.
+- Independent reference reasoning: directed causal paths and common causes/effects with tense retained, and exact inversion of same-attribute affine chains preserving ratios, differences and units. Conflicting, cyclic, incomplete and dimensionally inconsistent evidence is checked.
+
+All 1,799 r25 regression tests and [Research checks](https://github.com/gatchimuchio/nano-dora/actions/runs/51883114693) passed. The new capabilities are tested on synthetic inputs. Full-cohort runs continue without duplicate dispatch; core, precedence, scoring and official cohorts are unchanged.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |

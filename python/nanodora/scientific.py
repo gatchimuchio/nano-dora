@@ -145,7 +145,16 @@ from .regulatory_feedback_models import find_regulatory_feedback_models
 from .competitive_binding_models import find_competitive_binding_models
 from .stereochemical_orientation_models import find_stereochemical_orientation_models
 
-VERSION = "science-6r25"
+from .engineering_system_models import find_engineering_system_models
+from .finite_system_models import find_finite_system_models
+from .life_history_models import find_life_history_models
+from .independent_locus_models import find_independent_locus_models
+from .multi_ion_potential_models import find_multi_ion_potential_models
+from .relative_rate_inference_models import find_relative_rate_inference_models
+from .reaction_energy_landscape_models import find_reaction_energy_landscape_models
+from .ampholyte_charge_models import find_ampholyte_charge_models
+
+VERSION = "science-6r26"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -634,7 +643,7 @@ class ScientificCore(HDS駆動コア):
                                 verify_order=True)
         if previous is not None:
             return previous
-        return _expansion_proof(question, choices,
+        previous = _expansion_proof(question, choices,
                                 readers=((find_inverse_physical_models, "inverse-physical-models"),
                                          (find_composite_physical_models, "composite-physical-models"),
                                          (find_approximation_regime_models, "approximation-regime-models"),
@@ -642,6 +651,18 @@ class ScientificCore(HDS駆動コア):
                                          (find_regulatory_feedback_models, "regulatory-feedback-models"),
                                          (find_competitive_binding_models, "competitive-binding-models"),
                                          (find_stereochemical_orientation_models, "stereochemical-orientation-models")),
+                                verify_order=True)
+        if previous is not None:
+            return previous
+        return _expansion_proof(question, choices,
+                                readers=((find_engineering_system_models, "engineering-system-models"),
+                                         (find_finite_system_models, "finite-system-models"),
+                                         (find_life_history_models, "life-history-models"),
+                                         (find_independent_locus_models, "independent-locus-models"),
+                                         (find_multi_ion_potential_models, "multi-ion-potential-models"),
+                                         (find_relative_rate_inference_models, "relative-rate-inference-models"),
+                                         (find_reaction_energy_landscape_models, "reaction-energy-landscape-models"),
+                                         (find_ampholyte_charge_models, "ampholyte-charge-models")),
                                 verify_order=True)
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):

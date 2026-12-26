@@ -103,6 +103,12 @@ from mmlu_definition_scope import infer as infer_definition_scope
 from mmlu_argument_forms import infer as infer_argument_forms
 from mmlu_bias_mechanisms import infer as infer_bias_mechanisms
 from mmlu_stratified_comparisons import infer as infer_stratified_comparisons
+from mmlu_social_choice import infer as infer_social_choice
+from mmlu_regression_effects import infer as infer_regression_effects
+from mmlu_structural_counterfactual import infer as infer_structural_counterfactual
+from mmlu_linguistic_mechanisms import infer as infer_linguistic_mechanisms
+from mmlu_market_structure import infer as infer_market_structure
+from mmlu_normative_reasoning import infer as infer_normative_reasoning
 
 
 VERSION = "mmlu-pro-proof-v5-capabilities"
@@ -1188,6 +1194,9 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
                                 if (p := solver(question, normalized_choices)) is not None]
             if not observations:
                 observations = [p for solver in (infer_definition_scope, infer_argument_forms, infer_bias_mechanisms, infer_stratified_comparisons)
+                                if (p := solver(question, normalized_choices)) is not None]
+            if not observations:
+                observations = [p for solver in (infer_social_choice, infer_regression_effects, infer_structural_counterfactual, infer_linguistic_mechanisms, infer_market_structure, infer_normative_reasoning)
                                 if (p := solver(question, normalized_choices)) is not None]
             if len(observations) != 1:
                 return None

@@ -8,14 +8,16 @@ only immutable source parses, not questions, candidates or decisions.
 from collections import OrderedDict
 from dataclasses import dataclass
 from threading import RLock
-from . import chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,reference_order_memory,source_quantity_aggregation,source_feature_memory
+from . import chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,reference_order_memory,source_quantity_aggregation,source_feature_memory,source_causal_path,source_affine_memory
 from .reasoning_memory import unscoped
 
 _MODULES={"chronology":chronology_memory,"taxonomy":taxonomy_memory,
           "quantity":quantity_comparison_memory,"condition":conditional_classification,
           "relation-path":relation_path_memory,"relation-path-inverse":relation_path_memory,
           "order":reference_order_memory,"order-inverse":reference_order_memory,
-          "feature":source_feature_memory,"feature-inverse":source_feature_memory}
+          "feature":source_feature_memory,"feature-inverse":source_feature_memory,
+          "causal":source_causal_path,"causal-inverse":source_causal_path,
+          "affine":source_affine_memory,"affine-inverse":source_affine_memory}
 
 
 @dataclass(frozen=True)
@@ -34,6 +36,14 @@ def projections(module,request):
         return tuple(Projection("quantity",s,request.attribute) for s in sorted(request.subjects))
     if module is conditional_classification:
         return (Projection("condition",request.category,"classification"),)
+    if module is source_causal_path:
+        a,b=request.anchors
+        if request.mode=="causal-intermediate":
+            return (Projection("causal",a,request.relation),Projection("causal-inverse",b,request.relation))
+        route="causal-inverse" if request.mode=="common-cause" else "causal"
+        return tuple(Projection(route,s,request.relation) for s in request.anchors)
+    if module is source_affine_memory:
+        return tuple(Projection(route,s,request.attribute) for s in request.subjects for route in ("affine","affine-inverse"))
     if module is source_feature_memory:
         return tuple(Projection("feature-inverse",f.object,f.relation) for f in request.features)
     if module is source_quantity_aggregation:
@@ -63,9 +73,13 @@ def key(route,row):
     if route in {"feature","feature-inverse"}:
         return (row.subject if route=="feature" else row.object,
                 "class" if row.relation=="subclass" else row.relation)
-    if route in {"relation-path","order"}:
+    if route in {"affine","affine-inverse"}:
+        if isinstance(row,quantity_comparison_memory.Observation):
+            return row.subject,row.attribute
+        return (row.subject if route=="affine" else row.object),row.relation
+    if route in {"relation-path","order","causal"}:
         return row.subject,row.relation
-    if route in {"relation-path-inverse","order-inverse"}:
+    if route in {"relation-path-inverse","order-inverse","causal-inverse"}:
         return row.object,row.relation
     raise ValueError("unknown frame route")
 

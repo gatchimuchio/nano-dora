@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Reference-bound chronological, categorical and quantitative reasoning."""
-from . import chronology_memory, taxonomy_memory, quantity_comparison_memory, conditional_classification, relation_path_memory, relation_constraint_memory, reference_order_memory, source_quantity_aggregation, source_feature_memory
+from . import chronology_memory, taxonomy_memory, quantity_comparison_memory, conditional_classification, relation_path_memory, relation_constraint_memory, reference_order_memory, source_quantity_aggregation, source_feature_memory, source_causal_path, source_affine_memory
 from .reasoning_memory import unscoped
 
 MODULES=(chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,source_quantity_aggregation)
@@ -33,6 +33,10 @@ class 資料比較作用:
         self.feature_request=source_feature_memory.request(question,self.choices)
         if self.module is None and self.feature_request is not None:
             self.module,self.request=source_feature_memory,self.feature_request
+        self.causal_request=source_causal_path.request(question,self.choices)
+        if self.module is None and self.causal_request is not None:
+            self.module,self.request=source_causal_path,self.causal_request
+        self.affine_request=source_affine_memory.request(question,self.choices)
         self.rows={}
         self.previous=()
         self.path_asked=set()
@@ -76,6 +80,10 @@ class 資料比較作用:
             module,req=source_feature_memory,self.feature_request
             self._schedule(module,req,projections_only=True)
             full,local=self._route(module,req,refs,active)
+        if full is None and self.affine_request is not None:
+            module,req=source_affine_memory,self.affine_request
+            self._schedule(module,req,projections_only=True)
+            full,local=self._route(module,req,refs,active)
         if not full or not local or local[0]!=full[0]:
             return {}
         # Retain established typed proof precedence. A newly added module
@@ -93,7 +101,7 @@ class 資料比較作用:
     def _schedule(self,module,req,observations=(),projections_only=False):
         if not self.session or self.session.config.外部通信:
             return
-        if module not in (relation_path_memory,relation_constraint_memory,reference_order_memory,source_feature_memory):
+        if module not in (relation_path_memory,relation_constraint_memory,reference_order_memory,source_feature_memory,source_causal_path,source_affine_memory):
             return
         from .source_frame_index import Projection, projections
         pending=tuple(projections(module,req))
@@ -101,7 +109,7 @@ class 資料比較作用:
             self.path_asked.update(pending)
             pending=()
         if not projections_only:
-            base="order" if module is reference_order_memory else "feature" if module is source_feature_memory else "relation-path"
+            base={reference_order_memory:"order",source_feature_memory:"feature",source_causal_path:"causal",source_affine_memory:"affine"}.get(module,"relation-path")
             pending+=tuple(Projection(base+"-inverse" if inverse else base,node,rel)
                            for node,rel,inverse in module.missing(req,observations))
         for projection in pending:
