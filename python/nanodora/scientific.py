@@ -113,7 +113,18 @@ from .genetic_probability_models import find_genetic_probability_models
 from .molecular_motion_models import find_molecular_motion_models
 
 
-VERSION = "science-6r21"
+from .thermodynamic_process_models import find_thermodynamic_process_models
+from .quantum_statistical_models import find_quantum_statistical_models
+from .advanced_wave_plasma_models import find_advanced_wave_plasma_models
+from .multi_state_dynamics import find_multi_state_dynamics
+from .chemical_network_models import find_chemical_network_models
+from .solution_speciation_models import find_solution_speciation_models
+from .spectral_matrix_models import find_spectral_matrix_models
+from .population_matrix_models import find_population_matrix_models
+from .biostatistical_observation_models import find_biostatistical_observation_models
+from .electronic_configuration_models import find_electronic_configuration_models
+
+VERSION = "science-6r22"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -557,7 +568,7 @@ class ScientificCore(HDS駆動コア):
                                 verify_order=True)
         if previous is not None:
             return previous
-        return _expansion_proof(question, choices,
+        previous = _expansion_proof(question, choices,
                                 readers=((find_density_operator_models, "density-operator-models"),
                                          (find_vector_sources, "vector-sources"),
                                          (find_lorentz_vectors, "lorentz-vectors"),
@@ -566,6 +577,20 @@ class ScientificCore(HDS駆動コア):
                                          (find_analytical_measurement_models, "analytical-measurement-models"),
                                          (find_genetic_probability_models, "genetic-probability-models"),
                                          (find_molecular_motion_models, "molecular-motion-models")),
+                                verify_order=True)
+        if previous is not None:
+            return previous
+        return _expansion_proof(question, choices,
+                                readers=((find_thermodynamic_process_models, "thermodynamic-process-models"),
+                                         (find_quantum_statistical_models, "quantum-statistical-models"),
+                                         (find_advanced_wave_plasma_models, "advanced-wave-plasma-models"),
+                                         (find_multi_state_dynamics, "multi-state-dynamics"),
+                                         (find_chemical_network_models, "chemical-network-models"),
+                                         (find_solution_speciation_models, "solution-speciation-models"),
+                                         (find_spectral_matrix_models, "spectral-matrix-models"),
+                                         (find_population_matrix_models, "population-matrix-models"),
+                                         (find_biostatistical_observation_models, "biostatistical-observation-models"),
+                                         (find_electronic_configuration_models, "electronic-configuration-models")),
                                 verify_order=True)
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):

@@ -58,6 +58,16 @@ Synthetic non-benchmark tests verify the added capabilities. The new revision's 
 
 The first expansion passed all 1,693 full regression tests. Second-wave scores require a fresh full measurement. Existing measurements finish without duplicate execution by the revision queues.
 
+
+### Third expansion wave (science-6r22)
+
+- Physical science: 48 model families across four modules for thermal processes, quantum/statistical mechanics, waves, plasma, elasticity and multistate dynamics.
+- Chemistry and life sciences: reaction networks, solution speciation, spectral inversion and isotope distributions, population dynamics, diagnostic statistics and electronic configuration.
+- MMLU-Pro: financial and managerial accounting, macroeconomic equilibrium, epidemiology, decision under uncertainty and quantified finite-model reasoning.
+- Source reasoning: directed, typed, tense-preserving relation paths (up to four steps), conjunctive constraints and intermediate-premise retrieval from the independent local source index. Missing or conflicting evidence abstains; earlier proofs retain precedence.
+
+Synthetic inputs verify direct calculations, reversed candidate order, rejected inputs and public-API behavior. These models primarily require explicitly stated observations and conditions. Full-cohort scores for this revision remain pending; the frozen decision core, scorers and official evaluation inputs are unchanged.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |

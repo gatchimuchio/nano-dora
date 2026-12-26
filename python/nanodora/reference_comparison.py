@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Reference-bound chronological, categorical and quantitative reasoning."""
-from . import chronology_memory, taxonomy_memory, quantity_comparison_memory, conditional_classification
+from . import chronology_memory, taxonomy_memory, quantity_comparison_memory, conditional_classification, relation_path_memory, relation_constraint_memory
 from .reasoning_memory import unscoped
 
-MODULES=(chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification)
+MODULES=(chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory)
 
 
 class 資料比較作用:
@@ -19,10 +19,17 @@ class 資料比較作用:
         # request shapes participate. The exact date grammar has priority.
         if len(parsed)==1 or parsed and parsed[0][0] is chronology_memory:
             self.module,self.request=parsed[0]
+        elif parsed and parsed[-1][0] is relation_constraint_memory:
+            self.module,self.request=parsed[-1]
+        elif parsed and parsed[-1][0] is relation_path_memory and len(parsed[-1][1].steps)>1:
+            self.module,self.request=parsed[-1]
+        elif len(parsed)==2 and parsed[-1][0] is relation_path_memory:
+            self.module,self.request=parsed[0]
         else:
             self.module=self.request=None
         self.rows={}
         self.previous=()
+        self.path_asked=set()
 
     @property
     def applicable(self):
@@ -49,8 +56,17 @@ class 資料比較作用:
         for k,r in refs.items():
             if k not in self.rows:
                 self.rows[k]=tuple(self.module.parse(k,r.内容)) if unscoped(r) else ()
-        full=self.module.select(self.request,tuple(o for k in refs for o in self.rows[k]))
+        observations=tuple(o for k in refs for o in self.rows[k])
+        full=self.module.select(self.request,observations)
         if full is None:
+            if self.session and self.module in (relation_path_memory,relation_constraint_memory) and not self.session.config.外部通信:
+                from .source_frame_index import Projection, projections
+                self.path_asked.update(projections(self.module,self.request))
+                for node,rel,inverse in self.module.missing(self.request,observations):
+                    projection=Projection("relation-path-inverse" if inverse else "relation-path",node,rel)
+                    if projection not in self.path_asked:
+                        self.session.frame_projections.append(projection)
+                        self.path_asked.add(projection)
             return {}
         active={r.識別子 for r in context.参照状態 if r.証拠利用可}&set(refs)
         local=self.module.select(self.request,tuple(o for k in active for o in self.rows[k]))
