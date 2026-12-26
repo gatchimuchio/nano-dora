@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Reference-bound chronological, categorical and quantitative reasoning."""
+from . import chronology_memory, taxonomy_memory, quantity_comparison_memory
+from .reasoning_memory import unscoped
+
+MODULES=(chronology_memory,taxonomy_memory,quantity_comparison_memory)
+
+
+class 資料比較作用:
+    名称="参照関係寄与:資料比較証明"
+
+    def __init__(self,question,choices,records,session):
+        self.question=question
+        self.choices=tuple(choices)
+        self.records={r.識別子:r for r in records}
+        self.session=session
+        parsed=tuple((m,r) for m in MODULES if (r:=m.request(question,self.choices)) is not None)
+        # A numeric year can be a numeric datum. Only typed unambiguous
+        # request shapes participate. The exact date grammar has priority.
+        if len(parsed)==1 or parsed and parsed[0][0] is chronology_memory:
+            self.module,self.request=parsed[0]
+        else:
+            self.module=self.request=None
+        self.rows={}
+        self.previous=()
+
+    @property
+    def applicable(self):
+        return self.request is not None
+
+    @property
+    def queries(self):
+        if not self.applicable:
+            return ()
+        req=self.request
+        if self.module is chronology_memory and req.mode in {"first","last"}:
+            return tuple(s+" event date" for s in sorted(req.targets))
+        if self.module is quantity_comparison_memory and len(req.subjects)>1:
+            return tuple(s+" "+req.attribute for s in sorted(req.subjects))
+        return (req.query,)
+
+    def 評価群(self,context,candidates):
+        from minidora.模型 import 関係寄与
+        if not self.applicable or context.現在.表層!=self.question:
+            return {}
+        refs=dict(self.records)
+        if self.session:
+            refs.update(self.session.records_by_id)
+        for k,r in refs.items():
+            if k not in self.rows:
+                self.rows[k]=tuple(self.module.parse(k,r.内容)) if unscoped(r) else ()
+        full=self.module.select(self.request,tuple(o for k in refs for o in self.rows[k]))
+        if full is None:
+            return {}
+        active={r.識別子 for r in context.参照状態 if r.証拠利用可}&set(refs)
+        local=self.module.select(self.request,tuple(o for k in active for o in self.rows[k]))
+        if not local or local[0]!=full[0]:
+            return {}
+        # Retain established typed proof precedence. A newly added module
+        # cannot replace a fact, relation or calculation already observed by
+        # an earlier capability in the same context.
+        if any(a.評価群(context,candidates) for a in self.previous):
+            return {}
+        i,witnesses=local
+        trace=(f"module={self.module.__name__}; operation={self.request.mode}",
+               *(f"{w.source}: {w.span}" for w in witnesses))
+        return {cid:関係寄与(self.名称,1,trace) for cid,c in candidates
+                if c.証拠利用可 and c.表層==self.choices[i]}

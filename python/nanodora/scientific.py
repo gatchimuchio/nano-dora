@@ -96,9 +96,18 @@ from .reaction_stoichiometry import find_reaction_stoichiometry
 from .finite_thermal_ensemble import find_finite_thermal_ensemble
 from .ideal_reaction_equilibrium import find_ideal_reaction_equilibrium
 from .signed_mechanics import find_signed_mechanics
+from .electromagnetic_models import find_electromagnetic_models
+from .optical_astro_models import find_optical_astro_models
+from .quantum_dynamics_models import find_quantum_dynamics_models
+from .resistive_network import find_resistive_network
+from .chemical_kinetics_models import find_chemical_kinetics_models
+from .chemical_equilibrium_models import find_chemical_equilibrium_models
+from .biological_quantity_models import find_biological_quantity_models
+from .aqueous_electroneutrality import find_aqueous_electroneutrality
+from .continuum_transport_models import find_continuum_transport_models
 
 
-VERSION = "science-6r19"
+VERSION = "science-6r20"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -522,10 +531,23 @@ class ScientificCore(HDS駆動コア):
                                     verify_order=True)
         if previous is not None:
             return previous
+        previous = _expansion_proof(question, choices,
+                                    readers=((find_finite_thermal_ensemble, "finite-canonical-ensemble"),
+                                             (find_ideal_reaction_equilibrium, "ideal-reaction-equilibrium"),
+                                             (find_signed_mechanics, "signed-mechanics")),
+                                    verify_order=True)
+        if previous is not None:
+            return previous
         return _expansion_proof(question, choices,
-                                readers=((find_finite_thermal_ensemble, "finite-canonical-ensemble"),
-                                         (find_ideal_reaction_equilibrium, "ideal-reaction-equilibrium"),
-                                         (find_signed_mechanics, "signed-mechanics")),
+                                readers=((find_electromagnetic_models, "electromagnetic-model"),
+                                         (find_optical_astro_models, "optical-astro-model"),
+                                         (find_quantum_dynamics_models, "quantum-dynamics-model"),
+                                         (find_resistive_network, "resistive-network"),
+                                         (find_chemical_kinetics_models, "chemical-kinetics-models"),
+                                         (find_chemical_equilibrium_models, "chemical-equilibrium-models"),
+                                         (find_biological_quantity_models, "biological-quantity-models"),
+                                         (find_aqueous_electroneutrality, "aqueous-electroneutrality"),
+                                         (find_continuum_transport_models, "continuum-transport-models")),
                                 verify_order=True)
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):

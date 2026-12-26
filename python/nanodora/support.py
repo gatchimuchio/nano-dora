@@ -52,8 +52,15 @@ class 文書参照供給器:
         self.avg = sum(self.lengths) / max(1, len(self.records)) or 1
         # These are immutable corpus statistics, not per-question observations.
         self._norms = tuple(1.2 * (.25 + .75 * length / self.avg) for length in self.lengths)
+        self._definition_index = None
         self._weights = {token: log(1 + (len(self.records) - len(postings) + .5) / (len(postings) + .5))
                          for token, postings in self.postings.items()}
+
+    def 定義検索(self, request, 上限=8):
+        if self._definition_index is None:
+            from .definition_index import 定義資料索引
+            self._definition_index=定義資料索引(self.records)
+        return self._definition_index.lookup(request,上限)
 
     def 検索(self, 問合せ, 上限=8):
         scores = defaultdict(float)
@@ -198,16 +205,36 @@ class 観測セッション:
         self.formula_records = {}
         self.semantic_query = None
         self.semantic_asked = False
+        self.record_queries = []
+        self.definition_request = None
+        self.definition_asked = False
         from .reasoning_memory import 推論作業記憶
         self.memory = 推論作業記憶(hypotheses)
 
     def 検索診断(self, 問合せ, 上限=8):
         # Only on a core-scheduled observation. The original request remains
         # primary; a grounded missing premise may use one remaining search.
+        # Symmetric participant lookups are restricted to a fixed local
+        # corpus. They never transmit answer choices to a network provider.
+        if self.record_queries and not self.config.外部通信:
+            q=self.record_queries.pop(0)
+            self.events["RECORD_QUERY"]+=1
+            records,diagnostic=self._検索診断(q,上限)
+            if records:
+                return records,diagnostic
         if self.semantic_query and not self.semantic_asked:
             self.semantic_asked=True
             self.events["SEMANTIC_QUERY"]+=1
             records, diagnostic = self._検索診断(self.semantic_query, 上限)
+            if records:
+                return records,diagnostic
+        if (self.definition_request is not None and not self.definition_asked and
+                self.calls < self.config.最大検索回数 and not self.config.外部通信
+                and type(self.config.参照供給器) is 文書参照供給器):
+            self.definition_asked=True
+            self.events["DEFINITION_INDEX_QUERY"]+=1
+            records,diagnostic=self._検索診断(self.definition_request.query,上限,
+                                              definition_request=self.definition_request)
             if records:
                 return records,diagnostic
         if self.semantic_asked and self.calls < self.config.最大検索回数:
@@ -243,7 +270,7 @@ class 観測セッション:
                 return records, replace(diagnostic, 子診断=(*diagnostic.子診断,extra_diag))
         return records, diagnostic
 
-    def _検索診断(self, 問合せ, 上限=8, *, projected_law=False):
+    def _検索診断(self, 問合せ, 上限=8, *, projected_law=False, definition_request=None):
         q = str(問合せ)
         limit = min(上限, self.config.一検索上限)
         def denied(reason):
@@ -261,7 +288,7 @@ class 観測セッション:
         # problem values are not legitimate search terms for a law lookup.
         if self.config.外部通信 and self.formula_query is not None and not projected_law:
             q = self.formula_query
-        key = (q, limit)
+        key = (q, limit) if definition_request is None else (q,limit,"definition-index",definition_request)
         if key in self.cache:
             self.events["CACHE"] += 1
             return self.cache[key]
@@ -269,8 +296,14 @@ class 観測セッション:
             return denied("SEARCH_BUDGET_EXHAUSTED")
         self.calls += 1
         try:
+            provider=self.config.参照供給器
+            if definition_request is not None:
+                if self.config.外部通信 or type(provider) is not 文書参照供給器:
+                    return denied("DEFINITION_INDEX_LOCAL_ONLY")
+                from .definition_index import 定義索引供給器
+                provider=定義索引供給器(provider,definition_request)
             records, diagnostic = 参照検索を診断(
-                self.config.参照供給器, q, limit, 最大試行=1,
+                provider, q, limit, 最大試行=1,
             )
             if any(not isinstance(record, 参照記録) for record in records):
                 raise TypeError("供給器は参照記録のみ返却できる")

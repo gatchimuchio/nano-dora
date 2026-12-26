@@ -30,6 +30,18 @@ BOOKS = {
     "cnxbook-elementary-algebra": "00edb9d1b9d3cff0a28edd61b0ba9f6a8419cce1",
     "cnxbook-precalculus": "d620c1c0937b5db0e87363f89b9092b9646769c4",
     "cnxbook-university-physics-volume-1": "9c10c6375a46a933f146b7b3a6d8ec7e6fae1fc2",
+    # Additional pinned CC BY sources, independently selected by subject.
+    "cnxbook-algebra-and-trigonometry": "12c4020543264465b22c170b222580209960c56a",
+    "cnxbook-ancient-history": "68992734f8f09f6018a31e88d76ef3f88e038ac3",
+    "cnxbook-college-algebra": "2d6696ed74d22224e3993ee4b0d5657326917e82",
+    "cnxbook-digital-signal-processing": "1e0b3d8f43ee034f2a01f97fe18cb34e9279cd03",
+    "cnxbook-genetics": "d87128abd12a2884d08faee50b77a615cbfaca6b",
+    "cnxbook-introduction-to-computer-science": "29efc068c40239c61dfe8ab181d9dd07020f0cb7",
+    "cnxbook-introduction-to-sociology-3e": "3115c89c51f49d4149817df88d8a171b3b8ab371",
+    "cnxbook-introduction-to-statistics": "c25acb884ba4688a702c12c18869ac854b03da15",
+    "cnxbook-psychology-2e": "f5c9cf50686749d28cc5a594e0fdc487398f8307",
+    "cnxbook-university-physics-volume-2": "03571e810c2b5e2483eeeaf759fc5418757deef7",
+    "cnxbook-university-physics-volume-3": "6de0ec7da7ffa90e1972946d896d1c5507d3799a",
 }
 
 

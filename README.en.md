@@ -39,6 +39,17 @@ The immediate targets are 448/448 on GPQA Main and 12,032/12,032 on MMLU-Pro. Fu
 
 The new revision's scores remain unestablished until its full measurements complete. The confirmed results above are not overwritten.
 
+### Expanding the two priority evaluations (science-6r20)
+
+Capability development continues while full measurements run. The fixed decision core, scoring, and official input cohorts remain unchanged. Benchmark questions, options, answers, and earlier verdicts are not used for developing these new capabilities.
+
+- Science: electromagnetic and circuit models, resistive networks, optics, astronomy, quantum dynamics, chemical kinetics and equilibrium, quantitative biology, aqueous charge balance, polyprotic equilibrium, partitioning, membrane potential, fluid/heat transport, continuum mechanics and acoustics.
+- MMLU-Pro: finance and portfolio models, inferential statistics, page replacement, CPU and disk scheduling, inventory and project scheduling, and game-theoretic calculations.
+- Reference reading: explicit dated events and attribution, classification, closed-set complements and ordering, dimensioned attribute comparisons and differences, plus a source-only exact structural definition index. Missing, contradicted, ambiguous or dimensionally incompatible information does not establish a proof.
+- Sources: expand from 20 to 31 pinned independent CC BY books, covering psychology, sociology, ancient history, genetics, statistics, computer science, signal processing, algebra/trigonometry and university physics, with assessment exclusion and deduplication unchanged.
+
+Synthetic non-benchmark tests verify the added capabilities. The new revision's score and attainment of the perfection target require fresh full measurements; previously measured scores remain separately identified.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |

@@ -80,6 +80,10 @@ from mmlu_system_metrics import infer as infer_system_metrics
 from mmlu_finite_models import infer as infer_finite_models
 from mmlu_numerical_methods import infer as infer_numerical_methods
 from mmlu_process_models import infer as infer_process_models
+from mmlu_portfolio_models import infer as infer_portfolio_models
+from mmlu_inferential_models import infer as infer_inferential_models
+from mmlu_os_algorithms import infer as infer_os_algorithms
+from mmlu_operational_models import infer as infer_operational_models
 
 
 VERSION = "mmlu-pro-proof-v5-capabilities"
@@ -1143,6 +1147,10 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
             # Do not alter any old positive proof or an old model conflict.
             if not observations:
                 observations = [p for solver in (infer_numerical_methods, infer_process_models)
+                                if (p := solver(question, normalized_choices)) is not None]
+            if not observations:
+                observations = [p for solver in (infer_portfolio_models, infer_inferential_models,
+                                                 infer_os_algorithms, infer_operational_models)
                                 if (p := solver(question, normalized_choices)) is not None]
             if len(observations) != 1:
                 return None
