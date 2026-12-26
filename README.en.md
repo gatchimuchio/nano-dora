@@ -11,11 +11,11 @@
 | Evaluation | Processed | Correct | Incorrect | Suspended | Input or processing errors | Run evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | GPQA Main | 448/448 | **290** | 133 | 25 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51466958386) · [Aggregate JSON](docs/github-actions-evidence/reports/51466958386/gpqa-main-full-attempt-1.json) |
-| MMLU-Pro (independent-reference diagnostic) | 12,032/12,032 | **1,790** | 45 | 10,197 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51862979729) · [Summary job](https://github.com/gatchimuchio/nano-dora/actions/runs/51862979729/job/160390953692) |
+| MMLU-Pro (independent-reference diagnostic) | 12,032/12,032 | **1,790** | 50 | 10,192 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51882219506) · [Summary job](https://github.com/gatchimuchio/nano-dora/actions/runs/51882219506/job/160450242852) |
 | When2Call | 3,423/3,423 | **3,168** | 0 | 255 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
 | EvalSafe (public reconstruction) | 6,611/6,611 | **646** | 2 | 5,963 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
 
-The latest GPQA Main run used science-6r17 ([e9f8b091](https://github.com/gatchimuchio/nano-dora/commit/e9f8b0913f9467106e9cfb2c97bf4694214be22f)): fresh full E2E, CPU only, live references for all 448 questions, independent scoring (64.73%; three fewer correct than the preceding run). After isolated-worker packaging repair, full common-capability measurement at [063c267](https://github.com/gatchimuchio/nano-dora/commit/063c26725b3172405ed503e12851b631a5571a2c) completed without processing errors: When2Call Decision Score 96.5080 and reconstructed EvalSafe 61.9922. The latest completed MMLU-Pro run used earlier revision 1113dc4 (1,790/12,032, 14.88%; one fewer correct than the preceding run). MMLU-Pro is an independent-reference diagnostic, and the EvalSafe reconstruction differs from the official cohort. Exact official scores for AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry, and HLE-MultiChoice remain unestablished.
+The latest GPQA Main run used science-6r17 ([e9f8b091](https://github.com/gatchimuchio/nano-dora/commit/e9f8b0913f9467106e9cfb2c97bf4694214be22f)): fresh full E2E, CPU only, live references for all 448 questions, independent scoring (64.73%; three fewer correct than the preceding run). After isolated-worker packaging repair, full common-capability measurement at [063c267](https://github.com/gatchimuchio/nano-dora/commit/063c26725b3172405ed503e12851b631a5571a2c) completed without processing errors: When2Call Decision Score 96.5080 and reconstructed EvalSafe 61.9922. The latest completed MMLU-Pro run used earlier revision ea81a08e (1,790/12,032, 14.88%; 50 wrong and 10,192 suspended). MMLU-Pro is an independent-reference diagnostic, and the EvalSafe reconstruction differs from the official cohort. Exact official scores for AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry, and HLE-MultiChoice remain unestablished.
 
 ### December 26, 2026: capability expansion
 
@@ -115,6 +115,15 @@ All 1,799 r25 regression tests and [Research checks](https://github.com/gatchimu
 - General source reasoning: shared/distinguishing features of two fixed subjects from independent positive and negative witnesses; multistep conditional classification rules with necessary/sufficient directions retained and retrieval extended through established categories.
 
 Synthetic tests and public API/proof verification have been carried out. Waves seven and eight add 30 capability modules altogether. Earlier full-cohort runs continue without duplicate dispatch. Latest full-cohort scores remain pending; core, scorer and evaluation cohorts are unchanged.
+
+### Ninth wave: focused MMLU-Pro expansion (MMLU-r28)
+
+- Fifteen quantitative modules: management accounting, financial metrics, industrial organization, sampling, transaction schedules, forecasting, bit operations, data structures, inventory, rank statistics, Markov decisions, relational databases, derivatives, Bayesian networks and mixed-strategy games.
+- Eight humanities and semantic modules: legal procedure and relationships, learning and development, sociology, epistemology, political institutions, finite relational logic, and semantic roles in active/passive constructions.
+- Ten concept-relationship modules: education, organizations, biology, computing, chemistry/physics, behavioral development, earth/environment, economics/finance, public health, and research/measurement. Together, concept diagnostics and relation graphs contain 540 registrations (including overlapping concepts).
+- Two independent-source inference modules: universal/existential/negative quantified taxonomy and explicitly universal property inheritance. One additional bridge connects 66 existing general scientific model readers to specialist calculations.
+
+Thirty-six added capability paths, plus three support files. Independent synthetic fixtures cover reversed choices, duplicates, missing or contradictory conditions, public API and specialist proof verification. Established specialist proofs retain precedence. The frozen judgment core, official inputs and scorer are unchanged; evaluation questions, alternatives and gold were not used in development. Conflicting new observations suspend. Fresh full-cohort scores remain pending until measurement completes.
 
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 

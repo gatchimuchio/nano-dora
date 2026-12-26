@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Abstract legal relationship diagnostics; never decide a real legal dispute."""
+from mmlu_concept_diagnostics import Concept as C,infer_concepts
+
+RULES=(
+ C("assault",(r"(?:intentional|intentionally|intends? to).{0,70}(?:act|conduct|cause|create|put|make)",r"(?:reasonable |imminent )?(?:apprehension|anticipation|expectation|fear) of (?:imminent|immediate) (?:harmful|offensive) (?:contact|touching)",r"no (?:actual )?(?:contact|touching)|without (?:actual )?contact"),("civil assault",)),
+ C("battery",(r"intentional(?:ly)?.{0,65}(?:contact|touch|touching)|intends? (?:to make )?contact",r"(?:harmful|offensive|unconsented|nonconsensual) (?:physical )?(?:contact|touching)"),("civil battery",),(r"no (?:actual )?(?:contact|touching)",)),
+ C("false imprisonment",(r"(?:intentional|intentionally) (?:confines?|confinement|restrains?|restraint|detention)",r"(?:without consent|against (?:their|his|her|the person's) will|nonconsensual)",r"(?:bounded|limited|enclosed) (?:area|space)|(?:no|without) (?:reasonable|safe) (?:means of )?(?:escape|exit)"),("false arrest",)),
+ C("negligence",(r"(?:duty|standard) of (?:reasonable )?care",r"(?:breached|breach|fails? to exercise|failed to exercise).{0,60}(?:duty|standard|care)|(?:duty|care).{0,35}(?:was|is) breached",r"(?:caused|causes|results? in|resulting in).{0,70}(?:injury|damage|harm)"),("ordinary negligence",)),
+ C("strict liability",(r"liability|liable",r"(?:without regard to|regardless of|independent of|without proving) (?:fault|negligence|intent)",r"(?:harm|injury|damage|activity|product)"),("liability without fault",)),
+ C("vicarious liability",(r"(?:employer|principal).{0,100}(?:liable|liability|responsibility)",r"(?:employee|agent).{0,100}(?:tort|wrong|negligence|act|conduct)",r"within (?:the )?scope of (?:employment|agency|assigned duties)"),("respondeat superior",)),
+ C("actual cause",(r"(?:but for|without) (?:the )?(?:defendant'?s?|actor'?s?|act|conduct|event)",r"(?:injury|harm|result|outcome).{0,40}(?:would not have occurred|would not occur|would not have happened)"),("cause in fact","factual causation","but-for causation")),
+ C("proximate cause",(r"(?:legal|scope of) (?:causation|responsibility|liability)|limits? (?:liability|responsibility)",r"(?:foreseeable|reasonably foreseeable) (?:harm|risk|consequence|injury|result)"),("legal cause","legal causation")),
+ C("consideration",(r"(?:bargained.for|bargained for|in exchange for) (?:exchange|promise|performance|act|forbearance)|(?:exchange|bargain) of (?:promises|performances)",r"(?:promise|performance|act|forbearance)"),("bargained-for exchange",)),
+ C("promissory estoppel",(r"(?:clear|definite|specific) promise",r"(?:reasonable|foreseeable) (?:detrimental )?reliance|(?:reasonably|foreseeably) relies on",r"(?:detriment|detrimental|injustice)",r"(?:enforce|enforcement|binding).{0,100}(?:despite|without).{0,30}(?:consideration|bargain)|(?:injustice).{0,50}(?:enforce|enforcement)"),("detrimental reliance",)),
+ C("offer",(r"(?:expression|manifestation|communication) of (?:willingness|intent|intention) to (?:enter|make|conclude) (?:a )?(?:bargain|contract|agreement)",r"(?:other party|offeree|recipient).{0,80}(?:acceptance|assent).{0,40}(?:concludes|creates|forms|binds)"),("contractual offer",)),
+ C("acceptance",(r"(?:manifestation|expression|communication) of (?:assent|agreement|consent)",r"(?:terms|conditions) of (?:the |an )?offer|manner (?:invited|required) by (?:the )?offer"),("contractual acceptance",)),
+ C("counteroffer",(r"response to (?:the |an )?offer|offeree responds",r"(?:proposes?|introduces?|substitutes?) (?:materially )?(?:different|new|changed|altered) (?:terms|conditions)",r"(?:rejects?|terminates?) (?:the )?original offer"),("counter-offer",)),
+ C("assignment",(r"(?:contractual |existing )?right(?:s)? (?:is|are|being) transferred|transfers? (?:a |the )?(?:contractual )?right",r"(?:to|in favor of) (?:a )?(?:third party|another party|another person|assignee)"),("assignment of rights",)),
+ C("delegation",(r"(?:contractual |existing )?duty (?:is|being) transferred|(?:delegate|transfers?) (?:the )?(?:performance|duty)",r"(?:to|by) (?:a )?(?:third party|another party|another person|delegate)"),("delegation of duties",)),
+ C("novation",(r"(?:new|substituted|replacement) (?:party|contract|obligation)",r"(?:all parties|original parties).{0,70}(?:consent|agree|assent)",r"(?:old|original|prior) (?:obligation|party).{0,45}(?:discharged|released|extinguished)"),("substitution by consent",)),
+ C("anticipatory repudiation",(r"before (?:the )?(?:time|date) (?:for|of) (?:performance|payment)|before performance (?:is|becomes) due",r"(?:unequivocal|definite|clear) (?:refusal|statement|renunciation).{0,50}(?:perform|performance|fulfill)"),("anticipatory breach",)),
+ C("expectation damages",(r"(?:damages|compensation|remedy)",r"place (?:the )?(?:aggrieved|injured|nonbreaching|non-breaching) party in (?:the )?position",r"(?:as if|had) (?:the )?(?:contract|agreement|promise) (?:been |had been )?(?:performed|fulfilled)"),("benefit of the bargain",)),
+ C("reliance damages",(r"(?:damages|compensation|remedy)",r"(?:expenses|expenditures|losses|costs) incurred in reliance on (?:the )?(?:contract|promise|agreement)",r"(?:position|state).{0,60}(?:before|had .* not entered|as if .* never)"),("reliance interest",)),
+ C("restitution",(r"(?:return|restore|restores|repay|recover|disgorge)",r"(?:benefit|value|money|property) (?:conferred|received|obtained|retained)",r"(?:unjust enrichment|unjustly|prevent unjust retention)"),("restitutionary remedy",)),
+ C("mistake of fact",(r"(?:mistaken|erroneous|incorrect) (?:belief|assumption) about (?:a |an )?(?:fact|circumstance|state of affairs)",r"(?:negates|eliminates|prevents|inconsistent with) (?:the )?(?:required|specified|requisite) (?:intent|knowledge|mental state)"),()),
+ C("mens rea",(r"(?:required|requisite|culpable|specified) (?:mental state|state of mind|intent)",r"criminal (?:offense|crime|liability|conduct)"),("guilty mind",)),
+ C("actus reus",(r"(?:voluntary|prohibited|required) (?:physical act|act|conduct|omission)",r"criminal (?:offense|crime|liability|conduct)"),("guilty act",)),
+)
+def infer(question,choices):
+    return infer_concepts(question,choices,RULES,"legal_relationships",(r"legal|tort|contract|criminal|remedy|doctrine|liability|causation",))

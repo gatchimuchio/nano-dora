@@ -113,6 +113,7 @@ from mmlu_coalition_power import infer as infer_coalition_power
 from mmlu_epistemic_models import infer as infer_epistemic_models
 from mmlu_stable_matching import infer as infer_stable_matching
 from mmlu_cognitive_mechanisms import infer as infer_cognitive_mechanisms
+from mmlu_expanded_registry import infer as infer_expanded_registry
 
 
 VERSION = "mmlu-pro-proof-v5-capabilities"
@@ -1145,7 +1146,11 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
         primary = derived[0]
     elif _PERCENT_OF.search(_canonical(question)):
         # A percentage occurring in a larger problem can be intermediate.
-        return _percentage_of(question, normalized_choices)
+        percent_proof = _percentage_of(question, normalized_choices)
+        if percent_proof is not None:
+            return percent_proof
+        model = infer_expanded_registry(question, normalized_choices, numeric_only=True)
+        return MMLUProof(*model, _json_digest(question), _json_digest(normalized_choices)) if model is not None else None
     else:
         solvers = (
             _explicit_expression, _word_sum_or_product, _mean_or_median,
@@ -1205,6 +1210,9 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
             if not observations:
                 observations = [p for solver in (infer_coalition_power, infer_epistemic_models, infer_stable_matching, infer_cognitive_mechanisms)
                                 if (p := solver(question, normalized_choices)) is not None]
+            if not observations:
+                expanded = infer_expanded_registry(question, normalized_choices)
+                observations = [expanded] if expanded is not None else []
             if len(observations) != 1:
                 return None
             match = observations[0]

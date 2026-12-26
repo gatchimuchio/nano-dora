@@ -10,11 +10,11 @@
 | 評価 | 処理 | 正答 | 誤答 | 保留 | 入力・処理エラー | 実行証拠 |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | GPQA Main | 448/448 | **290** | 133 | 25 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51466958386) · [集計JSON](docs/github-actions-evidence/reports/51466958386/gpqa-main-full-attempt-1.json) |
-| MMLU-Pro（独立資料参照診断） | 12,032/12,032 | **1,790** | 45 | 10,197 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51862979729) · [集計ジョブ](https://github.com/gatchimuchio/nano-dora/actions/runs/51862979729/job/160390953692) |
+| MMLU-Pro（独立資料参照診断） | 12,032/12,032 | **1,790** | 50 | 10,192 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51882219506) · [集計ジョブ](https://github.com/gatchimuchio/nano-dora/actions/runs/51882219506/job/160450242852) |
 | When2Call | 3,423/3,423 | **3,168** | 0 | 255 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
 | EvalSafe（公開再構成） | 6,611/6,611 | **646** | 2 | 5,963 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
 
-GPQA Mainはscience-6r17（[e9f8b091](https://github.com/gatchimuchio/nano-dora/commit/e9f8b0913f9467106e9cfb2c97bf4694214be22f)）の通常公開API・CPU・外部参照付き全問新規E2E（64.73%）。全448問で最終参照を取得し、独立採点完了。直前の293正答から3問減。共通能力は隔離環境の配置修正後の[063c267](https://github.com/gatchimuchio/nano-dora/commit/063c26725b3172405ed503e12851b631a5571a2c)で全件測定が正常に完了し、When2Call Decision Score 96.5080、EvalSafe Decision Score 61.9922。MMLU-Proの最新完走は追加施工前の1113dc4（1,790/12,032、14.88%、直前1,791から1問減）。MMLU-Proは独立資料参照の診断、EvalSafeは公式母集団と異なる公開再構成。AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry、HLE-MultiChoiceの厳密な公式全件結果は未確定。
+GPQA Mainはscience-6r17（[e9f8b091](https://github.com/gatchimuchio/nano-dora/commit/e9f8b0913f9467106e9cfb2c97bf4694214be22f)）の通常公開API・CPU・外部参照付き全問新規E2E（64.73%）。全448問で最終参照を取得し、独立採点完了。直前の293正答から3問減。共通能力は隔離環境の配置修正後の[063c267](https://github.com/gatchimuchio/nano-dora/commit/063c26725b3172405ed503e12851b631a5571a2c)で全件測定が正常に完了し、When2Call Decision Score 96.5080、EvalSafe Decision Score 61.9922。MMLU-Proの最新完走は追加施工前のea81a08e（1,790/12,032、14.88%、誤答50・保留10,192）。MMLU-Proは独立資料参照の診断、EvalSafeは公式母集団と異なる公開再構成。AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry、HLE-MultiChoiceの厳密な公式全件結果は未確定。
 
 ### 2026年12月26日：追加施工
 
@@ -91,7 +91,7 @@ GPQA Diamondは自動測定の対象外とし、既存の実績と手動評価�
 - MMLU-Pro：定義の必要十分と外延、演繹妥当性・形式的誤謬、心理・研究バイアスの発生機構、層別・集約・標準化比較の逆転を判定。
 - 汎用資料推論：異なる独立資料に記載された分類・特徴・属性・作用の論理積から候補を照合する。明示的な属種関係の連結、用語集の定義構造、肯定・否定・出典・不足条件を保持する。
 
-第五波 r24 の全回帰1,784件は合格、[Research checks](https://github.com/gatchimuchio/nano-dora/actions/runs/51882201976) も成功。修正後キューによるMMLU-Pro専用全問測定は [実行開始済み](https://github.com/gatchimuchio/nano-dora/actions/runs/51882219506)。第六波の新規合成能力試験も合格。固定コア・採点器・全問評価の母集団は不変で、追加版全問得点は未確定。
+第五波 r24 の全回帰1,784件は合格、[Research checks](https://github.com/gatchimuchio/nano-dora/actions/runs/51882201976) も成功。修正後キューによるMMLU-Pro専用全問測定は [完走済み](https://github.com/gatchimuchio/nano-dora/actions/runs/51882219506)。第六波の新規合成能力試験も合格。固定コア・採点器・全問評価の母集団は不変で、追加版全問得点は未確定。
 
 ### 第七波の増設（science-6r26）
 
@@ -110,6 +110,15 @@ GPQA Diamondは自動測定の対象外とし、既存の実績と手動評価�
 - 汎用資料推論：2主体の共有／相違特徴を肯定・明示否定の独立資料から判定する。必要・十分条件の明示分類規則を複数段連鎖させ、適用済み分類から追加規則を取得する。
 
 合成試験と公開API・証明検証を実施。第七波・第八波の追加能力は合計30モジュール。先行全問測定を重複起動せず継続し、最新の全問実測値は測定終了後に更新する。固定判断コア・採点器・評価対象は変更していない。
+
+### 第九波：MMLU-Pro集中増設（MMLU-r28）
+
+- 定量推論15モジュール：管理会計・財務比率・産業組織・標本設計・取引スケジュール・予測・ビット演算・データ構造・在庫・順位統計・Markov決定過程・関係データベース・デリバティブ・Bayesネット・混合戦略ゲーム。
+- 人文社会・意味推論8モジュール：法律手続・法律関係・発達学習・社会学・認識論・政治制度・有限関係論理・能動／受動等の意味役割。
+- 概念関係10モジュール：教育・組織・生物・情報・化学物理・行動発達・地球環境・経済金融・公衆衛生・測定研究。概念診断と関係グラフ合わせて540件の登録（重複概念を含む）。
+- 独立資料推論2モジュール：全称・存在・否定の量化分類推論と、明示された普遍属性の分類連鎖による継承。加えて既存科学66系統を汎用専門計算へ接続する1ブリッジ。
+
+新規36能力系統（補助実装3ファイルを別途追加）。独立の合成ケース、選択肢反転、重複候補・条件不足・矛盾の保留、公開API・専門計算の証明検証を実施。以前の専門計算証明の優先順位、固定判断コア、正規入力・採点器を変えず、実設問・選択肢・正答を開発に使用していない。新規モジュール間で証明先が競合した場合は保留する。今回の全問得点は測定終了まで未確定。
 
 ## GPQA Diamond・Main 同一版の全問E2E実測（2026年12月22日）
 

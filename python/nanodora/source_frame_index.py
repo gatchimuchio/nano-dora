@@ -8,7 +8,7 @@ only immutable source parses, not questions, candidates or decisions.
 from collections import OrderedDict
 from dataclasses import dataclass
 from threading import RLock
-from . import chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,reference_order_memory,source_quantity_aggregation,source_feature_memory,source_causal_path,source_affine_memory,source_feature_contrast,source_rule_chain
+from . import chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification,relation_path_memory,relation_constraint_memory,reference_order_memory,source_quantity_aggregation,source_feature_memory,source_causal_path,source_affine_memory,source_feature_contrast,source_rule_chain,source_quantified_taxonomy,source_class_property
 from .reasoning_memory import unscoped
 
 _MODULES={"chronology":chronology_memory,"taxonomy":taxonomy_memory,
@@ -17,7 +17,9 @@ _MODULES={"chronology":chronology_memory,"taxonomy":taxonomy_memory,
           "order":reference_order_memory,"order-inverse":reference_order_memory,
           "feature":source_feature_memory,"feature-inverse":source_feature_memory,
           "causal":source_causal_path,"causal-inverse":source_causal_path,
-          "affine":source_affine_memory,"affine-inverse":source_affine_memory}
+          "affine":source_affine_memory,"affine-inverse":source_affine_memory,
+          "quantified-class":source_quantified_taxonomy,"quantified-class-inverse":source_quantified_taxonomy,
+          "class-property":source_class_property,"class-property-inverse":source_class_property}
 
 
 @dataclass(frozen=True)
@@ -44,6 +46,13 @@ def projections(module,request):
         return tuple(Projection(route,s,request.relation) for s in request.anchors)
     if module is source_affine_memory:
         return tuple(Projection(route,s,request.attribute) for s in request.subjects for route in ("affine","affine-inverse"))
+    if module is source_quantified_taxonomy:
+        return tuple(Projection(r,s,"quantified-class") for s in request.subjects
+                     for r in ("quantified-class","quantified-class-inverse"))
+    if module is source_class_property:
+        return tuple(dict.fromkeys((
+            *(Projection("class-property",s,"class-property") for s,_ in request.alternatives),
+            *(Projection("class-property-inverse",f.object,"class-property") for _,fs in request.alternatives for f in fs))))
     if module is source_feature_contrast:
         return tuple(Projection("feature",s,r) for s in request.subjects
                      for r in sorted({f.relation for fs in request.choices for f in fs}))
@@ -76,6 +85,10 @@ def key(route,row):
     if route in {"feature","feature-inverse"}:
         return (row.subject if route=="feature" else row.object,
                 "class" if row.relation=="subclass" else row.relation)
+    if route in {"quantified-class","quantified-class-inverse"}:
+        return (row.subject if route=="quantified-class" else row.object),"quantified-class"
+    if route in {"class-property","class-property-inverse"}:
+        return (row.subject if route=="class-property" else row.object),"class-property"
     if route in {"affine","affine-inverse"}:
         if isinstance(row,quantity_comparison_memory.Observation):
             return row.subject,row.attribute

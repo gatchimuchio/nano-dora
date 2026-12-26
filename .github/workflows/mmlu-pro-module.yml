@@ -165,67 +165,26 @@ jobs:
           sudo cp -a "$work/nano/python" "$runtime/nano-python"
           sudo cp -a "$work/mini/src" "$runtime/mini-src"
           sudo install -d -o root -g root -m 755 "$runtime/module"
-          sudo cp "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_pro_module_eval.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_counting.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_algebra.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_economics.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_applied.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_discrete.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_physics.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_circuits.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_thermal.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_optics.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_commerce.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_numeric.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_markets.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_geometry.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_inference.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_series.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_linear.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_accounting.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_atoms.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_design.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_discourse.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_electrical.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_motion.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_thermofluid.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_waves.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_finance.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_emfield.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_computing.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_number_theory.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_ode.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_solution.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_laplace.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_electronics.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_radix.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_random_variables.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_polynomial_roots.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_molecular.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_decay.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_information.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_microeconomics.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_graph.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_interest.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_language.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_logic.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_mechanics.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_distribution_model.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_integral_geometry.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_rate_ledger.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_population_genetics.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_phase_equilibrium.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_work.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_laplace_extended.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_monochromatic.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_quantum_spin.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_stoichiometric.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_cashflows.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_ode_model.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_stats.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_probability.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_pro_hds.py" \
-            "$GITHUB_WORKSPACE/benchmarks/mmlu-pro/mmlu_pro_proof.py" "$runtime/module/"
+          # Stage only the transitive specialist imports and the worker entry
+          # point. No dataset, checkpoints, gold, or scoring script is copied.
+          sudo python - "$GITHUB_WORKSPACE/benchmarks/mmlu-pro" "$runtime/module" <<'PYTHON'
+          import ast, pathlib, shutil, sys
+          src, dest = map(pathlib.Path, sys.argv[1:])
+          pending = ["mmlu_pro_module_eval", "mmlu_pro_hds", "mmlu_pro_proof"]
+          seen = set()
+          while pending:
+              name = pending.pop()
+              if name in seen:
+                  continue
+              seen.add(name)
+              path = src / (name + ".py")
+              shutil.copyfile(path, dest / path.name)
+              for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+                  if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("mmlu_"):
+                      pending.append(node.module)
+                  elif isinstance(node, ast.Import):
+                      pending.extend(alias.name for alias in node.names if alias.name.startswith("mmlu_"))
+          PYTHON
           sudo chown -R root:root "$runtime"
           sudo chmod -R a+rX "$runtime"
           sudo chown root:root "$RUNNER_TEMP/mmlu-core-input" "$work"
