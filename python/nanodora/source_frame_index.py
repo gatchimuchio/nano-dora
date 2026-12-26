@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Exact typed access to independent reference frames.
+
+A lexical postings intersection locates potential source passages. An
+independent parser then checks the complete frame key. The cache contains
+only immutable source parses, not questions, candidates or decisions.
+"""
+from collections import OrderedDict
+from dataclasses import dataclass
+from threading import RLock
+from . import chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification
+from .reasoning_memory import unscoped
+
+_MODULES={"chronology":chronology_memory,"taxonomy":taxonomy_memory,
+          "quantity":quantity_comparison_memory,"condition":conditional_classification}
+
+
+@dataclass(frozen=True)
+class Projection:
+    route:str
+    subject:str
+    relation:str
+
+
+def projections(module,request):
+    if module is chronology_memory:
+        return tuple(Projection("chronology",s,request.relation) for s in sorted(request.targets))
+    if module is taxonomy_memory:
+        return (Projection("taxonomy",request.subject,request.role),)
+    if module is quantity_comparison_memory:
+        return tuple(Projection("quantity",s,request.attribute) for s in sorted(request.subjects))
+    if module is conditional_classification:
+        return (Projection("condition",request.category,"classification"),)
+    return ()
+
+
+def key(route,row):
+    if route=="chronology":
+        return row.subject,row.relation
+    if route=="taxonomy":
+        return row.subject,row.role
+    if route=="quantity":
+        return row.subject,row.attribute
+    if route=="condition":
+        return row.category,"classification"
+    raise ValueError("unknown frame route")
+
+
+class SourceFrameIndex:
+    def __init__(self,provider,tokens):
+        self.provider=provider
+        self.tokens=tokens
+        self.cache=OrderedDict()
+        self.lock=RLock()
+
+    def rows(self,route,i):
+        k=(route,i)
+        with self.lock:
+            if k in self.cache:
+                self.cache.move_to_end(k)
+                return self.cache[k]
+        rec=self.provider.records[i]
+        value=tuple(_MODULES[route].parse(rec.識別子,rec.内容)) if unscoped(rec) else ()
+        with self.lock:
+            self.cache[k]=value
+            if len(self.cache)>4096:
+                self.cache.popitem(last=False)
+        return value
+
+    def lookup(self,projection,limit):
+        if projection.route not in _MODULES or not 1<=limit<=16:
+            return ()
+        terms=set(self.tokens(projection.subject))
+        posts=[self.provider.postings.get(word,()) for word in terms]
+        if not posts or any(not p for p in posts):
+            return ()
+        posts.sort(key=len)
+        # Bound one local lookup; the ordinary BM25 fallback remains.
+        if len(posts[0])>12000:
+            return ()
+        ids={i for i,_ in posts[0]}
+        for posting in posts[1:]:
+            ids.intersection_update(i for i,_ in posting)
+        if len(ids)>2048:
+            return ()
+        matches=[]
+        for i in sorted(ids):
+            if any(key(projection.route,r)==(projection.subject,projection.relation)
+                   for r in self.rows(projection.route,i)):
+                matches.append(i)
+                if len(matches)>limit:
+                    # Never truncate conflicting exact subject frames.
+                    return ()
+        return tuple(self.provider.records[i] for i in matches)
+
+
+class FrameProvider:
+    名称="nanoDora独立資料フレーム索引"
+    def __init__(self,provider,projection):
+        self.provider,self.projection=provider,projection
+    def 検索(self,query,limit):
+        return self.provider.資料フレーム検索(self.projection,limit)

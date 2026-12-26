@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Reference-bound chronological, categorical and quantitative reasoning."""
-from . import chronology_memory, taxonomy_memory, quantity_comparison_memory
+from . import chronology_memory, taxonomy_memory, quantity_comparison_memory, conditional_classification
 from .reasoning_memory import unscoped
 
-MODULES=(chronology_memory,taxonomy_memory,quantity_comparison_memory)
+MODULES=(chronology_memory,taxonomy_memory,quantity_comparison_memory,conditional_classification)
 
 
 class 資料比較作用:

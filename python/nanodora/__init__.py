@@ -197,6 +197,9 @@ def 判断(要求: dict, *, 科学モジュール: bool = False, 科学外部参
                 事実結合作用, 空所関係作用, 文書項目作用, 論理記憶作用,
                 意味関係記憶作用, 定義関係記憶作用, 命題選択作用,
                 意味役割作用, 文脈前提作用)))
+            if セッション is not None and not 支援.外部通信 and type(支援.参照供給器) is 文書参照供給器:
+                from .source_frame_index import projections
+                セッション.frame_projections=list(projections(比較作用.module,比較作用.request))
             if セッション is not None and not セッション.semantic_query:
                 queries = 比較作用.queries
                 if len(queries)>1 and not 支援.外部通信:

@@ -53,8 +53,15 @@ class 文書参照供給器:
         # These are immutable corpus statistics, not per-question observations.
         self._norms = tuple(1.2 * (.25 + .75 * length / self.avg) for length in self.lengths)
         self._definition_index = None
+        self._frame_index = None
         self._weights = {token: log(1 + (len(self.records) - len(postings) + .5) / (len(postings) + .5))
                          for token, postings in self.postings.items()}
+
+    def 資料フレーム検索(self, projection, 上限=8):
+        if self._frame_index is None:
+            from .source_frame_index import SourceFrameIndex
+            self._frame_index=SourceFrameIndex(self,_index_terms)
+        return self._frame_index.lookup(projection,上限)
 
     def 定義検索(self, request, 上限=8):
         if self._definition_index is None:
@@ -206,6 +213,7 @@ class 観測セッション:
         self.semantic_query = None
         self.semantic_asked = False
         self.record_queries = []
+        self.frame_projections = []
         self.definition_request = None
         self.definition_asked = False
         from .reasoning_memory import 推論作業記憶
@@ -216,6 +224,15 @@ class 観測セッション:
         # primary; a grounded missing premise may use one remaining search.
         # Symmetric participant lookups are restricted to a fixed local
         # corpus. They never transmit answer choices to a network provider.
+        if (self.frame_projections and not self.config.外部通信
+                and type(self.config.参照供給器) is 文書参照供給器
+                and (not self.semantic_query or self.semantic_asked)):
+            projection=self.frame_projections.pop(0)
+            self.events["FRAME_INDEX_QUERY"]+=1
+            records,diagnostic=self._検索診断(projection.subject+" "+projection.relation,上限,
+                                              frame_projection=projection)
+            if records:
+                return records,diagnostic
         if self.record_queries and not self.config.外部通信:
             q=self.record_queries.pop(0)
             self.events["RECORD_QUERY"]+=1
@@ -270,7 +287,7 @@ class 観測セッション:
                 return records, replace(diagnostic, 子診断=(*diagnostic.子診断,extra_diag))
         return records, diagnostic
 
-    def _検索診断(self, 問合せ, 上限=8, *, projected_law=False, definition_request=None):
+    def _検索診断(self, 問合せ, 上限=8, *, projected_law=False, definition_request=None, frame_projection=None):
         q = str(問合せ)
         limit = min(上限, self.config.一検索上限)
         def denied(reason):
@@ -288,7 +305,11 @@ class 観測セッション:
         # problem values are not legitimate search terms for a law lookup.
         if self.config.外部通信 and self.formula_query is not None and not projected_law:
             q = self.formula_query
-        key = (q, limit) if definition_request is None else (q,limit,"definition-index",definition_request)
+        key = (q, limit)
+        if definition_request is not None:
+            key=(q,limit,"definition-index",definition_request)
+        elif frame_projection is not None:
+            key=(q,limit,"frame-index",frame_projection)
         if key in self.cache:
             self.events["CACHE"] += 1
             return self.cache[key]
@@ -302,6 +323,11 @@ class 観測セッション:
                     return denied("DEFINITION_INDEX_LOCAL_ONLY")
                 from .definition_index import 定義索引供給器
                 provider=定義索引供給器(provider,definition_request)
+            elif frame_projection is not None:
+                if self.config.外部通信 or type(provider) is not 文書参照供給器:
+                    return denied("FRAME_INDEX_LOCAL_ONLY")
+                from .source_frame_index import FrameProvider
+                provider=FrameProvider(provider,frame_projection)
             records, diagnostic = 参照検索を診断(
                 provider, q, limit, 最大試行=1,
             )

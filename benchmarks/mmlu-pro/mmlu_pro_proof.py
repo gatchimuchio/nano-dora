@@ -84,6 +84,9 @@ from mmlu_portfolio_models import infer as infer_portfolio_models
 from mmlu_inferential_models import infer as infer_inferential_models
 from mmlu_os_algorithms import infer as infer_os_algorithms
 from mmlu_operational_models import infer as infer_operational_models
+from mmlu_optimization import infer as infer_optimization
+from mmlu_constraint_models import infer as infer_constraint_models
+from mmlu_computer_architecture import infer as infer_computer_architecture
 
 
 VERSION = "mmlu-pro-proof-v5-capabilities"
@@ -1151,6 +1154,10 @@ def find_proof(question: str, choices: tuple[str, ...] | list[str]) -> MMLUProof
             if not observations:
                 observations = [p for solver in (infer_portfolio_models, infer_inferential_models,
                                                  infer_os_algorithms, infer_operational_models)
+                                if (p := solver(question, normalized_choices)) is not None]
+            if not observations:
+                observations = [p for solver in (infer_optimization, infer_constraint_models,
+                                                 infer_computer_architecture)
                                 if (p := solver(question, normalized_choices)) is not None]
             if len(observations) != 1:
                 return None

@@ -105,9 +105,15 @@ from .chemical_equilibrium_models import find_chemical_equilibrium_models
 from .biological_quantity_models import find_biological_quantity_models
 from .aqueous_electroneutrality import find_aqueous_electroneutrality
 from .continuum_transport_models import find_continuum_transport_models
+from .density_operator_models import find_density_operator_models
+from .vector_physics_models import find_vector_sources, find_lorentz_vectors, find_four_momentum
+from .crystal_lattice_models import find_crystal_lattice_models
+from .analytical_measurement_models import find_analytical_measurement_models
+from .genetic_probability_models import find_genetic_probability_models
+from .molecular_motion_models import find_molecular_motion_models
 
 
-VERSION = "science-6r20"
+VERSION = "science-6r21"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -538,7 +544,7 @@ class ScientificCore(HDS駆動コア):
                                     verify_order=True)
         if previous is not None:
             return previous
-        return _expansion_proof(question, choices,
+        previous = _expansion_proof(question, choices,
                                 readers=((find_electromagnetic_models, "electromagnetic-model"),
                                          (find_optical_astro_models, "optical-astro-model"),
                                          (find_quantum_dynamics_models, "quantum-dynamics-model"),
@@ -548,6 +554,18 @@ class ScientificCore(HDS駆動コア):
                                          (find_biological_quantity_models, "biological-quantity-models"),
                                          (find_aqueous_electroneutrality, "aqueous-electroneutrality"),
                                          (find_continuum_transport_models, "continuum-transport-models")),
+                                verify_order=True)
+        if previous is not None:
+            return previous
+        return _expansion_proof(question, choices,
+                                readers=((find_density_operator_models, "density-operator-models"),
+                                         (find_vector_sources, "vector-sources"),
+                                         (find_lorentz_vectors, "lorentz-vectors"),
+                                         (find_four_momentum, "four-momentum"),
+                                         (find_crystal_lattice_models, "crystal-lattice-models"),
+                                         (find_analytical_measurement_models, "analytical-measurement-models"),
+                                         (find_genetic_probability_models, "genetic-probability-models"),
+                                         (find_molecular_motion_models, "molecular-motion-models")),
                                 verify_order=True)
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):

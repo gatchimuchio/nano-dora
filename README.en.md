@@ -50,6 +50,14 @@ Capability development continues while full measurements run. The fixed decision
 
 Synthetic non-benchmark tests verify the added capabilities. The new revision's score and attainment of the perfection target require fresh full measurements; previously measured scores remain separately identified.
 
+### Second expansion wave (science-6r21)
+
+- Finite-dimensional density operators: Hermitian spectra, purity, entropy, partial trace, quantum measurement, unitary and Kraus evolution; vector electromagnetic superposition and Lorentz force, multi-particle four-momentum and invariants; cubic crystal lattices and diffraction, analytical separation/calibration, linked and sex-linked inheritance, diatomic vibration/rotation and isotope ratios.
+- MMLU-Pro: linear/integer programs, knapsack, assignment, interval optimization, max flow, CNF model counting, coloring, topological order, set cover, N-Queens, cache, parallel speedup, pipeline, codes, floating point, and paging.
+- Source-based case classification: sufficient and necessary conditions, thresholds, conjunctions/disjunctions; exact subject-and-relation access to independently parsed chronology, taxonomy, numerical and conditional source frames. Search bounds and provenance are retained.
+
+The first expansion passed all 1,693 full regression tests. Second-wave scores require a fresh full measurement. Existing measurements finish without duplicate execution by the revision queues.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |
