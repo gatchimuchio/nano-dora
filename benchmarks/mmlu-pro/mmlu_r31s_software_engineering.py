@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Software design, lifecycle, verification, and maintainability."""
+from mmlu_r30s_common import make_graph
+G=make_graph("software_engineering_r31","""
+functional requirement^^software requirement^specifies behavior system must provide;describes externally observable capability^characteristic=required system behavior
+nonfunctional requirement^^software requirement^constrains quality or operating conditions;specifies performance reliability security or usability target^characteristic=quality or operational constraint
+requirements traceability^^engineering practice^links source requirement to design implementation and tests;tracks coverage and change impact^function=maintain requirement evidence links
+acceptance criterion^^engineering specification^observable condition for acceptance;defines pass condition for a requirement^function=determine acceptance
+waterfall development^^lifecycle model^sequential development phases;major phases completed before next phase^characteristic=sequential phase progression
+iterative development^^lifecycle model^repeated design implementation and evaluation cycles;revises earlier solution with feedback^characteristic=repeated refinement cycles
+incremental development^^lifecycle model^delivers system in successive functional portions;adds usable capabilities over releases^characteristic=successive functional additions
+spiral development^^lifecycle model^repeated development loops centered on risk;risk analysis drives each cycle^characteristic=risk driven iteration
+test driven development^tdd^development practice^automated failing test written first;implement minimum behavior then refactor^characteristic=test before implementation
+behavior driven development^bdd development^development practice^specifies observable behavior with scenarios;shared domain language for examples and verification^characteristic=behavior scenarios
+continuous integration^ci practice^development practice^frequent integration of code changes;automated builds and checks expose integration failures^function=detect integration issues early
+continuous delivery^^development practice^keeps software release ready through automation;deployment to production may require approval^characteristic=release ready pipeline
+continuous deployment^^development practice^successful changes automatically proceed through release pipeline;production release occurs without manual gate^characteristic=automatic production release
+software refactoring^^development practice^changes internal program structure;preserves observable behavior^characteristic=behavior preserving structural change
+technical debt^^engineering phenomenon^short-term expedient design creates future maintenance cost;ongoing interest in effort or defects^characteristic=future costs of expedient choices
+software cohesion^^design quality^degree module elements contribute related purpose;responsibilities closely connected within module^characteristic=internal responsibility relatedness
+software coupling^^design quality^degree modules depend on other modules;changes affect dependent components^characteristic=intermodule dependency
+information hiding^^design principle^conceals implementation decisions behind stable interface;limits dependencies on internal details^function=localize effects of design change
+single responsibility principle^^design principle^one principal reason for module to change;assigns cohesive responsibility^characteristic=one reason to change
+open closed principle^^design principle^software entities extendable by addition;existing implementation need not be modified for extension^characteristic=extension without modification
+liskov substitution principle^^design principle^subtype can replace base type;behavioral contracts of clients remain valid^characteristic=behavioral substitutability
+interface segregation principle^^design principle^clients should not depend on unused operations;small focused interfaces preferred^characteristic=client specific interfaces
+dependency inversion principle^^design principle^high-level and low-level components depend on abstractions;details depend on abstractions rather than reverse^characteristic=dependencies toward abstractions
+adapter pattern^^software design pattern^converts incompatible interface to expected interface;wraps existing component for compatibility^function=interface translation
+decorator pattern^^software design pattern^wraps object to add responsibilities;preserves common interface and supports composition^function=augment behavior compositionally
+facade pattern^^software design pattern^unified simplified interface to complex subsystem;hides detailed component interactions^function=simplify subsystem access
+observer pattern^^software design pattern^subject maintains list of dependent observers;notifies observers of state change^function=one to many change notification
+strategy pattern^^software design pattern^encapsulates interchangeable algorithms;selects behavior implementation independently of caller^function=interchange algorithm implementations
+factory method pattern^^software design pattern^creation operation delegated to subclass or implementation;constructs objects without caller choosing concrete class^function=abstract object creation
+command pattern^^software design pattern^encapsulates request as object;supports queued or logged operations^function=represent executable request
+state pattern^^software design pattern^object delegates behavior to state objects;behavior changes as internal state changes^function=encapsulate state dependent behavior
+unit testing^^software testing level^verifies isolated small component;dependencies may be substituted^target=individual components
+integration testing^^software testing level^tests interaction between combined components;validates interfaces and data flow^target=component interactions
+system testing^^software testing level^tests complete integrated system;compares behavior with system requirements^target=complete system
+acceptance testing^^software testing level^evaluates readiness against agreed user criteria;stakeholder acceptance requirements checked^target=acceptance criteria
+regression testing^^software testing purpose^repeats tests after modifications;detects previously supported behavior breaking^function=detect unintended regressions
+smoke testing^^software testing purpose^runs small set of basic functionality checks;determines whether build is suitable for further testing^function=check basic build viability
+equivalence partitioning^^software test design^input domain grouped into behaviorally equivalent classes;representative values chosen per class^function=reduce redundant input cases
+boundary value analysis^^software test design^selects cases at and around partition limits;targets transition points and fencepost defects^function=test input boundaries
+statement coverage^^software test metric^counts executable statements exercised;divides exercised statements by total executable statements^unit=dimensionless
+branch coverage^^software test metric^counts control flow branch outcomes taken;divides covered branches by total branches^unit=dimensionless
+property based testing^^software testing method^generates many inputs;checks invariant property rather than only fixed expected examples^function=verify general behavioral properties
+mutation testing^^software testing method^introduces small artificial program changes;tests whether suite detects altered behavior^function=assess test fault detection strength
+mock object^^software test double^simulates dependency;verifies expected interactions between system and substitute^function=verify collaborator interactions
+stub object^^software test double^returns controlled predefined values;replaces dependency for test setup^function=provide controlled responses
+""")
+infer=G.infer

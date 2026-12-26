@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Operating-system scheduling, memory, concurrency, and storage concepts."""
+from mmlu_r30s_common import make_graph
+G=make_graph("operating_systems_r31","""
+monolithic kernel^^operating system architecture^most privileged services share kernel address space;file systems drivers and scheduling run in kernel^characteristic=large shared privileged kernel
+microkernel^^operating system architecture^minimal privileged services;other services run in separate user processes^characteristic=small privileged kernel
+hybrid kernel^^operating system architecture^combines ideas from microkernel and monolithic organization;many services remain privileged for performance^characteristic=mixed kernel design
+process control block^pcb operating system^operating system data structure^stores process identifier registers and scheduling state;operating system record tracks one process^function=maintain process execution context
+ready process state^^process state^eligible to run;awaits processor allocation^characteristic=waiting for cpu despite runnable
+blocked process state^^process state^cannot continue until event occurs;awaits io or synchronization condition^characteristic=waiting for external event
+running process state^^process state^currently assigned processor;executes instructions^characteristic=active cpu execution
+preemptive scheduling^^scheduler class^operating system may interrupt running task;reassigns cpu before task yields voluntarily^characteristic=forced processor preemption
+nonpreemptive scheduling^^scheduler class^running task retains cpu until block or completion;scheduler does not interrupt solely to reschedule^characteristic=voluntary cpu release
+first come first served scheduling^fcfs scheduling^cpu scheduling policy^tasks execute in arrival order;nonpreemptive queue discipline^characteristic=arrival order
+shortest job first scheduling^sjf scheduling^cpu scheduling policy^selects ready process with least predicted service time;nonpreemptive choice of shortest task^characteristic=minimum predicted burst
+shortest remaining time scheduling^^cpu scheduling policy^chooses task with smallest remaining cpu duration;new shorter task may preempt running task^characteristic=preemptive shortest remaining time
+round robin scheduling^^cpu scheduling policy^fixed maximum time slice per task;ready tasks rotate through queue^characteristic=cyclic equal time slices
+priority scheduling^^cpu scheduling policy^task choice based on priority ranking;higher-priority eligible task selected first^characteristic=priority based selection
+multilevel feedback queue scheduling^^cpu scheduling policy^multiple ready queues with differing priority;tasks move between queues based on observed behavior^characteristic=adaptive queue priority
+aging scheduler mechanism^^scheduler fairness mechanism^waiting task priority gradually increases;prevents indefinite postponement of low priority jobs^function=reduce starvation
+priority inversion^^concurrency phenomenon^higher priority task waits for lower priority resource holder;intermediate task can delay lower holder^cause=resource held by lower priority task
+priority inheritance^^concurrency mechanism^resource holder temporarily receives waiting task priority;allows low-priority lock holder to finish earlier^function=mitigate priority inversion
+semaphore^^synchronization primitive^integer permit counter;atomic wait and signal operations^function=coordinate access to shared resources
+mutex^^synchronization primitive^exclusive lock with ownership;only one holder at a time^function=protect critical section
+spinlock^^synchronization primitive^waiter repeatedly checks lock;busy waiting consumes processor while blocked^characteristic=busy waiting
+condition variable^^synchronization primitive^thread waits for predicate change;paired mutex and signal or broadcast^function=wait for condition
+monitor concurrency^^synchronization abstraction^encapsulates shared data and operations;provides mutual exclusion and condition waiting^function=coordinate shared object access
+barrier synchronization^^synchronization primitive^all participating tasks wait at meeting point;proceed after required participants arrive^function=synchronize group progress
+critical section^^concurrency concept^code accesses shared mutable resource;must prevent conflicting concurrent access^characteristic=requires coordination of shared access
+banker algorithm^^deadlock avoidance algorithm^checks resource request against safe state;uses declared maximum claims^function=avoid unsafe resource allocation
+deadlock detection^^resource management strategy^allows allocation then periodically examines waits;finds cycles or unsatisfiable resource holdings^function=identify deadlocked processes
+deadlock prevention^^resource management strategy^design removes at least one necessary deadlock condition;constrains resource acquisition rules^function=prevent deadlock conditions
+copy on write^^memory mechanism^processes initially share data pages;private copy made only when writer modifies shared page^function=defer copying until write
+page replacement^^memory management operation^physical frames occupied when new page requested;chooses resident victim page to evict^function=free memory frame
+least recently used replacement^lru replacement^cache replacement policy^evicts entry with oldest last access;recency predicts future use^characteristic=oldest recent use removed
+first in first out replacement^fifo replacement^cache replacement policy^evicts entry inserted earliest;does not depend on subsequent references^characteristic=earliest insertion removed
+optimal page replacement^^memory replacement policy^evicts page whose next use lies farthest in future;requires future reference sequence^characteristic=farthest future reference removed
+clock page replacement^^memory replacement policy^circular scan of reference bits;second chance clears recently referenced bit^characteristic=reference bit second chance
+working set model^^memory management model^set of pages referenced in recent time window;estimates active memory requirement^function=estimate locality demand
+memory mapped file^^storage mechanism^file contents mapped into virtual address region;load and store access mapping^function=access file through memory addresses
+inode^^file system structure^stores file metadata and data block pointers;identified separately from directory name^component=data block references
+hard link^^file system reference^additional directory entry naming same inode;persists file while any link retained^characteristic=shared inode identity
+symbolic link^symlink^file system reference^stores pathname to target;resolves through separate named path^characteristic=path based reference
+journaling file system^^file system architecture^records intended metadata or data changes in journal;replays committed operations after interruption^function=recover consistent state
+raid mirroring^^storage arrangement^identical data copies written to distinct disks;one disk failure can retain redundant copy^characteristic=duplicated storage data
+raid striping^^storage arrangement^data divided into blocks distributed across drives;parallel reads and writes increase bandwidth^characteristic=distributed data blocks
+raid parity^^storage arrangement^redundant parity information computed across data blocks;reconstructs missing block after supported failure^function=redundant data reconstruction
+""")
+infer=G.infer

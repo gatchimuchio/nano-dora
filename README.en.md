@@ -148,6 +148,17 @@ Eighty-five capability paths were added across all fourteen subject areas withou
 
 The 1,858 knowledge registrations comprise 1,542 concepts and 316 entities. The composed index contains 3,770 canonical names. No new same-kind canonical-name or alias conflicts were detected. All 171 independent quantitative examples passed proof recomputation and option reversal; combined registry checks passed 513/513. All 21 science modules passed public proof-path checks. The preceding R29 revision passed all 1,937 unit tests and CI. Established proofs retain priority; new conflicting proposals suspend. The frozen judgment core, scorer and official cohort remain unchanged; actual benchmark questions, alternatives and gold were not used in development. Full-cohort R30 accuracy remains unmeasured. The latest revision is submitted after ongoing measurement without duplicate dispatch.
 
+### Twelfth wave: all-domain MMLU-Pro expansion (MMLU-r31)
+
+Ninety-three independent capabilities were added across all fourteen domains without waiting for the ongoing full-cohort measurement (shared infrastructure and registries excluded).
+
+- 41 quantitative modules, 102 new models and 203 calculation paths: mathematics, statistics, computer science, economics, finance/accounting, engineering, physics, chemistry, biology/health science, psychometrics and social/environmental metrics. Multi-sentence, scientific-notation, unit-scale and number-word projection now connects to 186 old and new models with 369 calculation paths.
+- 12 humanities/social modules: epistemology, ethics, metaphysics, global philosophy, legal procedure, public law, developmental psychology, education, comparative geography, world languages, music history and world archaeological sites. 448 concepts and 504 entities added.
+- 22 science/engineering modules: semiconductor electronics, electromechanics, power, signals, materials/process engineering, analytical/organic chemistry, comparative anatomy, botany, invertebrates, ecology, histology, physiology, earth science, algorithms, operating systems, security and software engineering. 780 concepts added.
+- 18 cross-domain modules: role projection and inversion, typed pairs, conjunction, shared relations, classification, two-subject comparison, historical intervals, vignette frames, scoped and enumerated claims, formal truth/equivalence/countermodels, finite monadic type models, number words, unit conversion and multi-sentence quantitative compilation.
+
+The 1,732 new registrations comprise 1,228 concepts and 504 entities, with 2,340 typed relation values and 5,502 combined canonical names. No new same-kind canonical-name or alias collisions were detected. All 196 independent quantitative examples passed solution, option reversal and duplicate-answer abstention checks; all 41 quantitative modules passed the public proof API. All 48 direct new tests passed. The preceding R30 CI passed. Established proof precedence, suspension on conflicts, frozen judgment core, scorer and official cohort are maintained. Actual questions, alternatives and gold are not development inputs. R31 full-cohort accuracy remains unmeasured, and the latest revision is queued without duplicate dispatch.
+
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 
 | Benchmark | Questions processed | Correct | Accuracy | Run evidence |

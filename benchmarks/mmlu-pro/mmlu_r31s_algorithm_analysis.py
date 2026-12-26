@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Discrete algorithmic structures and complexity classes."""
+from mmlu_r30s_common import make_graph
+G=make_graph("algorithm_analysis_r31","""
+asymptotic upper bound^big o notation^complexity relation^eventual upper bound up to constant factor;compares growth as input increases^characteristic=asymptotic upper bound
+asymptotic lower bound^big omega notation^complexity relation^eventual lower bound up to constant factor;compares minimum growth as input increases^characteristic=asymptotic lower bound
+asymptotic tight bound^big theta notation^complexity relation^both upper and lower asymptotic bounds;growth equivalent within constant factors^characteristic=asymptotic tight bound
+amortized analysis^^complexity analysis^total cost over sequence of operations;bounds average cost per operation without probability assumption^function=bound sequence cost per operation
+worst case complexity^^complexity analysis^maximum cost among inputs of size n;guaranteed upper cost for any input^characteristic=maximum cost
+average case complexity^^complexity analysis^expected cost over input distribution;depends on specified probability model^characteristic=expected cost
+best case complexity^^complexity analysis^minimum cost among size n inputs;most favorable input behavior^characteristic=minimum cost
+binary search^^search algorithm^sorted search space;repeatedly halves interval by comparison^characteristic=logarithmic search space reduction
+linear search^^search algorithm^checks elements in sequence;works without sorting^characteristic=sequential element examination
+selection sort^^sorting algorithm^repeatedly selects smallest remaining element;places selected element in next output position^characteristic=selection of successive minimum
+insertion sort^^sorting algorithm^maintains sorted prefix;inserts next element into proper prefix position^characteristic=incrementally sorted prefix
+bubble sort^^sorting algorithm^adjacent out of order pairs swapped;repeated passes move large elements toward end^characteristic=adjacent swapping
+merge sort^^sorting algorithm^recursively divides sequence into halves;merges two sorted subsequences^characteristic=divide and merge
+quicksort^^sorting algorithm^partitions around pivot;recursively sorts partition subarrays^characteristic=pivot partitioning
+heapsort^^sorting algorithm^builds heap from input;repeatedly extracts extreme element^characteristic=heap extraction
+counting sort^^sorting algorithm^counts occurrences of integer keys;uses cumulative counts to assign positions^characteristic=key frequency counting
+radix sort^^sorting algorithm^sorts by digit positions;uses stable per-digit ordering^characteristic=digit-wise sorting
+bucket sort^^sorting algorithm^distributes values among range buckets;sorts items within buckets before concatenation^characteristic=range partition sorting
+stable sorting^^sorting property^equal-key records retain relative order;sorting does not reorder ties^characteristic=preserves relative order of equal keys
+in place sorting^^sorting property^reorders input storage directly;requires only bounded or small auxiliary storage^characteristic=limited auxiliary space
+topological sort^^graph algorithm^directed acyclic graph ordering;every edge source precedes destination^characteristic=precedence respecting vertex order
+strongly connected component^^graph concept^maximal subset of directed vertices;every vertex mutually reachable with every other^characteristic=mutual reachability
+articulation vertex^^graph concept^removing a vertex and incident edges;increases number of connected components^characteristic=vertex removal disconnects graph
+bridge edge^^graph concept^removing this edge;increases connected component count^characteristic=edge removal disconnects graph
+euler trail^^graph path type^uses every edge exactly once;vertices may be revisited^characteristic=each edge exactly once
+hamilton path^^graph path type^visits every vertex exactly once;does not require traversing all edges^characteristic=each vertex exactly once
+bipartite graph^^graph class^vertices partition into two disjoint sets;every edge connects distinct sets^characteristic=no odd cycles
+complete graph^^graph class^every pair of distinct vertices connected;contains all possible undirected edges^characteristic=all distinct pairs adjacent
+planar graph^^graph class^can draw on plane without edge crossings;edges intersect only at common endpoints^characteristic=admits crossing-free embedding
+directed acyclic graph^dag^graph class^directed edges;contains no directed cycle^characteristic=acyclic directed structure
+minimum spanning tree^^graph optimization^connects all vertices of weighted connected graph;minimizes sum of selected edge weights^characteristic=minimum total edge weight
+union find^disjoint set union^data structure^maintains partition into disjoint subsets;supports find representative and union operations^function=maintain disjoint set partition
+avl tree^^data structure^height-balanced binary search tree;subtree height difference at most one^characteristic=bounded height difference
+red black tree^^data structure^binary search tree with red and black node colors;color rules bound root-to-leaf path imbalance^characteristic=color constrained balance
+bloom filter^^probabilistic data structure^bit array updated with multiple hash functions;membership positives may be spurious in insert only usage|every inserted member tests positive while some absent elements test positive^function=approximate set membership
+skip list^^data structure^sorted linked levels with random promotions;search skips over spans at higher levels^characteristic=probabilistic layered lists
+segment tree^^data structure^recursive partition into intervals;stores aggregates over subintervals^function=range aggregate queries
+fenwick tree^binary indexed tree^data structure^stores cumulative partial sums by binary index structure;updates and prefix queries use low bits^function=efficient prefix sum queries
+p complexity class^^decision complexity class^deterministic polynomial time decidable;algorithm runtime bounded polynomial in input length^characteristic=polynomial time decidable
+np complexity class^^decision complexity class^yes-instance certificates polynomial length;certificate verifiable in deterministic polynomial time^characteristic=polynomial time verifiable certificates
+np complete problem^^decision complexity class^belongs to np;every problem in np polynomial-time reduces to it^characteristic=np membership and np hardness
+np hard problem^^complexity class^at least as hard as every np problem;does not require membership in np^characteristic=all np problems reducible
+polynomial time reduction^^complexity operation^transforms one decision problem into another in polynomial time;preserves yes and no answers^function=transfer computational hardness
+""")
+infer=G.infer
