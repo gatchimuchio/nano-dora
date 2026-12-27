@@ -36,7 +36,7 @@ def _normal(text):
     return " ".join(re.findall(r"\w+", text.casefold()))
 
 
-def prove_reference_relations(question, choices, references):
+def _independent_records(question, choices, references):
     choices = tuple(choices)
     if len(choices) != len(set(choices)) or not references or len(references) > 256:
         return None
@@ -54,6 +54,14 @@ def prove_reference_relations(question, choices, references):
             return None
         records[record.識別子] = record
     if not records:
+        return None
+    return records
+
+
+def prove_reference_relations(question, choices, references, *, _audit=None):
+    choices = tuple(choices)
+    records = _independent_records(question, choices, references)
+    if records is None:
         return None
     # Preparse the question and options before extracting evidence, preventing
     # facts from deciding how a requested proposition should be interpreted.
@@ -133,6 +141,8 @@ def prove_reference_relations(question, choices, references):
                     direct_support.add(i)
             if proof.contradicted:
                 refuted.add(i)
+    if _audit is not None:
+        _audit.append((frozenset(supported), frozenset(refuted)))
     if len(supported) != 1 or supported & refuted:
         return None
     index = next(iter(supported))
@@ -140,3 +150,73 @@ def prove_reference_relations(question, choices, references):
     trace = tuple(dict.fromkeys(f"{w.source} ({records[w.source].由来}): {w.span}"
                                 for _, proof in witnesses[index] for w in proof))
     return SourceProof(index, law, choices[index], trace, index in direct_support) if trace else None
+
+def prove_extended_reference_relations(question, choices, references):
+    """Late science fallback for independent typed source operations.
+
+    Established source/quantity proofs have precedence. Reuse the same
+    independent-source boundary and respect the original proof's ambiguity or
+    refutation instead of allowing a different adapter to bypass it. All new
+    successful routes must agree; a question-derived witness may bind a
+    scenario but cannot be the only evidence.
+    """
+    from . import (chronology_memory, taxonomy_memory, quantity_comparison_memory,
+                   conditional_classification, relation_path_memory,
+                   relation_constraint_memory, source_quantity_aggregation,
+                   reference_order_memory, source_feature_memory, source_causal_path,
+                   source_affine_memory, source_feature_contrast, source_rule_chain,
+                   source_quantified_taxonomy, source_class_property,
+                   source_role_memory, source_role_join)
+    modules = (chronology_memory, taxonomy_memory, quantity_comparison_memory,
+               conditional_classification, relation_path_memory,
+               relation_constraint_memory, source_quantity_aggregation,
+               reference_order_memory, source_feature_memory, source_causal_path,
+               source_affine_memory, source_feature_contrast, source_rule_chain,
+               source_quantified_taxonomy, source_class_property,
+               source_role_memory, source_role_join)
+    choices = tuple(choices)
+    records = _independent_records(question, choices, references)
+    if records is None or "question" in records or len(question) > 4000:
+        return None
+    requests = []
+    for m in modules:
+        try:
+            r = m.request(question, choices)
+        except (ValueError, TypeError, ArithmeticError, IndexError, KeyError):
+            continue
+        if r is not None:
+            requests.append((m, r))
+    if not requests:
+        return None
+    matches = []
+    parsed = {}
+    for m, req in requests:
+        try:
+            # Some operations share exactly the same source parser.
+            if m.parse not in parsed:
+                parsed[m.parse] = tuple(w for key, r in sorted(records.items())
+                                        for w in m.parse(key, r.内容))
+            result = m.select(req, parsed[m.parse])
+        except (ValueError, TypeError, ArithmeticError, IndexError, KeyError):
+            continue
+        if result is None:
+            continue
+        i, witnesses = result
+        if type(i) is not int or not 0 <= i < len(choices) or not witnesses:
+            return None
+        if any(w.source not in records and w.source != "question" for w in witnesses):
+            return None
+        if not any(w.source in records for w in witnesses):
+            continue
+        trace = tuple(sorted({f"{w.source} ({records[w.source].由来}): {w.span}"
+                              if w.source in records else f"question: {w.span}"
+                              for w in witnesses}))
+        matches.append((i, m.__name__.rsplit(".", 1)[-1], trace))
+    if not matches or len({p[0] for p in matches}) != 1:
+        return None
+    audit = []
+    prior = prove_reference_relations(question, choices, references, _audit=audit)
+    if prior is not None or any(supported or refuted for supported, refuted in audit):
+        return None
+    index, law, trace = matches[0]
+    return SourceProof(index, "source_extended_" + law, choices[index], trace, False)

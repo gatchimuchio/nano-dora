@@ -163,7 +163,12 @@ from .biological_state_logic_models import find_biological_state_logic_models
 from .hess_reaction_balance_models import find_hess_reaction_balance_models
 from .intermolecular_property_models import find_intermolecular_property_models
 
-VERSION = "science-6r27"
+from .scientific_scalar_models_r28 import find_scientific_scalar_models_r28
+from .scientific_question_first_r28 import find_scientific_question_first_r28
+from .inverse_physical_models import find_inverse_scientific_r28
+from .composite_physical_models import find_composite_scientific_r28
+
+VERSION = "science-6r28"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -675,7 +680,7 @@ class ScientificCore(HDS駆動コア):
                                 verify_order=True)
         if previous is not None:
             return previous
-        return _expansion_proof(question, choices,
+        previous = _expansion_proof(question, choices,
                                 readers=((find_ac_network_models, "ac-network-models"),
                                          (find_thermal_network_models, "thermal-network-models"),
                                          (find_paraxial_ray_models, "paraxial-ray-models"),
@@ -685,6 +690,28 @@ class ScientificCore(HDS駆動コア):
                                          (find_hess_reaction_balance_models, "hess-reaction-balance-models"),
                                          (find_intermolecular_property_models, "intermolecular-property-models")),
                                 verify_order=True)
+        if previous is not None:
+            return previous
+        # R28 only fills previously unproved requests. The new science readers
+        # and any supplemental source derivation must agree on one candidate.
+        new_proof = _expansion_proof(question, choices, readers=(
+            (find_scientific_scalar_models_r28, "scientific-scalar-r28"),
+            (find_scientific_question_first_r28, "scientific-question-first-r28"),
+            (find_inverse_scientific_r28, "scientific-inverse-r28"),
+            (find_composite_scientific_r28, "scientific-composite-r28")), verify_order=True)
+        if references:
+            from .reference_reasoning import prove_extended_reference_relations
+            fact = prove_extended_reference_relations(question, choices, references)
+            reverse = prove_extended_reference_relations(question, tuple(reversed(choices)), references)
+            if fact is not None or reverse is not None:
+                if fact is None or reverse is None or (fact.index, fact.law, fact.conclusion, fact.trace, fact.direct) != (
+                        len(choices)-1-reverse.index, reverse.law, reverse.conclusion, reverse.trace, reverse.direct):
+                    return None
+                if new_proof is not None and new_proof.index != fact.index:
+                    return None
+                if new_proof is None:
+                    return _proof(question, choices, fact.index, fact.law, fact.conclusion, kind="reference", trace=fact.trace)
+        return new_proof
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):
         choices = tuple(選択肢)

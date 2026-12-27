@@ -10,7 +10,7 @@ import math
 import re
 from dataclasses import replace
 from fractions import Fraction as F
-from .physical_model_registry import SCALAR_MODELS
+from .physical_model_registry import SCALAR_MODELS, EXTENDED_SCALAR_MODELS
 from .electromagnetic_material_models import _conductivity_notation
 from .physics_model_support import Model,admissible,exact_choice,target_request
 from .scientific_prose_adapter import _ASK,_compile,_request
@@ -152,16 +152,16 @@ def _attempt(model,unknown,outkey,known,target,power):
     if not math.isclose(check,target,rel_tol=1e-8,abs_tol=0):return None
     return root,(formula,proof,f"forward closure={check:.17g}; observed={target:.17g}")
 
-def find_inverse_physical_models(question,choices):
+def find_inverse_physical_models(question,choices,*,registry=SCALAR_MODELS,powers=_POWERS):
     if not isinstance(question,str) or not 8<=len(question)<=2800:return ()
     text=" ".join(_conductivity_notation(question).split());ask=tuple(_ASK.finditer(text))
     if len(ask)!=1:return ()
     given=text[:ask[0].start()].strip().rstrip(" .?!;,");request=text[ask[0].end():]
     compiled=[]
-    for model in SCALAR_MODELS:
+    for model in registry:
         scope=_scope(model.headers).match(given)
         if scope is None:continue
-        body=given[scope.end():].strip(" .;:,");power_rules=_POWERS.get(model.name,{})
+        body=given[scope.end():].strip(" .;:,");power_rules=powers.get(model.name,{})
         for outkey in set(power_rules)|set(_NONLINEAR.get(model.name,{})):
             rules=[(r.split(":")[0],F(r.split(":")[1])) for r in power_rules.get(outkey,"").split()]
             rules.extend((key,None) for key in _NONLINEAR.get(model.name,{}).get(outkey,()))
@@ -189,3 +189,46 @@ def find_inverse_physical_models(question,choices):
     if index is None:return ()
     return ((index,"inverse:"+model.name+":"+outkey+"->"+key,value,role.si,
              (f"explicit source={given}",*(f"observed {k}={raw}" for k,raw,_ in observed),*proof)),)
+
+# Each inverse is an explicitly known homogeneous quantity relation. No
+# numerical slope guesses are used to license an inverse.
+_R28_POWERS={
+    "rc_low_pass":{"corner":"R:-1 C:-1"},
+    "series_rlc_bandwidth":{"bandwidth":"R:1 L:-1","quality":"R:-1 L:1/2 C:-1/2"},
+    "thermal_noise_available_power":{"power":"T:1 B:1"},
+    "cantilever_tip_force":{"displacement":"E:-1 I:-1 L:3","moment":"L:1"},
+    "simply_supported_center_load":{"deflection":"E:-1 I:-1 L:3","moment":"L:1"},
+    "elastic_beam_bending_stress":{"stress":"I:-1 c:1"},
+    "solid_circular_shaft_torsion":{"stress":"r:-3","twist":"r:-4 L:1 G:-1"},
+    "hydraulic_power_head":{"power":"rho:1 g:1 h:1 Q:1"},
+    "pump_efficiency":{"power":"rho:1 g:1 h:1 Q:1 eta:-1"},
+    "darcy_weisbach":{"head":"f:1 L:1 D:-1 v:2 g:-1"},
+    "malus_law":{"intensity":"I:1"},
+    "paraxial_gaussian_beam":{"rayleigh":"w0:2 lam:-1","divergence":"w0:-1 lam:1"},
+    "plane_acoustic_rms_intensity":{"I":"p:2 rho:-1 c:-1"},
+    "diffuse_room_reverberation":{"T":"V:1 A:-1 c:-1"},
+    "michelson_optics_mirror_displacement":{"N":"x:1 lam:-1","phase":"x:1 lam:-1"},
+    "schwarzschild_innermost_stable_circular_orbit":{"r":"M:1","f":"M:-1"},
+    "uniform_isothermal_jeans_model":{"lambda":"cs:1 rho:-1/2","M":"cs:3 rho:-1/2"},
+    "concentric_dielectric_spherical_capacitor":{"C":"er:1"},
+    "ideal_thin_toroid_field":{"B":"r:-1 mur:1"},
+    "ideal_parallel_plate_casimir_pressure":{"P":"a:-4"},
+    "poisson_charge_shot_noise":{"i":"I:1/2 B:1/2"},
+    "thermal_diffusion_dimensionless_time":{"Fo":"a:1 L:-2 t:1","tau":"a:-1 L:2"},
+    "dilute_solution_freezing_point":{"dT":"k:1 m:1 i:1"},
+    "dilute_solution_boiling_point":{"dT":"k:1 m:1 i:1"},
+    "ideal_dilute_osmotic_solution":{"Pi":"c:1 T:1 i:1"},
+    "henry_pressure_mole_fraction":{"p":"H:1 x:1"},
+    "activity_chemical_potential_difference":{"mu":"T:1"},
+    "ideal_concentration_cell_cation":{"E":"T:1"},
+    "normalized_graham_effusion_rate_ratio":{"ratio":"M1:-1/2 M2:1/2"},
+    "diffusive_mobility_einstein":{"mu":"D:1 T:-1"},
+    "born_dielectric_solvation_sphere":{"G":"r:-1"},
+    "ideal_distinct_gas_mixing":{"G":"T:1"},
+    "lotka_volterra_positive_coexistence":{"x":"c:1 e:-1","y":"a:1 b:-1","w":"a:1/2 c:1/2"},
+    "abstract_allometric_scaling_comparison":{},
+    "single_compartment_constitutive_molecular_turnover":{"n":"s:1 k:-1","tau":"k:-1"},
+}
+
+def find_inverse_scientific_r28(question,choices):
+    return find_inverse_physical_models(question,choices,registry=EXTENDED_SCALAR_MODELS[len(SCALAR_MODELS):],powers=_R28_POWERS)

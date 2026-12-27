@@ -8,7 +8,7 @@ must agree exactly. No choice/implicit unit conversion/invented observations.
 """
 import math
 import re
-from .physical_model_registry import SCALAR_MODELS
+from .physical_model_registry import SCALAR_MODELS, EXTENDED_SCALAR_MODELS
 from .electromagnetic_material_models import _conductivity_notation
 from .physics_model_support import Model,_lookup,admissible,exact_choice,target_request
 from .scientific_prose_adapter import _compile,_request
@@ -19,9 +19,9 @@ _STAGE=re.compile(r"(?:^|[.;]\s+)(?:stage)\s+([A-Z][A-Z0-9]{0,3})\s*:\s*",re.I)
 _ASK=re.compile(r"[.;]\s*(?:find|calculate|determine|compute|what is)\s+(?:the\s+)?(?:stage)\s+([A-Z][A-Z0-9]{0,3})\s+(?:output\s+)?(.+?)\s*[.?]?\s*$",re.I)
 _LINK=re.compile(r"^(?:(?:the|its)\s+)?(.+?)\s+(?:is supplied by|is taken from|is equal to|comes from|uses|=)\s+(?:the\s+)?stage\s+([A-Z][A-Z0-9]{0,3})(?:'s|\s+output)\s+(.+)$",re.I)
 
-def _evaluate_stage(text,stages):
+def _evaluate_stage(text,stages,registry=SCALAR_MODELS):
     possibilities=[]
-    for model in SCALAR_MODELS:
+    for model in registry:
         scope=_scope(model.headers).match(text)
         if scope is None:continue
         body=text[scope.end():].strip(" .;:,")
@@ -64,7 +64,7 @@ def _evaluate_stage(text,stages):
         possibilities.append((model,observed,(*[f"observed {k}={raw}" for k,raw,_ in obs],*trace),dependencies))
     return possibilities[0] if len(possibilities)==1 else None
 
-def find_composite_physical_models(question,choices):
+def find_composite_physical_models(question,choices,*,registry=SCALAR_MODELS):
     if not isinstance(question,str) or not 12<=len(question)<=9000:return ()
     q=" ".join(_conductivity_notation(question).split());header=_HEAD.match(q)
     if header is None:return ()
@@ -78,7 +78,7 @@ def find_composite_physical_models(question,choices):
         ident=m[1].upper()
         if ident in stages:return ()
         body=source[m.end():(segments[i+1].start() if i+1<len(segments) else len(source))].strip()
-        evaluated=_evaluate_stage(body,stages)
+        evaluated=_evaluate_stage(body,stages,registry)
         if evaluated is None:return ()
         model,obs,trace,deps=evaluated
         stages[ident]=(model,obs);edges[ident]=deps
@@ -105,3 +105,7 @@ def find_composite_physical_models(question,choices):
     if idx is None:return ()
     # Every stage participates in the typed dependency closure of the output.
     return ((idx,"composite:"+model.name+":"+outkey,value,role.si,(*proof,f"stage {target} {formula}",f"derived {outkey}={value:.17g} {role.si}")),)
+
+
+def find_composite_scientific_r28(question,choices):
+    return find_composite_physical_models(question,choices,registry=EXTENDED_SCALAR_MODELS)

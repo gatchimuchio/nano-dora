@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Typed independent computer science knowledge, not benchmark material."""
+
+from mmlu_r30s_common import make_graph
+
+G = make_graph("r38k_computer_science", """
+defunctionalization^^computing concept^higher order functions replaced by finite tags representing closures;an apply operation dispatches on those representations^function=eliminate higher order functions from an intermediate language;component=closure representation tags
+continuation passing style transformation^CPS conversion|CPS transformation^computing concept^control successors represented as explicit continuation functions;functions pass results to continuation instead of returning directly^function=make control flow explicit;component=continuation function
+administrative normal form^A-normal form^computing concept^intermediate language expresses complex computations through named bindings;operand positions restricted to atomic values^function=simplify compiler analysis and evaluation order;characteristic=explicit intermediate bindings
+static single assignment phi function^SSA phi node|phi node^computing concept^value is selected from distinct predecessor definitions at control flow join;maintains single-assignment invariant at merges^function=merge definitions from predecessor blocks;location=control flow join
+dominance frontier^^computing concept^control flow node lies just outside strict dominance region;identifies potential locations for phi function insertion^function=determine SSA merge placement;characteristic=control flow dominance boundary
+loop invariant code motion^^computing concept^computation has identical result on successive iterations under dependencies;moves computation to loop preheader when safe^function=reduce repeated computation in loops;location=loop preheader
+partial redundancy elimination^PRE optimization^computing concept^expression is redundant on some but not all incoming paths;code placement makes the expression fully redundant where safe^function=remove redundant computations across control flow;characteristic=path-sensitive expression availability
+reaching definitions analysis^reaching definitions^computing concept^forward dataflow analysis tracks assignments that may reach program points;kill sets remove overwritten definitions^function=identify possible definitions of variables;component=gen and kill sets
+available expressions analysis^available expressions^computing concept^expression is computed along every incoming path without relevant intervening modification;must analysis with intersection meet^function=identify reusable expression values;characteristic=forward must dataflow analysis
+escape analysis^^computing concept^determines whether reference outlives lexical or allocation scope;enables stack allocation or elimination of synchronization when safe^function=optimize allocation and object lifetime;characteristic=reference escape determination
+generational hypothesis^^computing concept^many allocated objects become unreachable shortly after creation;young generation is collected more frequently than older generation^function=motivate generational garbage collector;characteristic=short lifetime of many objects
+remembered set^remembered sets^computing concept^tracks references crossing garbage collector region boundaries;allows region collection without tracing entire heap^function=locate incoming cross-region references;component=cross-region pointer records
+write barrier^^computing concept^pointer write triggers collector metadata maintenance;preserves reachability invariants during incremental collection^function=maintain garbage collection invariants;stimulus=reference field update
+read copy update^RCU^computing concept^readers access old versions while writers publish replacement versions;grace periods defer reclaiming obsolete objects^function=coordinate concurrent reads with deferred reclamation;component=grace period
+quiescent state based reclamation^QSBR^computing concept^threads report positions where retained references are absent;retirement waits until relevant threads pass quiescent states^function=safely reclaim concurrent objects;characteristic=thread quiescence tracking
+ABA problem^ABA concurrency problem^computing concept^observed value changes from A to B and back to A;compare-and-swap can miss intervening modification^cause=undetected intermediate state changes;effect=invalid conditional update
+hazard pointer scheme^hazard pointers^computing concept^thread publishes protected object references before dereference;reclamation excludes objects currently marked as hazardous^function=protect concurrent objects from premature reclamation;component=published hazard pointers
+linearization point^^computing concept^operation appears to take effect atomically at one point within its invocation interval;concurrent history can be represented by legal sequential order^function=prove linearizable implementation behavior;characteristic=abstract atomic effect point
+flat combining^flat-combining^computing concept^threads publish operation requests in a shared structure;one combiner performs batches of pending operations^function=reduce synchronization overhead through batched combining;component=combiner thread
+causal multicast^^computing concept^causally preceding messages are delivered before dependent messages;vector timestamps can represent message dependencies^function=preserve causal delivery order;characteristic=dependency-respecting message delivery
+anti entropy protocol^anti-entropy replication^computing concept^replicas periodically exchange state differences;reduces divergence following missed updates^function=converge distributed replicas;effect=reduced state inconsistency
+hinted handoff^^computing concept^replica retains a temporary update intended for unavailable peer;stored hint is delivered after peer recovers^function=repair temporary replica unavailability;characteristic=deferred write forwarding
+read repair^^computing concept^read operation compares responses from replicas;stale replica state is asynchronously or synchronously updated^function=repair stale replicated data during reads;stimulus=divergent read responses
+levelled compaction^leveled compaction^computing concept^sorted disk runs arranged in size-stratified levels;compaction merges overlapping key ranges between levels^function=control read amplification in LSM storage;characteristic=level-based sorted-run merge
+tiered compaction^^computing concept^similarly sized sorted runs merge in batches;allows several overlapping runs at upper levels^function=reduce write amplification through batching;characteristic=multiple runs per size tier
+""")
+infer = G.infer

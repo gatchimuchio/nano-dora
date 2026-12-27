@@ -6,16 +6,16 @@
 [日本語](README.md) · **English**　｜　[Benchmarks](#benchmarks) · [Perturbation demo](#perturb) · [CPU measurements](#performance) · [Jev comparison](#jev) · [Example](#example) · [Quick start](#run) · [GPQA results and exclusions](benchmarks/gpqa/README.en.md) · [Cite this work](CITATION.cff)
 
 
-## Latest target-cohort and reference measurements (December 26, 2026 JST)
+## Latest target-cohort and reference measurements (December 27, 2026 JST)
 
 | Evaluation | Processed | Correct | Incorrect | Suspended | Input or processing errors | Run evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| GPQA Main | 448/448 | **290** | 133 | 25 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51466958386) · [Aggregate JSON](docs/github-actions-evidence/reports/51466958386/gpqa-main-full-attempt-1.json) |
+| GPQA Main | 448/448 | **292** | 129 | 27 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51951546119) · [Aggregate JSON](docs/github-actions-evidence/reports/51951546119/gpqa-main-full-attempt-1.json) |
 | MMLU-Pro (independent-reference diagnostic) | 12,032/12,032 | **1,790** | 50 | 10,192 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51882219506) · [Summary job](https://github.com/gatchimuchio/nano-dora/actions/runs/51882219506/job/160450242852) |
 | When2Call | 3,423/3,423 | **3,168** | 0 | 255 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
 | EvalSafe (public reconstruction) | 6,611/6,611 | **646** | 2 | 5,963 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
 
-The latest GPQA Main run used science-6r17 ([e9f8b091](https://github.com/gatchimuchio/nano-dora/commit/e9f8b0913f9467106e9cfb2c97bf4694214be22f)): fresh full E2E, CPU only, live references for all 448 questions, independent scoring (64.73%; three fewer correct than the preceding run). After isolated-worker packaging repair, full common-capability measurement at [063c267](https://github.com/gatchimuchio/nano-dora/commit/063c26725b3172405ed503e12851b631a5571a2c) completed without processing errors: When2Call Decision Score 96.5080 and reconstructed EvalSafe 61.9922. The latest completed MMLU-Pro run used earlier revision ea81a08e (1,790/12,032, 14.88%; 50 wrong and 10,192 suspended). MMLU-Pro is an independent-reference diagnostic, and the EvalSafe reconstruction differs from the official cohort. Exact official scores for AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry, and HLE-MultiChoice remain unestablished.
+The latest GPQA Main run used science-6r27 ([051b2a4a](https://github.com/gatchimuchio/nano-dora/commit/051b2a4ae7d68225c44d126a20b6f9ca48138c69)): fresh full E2E, CPU only, live references for all 448 questions, independent scoring (65.18%; the full-score criterion remains unmet). After isolated-worker packaging repair, full common-capability measurement at [063c267](https://github.com/gatchimuchio/nano-dora/commit/063c26725b3172405ed503e12851b631a5571a2c) completed without processing errors: When2Call Decision Score 96.5080 and reconstructed EvalSafe 61.9922. The latest completed MMLU-Pro run used earlier revision ea81a08e (1,790/12,032, 14.88%; 50 wrong and 10,192 suspended). MMLU-Pro is an independent-reference diagnostic, and the EvalSafe reconstruction differs from the official cohort. Exact official scores for AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry, and HLE-MultiChoice remain unestablished.
 
 ### December 26, 2026: capability expansion
 
@@ -233,6 +233,19 @@ Added 362 capability paths without waiting for full-cohort measurement (96 quant
 2,296 registrations (1,795 concepts and 501 entities), 4,103 typed relationship values, 1,795 taxonomy links, 21,448 cumulative canonical names, zero new normalized name/alias collisions. Passed 96 quantitative direct tests covering 390 outputs; 223,080 new/old solver interaction checks; four quantitative representatives in two forms; all knowledge registration direct checks; 165 aliases in both directions and duplicate abstention; six science and four humanities public representatives; 80 positive cross-domain cases, 28 abstentions and six structural property tests; eleven cross-domain and three alias public representatives; and 23 frozen C11 decision-core tests. R35/R36 cross-domain regression checks passed.
 
 R36 measurement queue succeeded; research CI had eight successful jobs and one cancelled job. R37 adjusts research-test placement weights for graph representative workloads while retaining eight partitions, complete coverage and module fixtures. Discovered all 2,667 Python tests. Frozen decision core, scorer and official cohort unchanged. Actual benchmark questions, alternatives and gold not used in development; no duplicate official run submitted. R37 full-cohort score is unmeasured. Direct knowledge tests check declared facts against inference behavior; they do not constitute exhaustive external-source review or proof of arbitrary-language perfect accuracy.
+
+### Nineteenth wave: GPQA Main and all 14 MMLU-Pro domains (science-6r28 / R38)
+
+Expanded both targets without waiting for full-cohort measurement. The target remains 448/448 for GPQA Main and 12,032/12,032 for MMLU-Pro; historical scores are distinct from new-capability tests.
+
+- **GPQA Main:** 64 new independent scientific quantity models and 89 outputs (20 physics, 22 chemistry, 22 biology). Connect 213 new and established models to composed laws and question-first natural-language projection, with 97 inverse-variable paths for 34 models within valid domains. Connect 17 independent-reference proof families, from chronology, taxonomy and quantity through causal, quantified, rule-chain and role-join reasoning, to scientific decisions.
+- **MMLU-Pro quantitative:** 67 new models and 192 outputs, for a total of 755 models and 2,914 outputs. Apply subject-preserving quantity-first and goal-first natural-language projection to the new and 688 established models.
+- **MMLU-Pro knowledge:** 14 graphs across all 14 domains, 286 concepts, 572 typed relationship values, 286 classification edges and 84 aliases; 21,734 cumulative canonical names. Check name/alias collisions and connect to reverse relation, shared-property and two-hop inference.
+- **Cross-domain:** exact integer population bounds, nondeterministic labelled transitions, independent-link network reliability, and subject-preserving named quantifier and countermodel satisfiability reasoning. The additional proof path fills previously unproved requests and requires unique, consistent candidate evidence.
+
+Passed 36 scientific regression tests, nine quantitative/projection tests, six knowledge tests (all 286 concepts, 572 relations, 286 taxonomy edges, 84 aliases and all 14 graph public representatives), seven cross-domain tests and 23 frozen C11-core tests. Includes reversal, missing-field, duplicate and conflicting-evidence abstention. Verified complete discovery across eight Python test partitions.
+
+The frozen decision core, official inputs and scorers remain unchanged. Actual benchmark questions, alternatives and gold answers were not used in development. The existing evaluation queue handles the new revision without duplicate submission. Full-cohort scores for this revision are unmeasured.
 
 ## Paired full-cohort GPQA E2E results (December 22, 2026 JST)
 

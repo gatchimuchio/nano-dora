@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """R37 independent capability registration after all established proof families."""
 import re
+from mmlu_r38_registry import infer as infer_r38
 from mmlu_r37_graph_router import selected_graph_readers
 from mmlu_r37n_numeric_guard import safe_numeric_text
 from mmlu_r37q_abstract_epidemic_serial_generation import infer as q0
@@ -228,5 +229,6 @@ def infer(question,choices,*,numeric_only=False):
         if p is not None:
             if len(p)!=4 or type(p[0]) is not int or not 0<=p[0]<len(choices):return None
             matches.append(p)
-    if not matches or len({p[0] for p in matches})!=1:return None
+    if not matches:return infer_r38(question,choices,numeric_only=numeric_only)
+    if len({p[0] for p in matches})!=1:return None
     return matches[0]
