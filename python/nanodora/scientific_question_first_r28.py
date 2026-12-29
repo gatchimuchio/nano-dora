@@ -19,7 +19,7 @@ _REL=re.compile(r'\s+(?:for|of|in)\s+',re.I)
 def _scopes():return tuple((m,_scope(m.headers)) for m in EXTENDED_SCALAR_MODELS)
 
 
-def find_scientific_question_first_r28(question,choices):
+def _find_question_first(question,choices,scopes,models):
     if not isinstance(question,str) or not 8<=len(question)<=3200:return ()
     text=' '.join(question.split()).rstrip(' .?')
     head=_HEAD.match(text)
@@ -34,7 +34,7 @@ def find_scientific_question_first_r28(question,choices):
     for split in splits:
         ask=body[:split.start()].strip()
         given=body[split.end():].strip()
-        for m,scope in _scopes():
+        for m,scope in scopes:
             witness=scope.match(given)
             if witness is None:continue
             wanted=_request(ask,m)
@@ -46,7 +46,11 @@ def find_scientific_question_first_r28(question,choices):
             candidates.add((m.name,canonical))
     if len(candidates)!=1:return ()
     name,canonical=next(iter(candidates))
-    model=next(m for m in EXTENDED_SCALAR_MODELS if m.name==name)
+    model=next(m for m in models if m.name==name)
     return tuple((index,'question_first:'+law,value,unit,
                  ('explicit question-first role/scope projection',f'canonical={canonical}',*trace))
                 for index,law,value,unit,trace in solve_models((model,),canonical,choices))
+
+
+def find_scientific_question_first_r28(question,choices):
+    return _find_question_first(question,choices,_scopes(),EXTENDED_SCALAR_MODELS)

@@ -23,5 +23,8 @@ def infer(question,choices,*,numeric_only=False):
         if p is not None:
             if len(p)!=4 or type(p[0]) is not int or not 0<=p[0]<len(choices):return None
             matches.append(p)
-    if not matches or len({p[0] for p in matches})!=1:return None
+    if not matches:
+        from mmlu_r39_registry import infer as infer_r39
+        return infer_r39(question,choices,numeric_only=numeric_only)
+    if len({p[0] for p in matches})!=1:return None
     return matches[0]

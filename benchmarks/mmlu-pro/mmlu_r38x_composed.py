@@ -23,14 +23,16 @@ def kb():
 def pack(i,rule,proof,choices):
     return None if i is None else (i,"r38_"+rule,repr(proof),term(choices[i]))
 
-def infer(q,choices):
+def infer(q,choices,*,kb_get=kb,rule_prefix="r38_"):
+    def pack(i,rule,proof,choices):
+        return None if i is None else (i,rule_prefix+rule,repr(proof),term(choices[i]))
     t=clean(q)
     if len(t)>1800:return None
     if re.search(r"\b(?:except|incorrect|false|not true|least likely|not correct|not a)\b",t):return None
     # Subject/value interoperation across independently typed graph edges.
     m=re.fullmatch(rf"what (?:is|are) (?:a|the) ({R}) of (.+?) (?:that|which) (?:is|are) also (?:a |the )?({R}) of (.+)",t)
     if m:
-        g=kb();a,b=g.known(m[2]),g.known(m[4]);r,s=ROLES[m[1]],ROLES[m[3]]
+        g=kb_get();a,b=g.known(m[2]),g.known(m[4]);r,s=ROLES[m[1]],ROLES[m[3]]
         if a is None or b is None or a==b:return None
         av,bv=g.step(a,r),g.step(b,s)
         if not av or not bv:return None
@@ -38,7 +40,7 @@ def infer(q,choices):
         return pack(g.select_values(choices,common,r),"composed_shared_roles",(a,r,b,s,common),choices)
     m=re.fullmatch(rf"which(?: of the following)?(?: [a-z-]+){{0,3}} ({V}) (.+?) and also ({V}) (.+)",t)
     if m:
-        g=kb();r,s=VERBS[m[1]],VERBS[m[3]]
+        g=kb_get();r,s=VERBS[m[1]],VERBS[m[3]]
         if r==s and g.equal(m[2],m[4]):return None
         a=set(g.step(m[2],r,True));b=set(g.step(m[4],s,True))
         if not a or not b:return None
@@ -46,14 +48,14 @@ def infer(q,choices):
         return pack(g.select(choices,values),"composed_role_conjunction",(r,m[2],s,m[4],sorted(values)),choices)
     m=re.fullmatch(rf"what (?:is|are) (?:a|the) ({R}) of (?:a|the) ({R}) of (.+)",t)
     if m:
-        g=kb();a=g.known(m[3]);r,s=ROLES[m[2]],ROLES[m[1]]
+        g=kb_get();a=g.known(m[3]);r,s=ROLES[m[2]],ROLES[m[1]]
         if not a:return None
         paths=g.chain(a,((r,False),(s,False)))
         if not paths:return None
         return pack(g.select_values(choices,{p[-1] for p in paths},s),"composed_role_chain",paths,choices)
     req=project(q)
     if req is None or not req.polarity or req.mode=="statement":return None
-    g=kb();n=g.known(req.target)
+    g=kb_get();n=g.known(req.target)
     if req.mode in ("relation","characteristic") and n:
         r=req.relation if req.mode=="relation" else "characteristic"
         v=g.step(n,r)

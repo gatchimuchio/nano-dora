@@ -4,7 +4,7 @@ import re
 from fractions import Fraction as F
 from mmlu_r31n_projection import project
 from mmlu_r37n_model_compiler import ALL
-def infer(q,choices):
+def infer(q,choices,*,models=ALL,rule_prefix="r37_pipeline_"):
     if not isinstance(q,str) or len(q)>5000:return None
     raw=" ".join(q.strip().rstrip("?.").split())
     marks=list(re.finditer(r"(?:^|[.]\s+)step ([1-4])\s*:\s*",raw,re.I))
@@ -24,13 +24,13 @@ def infer(q,choices):
                 used.add(n);return str(env[n])
             part=re.sub(r"@([a-z][a-z0-9_]{0,15})",ref,part)
             if "@" in part:return None
-            matches=[r for model in ALL if (r:=project(part,model)) is not None]
+            matches=[r for model in models if (r:=project(part,model)) is not None]
             if len(matches)!=1:return None
             r=matches[0]
             if last:
                 if set(env)!=used:return None
                 p=r.output.bind(dict(r.fields),choices)
-                if p:return p[0],"r37_pipeline_"+p[1],f"exact intermediate observations {trace}; final fields {r.fields}; {p[2]}",p[3]
+                if p:return p[0],rule_prefix+p[1],f"exact intermediate observations {trace}; final fields {r.fields}; {p[2]}",p[3]
                 return None
             # Only scalar, dimensionless explicitly typed output is eligible
             # as a literal replacement. Other units need an explicit conversion.

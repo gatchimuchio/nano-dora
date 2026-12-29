@@ -168,7 +168,12 @@ from .scientific_question_first_r28 import find_scientific_question_first_r28
 from .inverse_physical_models import find_inverse_scientific_r28
 from .composite_physical_models import find_composite_scientific_r28
 
-VERSION = "science-6r28"
+from .scientific_scalar_models_r29 import find_scientific_scalar_models_r29
+from .scientific_model_routes_r29 import find_scientific_question_first_r29, find_composite_scientific_r29
+from .dimensional_system_r29 import find_dimensional_system_r29
+from .comparative_physical_r29 import find_comparative_physical_r29
+
+VERSION = "science-6r29"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -711,7 +716,16 @@ class ScientificCore(HDS駆動コア):
                     return None
                 if new_proof is None:
                     return _proof(question, choices, fact.index, fact.law, fact.conclusion, kind="reference", trace=fact.trace)
-        return new_proof
+        if new_proof is not None:
+            return new_proof
+        # All previously accepted calculations and reference proofs keep
+        # precedence. The R29 readers supplement previously unresolved inputs.
+        return _expansion_proof(question, choices, readers=(
+            (find_scientific_scalar_models_r29, "scientific-scalar-r29"),
+            (find_scientific_question_first_r29, "scientific-question-first-r29"),
+            (find_composite_scientific_r29, "scientific-composite-r29"),
+            (find_dimensional_system_r29, "scientific-dimensional-system-r29"),
+            (find_comparative_physical_r29, "scientific-comparative-r29")), verify_order=True)
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):
         choices = tuple(選択肢)

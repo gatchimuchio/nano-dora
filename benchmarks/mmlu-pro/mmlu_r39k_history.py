@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Independent typed historical institutions."""
+from mmlu_r30s_common import make_graph
+
+G = make_graph("r39k_history", """
+Han commandery administration^^historical concept^imperial officials govern territorial units composed of counties;central appointments supervised local taxation and administration^location=Han dynasty China;function=administer regional territory for imperial state
+Tang equal field allocation^^historical concept^state-assigned agricultural holdings were distributed under graded rules;some land reverted upon death while other portions could pass to heirs^location=early Tang China;characteristic=regulated land allocation
+Tang fubing military households^^historical concept^military service organized around registered territorial units;eligible soldiers combined service rotations with civilian agricultural life^location=early Tang China;function=provide rotational military service
+Song baojia organization^^historical concept^households arranged into registers and mutual responsibility groupings;local structure assisted policing and administration^location=Song dynasty China;characteristic=grouped household responsibility
+Ming lijia registration^^historical concept^households grouped into fiscal and service registration units;rotation assigned responsibilities among registered groups^location=Ming dynasty China;function=organize local tax and service obligations
+Qing banner organization^^historical concept^hereditary military and social organization grouped affiliated households;Manchu state used color-designated banners as institutional framework^location=Qing dynasty China;characteristic=military-social household organization
+Ming tribute trade system^^historical concept^foreign missions presented tribute to imperial court;authorized exchange and ceremonial recognition were linked^location=Ming imperial diplomacy;characteristic=trade linked with hierarchical diplomatic ritual
+Canton system foreign trade^^historical concept^mid Qing foreign maritime trade restricted to Guangzhou under regulated merchant channels;recognized hong merchants mediated transactions^location=Guangzhou before first Opium War;characteristic=restricted licensed trade channel
+Tokugawa hatamoto retainers^^historical concept^direct shogunal retainers ranked above ordinary gokenin;privileged service status typically included right of personal audience with shogun^location=Tokugawa Japan;characteristic=direct privileged shogunal service
+Tokugawa bakuhan polity^^historical concept^shogunal authority coexisted with domains governed by daimyo;political structure combined central and regional administration^location=Tokugawa Japan;characteristic=compound shogunate-domain regime
+Tokugawa nengu tax^^historical concept^annual agrarian tax collected from villages and assessed largely through agricultural production;revenues supported domain and shogunal administrations^location=Tokugawa Japan;function=raise agrarian fiscal revenue
+Meiji land tax reform^^historical concept^land valuation and ownership documentation became bases for tax liability;monetary tax replaced many earlier agricultural dues^location=early Meiji Japan;characteristic=monetary tax based on land value
+Goryeo gwageo examinations^^historical concept^civil service recruits selected through state examination institution;scholarly assessments supported Korea's bureaucratic staffing^location=Goryeo Korea;function=select qualified government officials
+Joseon hyangyak compacts^^historical concept^local community covenants encouraged Confucian norms and mutual responsibilities;scholarly elites promoted communal moral governance^location=Joseon Korea;function=organize local moral and mutual-aid practices
+rice terracing Ifugao^^historical concept^mountain agricultural communities shaped steep slopes into irrigated terraces;landscape required coordinated water and agricultural management^location=Philippine Cordillera;characteristic=mountain irrigated agriculture
+mandala polity model^^historical concept^political influence radiates from multiple centers without fixed uniform borders;overlapping tributary relationships characterize historical Southeast Asian model^location=historical Southeast Asia;characteristic=overlapping centers of influence
+Sakdina ranking system^^historical concept^numerical status values allocated within social and official hierarchy;assigned rank linked obligations and privileges in premodern Thailand^location=historical Siam;function=classify hierarchical social status
+Inca mit'a labor obligation^^historical concept^communities supplied rotating labor to state projects;service rather than uniform individual monetary tax supported imperial production^location=Inca Empire;function=mobilize rotating state labor
+Inca quipu recordkeeping^^historical concept^knotted cords encode information through position color and knot arrangement;administrative records included numerical accounting^location=Andean imperial administration;function=record administrative information
+Mexica calpulli organization^^historical concept^local corporate group combined social membership and communal land arrangement;participated in tribute and local administration^location=Aztec central Mexico;characteristic=corporate neighborhood organization
+""")

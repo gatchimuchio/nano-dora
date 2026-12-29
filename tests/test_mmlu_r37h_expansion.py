@@ -97,7 +97,13 @@ class HumanExpansionR37Tests(unittest.TestCase):
         for g in GRAPHS:
             with self.subTest(domain=g.domain):
                 if g.items:
-                    c=g.items[0];q="Which concept is characterized by "+"; ".join(x[0] for x in c.criteria)+"?"
+                    # This graph's first concept was already independently
+                    # provable by the older sociological reader. Exercise a
+                    # genuinely new graph-only concept here instead, and
+                    # verify the overlapping case separately below.
+                    c=(next(x for x in g.items if x.name=="structural mobility")
+                       if g.domain=="r37h_sociology_stratification_mobility" else g.items[0])
+                    q="Which concept is characterized by "+"; ".join(x[0] for x in c.criteria)+"?"
                     value=c.name
                 else:
                     e=g.entities[0];r,values=e.facts[0];q=FORMS[r].format(e.name);value=values[0]
@@ -108,5 +114,20 @@ class HumanExpansionR37Tests(unittest.TestCase):
                 self.assertTrue(p.rule.startswith(g.domain+"_"),p.rule)
                 self.assertTrue(verify_proof(q,choices,p))
                 self.assertEqual(len(SpecialistCalculations().観測(q,choices)),1)
+
+    def test_stratification_overlap_preserves_prior_proof(self):
+        from mmlu_r37h_sociology_stratification_mobility import G
+        from mmlu_sociological_mechanisms import infer as prior
+        from mmlu_pro_proof import find_proof,verify_proof
+        c=G.items[0]
+        self.assertEqual(c.name,"intergenerational mobility")
+        q="Which concept is characterized by "+"; ".join(x[0] for x in c.criteria)+"?"
+        options=("unrelated synthetic answer",c.name,"irrelevant alternative")
+        old=prior(q,options);new=G.infer(q,options)
+        self.assertEqual(old[0],1);self.assertEqual(new[0],1)
+        self.assertTrue(new[1].startswith(G.domain+"_"))
+        p=find_proof(q,options)
+        self.assertEqual((p.index,p.rule),(1,old[1]))
+        self.assertTrue(verify_proof(q,options,p))
 
 if __name__=="__main__":unittest.main()
