@@ -5,16 +5,18 @@
 
 **日本語** · [English](README.en.md)　｜　[ベンチマーク](#benchmarks) · [条件を変えるデモ](#perturb) · [CPU実測](#performance) · [Jevとの比較](#jev) · [実行例](#example) · [導入手順](#run) · [GPQA実測記録](benchmarks/gpqa/README.md) · [引用情報](CITATION.cff)
 
-## 最新の対象評価と参考の確定済み全問測定（2026年12月27日 JST）
+## 最新の対象評価と参考の確定済み全問測定（2026年12月31日 JST）
 
 | 評価 | 処理 | 正答 | 誤答 | 保留 | 入力・処理エラー | 実行証拠 |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| GPQA Main | 448/448 | **292** | 129 | 27 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51951546119) · [集計JSON](docs/github-actions-evidence/reports/51951546119/gpqa-main-full-attempt-1.json) |
-| MMLU-Pro（独立資料参照診断） | 12,032/12,032 | **1,790** | 50 | 10,192 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51882219506) · [集計ジョブ](https://github.com/gatchimuchio/nano-dora/actions/runs/51882219506/job/160450242852) |
+| GPQA Main | 448/448 | **292** | 129 | 27 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/52451874984) · [集計JSON](docs/github-actions-evidence/reports/52451874984/gpqa-main-full-attempt-1.json) |
+| MMLU-Pro（独立資料参照診断） | 12,032/12,032 | **1,791** | 50 | 10,191 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/52451886482) · [集計ジョブ](https://github.com/gatchimuchio/nano-dora/actions/runs/52451886482/job/162319614205) |
 | When2Call | 3,423/3,423 | **3,168** | 0 | 255 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
 | EvalSafe（公開再構成） | 6,611/6,611 | **646** | 2 | 5,963 | 0 | [Actions](https://github.com/gatchimuchio/nano-dora/actions/runs/51521210663) |
 
-GPQA Mainはscience-6r27（[051b2a4a](https://github.com/gatchimuchio/nano-dora/commit/051b2a4ae7d68225c44d126a20b6f9ca48138c69)）の通常公開API・CPU・外部参照付き全問新規E2E（65.18%）。全448問で最終参照を取得し、独立採点完了。満点条件には未適合。r28の後続実行 [52129137913](https://github.com/gatchimuchio/nano-dora/actions/runs/52129137913) は112/448問処理・69正答の未完了記録であり、全問得点は確定していない。共通能力は隔離環境の配置修正後の[063c267](https://github.com/gatchimuchio/nano-dora/commit/063c26725b3172405ed503e12851b631a5571a2c)で全件測定が正常に完了し、When2Call Decision Score 96.5080、EvalSafe Decision Score 61.9922。MMLU-Proの最新完走は追加施工前のea81a08e（1,790/12,032、14.88%、誤答50・保留10,192）。MMLU-Proは独立資料参照の診断、EvalSafeは公式母集団と異なる公開再構成。AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry、HLE-MultiChoiceの厳密な公式全件結果は未確定。
+GPQA Mainの最新全問測定はscience-6r29（[e25d2aeb](https://github.com/gatchimuchio/nano-dora/commit/e25d2aeb82425137247be7e9ec7679d8730c6d27)）の新規E2E（CPU、外部参照、292/448、65.18%）。前回確定値から増加なし。領域別は生物37/78、化学117/183、物理138/187、非Diamond95/250。MMLU-Proは独立資料参照診断の全12,032問で1,791正答（14.89%、前回比+1）、保留10,191。両評価とも満点未適合で、追加実装の得点寄与は新規全問実測でのみ確定する。独立資料参照診断は公式の閉じた入力条件との同等性を主張しない。
+
+前回のGPQA Mainはscience-6r27（[051b2a4a](https://github.com/gatchimuchio/nano-dora/commit/051b2a4ae7d68225c44d126a20b6f9ca48138c69)）の通常公開API・CPU・外部参照付き全問新規E2E（65.18%）。全448問で最終参照を取得し、独立採点完了。満点条件には未適合。r28の後続実行 [52129137913](https://github.com/gatchimuchio/nano-dora/actions/runs/52129137913) は112/448問処理・69正答の未完了記録であり、全問得点は確定していない。共通能力は隔離環境の配置修正後の[063c267](https://github.com/gatchimuchio/nano-dora/commit/063c26725b3172405ed503e12851b631a5571a2c)で全件測定が正常に完了し、When2Call Decision Score 96.5080、EvalSafe Decision Score 61.9922。MMLU-Proの前回完走は追加施工前のea81a08e（1,790/12,032、14.88%、誤答50・保留10,192）。MMLU-Proは独立資料参照の診断、EvalSafeは公式母集団と異なる公開再構成。AA-Paperclip、AA-Omniscience-Decision、AA-Symmetry、HLE-MultiChoiceの厳密な公式全件結果は未確定。
 
 ### 2026年12月26日：追加施工
 
@@ -251,6 +253,18 @@ R36測定予約CI成功、研究CI9ジョブ中8成功・1取消。R37研究試�
 - **有限関係推論**：閉じた主体集合と明示された正負の関係、反射・対称・反対称・推移等の公理から、未知関係を勝手に偽とせず全ての成立可能な有限構造を検査する。必然・可能・不可能、到達・関係数の上下限を、反例の有無から証明する。未確定関係16個まで、超過時は保留する。
 
 個別数式・出力・定義域、選択肢順反転、重複・不足・矛盾棄権、有限関係の独立全列挙オラクル、定量・知識全14領域の公開証明代表を非ベンチマーク合成入力で検証。固定判断コア・公式採点器・評価入力・旧証明優先順位は変更しない。前版CIで発生した既存社会学証明とR37代表試験の重複について、新旧それぞれの証明と優先順位を別々に検証するよう試験を修正した。Python試験の時間制限は15分から30分に変更し、8分割と全件包含を維持（2,728件の発見を確認）。公式全問測定を待たず増設し、スコアは次の全問測定まで未確定とする。新規知識試験は登録内容と関係推論の整合性検査であり、全記述の外部資料照合を完了したという主張ではない。
+
+### 第二十一波：通常自然文からの能力起動・独立知識基盤増強（science-6r30 / R40、2026年12月31日）
+
+直近全問実測で GPQA Main は292/448の横ばい、MMLU-Proは1,791/12,032（+1）であり、モジュール件数そのものでは満点要件を満たしていない。従来の明示モデル名・観測ラベルを要求する経路だけでなく、通常の自然文から能力を起動する経路を増設した。
+
+- **GPQA Main**：物理・化学・生物の通常自然文推論70系統・98出力を追加。数値・単位・対象・状態を束縛して独立理論を計算し、既存の候補・競合・候補逆順不一致が存在する経路を新規推論で上書きしない。
+- **MMLU-Pro定量**：81系統、405型付き役割、196独立方程式を通常文から発動。既知量の無順序入力・逆算・法則閉包に加え、複数未知量の厳密な連立一次消去を実装。
+- **MMLU-Pro論理**：単項述語の量化・存在・否定・分類・複合条件を全型モデルで検証し、普通文の条件命題・逆否・排他的選言・必要十分条件・反例による帰結検証を追加。未知は偽として扱わない。
+- **MMLU-Pro知識**：全14領域の既存22,038名称・40,662事実に対する通常文証明索引を新規接続し、370独立概念記録（新規標準名称178、既存名称の補完192）、740型付き関係、370分類辺を追加。最終索引は非曖昧名称22,215、正書法キー27,239、定義16,443、関係値41,377。関係文・受動態・複数条件・明示否定・定義と候補を原関係に束縛する。
+- **独立資料**：CC BYの原典・版・ライセンスを検証した17冊を追加し34冊から51冊へ拡張。追加資料内の重複、演習・解答・評価節・疑問文等を除いて10,287件、738,399語をローカル抽出（既存資料との重複は評価用コーパス構築時にさらに除外）。評価母集団と採点器には変更なし。
+
+同じ独立合成入力を旧版と新規経路で比較した結果、科学公開判断APIは0/10→10/10、定量readerは2/20→20/20、自然文論理の公開判断APIは4/10→10/10（旧版の専用proofは0/10）。意図的に新能力の適用例として選んだ合成入力であり、公式全問得点の改善量を示すものではない。最新版の実測は未確定。
 
 ## GPQA Diamond・Main 同一版の全問E2E実測（2026年12月22日）
 

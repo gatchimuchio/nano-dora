@@ -173,7 +173,9 @@ from .scientific_model_routes_r29 import find_scientific_question_first_r29, fin
 from .dimensional_system_r29 import find_dimensional_system_r29
 from .comparative_physical_r29 import find_comparative_physical_r29
 
-VERSION = "science-6r29"
+from .scientific_natural_r30 import find_scientific_natural_r30
+
+VERSION = "science-6r30"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -376,7 +378,7 @@ def verified_calculation(question, choices, *, _collect=False):
     return findings[0]
 
 
-def _additional_proof(kernel, question, choices):
+def _additional_proof(kernel, question, choices, *, observations=None):
     proposals = []
     readers = (
         (lambda: find_quantity_laws(kernel, question, choices), "quantity-relation"),
@@ -391,6 +393,8 @@ def _additional_proof(kernel, question, choices):
     for evaluate, kind in readers:
         try:
             for row in evaluate():
+                if observations is not None:
+                    observations.append(True)
                 if kind == "algebra":
                     index, law, value, trace = row
                     unit = None
@@ -510,13 +514,17 @@ _R6 = (
 )
 
 
-def _expansion_proof(question,choices,*, readers=None, verify_order=False):
+def _expansion_proof(question,choices,*, readers=None, verify_order=False, observations=None):
     proposals=[]
     for solve,kind in _EXPANSION if readers is None else readers:
+        observed = [solve,False]
+        if observations is not None:
+            observations.append(observed)
         try:
             # Evaluate all proposals before accepting an index. Reordering changes only
             # the position of a valid supplemental derivation, not its conclusion.
             results = tuple(solve(question,choices))
+            observed[1] = bool(results)
             reverse = tuple(solve(question,tuple(reversed(choices)))) if verify_order and results else ()
             for index,law,value,unit,trace in results:
                 if type(index) is not int or not 0<=index<len(choices) or not law:
@@ -539,6 +547,29 @@ def _expansion_proof(question,choices,*, readers=None, verify_order=False):
     return proposals[0] if proposals and len({p.index for p in proposals})==1 else None
 
 
+def _no_prior_expansion_candidate(question,choices,observations):
+    """A late reader may fill only complete non-application of older readers.
+
+    Forward proposals that were filtered, conflicting or failed reversal
+    remain witnessed. Reverse-only proposals are checked lazily, only for a
+    request on which the new reader could otherwise make a proof.
+    """
+    if any(proposed for _,proposed in observations):
+        return False
+    reverse=tuple(reversed(choices))
+    checked=set()
+    for solve,_ in observations:
+        if solve in checked:
+            continue
+        checked.add(solve)
+        try:
+            if tuple(solve(question,reverse)):
+                return False
+        except (ArithmeticError,ValueError,TypeError,IndexError,re.error):
+            continue
+    return True
+
+
 class ScientificCore(HDS駆動コア):
     """Add optional proposal and verification actions to the existing selection loop."""
 
@@ -554,29 +585,34 @@ class ScientificCore(HDS駆動コア):
         if (previous := legacy_result(question, choices)) is not None:
             index, law, value, kind, trace = previous
             return _proof(question, choices, index, law, value, kind=kind, trace=trace)
+        prior_observations=[]
+        additional_observations=[]
+        def prior_expansion(*,readers=None,verify_order=False):
+            return _expansion_proof(question,choices,readers=readers,verify_order=verify_order,
+                                    observations=prior_observations)
         if ir.手順 is None:
             confirmed = verified_calculation(question, choices, _collect=True)
             if confirmed:
                 return confirmed[0] if len({p.index for p in confirmed}) == 1 else None
-            older = _additional_proof(kernel, question, choices)
+            older = _additional_proof(kernel, question, choices, observations=additional_observations)
             if older is not None:
                 return older
-        computed = (_expansion_proof(question, choices) or
-                _expansion_proof(question, choices, readers=_SUPPLEMENTAL, verify_order=True) or
-                _expansion_proof(question, choices, readers=_FOLLOWUP, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R3, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R5_COLOR_CONTEXT, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R4, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R5, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R6, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R7, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R8, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R9, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R10, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R11, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R12, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R13, verify_order=True) or
-                _expansion_proof(question, choices, readers=_R15, verify_order=True))
+        computed = (prior_expansion() or
+                prior_expansion(readers=_SUPPLEMENTAL, verify_order=True) or
+                prior_expansion(readers=_FOLLOWUP, verify_order=True) or
+                prior_expansion(readers=_R3, verify_order=True) or
+                prior_expansion(readers=_R5_COLOR_CONTEXT, verify_order=True) or
+                prior_expansion(readers=_R4, verify_order=True) or
+                prior_expansion(readers=_R5, verify_order=True) or
+                prior_expansion(readers=_R6, verify_order=True) or
+                prior_expansion(readers=_R7, verify_order=True) or
+                prior_expansion(readers=_R8, verify_order=True) or
+                prior_expansion(readers=_R9, verify_order=True) or
+                prior_expansion(readers=_R10, verify_order=True) or
+                prior_expansion(readers=_R11, verify_order=True) or
+                prior_expansion(readers=_R12, verify_order=True) or
+                prior_expansion(readers=_R13, verify_order=True) or
+                prior_expansion(readers=_R15, verify_order=True))
         if computed is not None:
             return computed
         if references:
@@ -591,20 +627,20 @@ class ScientificCore(HDS駆動コア):
                 return None
         # Final independent mathematical closure; existing calculation and
         # reference proofs retain precedence.
-        previous = _expansion_proof(question, choices,
+        previous = prior_expansion(
                                     readers=((find_composed_quantity_laws, "composed-quantity-law"),
                                              (find_reaction_stoichiometry, "reaction-stoichiometry")),
                                     verify_order=True)
         if previous is not None:
             return previous
-        previous = _expansion_proof(question, choices,
+        previous = prior_expansion(
                                     readers=((find_finite_thermal_ensemble, "finite-canonical-ensemble"),
                                              (find_ideal_reaction_equilibrium, "ideal-reaction-equilibrium"),
                                              (find_signed_mechanics, "signed-mechanics")),
                                     verify_order=True)
         if previous is not None:
             return previous
-        previous = _expansion_proof(question, choices,
+        previous = prior_expansion(
                                 readers=((find_electromagnetic_models, "electromagnetic-model"),
                                          (find_optical_astro_models, "optical-astro-model"),
                                          (find_quantum_dynamics_models, "quantum-dynamics-model"),
@@ -617,7 +653,7 @@ class ScientificCore(HDS駆動コア):
                                 verify_order=True)
         if previous is not None:
             return previous
-        previous = _expansion_proof(question, choices,
+        previous = prior_expansion(
                                 readers=((find_density_operator_models, "density-operator-models"),
                                          (find_vector_sources, "vector-sources"),
                                          (find_lorentz_vectors, "lorentz-vectors"),
@@ -629,7 +665,7 @@ class ScientificCore(HDS駆動コア):
                                 verify_order=True)
         if previous is not None:
             return previous
-        previous = _expansion_proof(question, choices,
+        previous = prior_expansion(
                                 readers=((find_thermodynamic_process_models, "thermodynamic-process-models"),
                                          (find_quantum_statistical_models, "quantum-statistical-models"),
                                          (find_advanced_wave_plasma_models, "advanced-wave-plasma-models"),
@@ -643,14 +679,14 @@ class ScientificCore(HDS駆動コア):
                                 verify_order=True)
         if previous is not None:
             return previous
-        previous = _expansion_proof(question, choices,
+        previous = prior_expansion(
                                 readers=((find_qualitative_biochemical_models, "qualitative-biochemical-models"),
                                          (find_qualitative_equilibrium_models, "qualitative-equilibrium-models"),
                                          (find_scientific_prose_adapter, "scientific-prose-adapter")),
                                 verify_order=True)
         if previous is not None:
             return previous
-        previous = _expansion_proof(question, choices,
+        previous = prior_expansion(
                                 readers=((find_advanced_dynamics_models, "advanced-dynamics-models"),
                                          (find_electromagnetic_material_models, "electromagnetic-material-models"),
                                          (find_qualitative_physics_models, "qualitative-physics-models"),
@@ -662,7 +698,7 @@ class ScientificCore(HDS駆動コア):
                                 verify_order=True)
         if previous is not None:
             return previous
-        previous = _expansion_proof(question, choices,
+        previous = prior_expansion(
                                 readers=((find_inverse_physical_models, "inverse-physical-models"),
                                          (find_composite_physical_models, "composite-physical-models"),
                                          (find_approximation_regime_models, "approximation-regime-models"),
@@ -673,7 +709,7 @@ class ScientificCore(HDS駆動コア):
                                 verify_order=True)
         if previous is not None:
             return previous
-        previous = _expansion_proof(question, choices,
+        previous = prior_expansion(
                                 readers=((find_engineering_system_models, "engineering-system-models"),
                                          (find_finite_system_models, "finite-system-models"),
                                          (find_life_history_models, "life-history-models"),
@@ -685,7 +721,7 @@ class ScientificCore(HDS駆動コア):
                                 verify_order=True)
         if previous is not None:
             return previous
-        previous = _expansion_proof(question, choices,
+        previous = prior_expansion(
                                 readers=((find_ac_network_models, "ac-network-models"),
                                          (find_thermal_network_models, "thermal-network-models"),
                                          (find_paraxial_ray_models, "paraxial-ray-models"),
@@ -699,7 +735,7 @@ class ScientificCore(HDS駆動コア):
             return previous
         # R28 only fills previously unproved requests. The new science readers
         # and any supplemental source derivation must agree on one candidate.
-        new_proof = _expansion_proof(question, choices, readers=(
+        new_proof = prior_expansion(readers=(
             (find_scientific_scalar_models_r28, "scientific-scalar-r28"),
             (find_scientific_question_first_r28, "scientific-question-first-r28"),
             (find_inverse_scientific_r28, "scientific-inverse-r28"),
@@ -720,12 +756,32 @@ class ScientificCore(HDS駆動コア):
             return new_proof
         # All previously accepted calculations and reference proofs keep
         # precedence. The R29 readers supplement previously unresolved inputs.
-        return _expansion_proof(question, choices, readers=(
+        previous = prior_expansion(readers=(
             (find_scientific_scalar_models_r29, "scientific-scalar-r29"),
             (find_scientific_question_first_r29, "scientific-question-first-r29"),
             (find_composite_scientific_r29, "scientific-composite-r29"),
             (find_dimensional_system_r29, "scientific-dimensional-system-r29"),
             (find_comparative_physical_r29, "scientific-comparative-r29")), verify_order=True)
+        if previous is not None:
+            return previous
+        natural = _expansion_proof(question,choices,readers=(
+            (find_scientific_natural_r30, "scientific-natural-r30"),), verify_order=True)
+        if natural is None:
+            return None
+        if additional_observations or not _no_prior_expansion_candidate(question,choices,prior_observations):
+            return None
+        reverse_choices=tuple(reversed(choices))
+        if legacy_result(question,reverse_choices) is not None:
+            return None
+        if ir.手順 is None:
+            if verified_calculation(question,reverse_choices,_collect=True):
+                return None
+            reverse_kernel=self.HDSコンパイラ.問題コンパイル束(question,reverse_choices)
+            reverse_observations=[]
+            if _additional_proof(reverse_kernel,question,reverse_choices,
+                                 observations=reverse_observations) is not None or reverse_observations:
+                return None
+        return natural
 
     def 選択実行(self, 問合せ, 選択肢, *, _同入力基準=None, **kwargs):
         choices = tuple(選択肢)

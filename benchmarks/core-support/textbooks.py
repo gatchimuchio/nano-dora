@@ -49,6 +49,31 @@ BOOKS = {
 }
 
 
+# Additional independently selected source collections, verified at the exact
+# revisions against collection-level Creative Commons attribution licenses.
+# Neither exercise nor solution material is eligible for extraction.
+EXTRA_BOOKS = {
+    "cnxbook-a-first-course-in-electrical-and-computer-engineering": ("d33fcfda4ba780b08d194e077dc2762a16efb3e8", "3.0"),
+    "cnxbook-chemistry-of-the-main-group-elements": ("b3831db03dae88cf4b55dd5584f72d7f364d1ab8", "3.0"),
+    "cnxbook-concept-development-studies-in-chemistry-2013": ("6e570cf5d7ed86355ae26a364afea3b9fa7b242f", "4.0"),
+    "cnxbook-data-structures-and-algorithms": ("f6b41fcccd2e6487189e58eb7165978648600b66", "3.0"),
+    "cnxbook-engineering-a-modern-creative-discipline": ("de7ff6f36567115a599fcb1532bb43c6393fd962", "2.0"),
+    "cnxbook-environmental-biology": ("b13e08c4c2908793d8df26973b6abc2ef05720fb", "4.0"),
+    "cnxbook-fundamentals-of-computer-engineering": ("93329adeb982c10430224c5a979ed6b422d59f66", "2.0"),
+    "cnxbook-fundamentals-of-electrical-engineering-i": ("4af1d28e708cddabd81a484d88705ca5750454c3", "1.0"),
+    "cnxbook-health-and-medicine-in-the-western-hemisphere": ("aea31c5214b5b9fada9e2d2dc459723120e3c4a8", "3.0"),
+    "cnxbook-integrated-biological-physics": ("ab786737a0eeb7ea5a0d928d7de284e4db4fee0e", "4.0"),
+    "cnxbook-introduction-to-business-management-and-ethics": ("f9283c50b42a90edba858651c8d6c011aab87fb1", "4.0"),
+    "cnxbook-introduction-to-political-philosophy": ("99663cd70d0be54a4eeff3b51310d34f7dad2f3e", "4.0"),
+    "cnxbook-introduction-to-probability-and-statistics": ("00d66f5e3aee2362c153d04168209b6039bbfaa7", "4.0"),
+    "cnxbook-molecular-biology": ("88dcee9bcd0820ae9b95000232e4e8e2041e5336", "3.0"),
+    "cnxbook-physical-methods-in-chemistry-and-nano-science": ("4521b22a8384342957f4a5a1e0d83643d08ecdf0", "4.0"),
+    "cnxbook-professional-ethics-in-engineering": ("d6e7b5433676ee395f7a284131977728c9c9e856", "3.0"),
+    "cnxbook-project-management": ("380f738e682ae604d7555a8889545b46c31b1cef", "4.0"),
+}
+BOOKS.update({name: rev for name, (rev, _) in EXTRA_BOOKS.items()})
+
+
 # Structured source boundaries are independent of the query or cohort.
 _EXCLUDED = frozenset({
     "exercise", "solution", "problem", "example", "figure", "table", "note",
@@ -91,13 +116,38 @@ def _has_excluded_content(node):
                for child in node.iter() if child is not node)
 
 
+_EXTRA_ASSESSMENT = re.compile(
+    r"\b(?:homework|self[- ]?test|check your understanding|answer key|"
+    r"practice (?:problem|question|exercise)|worked example|"
+    r"solutions? manual|discussion questions?|learning activities|"
+    r"quiz|assessment|exercise|problem set)\b", re.I)
+_EXTRA_QUESTION = re.compile(r"\?|(?:^|[.;])\s*(?:question|answer|solution|exercise|problem)\s*[:#0-9]", re.I)
+
+
+def check_extra_license(root, repo):
+    """Keep the new source cohort limited to its verified CC BY edition."""
+    if repo not in EXTRA_BOOKS:
+        return
+    _, expected = EXTRA_BOOKS[repo]
+    urls = {node.attrib.get("url", "").rstrip("/")
+            for path in (root / "collections").glob("*.xml")
+            for node in ET.parse(path).getroot().findall(".//{*}license")}
+    if urls not in ({"http://creativecommons.org/licenses/by/" + expected},
+                    {"https://creativecommons.org/licenses/by/" + expected}):
+        raise ValueError("Independent extra-book license mismatch: " + repo)
+
+
 def passages(root, repo, rev):
+    extra = repo in EXTRA_BOOKS
+    check_extra_license(root, repo)
     for path in sorted(root.glob("modules/*/index.cnxml")):
         tree = ET.parse(path).getroot()
         title_node = tree.find("{*}title")
         if title_node is None:
             continue
         title = _text(title_node)
+        if extra and _EXTRA_ASSESSMENT.search(title):
+            continue
         # Preserve the existing module-title filter; additional structural
         # exclusions apply only to labeled elements and nested sections.
         if re.search(r"\b(?:review|quiz|questions|exercise|answer|critical thinking|practice|test yourself)\b", title, re.I):
@@ -113,6 +163,10 @@ def passages(root, repo, rev):
             kind = _kind(node)
             if _excluded(node) or _assessment_section(node):
                 return
+            if extra and kind in {"section", "list", "glossary"}:
+                heading = node.find("{*}title")
+                if heading is not None and _EXTRA_ASSESSMENT.search(_text(heading)):
+                    return
             if kind == "definition":
                 term = node.find("{*}term")
                 if term is None or _has_excluded_content(term):
@@ -124,14 +178,15 @@ def passages(root, repo, rev):
                     description = _text(meaning)
                     if (name and 3 <= len(description.split()) <= 600
                             and not _FILL_IN.search(name + " " + description)
-                            and "?" not in name + description):
+                            and "?" not in name + description
+                            and (not extra or not _EXTRA_QUESTION.search(name + " " + description))):
                         yield record(f"{name}: {description}")
                 return
             if kind in {"para", "meaning"}:
                 if definitions_only or _has_excluded_content(node):
                     return
                 text = _text(node)
-                if _FILL_IN.search(text):
+                if _FILL_IN.search(text) or (extra and _EXTRA_QUESTION.search(text)):
                     return
                 # Preserve full source scope. Longer prose is not truncated
                 # or separated from the assumptions in the same paragraph.

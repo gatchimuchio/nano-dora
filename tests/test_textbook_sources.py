@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"benchmarks"/"core-support"))
-from textbooks import passages, BOOKS
+from textbooks import passages, BOOKS, EXTRA_BOOKS, check_extra_license
 
 
 class TextbookSourceTests(unittest.TestCase):
@@ -77,6 +77,37 @@ class TextbookSourceTests(unittest.TestCase):
             self.assertEqual(result["状態"], "COMMIT", result)
             self.assertEqual(result["採用"]["本文"], "Typed label")
 
+    def test_extra_book_license_and_unlabelled_assessment_filter(self):
+        repo, (rev,version) = next(iter(EXTRA_BOOKS.items()))
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            collections=root/"collections"
+            collections.mkdir()
+            licensefile=collections/"book.xml"
+            licensefile.write_text('<collection><metadata><license url="https://creativecommons.org/licenses/by/'+version+'/"/></metadata></collection>')
+            check_extra_license(root,repo)
+            p=root/"modules"/"m1"/"index.cnxml"
+            p.parent.mkdir(parents=True)
+            p.write_text("""<document><title>Independent lecture</title><content>
+              <para>These independent factual source statements describe a complete observation within a specified physical context.</para>
+              <para>What happens to the observation when the environment changes during this unlabelled classroom question?</para>
+              <para>Answer: This text deliberately imitates an unlabelled response in a source paragraph and must be excluded.</para>
+              <section><title>Homework</title><para>This classroom exercise is disguised as a normal paragraph and should be excluded completely.</para></section>
+              <glossary><definition><term>Verified source label</term><meaning>an independent precise definition</meaning></definition></glossary>
+            </content></document>""")
+            rows=list(passages(root,repo,rev))
+            self.assertEqual(len(rows),2)
+            self.assertTrue(any(r["text"].startswith("Verified source label:") for r in rows))
+            self.assertTrue(all(r["source"].startswith("https://github.com/cnx-user-books/"+repo+"/blob/"+rev) for r in rows))
+            licensefile.write_text('<collection><license url="https://creativecommons.org/licenses/by-nc/4.0/"/></collection>')
+            with self.assertRaises(ValueError):
+                list(passages(root,repo,rev))
+
+
     def test_pins(self):
-        self.assertEqual(len(BOOKS),34)
+        self.assertEqual(len(BOOKS)-len(EXTRA_BOOKS),34)
+        self.assertEqual(len(EXTRA_BOOKS),17)
+        for name,(rev,version) in EXTRA_BOOKS.items():
+            self.assertEqual(BOOKS[name],rev)
+            self.assertIn(version,{"1.0","2.0","3.0","4.0"})
         for rev in BOOKS.values(): self.assertRegex(rev,r"^[0-9a-f]{40}$")
