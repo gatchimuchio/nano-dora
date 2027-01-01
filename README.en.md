@@ -19,6 +19,16 @@ The latest complete GPQA Main run used science-6r30 ([d087982](https://github.co
 
 An earlier complete GPQA Main run used science-6r27 ([051b2a4a](https://github.com/gatchimuchio/nano-dora/commit/051b2a4ae7d68225c44d126a20b6f9ca48138c69)): fresh full E2E, CPU only, live references for all 448 questions, independent scoring (65.18%; the full-score criterion remains unmet). The subsequent r28 run [52129137913](https://github.com/gatchimuchio/nano-dora/actions/runs/52129137913) is incomplete (112/448 processed, 69 correct), not a full-cohort score. After isolated-worker packaging repair, full common-capability measurement at [063c267](https://github.com/gatchimuchio/nano-dora/commit/063c26725b3172405ed503e12851b631a5571a2c) completed without processing errors: When2Call Decision Score 96.5080 and reconstructed EvalSafe 61.9922. An earlier completed MMLU-Pro run used earlier revision ea81a08e (1,790/12,032, 14.88%; 50 wrong and 10,192 suspended). MMLU-Pro is an independent-reference diagnostic, and the EvalSafe reconstruction differs from the official cohort. Exact official scores for AA-Paperclip, AA-Omniscience-Decision, AA-Symmetry, and HLE-MultiChoice remain unestablished.
 
+### January 2, 2027: capability expansion after completed measurement (science-6r31 / MMLU-R41)
+
+This revision follows the completed all-item GPQA Main 294/448 and MMLU-Pro independent-reference diagnostic 1,791/12,032. The frozen decision core, evaluation cohorts, scoring, and established proof precedence are unchanged.
+
+- Science: 51 capabilities (18 physics, 16 chemistry, 17 biology) and 62 output routes. Complete observations and unit verification are retained; new readers cannot override conflicting or order-dependent earlier witnesses.
+- MMLU-Pro: 75 quantitative natural-input models (including 6 additional natural-language routes to established laws), many finite-observation typed-relation, set, temporal, causal and quantitative operations, and 140 independent definitions and typed relations across all 14 domains.
+- Independent synthetic cases, reversed alternatives, duplicate candidates, missing conditions, conflict and dimensional mismatch checks preserve the abstention boundary. No evaluation questions, alternatives, answers, or item-level correctness were used for development.
+
+The new full-cohort scores remain unestablished until fresh measurement of this revision completes; the confirmed earlier scores above are not replaced.
+
 ### December 26, 2026: capability expansion
 
 Diamond is no longer an automatic development target; its existing evidence and manual evaluator remain intact. Development targets are full-cohort perfection on other evaluations, including all 448 GPQA Main questions. The pinned decision core and scorers are unchanged. Score improvements for the new composition must be established by fresh full-cohort CI.

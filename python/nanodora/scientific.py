@@ -174,8 +174,9 @@ from .dimensional_system_r29 import find_dimensional_system_r29
 from .comparative_physical_r29 import find_comparative_physical_r29
 
 from .scientific_natural_r30 import find_scientific_natural_r30
+from .scientific_natural_r31 import find_scientific_natural_r31
 
-VERSION = "science-6r30"
+VERSION = "science-6r31"
 PROOF = "nanoDora:科学計算根拠"
 PROPOSED = "nanoDora:科学候補形成"
 _BLOCKED = {値状態.未確定, 値状態.未観測, 値状態.矛盾, 値状態.留保}
@@ -764,10 +765,28 @@ class ScientificCore(HDS駆動コア):
             (find_comparative_physical_r29, "scientific-comparative-r29")), verify_order=True)
         if previous is not None:
             return previous
-        natural = _expansion_proof(question,choices,readers=(
+        natural = prior_expansion(readers=(
             (find_scientific_natural_r30, "scientific-natural-r30"),), verify_order=True)
         if natural is None:
-            return None
+            # R31 may fill only complete non-application of R30. In
+            # particular a rejected or order-dependent earlier proposal must
+            # not be converted into an answer by a later reader.
+            if prior_observations[-1][1]:
+                return None
+            natural = _expansion_proof(question,choices,readers=(
+                (find_scientific_natural_r31, "scientific-natural-r31"),), verify_order=True)
+            if natural is None:
+                return None
+            try:
+                if (tuple(find_scientific_natural_r30(question,choices)) or
+                        tuple(find_scientific_natural_r30(question,tuple(reversed(choices))))):
+                    return None
+            except (ArithmeticError,ValueError,TypeError,IndexError,re.error):
+                return None
+        else:
+            # R30's own valid observation is not an *earlier* conflicting
+            # observation; keep the original R30 precondition unchanged.
+            prior_observations.pop()
         if additional_observations or not _no_prior_expansion_candidate(question,choices,prior_observations):
             return None
         reverse_choices=tuple(reversed(choices))

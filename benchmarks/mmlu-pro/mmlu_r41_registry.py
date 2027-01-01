@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Independent R41 readers; an earlier proof is never replaced."""
+from mmlu_r41_quantitative import infer as quantities
+from mmlu_r41_narrative import infer as narrative
+from mmlu_r41k_relationships import infer as knowledge
+import re
+
+_ERROR=object()
+
+def _call(solve, question, choices, flags):
+    try:
+        return solve(question, choices, **flags)
+    except (ArithmeticError,ValueError,TypeError,IndexError,KeyError,re.error):
+        return _ERROR
+
+
+def infer(question,choices,*,numeric_only=False):
+    # Numeric-only mode is a contract of the existing expanded registry.
+    readers = ((quantities, {"numeric_only": True}), (narrative, {"numeric_only": True})) if numeric_only else (
+        (quantities, {}), (narrative, {}), (knowledge, {}))
+    results=[_call(solve,question,choices,flags) for solve,flags in readers]
+    if any(a is _ERROR for a in results):
+        return None
+    hits=[a for a in results if a is not None]
+    if not hits:
+        return None
+    reversed_choices=tuple(reversed(choices))
+    for a,(solve,flags) in zip(results,readers):
+        b=_call(solve,question,reversed_choices,flags)
+        if b is _ERROR:
+            return None
+        if a is None:
+            if b is not None:
+                return None
+            continue
+        if len(a)!=4 or type(a[0]) is not int or not 0<=a[0]<len(choices):
+            return None
+        if b is None or len(b)!=4 or b[0]!=len(choices)-1-a[0] or b[1:]!=a[1:]:
+            return None
+    return hits[0] if len({p[0] for p in hits})==1 else None

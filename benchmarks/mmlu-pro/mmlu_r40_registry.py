@@ -15,14 +15,32 @@ def infer(question,choices,*,numeric_only=False):
     if not safe_numeric_text(question,choices):return None
     readers=(quantities,) if numeric_only else (quantities,class_logic,sentence_logic,knowledge)
     hits=[]
+    failed=False
     for method in readers:
         try:
             witness=method(question,choices)
         except (ValueError,TypeError,ArithmeticError,IndexError,KeyError,re.error):
+            failed=True
             continue
         if witness is not None:
             if len(witness)!=4 or type(witness[0]) is not int or not 0<=witness[0]<len(choices):
                 return None
             hits.append(witness)
-    if not hits or len({w[0] for w in hits})!=1:return None
+    if not hits:
+        # Fill only genuine non-application of old readers, never an error
+        # or a witness discovered only after reversing the alternatives.
+        if failed:
+            return None
+        from mmlu_r41_registry import infer as later
+        witness=later(question, choices, numeric_only=numeric_only)
+        if witness is None:
+            return None
+        for method in readers:
+            try:
+                if method(question,tuple(reversed(choices))) is not None:
+                    return None
+            except (ValueError,TypeError,ArithmeticError,IndexError,KeyError,re.error):
+                return None
+        return witness
+    if len({w[0] for w in hits})!=1:return None
     return hits[0]
