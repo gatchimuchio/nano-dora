@@ -67,7 +67,12 @@ def infer(question,choices,*,numeric_only=False):
             i,trace=p
             if not numeric_only or re.fullmatch(r"[+-]?\d+(?:\.\d+)?",choices[i].strip()):
                 return i,"r43_observed_record","; ".join(trace),choices[i]
-        return None
+        # Preserve every observed older result, including an asymmetric
+        # candidate proof or a categorical proof refused in numeric mode.
+        if p is not None or observed(question,reverse) is not None:
+            return None
+        from mmlu_r44_registry import infer as expanded
+        return expanded(question,choices,numeric_only=numeric_only)
     reversed_choices=tuple(reversed(choices))
     for a,(solve,flags) in zip(results,readers):
         b=_call(solve,question,reversed_choices,flags)
@@ -82,3 +87,4 @@ def infer(question,choices,*,numeric_only=False):
         if b is None or len(b)!=4 or b[0]!=len(choices)-1-a[0] or b[1:]!=a[1:]:
             return None
     return hits[0] if len({p[0] for p in hits})==1 else None
+
