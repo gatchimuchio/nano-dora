@@ -3,12 +3,7 @@
   "state": "held",
   "token": "nano-r43-slot00-2027-01-02T16:25:07.009Z-3a971c17",
   "expires_at": "2027-01-02T17:05:36.494Z",
-  "pending": {
-    "operation": "create_branch",
-    "target_sha": "6a811577613981b9090ac8fe61f4c0780a8761a1",
-    "branch": "nano-expansion-20270103-r43",
-    "planned_at": "2027-01-02T16:41:19.048Z"
-  },
+  "pending": null,
   "last_completed_operation": {
     "operation": "rerun_failed_workflow_run_jobs",
     "target_sha": "aa68d57d67605c8f0318247ee24075825ec0edea",
@@ -19,7 +14,7 @@
     "confirmed_at": "2027-01-02T14:32:11Z"
   },
   "active_work": {
-    "stage": "r43_commit_verified",
+    "stage": "r43_branch_verified",
     "base": "4e30c7495b2c1d7fc6fd0fa94a13b2f27b5a24e1",
     "input_runs": [
       53276570908,
@@ -222,7 +217,8 @@
     ],
     "recovery": "Reconstructed all 14 blob hashes and exact Git tree hash; fetched same tree; all hashes matched.",
     "commit": "6a811577613981b9090ac8fe61f4c0780a8761a1",
-    "local_tests": "Observed record synthetic test suite: 4 unittest methods passed, including subcases and reversal; 3 new modules compiled locally; other tests and full CI pending."
+    "local_tests": "Observed record synthetic test suite: 4 unittest methods passed, including subcases and reversal; 3 new modules compiled locally; other tests and full CI pending.",
+    "branch": "nano-expansion-20270103-r43"
   },
   "queue_repair": {
     "stage": "main_applied_full_measurements_confirmed",
