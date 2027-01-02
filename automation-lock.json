@@ -3,7 +3,15 @@
   "state": "held",
   "token": "nano-20270102T143012Z-retry-53276569522-slot30",
   "expires_at": "2027-01-02T14:55:12Z",
-  "pending": null,
+  "pending": {
+    "operation": "rerun_failed_workflow_run_jobs",
+    "target": "gatchimuchio/nano-dora",
+    "run_id": 53276569522,
+    "failed_job_id": 164989352999,
+    "target_commit": "aa68d57d67605c8f0318247ee24075825ec0edea",
+    "main_head": "4e30c7495b2c1d7fc6fd0fa94a13b2f27b5a24e1",
+    "planned_at": "2027-01-02T14:31:46Z"
+  },
   "last_completed_operation": {
     "operation": "verify_main_queue_repair_and_both_measurement_dispatches",
     "target_sha": "aa68d57d67605c8f0318247ee24075825ec0edea",
