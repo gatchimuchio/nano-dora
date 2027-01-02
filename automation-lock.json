@@ -3,7 +3,8 @@
   "state": "held",
   "token": "nano-20270102-1800-queue-repair-a39f8dd5",
   "expires_at": "2027-01-02T09:30:44Z",
-  "pending": {
+  "pending": null,
+  "last_completed_operation": {
     "operation": "create_queue_repair_tree",
     "target": "Git tree objects only",
     "target_sha": "cb341d18b662d0995148811f2fb7e0bb6e381759",
@@ -14,16 +15,10 @@
       "tests/test_revision_queue.py",
       ".github/workflows/gpqa-main-drain.yml",
       ".github/workflows/mmlu-revision-queue.yml"
-    ]
-  },
-  "last_completed_operation": {
-    "operation": "fast_forward_main",
-    "ref": "main",
-    "expected_sha": "75b3538545bf413fd4d125e47d89e9d8945135fb",
-    "target_sha": "cb341d18b662d0995148811f2fb7e0bb6e381759",
-    "planned_at": "2027-01-02T06:00:03Z",
-    "result": "success; main HEAD independently confirmed",
-    "confirmed_at": "2027-01-02T06:00:03Z"
+    ],
+    "result": "tree created and inspected",
+    "tree_sha": "ca6027c8cd4069ccded628310073731a41defb00",
+    "confirmed_at": "2027-01-02T09:07:00Z"
   },
   "active_work": {
     "stage": "main_applied_mmlu_completed_other_measurements_pending",
@@ -84,5 +79,35 @@
       },
       "main_ci_run": 53257488063
     }
+  },
+  "queue_repair": {
+    "stage": "tree_created",
+    "base": "cb341d18b662d0995148811f2fb7e0bb6e381759",
+    "tree": "ca6027c8cd4069ccded628310073731a41defb00",
+    "blobs": [
+      {
+        "path": ".github/workflows/gpqa-main-drain.yml",
+        "sha": "7ff1a7057e016901cac494c652f3ce0cb7ee81d8"
+      },
+      {
+        "path": ".github/workflows/mmlu-revision-queue.yml",
+        "sha": "8624e7140b5cd24e4b5c1c3bc00ac4aa2cc6da9e"
+      },
+      {
+        "path": "benchmarks/core-support/revision_queue.py",
+        "sha": "72c9fa6a1e62e1bf401264a15cab213c43db89f3"
+      },
+      {
+        "path": "tests/test_revision_queue.py",
+        "sha": "c9f657becb8fae5f703958816fbfb38cd6ccf04c"
+      }
+    ],
+    "synthetic_tests": "6/6 passed locally; blob verification required",
+    "paths": [
+      "benchmarks/core-support/revision_queue.py",
+      "tests/test_revision_queue.py",
+      ".github/workflows/gpqa-main-drain.yml",
+      ".github/workflows/mmlu-revision-queue.yml"
+    ]
   }
 }
