@@ -3,7 +3,19 @@
   "state": "held",
   "token": "nano-20270102-1800-queue-repair-a39f8dd5",
   "expires_at": "2027-01-02T09:30:44Z",
-  "pending": null,
+  "pending": {
+    "operation": "create_queue_repair_tree",
+    "target": "Git tree objects only",
+    "target_sha": "cb341d18b662d0995148811f2fb7e0bb6e381759",
+    "base_tree": "1247fc1b3865c40d06938fd23108c7bc458ddfba",
+    "planned_at": "2027-01-02T09:06:15Z",
+    "paths": [
+      "benchmarks/core-support/revision_queue.py",
+      "tests/test_revision_queue.py",
+      ".github/workflows/gpqa-main-drain.yml",
+      ".github/workflows/mmlu-revision-queue.yml"
+    ]
+  },
   "last_completed_operation": {
     "operation": "fast_forward_main",
     "ref": "main",
