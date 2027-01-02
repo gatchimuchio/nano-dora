@@ -3,7 +3,13 @@
   "state": "held",
   "token": "nano-20270102-1500-r42-finalize",
   "expires_at": "2027-01-02T06:25:03Z",
-  "pending": null,
+  "pending": {
+    "operation": "fast_forward_main",
+    "ref": "main",
+    "expected_sha": "75b3538545bf413fd4d125e47d89e9d8945135fb",
+    "target_sha": "cb341d18b662d0995148811f2fb7e0bb6e381759",
+    "planned_at": "2027-01-02T06:00:03Z"
+  },
   "last_completed_operation": {
     "operation": "workflow_dispatch",
     "workflow": "core-support.yml",
@@ -16,7 +22,7 @@
     "confirmed_at": "2027-01-02T02:39:36.697Z"
   },
   "active_work": {
-    "stage": "ci_pending",
+    "stage": "main_apply_pending",
     "base": "75b3538545bf413fd4d125e47d89e9d8945135fb",
     "tree": "1247fc1b3865c40d06938fd23108c7bc458ddfba",
     "input_runs": [
@@ -43,7 +49,7 @@
       53252475364
     ],
     "resume": "Check PR HEAD and Research checks on exact candidate. Do not regenerate same aggregate cycle. If CI fails, inspect only synthetic test logs and repair candidate. If all checks pass, CAS fast-forward main from base to candidate under lease; start official GPQA Main and core-support cohort=all once and verify IDs. Preserve source run IDs until main applied.",
-    "ci_status": "in_progress",
-    "ci_conclusion": null
+    "ci_status": "completed",
+    "ci_conclusion": "success"
   }
 }
