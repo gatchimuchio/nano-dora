@@ -3,7 +3,12 @@
   "state": "held",
   "token": "nano-r43-slot00-2027-01-02T16:25:07.009Z-3a971c17",
   "expires_at": "2027-01-02T17:05:36.494Z",
-  "pending": null,
+  "pending": {
+    "operation": "create_branch",
+    "target_sha": "6a811577613981b9090ac8fe61f4c0780a8761a1",
+    "branch": "nano-expansion-20270103-r43",
+    "planned_at": "2027-01-02T16:41:19.048Z"
+  },
   "last_completed_operation": {
     "operation": "rerun_failed_workflow_run_jobs",
     "target_sha": "aa68d57d67605c8f0318247ee24075825ec0edea",
