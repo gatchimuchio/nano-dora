@@ -3,7 +3,17 @@
   "state": "held",
   "token": "r43-promote-20270103T0300-a0pf7wmdekr",
   "expires_at": "2027-01-02T18:26:44.355Z",
-  "pending": null,
+  "pending": {
+    "operation": "update_ref",
+    "target": "refs/heads/main",
+    "expected_sha": "4e30c7495b2c1d7fc6fd0fa94a13b2f27b5a24e1",
+    "target_sha": "6a811577613981b9090ac8fe61f4c0780a8761a1",
+    "planned_at": "2027-01-02T18:01:50.326Z",
+    "expected_automatic_workflows": [
+      "GPQA Main revision queue",
+      "MMLU-Pro revision queue"
+    ]
+  },
   "last_completed_operation": {
     "operation": "create_pull_request",
     "target_sha": "6a811577613981b9090ac8fe61f4c0780a8761a1",
