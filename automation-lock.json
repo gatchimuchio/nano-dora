@@ -1,56 +1,19 @@
 {
   "schema": 1,
-  "state": "held",
-  "token": "nano-20270102-1800-queue-repair-a39f8dd5",
-  "expires_at": "2027-01-02T09:30:44Z",
+  "state": "free",
+  "token": "released-nano-20270102-1810-queue-repair-a39f8dd5",
+  "expires_at": null,
   "pending": null,
   "last_completed_operation": {
-    "operation": "fast_forward_main_queue_repair",
-    "target": "main",
-    "expected_sha": "cb341d18b662d0995148811f2fb7e0bb6e381759",
+    "operation": "verify_main_queue_repair_and_both_measurement_dispatches",
     "target_sha": "aa68d57d67605c8f0318247ee24075825ec0edea",
-    "planned_at": "2027-01-02T09:09:30Z",
-    "expected_automatic_measurements": [
-      "GPQA Main full E2E (448)",
-      "Core-owned capability full-cohort measurement cohort=all"
-    ],
-    "previous_run_ids": [
-      53257518760,
-      53257488132,
-      53257488117,
-      53257488063,
-      53252475364,
-      53251367452,
-      53237025671,
-      53217751839,
-      53217741826,
-      53217727945,
-      53217727942,
-      53217727885,
-      52992836873,
-      52901680087,
-      52901638542,
-      52901558104,
-      52901558054,
-      52901558020,
-      52451886482,
-      52451874984,
-      52451859365,
-      52451859310,
-      52451859251,
-      52129143325,
-      52129137913,
-      52129116436,
-      52129116414,
-      52129116413,
-      52022822169,
-      52022791134
-    ],
-    "result": "main fast-forward independently verified",
-    "confirmed_at": "2027-01-02T09:10:00Z"
+    "gpqa_main_run": 53276570908,
+    "core_support_all_run": 53276569522,
+    "result": "One run for each workflow, all 20 core-support shards confirmed",
+    "confirmed_at": "2027-01-02T09:10:30Z"
   },
   "active_work": {
-    "stage": "main_applied_queue_dispatch_unconfirmed",
+    "stage": "r42_full_measurements_in_progress",
     "base": "75b3538545bf413fd4d125e47d89e9d8945135fb",
     "tree": "1247fc1b3865c40d06938fd23108c7bc458ddfba",
     "input_runs": [
@@ -76,7 +39,7 @@
     "ci_runs": [
       53252475364
     ],
-    "resume": "R42 execution code unchanged; queue-only main repair applied. Inspect new queue executions and verify exactly one GPQA Main plus one core-support all on repaired main; no manual duplicate dispatch or capability expansion until all four results confirmed.",
+    "resume": "R42 engine and scorer unchanged from cb341d18; queue repair only at aa68d57. Both full official workflows launched once and confirmed; inspect run 53276570908 and 53276569522 only; no duplicate dispatch or capacity work until all four scores finalized.",
     "ci_status": "completed",
     "ci_conclusion": "success",
     "applied_main": "cb341d18b662d0995148811f2fb7e0bb6e381759",
@@ -97,20 +60,31 @@
         "observed_at": "2027-01-02T08:30:08Z"
       },
       "gpqa_main": {
-        "status": "not_started",
-        "queue_run": 53257488117,
-        "reason": "Queue identified science-6r31 as already evaluated, despite changed execution code."
+        "status": "in_progress",
+        "run_id": 53276570908,
+        "source_commit": "aa68d57d67605c8f0318247ee24075825ec0edea",
+        "queue_run": 53276536263,
+        "observed_at": "2027-01-02T09:10:30Z"
       },
       "core_support_all": {
-        "status": "not_started",
-        "queue_run": 53257488132,
-        "reason": "Existing automatic queue dispatched MMLU only, not cohort=all."
+        "status": "queued",
+        "run_id": 53276569522,
+        "source_commit": "aa68d57d67605c8f0318247ee24075825ec0edea",
+        "queue_run": 53276536320,
+        "cohort": "all",
+        "shards": {
+          "mmlu": 8,
+          "evalsafe": 8,
+          "when2call": 4
+        },
+        "observed_at": "2027-01-02T09:10:30Z"
       },
-      "main_ci_run": 53257488063
+      "main_ci_run": 53257488063,
+      "queue_repair_ci_run": 53276536293
     }
   },
   "queue_repair": {
-    "stage": "main_applied_queue_dispatch_unconfirmed",
+    "stage": "main_applied_full_measurements_confirmed",
     "base": "cb341d18b662d0995148811f2fb7e0bb6e381759",
     "tree": "ca6027c8cd4069ccded628310073731a41defb00",
     "blobs": [
@@ -139,6 +113,42 @@
       ".github/workflows/mmlu-revision-queue.yml"
     ],
     "commit": "aa68d57d67605c8f0318247ee24075825ec0edea",
-    "applied_main": "aa68d57d67605c8f0318247ee24075825ec0edea"
+    "applied_main": "aa68d57d67605c8f0318247ee24075825ec0edea",
+    "evaluator_code_unchanged_from": "cb341d18b662d0995148811f2fb7e0bb6e381759",
+    "ci": {
+      "run_id": 53276536293,
+      "status": "in_progress",
+      "conclusion": null
+    },
+    "queue_runs": [
+      {
+        "run_id": 53276536320,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 53276536263,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "measurement_runs": {
+      "gpqa_main": {
+        "id": 53276570908,
+        "status": "in_progress",
+        "source_commit": "aa68d57d67605c8f0318247ee24075825ec0edea"
+      },
+      "core_support_all": {
+        "id": 53276569522,
+        "status": "queued",
+        "source_commit": "aa68d57d67605c8f0318247ee24075825ec0edea",
+        "cohort": "all",
+        "shards": {
+          "mmlu": 8,
+          "evalsafe": 8,
+          "when2call": 4
+        }
+      }
+    }
   }
 }
