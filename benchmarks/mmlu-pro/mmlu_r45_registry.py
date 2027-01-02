@@ -49,6 +49,9 @@ def infer(question,choices,*,numeric_only=False):
         if b!=(len(choices)-1-a[0],*a[1:]):
             return None
         hits.append(a)
-    if not hits or len({p[0] for p in hits})!=1:
+    if not hits:
+        from mmlu_r46_registry import infer as expanded
+        return expanded(question,choices,numeric_only=numeric_only)
+    if len({p[0] for p in hits})!=1:
         return None
     return hits[0]
