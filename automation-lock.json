@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "state": "held",
-  "token": "nano-20270102-1400-r42",
-  "expires_at": "2027-01-02T05:28:00Z",
+  "state": "free",
+  "token": "released-nano-20270102-1400-r42",
+  "expires_at": null,
   "pending": null,
   "last_completed_operation": {
     "operation": "workflow_dispatch",
@@ -42,6 +42,8 @@
     "ci_runs": [
       53252475364
     ],
-    "resume": "Check PR HEAD and Research checks on exact candidate. Do not regenerate same aggregate cycle. If CI fails, inspect only synthetic test logs and repair candidate. If all checks pass, CAS fast-forward main from base to candidate under lease; start official GPQA Main and core-support cohort=all once and verify IDs. Preserve source run IDs until main applied."
+    "resume": "Check PR HEAD and Research checks on exact candidate. Do not regenerate same aggregate cycle. If CI fails, inspect only synthetic test logs and repair candidate. If all checks pass, CAS fast-forward main from base to candidate under lease; start official GPQA Main and core-support cohort=all once and verify IDs. Preserve source run IDs until main applied.",
+    "ci_status": "in_progress",
+    "ci_conclusion": null
   }
 }
