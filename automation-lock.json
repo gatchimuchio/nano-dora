@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "state": "held",
-  "token": "nano-20270102-1730-mmlu-terminal-53257518760",
-  "expires_at": "2027-01-02T08:55:08Z",
+  "state": "free",
+  "token": "released-nano-20270102-1730-mmlu-terminal",
+  "expires_at": null,
   "pending": null,
   "last_completed_operation": {
     "operation": "fast_forward_main",
@@ -14,7 +14,7 @@
     "confirmed_at": "2027-01-02T06:00:03Z"
   },
   "active_work": {
-    "stage": "main_applied_mmlu_running_other_measurements_pending",
+    "stage": "main_applied_mmlu_completed_other_measurements_pending",
     "base": "75b3538545bf413fd4d125e47d89e9d8945135fb",
     "tree": "1247fc1b3865c40d06938fd23108c7bc458ddfba",
     "input_runs": [
@@ -40,16 +40,25 @@
     "ci_runs": [
       53252475364
     ],
-    "resume": "R42 baseline results already consumed, main applied. Do not duplicate running MMLU 53257518760. Once it ends, check exact code revision runs and start missing unchanged GPQA Main and core-support cohort=all under lease; do not treat the old science-6r31 label as an identical runtime. If no authorized dispatch action, report blocker; do not change scoring or workflow conditions, and do not duplicate active runs.",
+    "resume": "R42 prior baseline consumed. MMLU-only 53257518760 completed with 1791/12032. GPQA Main and core-support cohort=all still need one dispatch each for this exact code revision; no duplicate launch, use authorized dispatch UI/action under lease, no evaluation changes. No further capability work until all four results confirmed.",
     "ci_status": "completed",
     "ci_conclusion": "success",
     "applied_main": "cb341d18b662d0995148811f2fb7e0bb6e381759",
     "measurement_dispatch": {
       "mmlu_only": {
         "run_id": 53257518760,
-        "status": "in_progress",
+        "status": "completed",
         "shards": 8,
-        "source_commit": "cb341d18b662d0995148811f2fb7e0bb6e381759"
+        "source_commit": "cb341d18b662d0995148811f2fb7e0bb6e381759",
+        "conclusion": "success",
+        "summary_job": 164973536262,
+        "completed": 12032,
+        "correct": 1791,
+        "wrong": 54,
+        "suspend": 10187,
+        "fail": 0,
+        "error": 0,
+        "observed_at": "2027-01-02T08:30:08Z"
       },
       "gpqa_main": {
         "status": "not_started",
