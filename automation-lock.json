@@ -3,7 +3,25 @@
   "state": "held",
   "token": "nano-20270102-1400-r42",
   "expires_at": "2027-01-02T05:28:00Z",
-  "pending": null,
+  "pending": {
+    "action": "create_tree",
+    "base": "75b3538545bf413fd4d125e47d89e9d8945135fb",
+    "paths": [
+      "python/nanodora/scientific_natural_r32.py",
+      "python/nanodora/finite_table_relations.py",
+      "python/nanodora/nested_tool_frames.py",
+      "tests/test_r42_composed_observations.py",
+      "python/nanodora/scientific.py",
+      "benchmarks/mmlu-pro/mmlu_r41_registry.py",
+      "benchmarks/decision-index/modules/combined.py",
+      "python/nanodora/tool_evidence.py",
+      "docs/r42-capacity-expansion.md"
+    ],
+    "input_runs": [
+      53217741826,
+      53237025671
+    ]
+  },
   "last_completed_operation": {
     "operation": "workflow_dispatch",
     "workflow": "core-support.yml",
