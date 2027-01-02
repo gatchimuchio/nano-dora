@@ -10,7 +10,7 @@
     "confirmed_at": "2027-01-02T18:01:56.757Z"
   },
   "active_work": {
-    "stage": "r43_main_applied_measurement_dispatch_pending",
+    "stage": "r43_full_measurements_in_progress",
     "base": "4e30c7495b2c1d7fc6fd0fa94a13b2f27b5a24e1",
     "input_runs": [
       53276570908,
@@ -220,10 +220,32 @@
     "ci_runs": [
       53332517117
     ],
-    "resume": "Verify push-triggered GPQA Main revision queue and MMLU-Pro revision queue; record actual fresh full run IDs for target; no duplicate dispatch. Do not expand until both finish.",
+    "resume": "Both exact R43 full E2E runs confirmed once. Monitor 53336073964 and 53336068162, no duplicate dispatch or new capacity work until all four results confirmed.",
     "ci_status": "completed",
     "ci_conclusion": "success",
-    "applied_main": "6a811577613981b9090ac8fe61f4c0780a8761a1"
+    "applied_main": "6a811577613981b9090ac8fe61f4c0780a8761a1",
+    "measurement_dispatch": {
+      "gpqa_main": {
+        "run_id": 53336073964,
+        "source_commit": "6a811577613981b9090ac8fe61f4c0780a8761a1",
+        "status": "in_progress",
+        "queue_run": 53336044456
+      },
+      "core_support_all": {
+        "run_id": 53336068162,
+        "source_commit": "6a811577613981b9090ac8fe61f4c0780a8761a1",
+        "status": "queued",
+        "queue_run": 53336044468,
+        "cohort": "all",
+        "shards": {
+          "mmlu": 8,
+          "when2call": 4,
+          "evalsafe": 8
+        }
+      },
+      "main_ci_run": 53336044401,
+      "observed_at": "2027-01-02T18:02:50.809Z"
+    }
   },
   "queue_repair": {
     "stage": "main_applied_full_measurements_confirmed",
