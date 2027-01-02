@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "state": "free",
-  "token": "released-manual-fxgl0en6dxb",
-  "expires_at": null,
+  "state": "held",
+  "token": "nano-20270102-1400-r42",
+  "expires_at": "2027-01-02T05:28:00Z",
   "pending": null,
   "last_completed_operation": {
     "operation": "workflow_dispatch",
