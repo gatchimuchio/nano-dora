@@ -1,24 +1,17 @@
 {
   "schema": 1,
-  "state": "held",
-  "token": "nano-20270102T143012Z-retry-53276569522-slot30",
-  "expires_at": "2027-01-02T14:55:12Z",
-  "pending": {
-    "operation": "rerun_failed_workflow_run_jobs",
-    "target": "gatchimuchio/nano-dora",
-    "run_id": 53276569522,
-    "failed_job_id": 164989352999,
-    "target_commit": "aa68d57d67605c8f0318247ee24075825ec0edea",
-    "main_head": "4e30c7495b2c1d7fc6fd0fa94a13b2f27b5a24e1",
-    "planned_at": "2027-01-02T14:31:46Z"
-  },
+  "state": "free",
+  "token": "released-nano-20270102T143211Z-retry-53276569522-slot30",
+  "expires_at": null,
+  "pending": null,
   "last_completed_operation": {
-    "operation": "verify_main_queue_repair_and_both_measurement_dispatches",
+    "operation": "rerun_failed_workflow_run_jobs",
     "target_sha": "aa68d57d67605c8f0318247ee24075825ec0edea",
-    "gpqa_main_run": 53276570908,
-    "core_support_all_run": 53276569522,
-    "result": "One run for each workflow, all 20 core-support shards confirmed",
-    "confirmed_at": "2027-01-02T09:10:30Z"
+    "run_id": 53276569522,
+    "old_job_id": 164989352999,
+    "new_job_id": 165098109899,
+    "observed_run_status": "in_progress",
+    "confirmed_at": "2027-01-02T14:32:11Z"
   },
   "active_work": {
     "stage": "r42_full_measurements_in_progress",
