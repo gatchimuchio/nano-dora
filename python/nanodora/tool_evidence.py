@@ -223,7 +223,11 @@ def assess(question,choices,tools):
     # not establish a proposition. The combined reader likewise preserves
     # all existing registered claims before reaching this native module.
     from .structured_request_frames import assess as structured_frames
-    return structured_frames(question,choices,tools)
+    framed=structured_frames(question,choices,tools)
+    if framed is not None:
+        return framed
+    from .nested_tool_frames import assess as nested_frames
+    return nested_frames(question,choices,tools)
 
 
 def proof(question,choices,materials,kind="choice"):

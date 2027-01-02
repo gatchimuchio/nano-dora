@@ -15,10 +15,21 @@ def _native_propose(question,choices,materials,kind):
     if any(not isinstance(m,dict) or not {"識別子","本文"}<=set(m) for m in materials):
         return None
     result=proof(question,tuple(choices),tuple((m["識別子"],m["本文"]) for m in materials),kind)
+    if result is not None:
+        i,trace=result
+        return Evidence(i,"native-declared-tool-contract",trace)
+    from nanodora.finite_table_relations import prove
+    from nanodora.tool_support import observe_tools
+    refs=tuple((m["識別子"],m["本文"]) for m in materials)
+    if observe_tools(question,refs) is not None:
+        return None
+    result=prove(question,tuple(choices),refs,kind)
     if result is None:
         return None
     i,trace=result
-    return Evidence(i,"native-declared-tool-contract",trace)
+    if prove(question,tuple(reversed(choices)),refs,kind)!=(len(choices)-1-i,trace):
+        return None
+    return Evidence(i,"native-finite-relations",trace)
 
 
 def _native_verify(question,choices,materials,kind,claim):

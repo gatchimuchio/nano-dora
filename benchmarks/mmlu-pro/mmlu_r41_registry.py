@@ -23,6 +23,26 @@ def infer(question,choices,*,numeric_only=False):
         return None
     hits=[a for a in results if a is not None]
     if not hits:
+        reverse=tuple(reversed(choices))
+        if any(_call(solve,question,reverse,flags) is not None for solve,flags in readers):
+            return None
+        from nanodora.scientific_natural_r32 import find_scientific_natural_r32
+        from nanodora.finite_table_relations import inline_proof
+        scientific=find_scientific_natural_r32(question,choices)
+        if scientific:
+            if len(scientific)!=1:
+                return None
+            i,law,value,unit,trace=scientific[0]
+            expected=(len(choices)-1-i,law,value,unit,trace)
+            if find_scientific_natural_r32(question,reverse)!=(expected,):
+                return None
+            return i,"r42_"+law,"; ".join(trace),str(value)
+        if not numeric_only:
+            relational=inline_proof(question,choices)
+            if relational:
+                i,trace=relational
+                if inline_proof(question,reverse)==(len(choices)-1-i,trace):
+                    return i,"r42_finite_relational","; ".join(trace),choices[i]
         return None
     reversed_choices=tuple(reversed(choices))
     for a,(solve,flags) in zip(results,readers):

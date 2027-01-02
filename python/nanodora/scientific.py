@@ -175,6 +175,7 @@ from .comparative_physical_r29 import find_comparative_physical_r29
 
 from .scientific_natural_r30 import find_scientific_natural_r30
 from .scientific_natural_r31 import find_scientific_natural_r31
+from .scientific_natural_r32 import find_scientific_natural_r32
 
 VERSION = "science-6r31"
 PROOF = "nanoDora:科学計算根拠"
@@ -776,7 +777,16 @@ class ScientificCore(HDS駆動コア):
             natural = _expansion_proof(question,choices,readers=(
                 (find_scientific_natural_r31, "scientific-natural-r31"),), verify_order=True)
             if natural is None:
-                return None
+                try:
+                    if (tuple(find_scientific_natural_r31(question,choices)) or
+                            tuple(find_scientific_natural_r31(question,tuple(reversed(choices))))):
+                        return None
+                except (ArithmeticError,ValueError,TypeError,IndexError,re.error):
+                    return None
+                natural = _expansion_proof(question,choices,readers=(
+                    (find_scientific_natural_r32, "scientific-natural-r32"),), verify_order=True)
+                if natural is None:
+                    return None
             try:
                 if (tuple(find_scientific_natural_r30(question,choices)) or
                         tuple(find_scientific_natural_r30(question,tuple(reversed(choices))))):
