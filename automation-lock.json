@@ -3,28 +3,16 @@
   "state": "held",
   "token": "nano-20270102-1800-queue-repair-a39f8dd5",
   "expires_at": "2027-01-02T09:30:44Z",
-  "pending": {
+  "pending": null,
+  "last_completed_operation": {
     "operation": "create_queue_repair_commit",
     "target": "git commit",
     "target_sha": "cb341d18b662d0995148811f2fb7e0bb6e381759",
     "tree_sha": "ca6027c8cd4069ccded628310073731a41defb00",
-    "planned_at": "2027-01-02T09:08:30Z"
-  },
-  "last_completed_operation": {
-    "operation": "create_queue_repair_tree",
-    "target": "Git tree objects only",
-    "target_sha": "cb341d18b662d0995148811f2fb7e0bb6e381759",
-    "base_tree": "1247fc1b3865c40d06938fd23108c7bc458ddfba",
-    "planned_at": "2027-01-02T09:06:15Z",
-    "paths": [
-      "benchmarks/core-support/revision_queue.py",
-      "tests/test_revision_queue.py",
-      ".github/workflows/gpqa-main-drain.yml",
-      ".github/workflows/mmlu-revision-queue.yml"
-    ],
-    "result": "tree created and inspected",
-    "tree_sha": "ca6027c8cd4069ccded628310073731a41defb00",
-    "confirmed_at": "2027-01-02T09:07:00Z"
+    "planned_at": "2027-01-02T09:08:30Z",
+    "result": "commit object independently confirmed",
+    "commit_sha": "aa68d57d67605c8f0318247ee24075825ec0edea",
+    "confirmed_at": "2027-01-02T09:08:45Z"
   },
   "active_work": {
     "stage": "main_applied_mmlu_completed_other_measurements_pending",
@@ -87,7 +75,7 @@
     }
   },
   "queue_repair": {
-    "stage": "tree_created",
+    "stage": "commit_created",
     "base": "cb341d18b662d0995148811f2fb7e0bb6e381759",
     "tree": "ca6027c8cd4069ccded628310073731a41defb00",
     "blobs": [
@@ -114,6 +102,7 @@
       "tests/test_revision_queue.py",
       ".github/workflows/gpqa-main-drain.yml",
       ".github/workflows/mmlu-revision-queue.yml"
-    ]
+    ],
+    "commit": "aa68d57d67605c8f0318247ee24075825ec0edea"
   }
 }
