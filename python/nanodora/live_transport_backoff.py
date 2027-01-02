@@ -163,6 +163,14 @@ def wrap(fetch, provider, observe=None):
                         cooldown.write(str(until))
                     metric("http_429")
                 raise
+            finally:
+                # Completion is an observed upper bound on the actual start.
+                # Persist a conservative minimum interval even if the worker
+                # was preempted after reserving the original timestamp.
+                pace.seek(0)
+                pace.truncate()
+                pace.write(str(time.time() + _MIN_INTERVAL.get(provider, 0.25)))
+                pace.flush()
             if isinstance(result, dict) and ("error" in result or "errors" in result):
                 error = result.get("error")
                 if provider.startswith("Wikipedia:") and isinstance(error, dict) and error.get("code") == "maxlag":

@@ -227,7 +227,11 @@ def assess(question,choices,tools):
     if framed is not None:
         return framed
     from .nested_tool_frames import assess as nested_frames
-    return nested_frames(question,choices,tools)
+    nested=nested_frames(question,choices,tools)
+    if nested is not None:
+        return nested
+    from .explicit_json_request import assess as json_request
+    return json_request(question,choices,tools)
 
 
 def proof(question,choices,materials,kind="choice"):

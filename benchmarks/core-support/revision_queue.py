@@ -94,10 +94,21 @@ def main(scope="core"):
     def identity(ref):
         return fingerprint(ref, scope)
 
+    def reference_capacity_available():
+        # A manually initiated older science cohort must not be displaced by
+        # the Main queue. Metadata only; never launch or remeasure that cohort.
+        if scope != "gpqa":
+            return True
+        legacy=f"repos/{repo}/actions/workflows/gpqa-full.yml/runs?branch=main&per_page=100"
+        return not any(r["status"]!="completed" for r in api(legacy)["workflow_runs"])
+
     target = identity("HEAD")
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if api(f"repos/{repo}/branches/main")["commit"]["sha"] != head:
         print("Newer push will handle its own revision")
+        return
+    if not reference_capacity_available():
+        print("A previously initiated science cohort is still active")
         return
     current = runs()
     allowed, message = eligible(current, target, identity, coverage if scope == "core" else None)
@@ -107,7 +118,7 @@ def main(scope="core"):
     # A second query narrows the race against a manually initiated measurement.
     current = runs()
     allowed, message = eligible(current, target, identity, coverage if scope == "core" else None)
-    if not allowed or api(f"repos/{repo}/branches/main")["commit"]["sha"] != head:
+    if not allowed or not reference_capacity_available() or api(f"repos/{repo}/branches/main")["commit"]["sha"] != head:
         print(message if not allowed else "Main changed before dispatch")
         return
     previous_ids = {r["id"] for r in current}

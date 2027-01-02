@@ -37,12 +37,36 @@ def infer(question,choices,*,numeric_only=False):
             if find_scientific_natural_r32(question,reverse)!=(expected,):
                 return None
             return i,"r42_"+law,"; ".join(trace),str(value)
+        # R43 only supplements complete non-application of R42.
+        if find_scientific_natural_r32(question,reverse):
+            return None
+        from nanodora.scientific_natural_r33 import find_scientific_natural_r33
+        newer=find_scientific_natural_r33(question,choices)
+        if newer:
+            if len(newer)!=1:
+                return None
+            i,law,value,unit,trace=newer[0]
+            if find_scientific_natural_r33(question,reverse)!=((len(choices)-1-i,law,value,unit,trace),):
+                return None
+            return i,"r43_"+law,"; ".join(trace),str(value)
+        if find_scientific_natural_r33(question,reverse):
+            return None
         if not numeric_only:
             relational=inline_proof(question,choices)
             if relational:
                 i,trace=relational
                 if inline_proof(question,reverse)==(len(choices)-1-i,trace):
                     return i,"r42_finite_relational","; ".join(trace),choices[i]
+            if relational or inline_proof(question,reverse):
+                return None
+        # The record reader supports scalar numeric and categorical results.
+        # Numeric-only mode may accept only exact numeric candidate text.
+        from nanodora.observed_record_relations import inline_proof as observed
+        p=observed(question,choices)
+        if p is not None and observed(question,reverse)==(len(choices)-1-p[0],p[1]):
+            i,trace=p
+            if not numeric_only or re.fullmatch(r"[+-]?\d+(?:\.\d+)?",choices[i].strip()):
+                return i,"r43_observed_record","; ".join(trace),choices[i]
         return None
     reversed_choices=tuple(reversed(choices))
     for a,(solve,flags) in zip(results,readers):

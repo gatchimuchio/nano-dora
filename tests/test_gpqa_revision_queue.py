@@ -1,49 +1,54 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Test the CI coordinator without invoking GitHub or any external provider."""
-import base64
+"""Exercise the actual revision queue entrypoint without external requests."""
 import json
 import os
 from pathlib import Path
-import re
-import subprocess
+import sys
 import unittest
 from unittest.mock import patch
-
-WORKFLOW=Path(__file__).resolve().parents[1]/'.github/workflows/gpqa-main-drain.yml'
-
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"benchmarks"/"core-support"))
+import revision_queue
 
 class MainRevisionQueue(unittest.TestCase):
-    def run_script(self, status, measured, current, diamond_status="completed"):
-        raw=WORKFLOW.read_text()
-        script=re.search(r"^          python - <<'PY'\n(.*?)^          PY$",raw,re.M|re.S)[1]
-        script='\n'.join(line[10:] for line in script.splitlines())
-        tested='a'*40
-        def gh_response(args, text):
+    def run_script(self,status,measured,current,diamond_status="completed"):
+        head="b"*40
+        old="a"*40
+        sent=[]
+        def response(args,text=True):
+            if args[:2]==["git","rev-parse"]:
+                return head
             url=args[-1]
-            if '/runs?' in url:
-                return json.dumps({'workflow_runs':[{'status':diamond_status if 'gpqa-full.yml' in url else status,'head_sha':tested}]})
-            if '/contents/' in url:
-                revision=current if url.endswith('ref=main') else measured
-                return json.dumps({'content':base64.b64encode(f'VERSION = "{revision}"\n'.encode()).decode()})
+            if "/branches/main" in url:
+                return json.dumps({"commit":{"sha":head}})
+            if "gpqa-full.yml/runs?" in url:
+                return json.dumps({"workflow_runs":[{"status":diamond_status,"head_sha":old,"id":5}]})
+            if "gpqa-main.yml/runs?" in url:
+                runs=[{"status":status,"head_sha":old,"id":7}]
+                if sent:
+                    runs.append({"status":"queued","head_sha":head,"event":"workflow_dispatch","id":8})
+                return json.dumps({"workflow_runs":runs})
             raise AssertionError(url)
-        with patch.dict(os.environ,{'GITHUB_REPOSITORY':'example/repo'}),patch('subprocess.check_output',side_effect=gh_response),patch('subprocess.run') as sent:
-            try:exec(compile(script,'coordinator','exec'),{})
-            except SystemExit as e:self.assertEqual(e.code,0)
-            return sent.call_args_list
-
+        def dispatch(args,**kwargs):
+            sent.append((args,kwargs))
+        with patch.dict(os.environ,{"GITHUB_REPOSITORY":"example/repo"}),\
+             patch.object(revision_queue,"fingerprint",side_effect=lambda ref,scope:current if ref=="HEAD" else measured),\
+             patch.object(revision_queue.subprocess,"check_output",side_effect=response),\
+             patch.object(revision_queue.subprocess,"run",side_effect=dispatch),\
+             patch.object(revision_queue.time,"sleep"):
+            revision_queue.main("gpqa")
+        return sent
     def test_preserve_queued_and_running(self):
-        for status in ('queued','pending','in_progress','waiting'):
-            self.assertEqual(self.run_script(status,'science-r1','science-r2'),[])
-
+        for status in ("queued","pending","in_progress","waiting","requested"):
+            self.assertEqual(self.run_script(status,"old","new"),[])
     def test_preserve_active_diamond(self):
-        self.assertEqual(self.run_script("completed","science-r1","science-r2","in_progress"),[])
-
+        self.assertEqual(self.run_script("completed","old","new","in_progress"),[])
     def test_do_not_repeat_unchanged(self):
-        self.assertEqual(self.run_script('completed','science-r1','science-r1'),[])
-
+        self.assertEqual(self.run_script("completed","same","same"),[])
     def test_dispatch_latest_once(self):
-        sent=self.run_script('completed','science-r1','science-r2')
+        sent=self.run_script("completed","old","new")
         self.assertEqual(len(sent),1)
-        self.assertEqual(sent[0].args[0],['gh','api','--method','POST','repos/example/repo/actions/workflows/gpqa-main.yml/dispatches','-f','ref=main'])
-
-if __name__=='__main__':unittest.main()
+        self.assertEqual(sent[0][0],["gh","api","--method","POST","repos/example/repo/actions/workflows/gpqa-main.yml/dispatches","--input","-"])
+        self.assertEqual(json.loads(sent[0][1]["input"]),{"ref":"main"})
+        self.assertTrue(sent[0][1]["check"])
+if __name__=="__main__":
+    unittest.main()

@@ -24,12 +24,21 @@ def _native_propose(question,choices,materials,kind):
     if observe_tools(question,refs) is not None:
         return None
     result=prove(question,tuple(choices),refs,kind)
+    if result is not None:
+        i,trace=result
+        if prove(question,tuple(reversed(choices)),refs,kind)!=(len(choices)-1-i,trace):
+            return None
+        return Evidence(i,"native-finite-relations",trace)
+    if prove(question,tuple(reversed(choices)),refs,kind) is not None:
+        return None
+    from nanodora.observed_record_relations import prove as observed
+    result=observed(question,tuple(choices),refs,kind)
     if result is None:
         return None
     i,trace=result
-    if prove(question,tuple(reversed(choices)),refs,kind)!=(len(choices)-1-i,trace):
+    if observed(question,tuple(reversed(choices)),refs,kind)!=(len(choices)-1-i,trace):
         return None
-    return Evidence(i,"native-finite-relations",trace)
+    return Evidence(i,"native-observed-record-relations",trace)
 
 
 def _native_verify(question,choices,materials,kind,claim):
