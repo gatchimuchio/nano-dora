@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "state": "free",
-  "token": "released-nano-20270102-1500-r42-main",
-  "expires_at": null,
+  "state": "held",
+  "token": "nano-20270102-1500-r42-observe-queue",
+  "expires_at": "2027-01-02T06:25:03Z",
   "pending": null,
   "last_completed_operation": {
     "operation": "fast_forward_main",
