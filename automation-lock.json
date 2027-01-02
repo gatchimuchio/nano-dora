@@ -3,7 +3,11 @@
   "state": "held",
   "token": "nano-20270102-1400-r42",
   "expires_at": "2027-01-02T05:28:00Z",
-  "pending": null,
+  "pending": {
+    "action": "create_commit",
+    "tree": "1247fc1b3865c40d06938fd23108c7bc458ddfba",
+    "base": "75b3538545bf413fd4d125e47d89e9d8945135fb"
+  },
   "last_completed_operation": {
     "operation": "workflow_dispatch",
     "workflow": "core-support.yml",
