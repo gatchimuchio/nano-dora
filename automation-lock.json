@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "state": "free",
-  "token": "released-r43-slot30-8195d021-bf85-40c8-b780-40518a19e4c6",
-  "expires_at": null,
+  "state": "held",
+  "token": "r43-promote-20270103T0300-a0pf7wmdekr",
+  "expires_at": "2027-01-02T18:26:44.355Z",
   "pending": null,
   "last_completed_operation": {
     "operation": "create_pull_request",
