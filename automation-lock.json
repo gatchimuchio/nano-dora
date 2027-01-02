@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "state": "held",
-  "token": "r43-measurement-record-w1avmrl4q0e",
-  "expires_at": "2027-01-02T18:27:46.263Z",
+  "state": "free",
+  "token": "released-r43-measurement-record-w1avmrl4q0e",
+  "expires_at": null,
   "pending": null,
   "last_completed_operation": {
     "operation": "update_ref",
