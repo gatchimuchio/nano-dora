@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "state": "held",
-  "token": "r43-promote-20270103T0300-a0pf7wmdekr",
-  "expires_at": "2027-01-02T18:26:44.355Z",
+  "state": "free",
+  "token": "released-r43-promote-20270103T0300-a0pf7wmdekr",
+  "expires_at": null,
   "pending": null,
   "last_completed_operation": {
     "operation": "update_ref",
