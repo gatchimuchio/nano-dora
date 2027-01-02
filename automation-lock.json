@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "state": "free",
-  "token": "released-nano-20270102-1810-queue-repair-a39f8dd5",
-  "expires_at": null,
+  "state": "held",
+  "token": "nano-20270102T143012Z-retry-53276569522-slot30",
+  "expires_at": "2027-01-02T14:55:12Z",
   "pending": null,
   "last_completed_operation": {
     "operation": "verify_main_queue_repair_and_both_measurement_dispatches",
