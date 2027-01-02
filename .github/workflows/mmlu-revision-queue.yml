@@ -1,11 +1,12 @@
-# Dispatch the unchanged full MMLU-Pro evaluator for changed capabilities,
+# Dispatch the unchanged full three-cohort evaluator for changed capabilities,
 # without overlapping the previous cohort or touching its scoring.
 name: MMLU-Pro revision queue
 on:
   push:
     branches: [main]
     paths:
-      - 'python/nanodora/**'
+      - 'python/**'
+      - 'benchmarks/decision-index/modules/**'
       - 'benchmarks/mmlu-pro/mmlu_*.py'
       - 'benchmarks/core-support/**'
       - 'pyproject.toml'
@@ -35,5 +36,5 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: false
-      - name: Submit only a new revision with no active measurement
+      - name: Submit only a missing all-cohort measurement
         run: python benchmarks/core-support/revision_queue.py
