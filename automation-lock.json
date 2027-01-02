@@ -3,25 +3,14 @@
   "state": "held",
   "token": "r43-promote-20270103T0300-a0pf7wmdekr",
   "expires_at": "2027-01-02T18:26:44.355Z",
-  "pending": {
-    "operation": "update_ref",
-    "target": "refs/heads/main",
-    "expected_sha": "4e30c7495b2c1d7fc6fd0fa94a13b2f27b5a24e1",
-    "target_sha": "6a811577613981b9090ac8fe61f4c0780a8761a1",
-    "planned_at": "2027-01-02T18:01:50.326Z",
-    "expected_automatic_workflows": [
-      "GPQA Main revision queue",
-      "MMLU-Pro revision queue"
-    ]
-  },
+  "pending": null,
   "last_completed_operation": {
-    "operation": "create_pull_request",
+    "operation": "update_ref",
     "target_sha": "6a811577613981b9090ac8fe61f4c0780a8761a1",
-    "pr": 22,
-    "confirmed_at": "2027-01-02T17:32:33.851Z"
+    "confirmed_at": "2027-01-02T18:01:56.757Z"
   },
   "active_work": {
-    "stage": "r43_pr_open_ci_pending",
+    "stage": "r43_main_applied_measurement_dispatch_pending",
     "base": "4e30c7495b2c1d7fc6fd0fa94a13b2f27b5a24e1",
     "input_runs": [
       53276570908,
@@ -231,7 +220,10 @@
     "ci_runs": [
       53332517117
     ],
-    "resume": "Verify exact R43 commit full research CI (8 Python shards + C11) before non-forced conditional main update. PR #22 exists; do not duplicate. If no CI appears, diagnose PR trigger. Do not start another expansion using the consumed runs."
+    "resume": "Verify push-triggered GPQA Main revision queue and MMLU-Pro revision queue; record actual fresh full run IDs for target; no duplicate dispatch. Do not expand until both finish.",
+    "ci_status": "completed",
+    "ci_conclusion": "success",
+    "applied_main": "6a811577613981b9090ac8fe61f4c0780a8761a1"
   },
   "queue_repair": {
     "stage": "main_applied_full_measurements_confirmed",
