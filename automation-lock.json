@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "state": "free",
-  "token": "released-nano-20270102-1730-mmlu-terminal",
-  "expires_at": null,
+  "state": "held",
+  "token": "nano-20270102-1800-queue-repair-a39f8dd5",
+  "expires_at": "2027-01-02T09:30:44Z",
   "pending": null,
   "last_completed_operation": {
     "operation": "fast_forward_main",
