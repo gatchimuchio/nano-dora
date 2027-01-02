@@ -3,7 +3,28 @@
   "state": "held",
   "token": "nano-r43-slot00-2027-01-02T16:25:07.009Z-3a971c17",
   "expires_at": "2027-01-02T16:50:07.009Z",
-  "pending": null,
+  "pending": {
+    "operation": "create_tree",
+    "target_sha": "4e30c7495b2c1d7fc6fd0fa94a13b2f27b5a24e1",
+    "base_tree": "3bbd3034465f87f55362c5ecb16e354b3aa72117",
+    "planned_at": "2027-01-02T16:31:18.783Z",
+    "paths": [
+      "python/nanodora/observed_record_relations.py",
+      "python/nanodora/explicit_json_request.py",
+      "python/nanodora/scientific_natural_r33.py",
+      "python/nanodora/scientific.py",
+      "benchmarks/mmlu-pro/mmlu_r41_registry.py",
+      "python/nanodora/tool_evidence.py",
+      "benchmarks/decision-index/modules/combined.py",
+      "benchmarks/core-support/revision_queue.py",
+      "tests/test_gpqa_revision_queue.py",
+      "python/nanodora/live_transport_backoff.py",
+      "tests/test_r43_observed_record_relations.py",
+      "tests/test_r43_explicit_json_request.py",
+      "tests/test_r43_scientific_natural.py",
+      "docs/r43-capacity-expansion.md"
+    ]
+  },
   "last_completed_operation": {
     "operation": "rerun_failed_workflow_run_jobs",
     "target_sha": "aa68d57d67605c8f0318247ee24075825ec0edea",
@@ -14,75 +35,148 @@
     "confirmed_at": "2027-01-02T14:32:11Z"
   },
   "active_work": {
-    "stage": "r42_full_measurements_in_progress",
-    "base": "75b3538545bf413fd4d125e47d89e9d8945135fb",
-    "tree": "1247fc1b3865c40d06938fd23108c7bc458ddfba",
+    "stage": "r43_tree_pending",
+    "base": "4e30c7495b2c1d7fc6fd0fa94a13b2f27b5a24e1",
     "input_runs": [
-      53217741826,
-      53237025671
+      53276570908,
+      53276569522
     ],
-    "models": 40,
-    "paths": [
-      "python/nanodora/scientific_natural_r32.py",
-      "python/nanodora/finite_table_relations.py",
-      "python/nanodora/nested_tool_frames.py",
-      "tests/test_r42_composed_observations.py",
-      "python/nanodora/scientific.py",
-      "benchmarks/mmlu-pro/mmlu_r41_registry.py",
-      "benchmarks/decision-index/modules/combined.py",
-      "python/nanodora/tool_evidence.py",
-      "docs/r42-capacity-expansion.md"
+    "source_code": "aa68d57d67605c8f0318247ee24075825ec0edea",
+    "scores": [
+      294,
+      1791,
+      3168,
+      646
     ],
-    "commit": "cb341d18b662d0995148811f2fb7e0bb6e381759",
-    "branch": "nano-expansion-20270102-r42",
-    "pr": 21,
-    "pr_url": "https://github.com/gatchimuchio/nano-dora/pull/21",
-    "ci_runs": [
-      53252475364
-    ],
-    "resume": "R42 engine and scorer unchanged from cb341d18; queue repair only at aa68d57. Both full official workflows launched once and confirmed; inspect run 53276570908 and 53276569522 only; no duplicate dispatch or capacity work until all four scores finalized.",
-    "ci_status": "completed",
-    "ci_conclusion": "success",
-    "applied_main": "cb341d18b662d0995148811f2fb7e0bb6e381759",
-    "measurement_dispatch": {
-      "mmlu_only": {
-        "run_id": 53257518760,
-        "status": "completed",
-        "shards": 8,
-        "source_commit": "cb341d18b662d0995148811f2fb7e0bb6e381759",
-        "conclusion": "success",
-        "summary_job": 164973536262,
-        "completed": 12032,
-        "correct": 1791,
-        "wrong": 54,
-        "suspend": 10187,
-        "fail": 0,
-        "error": 0,
-        "observed_at": "2027-01-02T08:30:08Z"
-      },
-      "gpqa_main": {
-        "status": "in_progress",
-        "run_id": 53276570908,
-        "source_commit": "aa68d57d67605c8f0318247ee24075825ec0edea",
-        "queue_run": 53276536263,
-        "observed_at": "2027-01-02T09:10:30Z"
-      },
-      "core_support_all": {
-        "status": "queued",
-        "run_id": 53276569522,
-        "source_commit": "aa68d57d67605c8f0318247ee24075825ec0edea",
-        "queue_run": 53276536320,
-        "cohort": "all",
-        "shards": {
-          "mmlu": 8,
-          "evalsafe": 8,
-          "when2call": 4
+    "previous": {
+      "stage": "r42_full_measurements_in_progress",
+      "base": "75b3538545bf413fd4d125e47d89e9d8945135fb",
+      "tree": "1247fc1b3865c40d06938fd23108c7bc458ddfba",
+      "input_runs": [
+        53217741826,
+        53237025671
+      ],
+      "models": 40,
+      "paths": [
+        "python/nanodora/scientific_natural_r32.py",
+        "python/nanodora/finite_table_relations.py",
+        "python/nanodora/nested_tool_frames.py",
+        "tests/test_r42_composed_observations.py",
+        "python/nanodora/scientific.py",
+        "benchmarks/mmlu-pro/mmlu_r41_registry.py",
+        "benchmarks/decision-index/modules/combined.py",
+        "python/nanodora/tool_evidence.py",
+        "docs/r42-capacity-expansion.md"
+      ],
+      "commit": "cb341d18b662d0995148811f2fb7e0bb6e381759",
+      "branch": "nano-expansion-20270102-r42",
+      "pr": 21,
+      "pr_url": "https://github.com/gatchimuchio/nano-dora/pull/21",
+      "ci_runs": [
+        53252475364
+      ],
+      "resume": "R42 engine and scorer unchanged from cb341d18; queue repair only at aa68d57. Both full official workflows launched once and confirmed; inspect run 53276570908 and 53276569522 only; no duplicate dispatch or capacity work until all four scores finalized.",
+      "ci_status": "completed",
+      "ci_conclusion": "success",
+      "applied_main": "cb341d18b662d0995148811f2fb7e0bb6e381759",
+      "measurement_dispatch": {
+        "mmlu_only": {
+          "run_id": 53257518760,
+          "status": "completed",
+          "shards": 8,
+          "source_commit": "cb341d18b662d0995148811f2fb7e0bb6e381759",
+          "conclusion": "success",
+          "summary_job": 164973536262,
+          "completed": 12032,
+          "correct": 1791,
+          "wrong": 54,
+          "suspend": 10187,
+          "fail": 0,
+          "error": 0,
+          "observed_at": "2027-01-02T08:30:08Z"
         },
-        "observed_at": "2027-01-02T09:10:30Z"
+        "gpqa_main": {
+          "status": "in_progress",
+          "run_id": 53276570908,
+          "source_commit": "aa68d57d67605c8f0318247ee24075825ec0edea",
+          "queue_run": 53276536263,
+          "observed_at": "2027-01-02T09:10:30Z"
+        },
+        "core_support_all": {
+          "status": "queued",
+          "run_id": 53276569522,
+          "source_commit": "aa68d57d67605c8f0318247ee24075825ec0edea",
+          "queue_run": 53276536320,
+          "cohort": "all",
+          "shards": {
+            "mmlu": 8,
+            "evalsafe": 8,
+            "when2call": 4
+          },
+          "observed_at": "2027-01-02T09:10:30Z"
+        },
+        "main_ci_run": 53257488063,
+        "queue_repair_ci_run": 53276536293
+      }
+    },
+    "paths": [
+      {
+        "path": "python/nanodora/observed_record_relations.py",
+        "lines": 307
       },
-      "main_ci_run": 53257488063,
-      "queue_repair_ci_run": 53276536293
-    }
+      {
+        "path": "python/nanodora/explicit_json_request.py",
+        "lines": 94
+      },
+      {
+        "path": "python/nanodora/scientific_natural_r33.py",
+        "lines": 151
+      },
+      {
+        "path": "python/nanodora/scientific.py",
+        "lines": 907
+      },
+      {
+        "path": "benchmarks/mmlu-pro/mmlu_r41_registry.py",
+        "lines": 85
+      },
+      {
+        "path": "python/nanodora/tool_evidence.py",
+        "lines": 271
+      },
+      {
+        "path": "benchmarks/decision-index/modules/combined.py",
+        "lines": 89
+      },
+      {
+        "path": "benchmarks/core-support/revision_queue.py",
+        "lines": 140
+      },
+      {
+        "path": "tests/test_gpqa_revision_queue.py",
+        "lines": 55
+      },
+      {
+        "path": "python/nanodora/live_transport_backoff.py",
+        "lines": 190
+      },
+      {
+        "path": "tests/test_r43_observed_record_relations.py",
+        "lines": 56
+      },
+      {
+        "path": "tests/test_r43_explicit_json_request.py",
+        "lines": 28
+      },
+      {
+        "path": "tests/test_r43_scientific_natural.py",
+        "lines": 34
+      },
+      {
+        "path": "docs/r43-capacity-expansion.md",
+        "lines": 14
+      }
+    ]
   },
   "queue_repair": {
     "stage": "main_applied_full_measurements_confirmed",
