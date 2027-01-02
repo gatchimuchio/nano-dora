@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "state": "held",
-  "token": "acceptance-kw4qkl6vto",
-  "expires_at": "2027-01-02T12:00:00+09:00",
+  "state": "free",
+  "token": "released-acceptance-kw4qkl6vto",
+  "expires_at": null,
   "pending": null
 }
