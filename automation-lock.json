@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "state": "held",
-  "token": "nano-20270102-1500-r42-observe-queue",
-  "expires_at": "2027-01-02T06:25:03Z",
+  "state": "free",
+  "token": "released-nano-20270102-1500-r42-queue-recorded",
+  "expires_at": null,
   "pending": null,
   "last_completed_operation": {
     "operation": "fast_forward_main",
@@ -14,7 +14,7 @@
     "confirmed_at": "2027-01-02T06:00:03Z"
   },
   "active_work": {
-    "stage": "main_applied_measurements_pending",
+    "stage": "main_applied_mmlu_running_other_measurements_pending",
     "base": "75b3538545bf413fd4d125e47d89e9d8945135fb",
     "tree": "1247fc1b3865c40d06938fd23108c7bc458ddfba",
     "input_runs": [
@@ -40,14 +40,28 @@
     "ci_runs": [
       53252475364
     ],
-    "resume": "R42 input results already consumed; do not reimplement. On next authorized workflow dispatch capability, verify current HEAD and existing run IDs, obtain lease and start GPQA Main and core-support cohort=all once; do not change evaluator or workflow conditions.",
+    "resume": "R42 baseline results already consumed, main applied. Do not duplicate running MMLU 53257518760. Once it ends, check exact code revision runs and start missing unchanged GPQA Main and core-support cohort=all under lease; do not treat the old science-6r31 label as an identical runtime. If no authorized dispatch action, report blocker; do not change scoring or workflow conditions, and do not duplicate active runs.",
     "ci_status": "completed",
     "ci_conclusion": "success",
     "applied_main": "cb341d18b662d0995148811f2fb7e0bb6e381759",
     "measurement_dispatch": {
-      "gpqa_main": "not_started_by_this_run",
-      "core_support_all": "not_started_by_this_run",
-      "reason": "No workflow dispatch action or browser control in current execution environment. Recheck exact commit Actions before dispatch."
+      "mmlu_only": {
+        "run_id": 53257518760,
+        "status": "in_progress",
+        "shards": 8,
+        "source_commit": "cb341d18b662d0995148811f2fb7e0bb6e381759"
+      },
+      "gpqa_main": {
+        "status": "not_started",
+        "queue_run": 53257488117,
+        "reason": "Queue identified science-6r31 as already evaluated, despite changed execution code."
+      },
+      "core_support_all": {
+        "status": "not_started",
+        "queue_run": 53257488132,
+        "reason": "Existing automatic queue dispatched MMLU only, not cohort=all."
+      },
+      "main_ci_run": 53257488063
     }
   }
 }
