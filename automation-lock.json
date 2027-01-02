@@ -3,7 +3,13 @@
   "state": "held",
   "token": "nano-20270102-1400-r42",
   "expires_at": "2027-01-02T05:28:00Z",
-  "pending": null,
+  "pending": {
+    "operation": "create_pull_request",
+    "branch": "nano-expansion-20270102-r42",
+    "commit": "cb341d18b662d0995148811f2fb7e0bb6e381759",
+    "base": "75b3538545bf413fd4d125e47d89e9d8945135fb",
+    "planned_at": "2027-01-02T05:10:39Z"
+  },
   "last_completed_operation": {
     "operation": "workflow_dispatch",
     "workflow": "core-support.yml",
