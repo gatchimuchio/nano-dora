@@ -1,14 +1,18 @@
 {
   "schema": 1,
-  "state": "held",
-  "token": "manual-fxgl0en6dxb",
-  "expires_at": "2027-01-02T03:02:42.141Z",
-  "pending": {
+  "state": "free",
+  "token": "released-manual-fxgl0en6dxb",
+  "expires_at": null,
+  "pending": null,
+  "last_completed_operation": {
     "operation": "workflow_dispatch",
     "workflow": "core-support.yml",
     "ref": "main",
     "cohort": "all",
     "source_commit": "33c0613ff8469d348b715cc1968fc3f6ccd04c11",
-    "planned_at": "2027-01-02T02:38:54.786Z"
+    "planned_at": "2027-01-02T02:38:54.786Z",
+    "run_id": 53237025671,
+    "result": "workflow request accepted and visible queued",
+    "confirmed_at": "2027-01-02T02:39:36.697Z"
   }
 }
