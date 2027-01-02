@@ -3,7 +3,8 @@
   "state": "held",
   "token": "nano-20270102-1800-queue-repair-a39f8dd5",
   "expires_at": "2027-01-02T09:30:44Z",
-  "pending": {
+  "pending": null,
+  "last_completed_operation": {
     "operation": "fast_forward_main_queue_repair",
     "target": "main",
     "expected_sha": "cb341d18b662d0995148811f2fb7e0bb6e381759",
@@ -44,20 +45,12 @@
       52129116413,
       52022822169,
       52022791134
-    ]
-  },
-  "last_completed_operation": {
-    "operation": "create_queue_repair_commit",
-    "target": "git commit",
-    "target_sha": "cb341d18b662d0995148811f2fb7e0bb6e381759",
-    "tree_sha": "ca6027c8cd4069ccded628310073731a41defb00",
-    "planned_at": "2027-01-02T09:08:30Z",
-    "result": "commit object independently confirmed",
-    "commit_sha": "aa68d57d67605c8f0318247ee24075825ec0edea",
-    "confirmed_at": "2027-01-02T09:08:45Z"
+    ],
+    "result": "main fast-forward independently verified",
+    "confirmed_at": "2027-01-02T09:10:00Z"
   },
   "active_work": {
-    "stage": "main_applied_mmlu_completed_other_measurements_pending",
+    "stage": "main_applied_queue_dispatch_unconfirmed",
     "base": "75b3538545bf413fd4d125e47d89e9d8945135fb",
     "tree": "1247fc1b3865c40d06938fd23108c7bc458ddfba",
     "input_runs": [
@@ -83,7 +76,7 @@
     "ci_runs": [
       53252475364
     ],
-    "resume": "R42 prior baseline consumed. MMLU-only 53257518760 completed with 1791/12032. GPQA Main and core-support cohort=all still need one dispatch each for this exact code revision; no duplicate launch, use authorized dispatch UI/action under lease, no evaluation changes. No further capability work until all four results confirmed.",
+    "resume": "R42 execution code unchanged; queue-only main repair applied. Inspect new queue executions and verify exactly one GPQA Main plus one core-support all on repaired main; no manual duplicate dispatch or capability expansion until all four results confirmed.",
     "ci_status": "completed",
     "ci_conclusion": "success",
     "applied_main": "cb341d18b662d0995148811f2fb7e0bb6e381759",
@@ -117,7 +110,7 @@
     }
   },
   "queue_repair": {
-    "stage": "commit_created",
+    "stage": "main_applied_queue_dispatch_unconfirmed",
     "base": "cb341d18b662d0995148811f2fb7e0bb6e381759",
     "tree": "ca6027c8cd4069ccded628310073731a41defb00",
     "blobs": [
@@ -145,6 +138,7 @@
       ".github/workflows/gpqa-main-drain.yml",
       ".github/workflows/mmlu-revision-queue.yml"
     ],
-    "commit": "aa68d57d67605c8f0318247ee24075825ec0edea"
+    "commit": "aa68d57d67605c8f0318247ee24075825ec0edea",
+    "applied_main": "aa68d57d67605c8f0318247ee24075825ec0edea"
   }
 }
