@@ -2,29 +2,8 @@
   "schema": 1,
   "state": "held",
   "token": "nano-r43-slot00-2027-01-02T16:25:07.009Z-3a971c17",
-  "expires_at": "2027-01-02T16:50:07.009Z",
-  "pending": {
-    "operation": "create_tree",
-    "target_sha": "4e30c7495b2c1d7fc6fd0fa94a13b2f27b5a24e1",
-    "base_tree": "3bbd3034465f87f55362c5ecb16e354b3aa72117",
-    "planned_at": "2027-01-02T16:31:18.783Z",
-    "paths": [
-      "python/nanodora/observed_record_relations.py",
-      "python/nanodora/explicit_json_request.py",
-      "python/nanodora/scientific_natural_r33.py",
-      "python/nanodora/scientific.py",
-      "benchmarks/mmlu-pro/mmlu_r41_registry.py",
-      "python/nanodora/tool_evidence.py",
-      "benchmarks/decision-index/modules/combined.py",
-      "benchmarks/core-support/revision_queue.py",
-      "tests/test_gpqa_revision_queue.py",
-      "python/nanodora/live_transport_backoff.py",
-      "tests/test_r43_observed_record_relations.py",
-      "tests/test_r43_explicit_json_request.py",
-      "tests/test_r43_scientific_natural.py",
-      "docs/r43-capacity-expansion.md"
-    ]
-  },
+  "expires_at": "2027-01-02T17:05:36.494Z",
+  "pending": null,
   "last_completed_operation": {
     "operation": "rerun_failed_workflow_run_jobs",
     "target_sha": "aa68d57d67605c8f0318247ee24075825ec0edea",
@@ -35,7 +14,7 @@
     "confirmed_at": "2027-01-02T14:32:11Z"
   },
   "active_work": {
-    "stage": "r43_tree_pending",
+    "stage": "r43_tree_verified",
     "base": "4e30c7495b2c1d7fc6fd0fa94a13b2f27b5a24e1",
     "input_runs": [
       53276570908,
@@ -176,7 +155,67 @@
         "path": "docs/r43-capacity-expansion.md",
         "lines": 14
       }
-    ]
+    ],
+    "tree": "28fd9c51f184aa6c3c6c9f5fde86042105d9d8d6",
+    "blobs": [
+      {
+        "path": "benchmarks/core-support/revision_queue.py",
+        "sha": "07ebde4b298573f769f5702b455636d7accdccd2"
+      },
+      {
+        "path": "benchmarks/decision-index/modules/combined.py",
+        "sha": "6f3ca8943929fd13a661c910eb942912bd39c518"
+      },
+      {
+        "path": "benchmarks/mmlu-pro/mmlu_r41_registry.py",
+        "sha": "7d8b06d1e20c2807db734e4ee9428ab081d06d7c"
+      },
+      {
+        "path": "docs/r43-capacity-expansion.md",
+        "sha": "1093155109e9477d958bdb7cbef0918f2dca3d8f"
+      },
+      {
+        "path": "python/nanodora/explicit_json_request.py",
+        "sha": "3ecf37c43e1cc0ad8198c4ad4dcb7ec5a9ca5a06"
+      },
+      {
+        "path": "python/nanodora/live_transport_backoff.py",
+        "sha": "3dcc0579b767fe23a17c0e459cebf5da7f79ecee"
+      },
+      {
+        "path": "python/nanodora/observed_record_relations.py",
+        "sha": "7cfa60a1995125cceab3559bc647da74ecc2da15"
+      },
+      {
+        "path": "python/nanodora/scientific.py",
+        "sha": "933dda3deb2ef23442dc84db119919547dce61ef"
+      },
+      {
+        "path": "python/nanodora/scientific_natural_r33.py",
+        "sha": "96b124d55e7047bd0f3113ea67cff69675ded04b"
+      },
+      {
+        "path": "python/nanodora/tool_evidence.py",
+        "sha": "b2560a4d303553aab9e7c82a5c8c08b26e6f8b26"
+      },
+      {
+        "path": "tests/test_gpqa_revision_queue.py",
+        "sha": "70a438d9dd4570b4d557d4550e3435d0613d1cd9"
+      },
+      {
+        "path": "tests/test_r43_explicit_json_request.py",
+        "sha": "a42ab478ec6a497b5289db0836d817a83fff8ba3"
+      },
+      {
+        "path": "tests/test_r43_observed_record_relations.py",
+        "sha": "74f3b918748f8385e2f79d9aea010a2ee9994d63"
+      },
+      {
+        "path": "tests/test_r43_scientific_natural.py",
+        "sha": "521f91ea3963aa08e4ff0ad4ce588f678f37a0e5"
+      }
+    ],
+    "recovery": "Reconstructed all 14 blob hashes and exact Git tree hash; fetched same tree; all hashes matched."
   },
   "queue_repair": {
     "stage": "main_applied_full_measurements_confirmed",
