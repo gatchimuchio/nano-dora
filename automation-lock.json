@@ -3,7 +3,13 @@
   "state": "held",
   "token": "nano-20270102-1800-queue-repair-a39f8dd5",
   "expires_at": "2027-01-02T09:30:44Z",
-  "pending": null,
+  "pending": {
+    "operation": "create_queue_repair_commit",
+    "target": "git commit",
+    "target_sha": "cb341d18b662d0995148811f2fb7e0bb6e381759",
+    "tree_sha": "ca6027c8cd4069ccded628310073731a41defb00",
+    "planned_at": "2027-01-02T09:08:30Z"
+  },
   "last_completed_operation": {
     "operation": "create_queue_repair_tree",
     "target": "Git tree objects only",
@@ -102,7 +108,7 @@
         "sha": "c9f657becb8fae5f703958816fbfb38cd6ccf04c"
       }
     ],
-    "synthetic_tests": "6/6 passed locally; blob verification required",
+    "synthetic_tests": "6/6 passed locally; both source and test blob identities verified",
     "paths": [
       "benchmarks/core-support/revision_queue.py",
       "tests/test_revision_queue.py",
